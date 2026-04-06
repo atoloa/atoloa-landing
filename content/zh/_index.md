@@ -1,5 +1,5 @@
 ---
-title: "Umoo 云牧 - 企业级 IoT 设备管理平台"
+title: "Umoo U牧 - 企业级 IoT 设备管理平台"
 hero:
   badge: "开源 IoT 平台"
   title: "大规模管理您的 IoT 设备集群"

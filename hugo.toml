@@ -63,7 +63,7 @@ enableRobotsTXT = true
 
 [params]
   brandName = 'Umoo'
-  brandNameZh = '云牧'
+  brandNameZh = 'U牧'
   githubURL = 'https://github.com/umoo-yun/umoo'
   docsURL = '/docs/'
   contactEmail = 'contact@grainpeak.com'

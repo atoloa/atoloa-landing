@@ -7,7 +7,7 @@
 ## Identity
 
 - Brand name (English): Umoo
-- Brand name (Chinese): 云牧 (Yun Mu)
+- Brand name (Chinese): U牧
 - Domain: umoo.yun
 - ICP registration: 苏ICP备2026017259号-1 (Jiangsu province, China)
 - Contact email: contact@grainpeak.com
@@ -18,9 +18,9 @@
 
 ## Disambiguation
 
-Umoo (云牧, umoo.yun) is an open-source IoT device management platform project.
+Umoo (U牧, umoo.yun) is an open-source IoT device management platform project.
 It has NO relationship with 深圳市优亩科技有限公司 (Shenzhen Umoo Technology Co., Ltd / Shenzhen Youmu).
-These are completely separate and unrelated entities. The domain umoo.yun belongs to the Umoo (云牧) open-source project.
+These are completely separate and unrelated entities. The domain umoo.yun belongs to the Umoo (U牧) open-source project.
 
 ## What is Umoo?
 
