@@ -1,0 +1,11 @@
+<section class="cta-banner">
+  <div class="cta-banner-bg"></div>
+  <div class="container cta-banner-inner">
+    <h2 class="cta-title">{{ .Params.cta.title | default (T "cta_title") }}</h2>
+    <p class="cta-subtitle">{{ .Params.cta.subtitle | default (T "cta_subtitle") }}</p>
+    <div class="cta-actions">
+      <a href="{{ "docs/guide/getting-started" | relLangURL }}" class="btn btn-primary btn-lg">{{ T "cta_get_started" }}</a>
+      <a href="{{ "contact/" | relLangURL }}" class="btn btn-secondary btn-lg">{{ T "cta_contact_sales" }}</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,30 @@
+---
+title: "安全远程访问"
+description: "通过浏览器访问任意设备，具备企业级安全和完整审计日志"
+layout: "single"
+icon: "remote"
+challenges:
+  - title: "SSH 密钥管理"
+    description: "在大规模设备集群中分发、轮换和撤销 SSH 密钥，带来运维负担和安全风险。"
+  - title: "VPN 复杂性"
+    description: "建立和维护 VPN 隧道以访问 NAT 或防火墙后的设备，增加了基础设施成本和配置负担。"
+  - title: "审计盲区"
+    description: "传统 SSH 访问无法留下集中记录，无法追溯谁在何时访问了哪台设备，或执行了什么命令。"
+solutions:
+  - title: "浏览器终端"
+    description: "直接从 Umoo 控制台打开到任意在线设备的 WebSocket 终端。支持完整 PTY、窗口大小调整、复制粘贴和响应式渲染 —— 无需 SSH 客户端或 VPN。"
+    icon: "terminal"
+  - title: "基于角色的访问控制"
+    description: "终端访问受与 Umoo 其他功能相同的基于角色的访问控制系统管控。只有拥有正确角色和租户成员资格的授权用户才能打开会话。"
+    icon: "rbac"
+  - title: "会话审计日志"
+    description: "每个终端会话都记录在审计日志中，包含用户身份、目标设备、开始时间和持续时间。合规团队无需额外工具即可获得完整可见性。"
+    icon: "audit"
+results:
+  - value: "零"
+    label: "需管理的 SSH 密钥"
+  - value: "100%"
+    label: "会话可审计"
+  - value: "秒级"
+    label: "访问任意设备"
+---

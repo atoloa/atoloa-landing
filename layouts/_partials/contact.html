@@ -1,0 +1,23 @@
+<section class="contact" id="contact">
+  <div class="container">
+    <h2 class="section-heading">{{ T "contact_heading" }}</h2>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3 class="contact-card-title">{{ .Params.contact.wechatLabel }}</h3>
+        <div class="qr-wrapper">
+          <img src="{{ "images/wechat-qr-placeholder.svg" | relURL }}"
+               alt="{{ T "contact_scan_wechat" }}"
+               width="200" height="200"
+               loading="lazy"
+               class="qr-image">
+        </div>
+        <p class="contact-hint">{{ T "contact_scan_wechat" }}</p>
+        <p class="contact-hint-secondary">{{ T "contact_long_press" }}</p>
+      </div>
+      <div class="contact-card">
+        <h3 class="contact-card-title">{{ .Params.contact.emailLabel }}</h3>
+        <a href="mailto:{{ .Params.contact.email }}" class="contact-email">{{ .Params.contact.email }}</a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,27 @@
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="container hero-inner">
+    <span class="hero-badge">
+      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg>
+      {{ T "hero_badge" }}
+    </span>
+    <h1 class="hero-title gradient-text">{{ .Params.hero.title }}</h1>
+    <p class="hero-subtitle">{{ .Params.hero.subtitle }}</p>
+    <div class="hero-actions">
+      <a href="{{ "docs/guide/getting-started" | relLangURL }}" class="btn btn-primary btn-lg">{{ T "cta_get_started" }}</a>
+      <a href="{{ "contact/" | relLangURL }}" class="btn btn-secondary btn-lg">{{ T "cta_contact_sales" }}</a>
+    </div>
+    <div class="hero-screenshot">
+      <div class="screenshot-placeholder">
+        <div class="screenshot-chrome">
+          <span class="screenshot-dot"></span>
+          <span class="screenshot-dot"></span>
+          <span class="screenshot-dot"></span>
+        </div>
+        <div class="screenshot-body">
+          <img src="{{ "images/screenshots/dashboard.png" | relURL }}" alt="{{ T "screenshot_dashboard" }}" loading="eager">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

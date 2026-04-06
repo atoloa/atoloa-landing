@@ -1,0 +1,70 @@
+{{ define "main" }}
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="container page-hero-inner">
+    <h1 class="page-hero-title">{{ .Title }}</h1>
+    <p class="page-hero-desc">{{ .Description }}</p>
+  </div>
+</section>
+
+<section class="pricing-section">
+  <div class="container">
+    <div class="pricing-grid">
+      {{ range .Params.tiers }}
+        <div class="pricing-card{{ if .featured }} featured{{ end }}">
+          {{ with .badge }}
+            <span class="pricing-badge">{{ . }}</span>
+          {{ end }}
+          <h3 class="pricing-name">{{ .name }}</h3>
+          <p class="pricing-desc">{{ .desc }}</p>
+          <div class="pricing-price">{{ .price }}</div>
+          <div class="pricing-period">{{ .period }}</div>
+          <ul class="pricing-features">
+            {{ range .features }}
+              <li class="pricing-feature">
+                <span class="pricing-feature-check">
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l4 4 6-6"/></svg>
+                </span>
+                {{ . }}
+              </li>
+            {{ end }}
+          </ul>
+          <a href="{{ .cta.url | default "#" }}" class="btn {{ if .featured }}btn-primary{{ else }}btn-secondary{{ end }}">{{ .cta.text | default (T "cta_get_started") }}</a>
+        </div>
+      {{ end }}
+    </div>
+
+    {{ with .Params.comparison }}
+      <h2 class="section-heading">{{ T "pricing_comparison" }}</h2>
+      <div class="blog-post-content" style="max-width:900px">
+        {{ . | markdownify }}
+      </div>
+    {{ end }}
+  </div>
+</section>
+
+{{ with .Params.faq }}
+<section class="faq-section">
+  <div class="container">
+    <h2 class="section-heading">{{ T "faq_heading" }}</h2>
+    <p class="section-subheading">{{ T "faq_subheading" }}</p>
+    <div class="faq-list">
+      {{ range $i, $item := . }}
+        <div class="faq-item">
+          <input type="checkbox" id="faq-{{ $i }}" class="faq-toggle" hidden>
+          <label for="faq-{{ $i }}" class="faq-question">
+            {{ $item.q }}
+            <svg class="faq-arrow" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6l4 4 4-4"/></svg>
+          </label>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">{{ $item.a }}</div>
+          </div>
+        </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ partial "cta-banner.html" . }}
+{{ end }}

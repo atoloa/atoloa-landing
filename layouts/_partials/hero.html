@@ -1,0 +1,37 @@
+<section class="hero">
+  <div class="hero-bg-glow"></div>
+  <div class="container hero-inner">
+    <div class="hero-logo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="120" height="120" aria-hidden="true">
+        <defs>
+          <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#2DD4BF" />
+            <stop offset="50%" stop-color="#3B82F6" />
+            <stop offset="100%" stop-color="#6366F1" />
+          </linearGradient>
+        </defs>
+        <path d="M 156 83 L 356 83 L 456 256 L 356 429 L 156 429 L 56 256 Z"
+              fill="none" stroke="url(#heroGrad)" stroke-width="28" stroke-linejoin="round" opacity="0.8" />
+        <path d="M 176 170 V 256 A 80 80 0 0 0 336 256 V 170"
+              fill="none" stroke="url(#heroGrad)" stroke-width="32" stroke-linecap="round" />
+        <circle cx="176" cy="170" r="22" fill="#2DD4BF" />
+        <circle cx="336" cy="170" r="22" fill="#4F46E5" />
+        <circle cx="256" cy="336" r="22" fill="#3B82F6" />
+        <circle cx="256" cy="256" r="16" fill="#3B82F6">
+          <animate attributeName="opacity" values="0.6;1;0.6" dur="3s" repeatCount="indefinite" />
+        </circle>
+      </svg>
+    </div>
+    <h1 class="hero-name">{{ .Params.hero.name }}</h1>
+    <p class="hero-text">{{ .Params.hero.text }}</p>
+    <p class="hero-tagline">{{ .Params.hero.tagline }}</p>
+    <div class="hero-actions">
+      {{ with .Params.hero.primaryAction }}
+        <a href="{{ .url }}" class="btn btn-primary">{{ .text }}</a>
+      {{ end }}
+      {{ with .Params.hero.secondaryAction }}
+        <a href="{{ .url }}" class="btn btn-secondary" target="_blank" rel="noopener">{{ .text }}</a>
+      {{ end }}
+    </div>
+  </div>
+</section>

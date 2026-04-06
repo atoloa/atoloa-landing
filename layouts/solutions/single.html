@@ -1,0 +1,59 @@
+{{ define "main" }}
+<section class="solution-hero">
+  <div class="page-hero-bg"></div>
+  <div class="container page-hero-inner">
+    <h1 class="solution-hero-title">{{ .Title }}</h1>
+    <p class="solution-hero-desc">{{ .Description }}</p>
+  </div>
+</section>
+
+{{ with .Params.challenges }}
+<section class="solution-challenges">
+  <div class="container">
+    <h2 class="section-heading">{{ T "challenges_heading" }}</h2>
+    <div class="challenges-grid">
+      {{ range $i, $c := . }}
+        <div class="challenge-card">
+          <div class="challenge-number">{{ add $i 1 }}</div>
+          <h3 class="challenge-title">{{ $c.title }}</h3>
+          <p class="challenge-desc">{{ $c.description }}</p>
+        </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+<section class="solution-content">
+  <div class="container">
+    {{ range .Params.solutionFeatures }}
+      <div class="solution-feature-row">
+        <div>
+          <h3 class="section-heading" style="text-align:left;font-size:1.5rem">{{ .title }}</h3>
+          <p style="color:var(--text-secondary);line-height:1.7;margin-bottom:1.5rem">{{ .description }}</p>
+          {{ with .link }}
+            <a href="{{ . }}" class="feature-link">
+              {{ T "learn_more" }}
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </a>
+          {{ end }}
+        </div>
+        <div>
+          <div class="screenshot-placeholder">
+            <div class="screenshot-chrome">
+              <span class="screenshot-dot"></span>
+              <span class="screenshot-dot"></span>
+              <span class="screenshot-dot"></span>
+            </div>
+            <div class="screenshot-body">
+              {{ .title }}
+            </div>
+          </div>
+        </div>
+      </div>
+    {{ end }}
+  </div>
+</section>
+
+{{ partial "cta-banner.html" . }}
+{{ end }}

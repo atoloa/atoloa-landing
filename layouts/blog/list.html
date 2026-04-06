@@ -1,0 +1,39 @@
+{{ define "main" }}
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="container page-hero-inner">
+    <h1 class="page-hero-title">{{ .Title }}</h1>
+    <p class="page-hero-desc">{{ .Description }}</p>
+  </div>
+</section>
+
+<section class="blog-section">
+  <div class="container">
+    <div class="blog-grid">
+      {{ range .Pages }}
+        <a href="{{ .RelPermalink }}" class="blog-card">
+          <div class="blog-card-image">
+            {{ with .Params.image }}
+              <img src="{{ . | relURL }}" alt="{{ $.Title }}" loading="lazy">
+            {{ else }}
+              {{ .Title }}
+            {{ end }}
+          </div>
+          <div class="blog-card-body">
+            <div class="blog-card-meta">
+              <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+              {{ with .Params.tags }}
+                {{ range first 2 . }}
+                  <span class="tag">{{ . }}</span>
+                {{ end }}
+              {{ end }}
+            </div>
+            <h3 class="blog-card-title">{{ .Title }}</h3>
+            <p class="blog-card-excerpt">{{ .Summary | truncate 120 }}</p>
+          </div>
+        </a>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

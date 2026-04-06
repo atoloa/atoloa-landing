@@ -1,0 +1,41 @@
+<section class="solutions-section">
+  <div class="container">
+    <h2 class="section-heading">{{ T "solutions_heading" }}</h2>
+    <p class="section-subheading">{{ T "solutions_subheading" }}</p>
+    <div class="solutions-grid">
+      {{ range .Params.solutions }}
+        <a href="{{ .link }}" class="solution-card">
+          <div class="solution-icon">
+            {{ if eq .icon "iot" }}
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="url(#solIot)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <defs><linearGradient id="solIot" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2DD4BF"/><stop offset="100%" stop-color="#6366F1"/></linearGradient></defs>
+                <rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01"/><path d="M14 10h6"/><path d="M14 14h6"/>
+              </svg>
+            {{ else if eq .icon "edge" }}
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="url(#solEdge)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <defs><linearGradient id="solEdge" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2DD4BF"/><stop offset="100%" stop-color="#6366F1"/></linearGradient></defs>
+                <circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+              </svg>
+            {{ else if eq .icon "remote" }}
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="url(#solRemote)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <defs><linearGradient id="solRemote" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2DD4BF"/><stop offset="100%" stop-color="#6366F1"/></linearGradient></defs>
+                <rect x="2" y="3" width="20" height="18" rx="2"/><path d="M7 9l3 3-3 3"/><path d="M13 15h4"/>
+              </svg>
+            {{ else if eq .icon "mesh" }}
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="url(#solMesh)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <defs><linearGradient id="solMesh" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2DD4BF"/><stop offset="100%" stop-color="#6366F1"/></linearGradient></defs>
+                <circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M7 17l3-5M17 17l-3-5"/>
+              </svg>
+            {{ end }}
+          </div>
+          <h3 class="solution-title">{{ .title }}</h3>
+          <p class="solution-desc">{{ .description }}</p>
+          <span class="feature-link">
+            {{ T "learn_more" }}
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </span>
+        </a>
+      {{ end }}
+    </div>
+  </div>
+</section>

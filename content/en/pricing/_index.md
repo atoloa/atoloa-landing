@@ -1,0 +1,60 @@
+---
+title: "Pricing"
+description: "Start free, scale as you grow"
+layout: "single"
+tiers:
+  - name: "Community"
+    desc: "For individuals and small teams"
+    price: "Free"
+    period: "forever"
+    features:
+      - "Self-hosted deployment"
+      - "Up to 5 devices"
+      - "Community support"
+      - "All core features"
+      - "CLI tools"
+    cta:
+      text: "Get Started"
+      url: "/docs/guide/getting-started"
+  - name: "Pro"
+    desc: "For growing teams and businesses"
+    price: "$29"
+    period: "/device/month"
+    featured: true
+    badge: "Most Popular"
+    features:
+      - "Everything in Community"
+      - "Up to 100 devices"
+      - "Priority support"
+      - "Advanced monitoring"
+      - "Custom dashboards"
+      - "API keys"
+    cta:
+      text: "Start Free Trial"
+      url: "/docs/guide/getting-started"
+  - name: "Enterprise"
+    desc: "For large-scale deployments"
+    price: "Custom"
+    period: "contact us"
+    features:
+      - "Everything in Pro"
+      - "Dedicated support"
+      - "SLA"
+      - "Custom integrations"
+      - "On-premise deployment"
+      - "SSO/SAML"
+    cta:
+      text: "Contact Sales"
+      url: "/contact/"
+faq:
+  - q: "Is Umoo open source?"
+    a: "Yes. Umoo is fully open source under the Apache 2.0 license. You can self-host it for free."
+  - q: "How many devices can I manage?"
+    a: "The Community tier supports up to 5 devices. Pro supports up to 100 devices. Enterprise has no device limits."
+  - q: "What deployment options are available?"
+    a: "Umoo can be deployed via Docker Compose, on VMs with systemd, or in Kubernetes clusters."
+  - q: "Do I need a cloud account?"
+    a: "No. Umoo is fully self-hosted. Your data stays on your infrastructure."
+  - q: "What support is available?"
+    a: "Community users get GitHub issues and community forums. Pro users get priority email support. Enterprise users get dedicated support with SLA."
+---

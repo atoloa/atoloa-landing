@@ -1,0 +1,21 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="{{ site.Home.RelPermalink }}" class="brand">
+      <img src="{{ "images/logo.svg" | relURL }}" alt="Umoo" class="brand-logo" width="32" height="32">
+      <span class="brand-name">{{ site.Params.brandName }}</span>
+    </a>
+    <div class="header-right">
+      <nav class="header-nav" id="main-nav">
+        {{ range site.Menus.main }}
+          <a href="{{ .URL }}" class="nav-link">{{ .Name }}</a>
+        {{ end }}
+      </nav>
+      <a href="{{ site.Params.consoleURL }}" class="btn btn-primary btn-sm" target="_blank" rel="noopener">{{ T "nav_console" }}</a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle navigation" onclick="document.getElementById('main-nav').classList.toggle('open')">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+</header>

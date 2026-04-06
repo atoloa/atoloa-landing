@@ -1,0 +1,30 @@
+---
+title: "Secure Remote Access"
+description: "Access any device from a browser with enterprise-grade security and full audit trails"
+layout: "single"
+icon: "remote"
+challenges:
+  - title: "SSH Key Management"
+    description: "Distributing, rotating, and revoking SSH keys across a large device fleet creates operational overhead and security risks."
+  - title: "VPN Complexity"
+    description: "Setting up and maintaining VPN tunnels to reach devices behind NAT or firewalls adds infrastructure cost and configuration burden."
+  - title: "Audit Gaps"
+    description: "Traditional SSH access leaves no centralized record of who accessed which device, when, or what commands were executed."
+solutions:
+  - title: "Browser-Based Terminal"
+    description: "Open a WebSocket-based terminal to any online device directly from the Umoo dashboard. Full PTY support with window resizing, copy-paste, and responsive rendering — no SSH client or VPN required."
+    icon: "terminal"
+  - title: "RBAC-Enforced Access"
+    description: "Terminal access is governed by the same role-based access control system as every other Umoo feature. Only authorized users with the right role and tenant membership can open sessions."
+    icon: "rbac"
+  - title: "Session Audit Trail"
+    description: "Every terminal session is recorded in the audit log with the user identity, target device, start time, and duration. Compliance teams get full visibility without additional tooling."
+    icon: "audit"
+results:
+  - value: "Zero"
+    label: "SSH keys to manage"
+  - value: "100%"
+    label: "session auditability"
+  - value: "Seconds"
+    label: "to access any device"
+---

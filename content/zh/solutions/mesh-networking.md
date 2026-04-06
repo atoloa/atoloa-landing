@@ -1,0 +1,30 @@
+---
+title: "Mesh 网络"
+description: "零手动配置，将分布式设备连接成安全的 WireGuard Mesh 网络"
+layout: "single"
+icon: "mesh"
+challenges:
+  - title: "站点间连接"
+    description: "跨多个站点、云区域和网络边界连接设备，需要复杂的路由和防火墙配置。"
+  - title: "NAT 穿透"
+    description: "位于运营商级 NAT、对称 NAT 或限制性防火墙后的设备无法接受入站连接，导致直接通信不可能实现。"
+  - title: "手动 VPN 配置"
+    description: "传统 VPN 方案需要手动生成密钥、分发配置和维护对等节点列表 —— 这种方式在规模化时难以为继。"
+solutions:
+  - title: "自动化 WireGuard Mesh"
+    description: "设备加入启用网络的分组后，Umoo 自动生成 WireGuard 密钥、从分组子网分配 IP，并将对等节点配置分发给所有成员。Mesh 网络自动形成。"
+    icon: "mesh"
+  - title: "STUN NAT 穿透"
+    description: "NAT 后的设备使用 STUN 发现其公网 IP 和端口。Umoo 将这些端点分发给对等节点，在大多数网络拓扑中实现无中继服务器的直接连接。"
+    icon: "stun"
+  - title: "按组子网隔离"
+    description: "每个设备分组在独立的子网和 WireGuard 接口上运行。设备可以属于多个分组，为不同应用或安全区域维护隔离的网络段。"
+    icon: "subnet"
+results:
+  - value: "零"
+    label: "手动 VPN 配置"
+  - value: "自动"
+    label: "NAT 穿透"
+  - value: "完整"
+    label: "子网隔离"
+---

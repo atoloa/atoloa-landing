@@ -1,0 +1,70 @@
+baseURL = 'https://umoo.yun/'
+title = 'Umoo'
+defaultContentLanguage = 'en'
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+
+[taxonomies]
+  tag = 'tags'
+
+[sitemap]
+  changefreq = 'monthly'
+  priority = 1.0
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[languages]
+  [languages.en]
+    contentDir = 'content/en'
+    languageCode = 'en'
+    languageName = 'English'
+    weight = 1
+    [languages.en.params]
+      description = 'Enterprise IoT Device Management Platform — Fleet management, secure networking, real-time monitoring, and automated deployments at scale.'
+      ogLocale = 'en_US'
+      hreflang = 'en'
+
+    [[languages.en.menus.main]]
+      name = 'Solutions'
+      url = '/solutions/'
+      weight = 1
+    [[languages.en.menus.main]]
+      name = 'Blog'
+      url = '/blog/'
+      weight = 2
+    [[languages.en.menus.main]]
+      name = 'Docs'
+      url = '/docs/'
+      weight = 3
+
+  [languages.zh]
+    contentDir = 'content/zh'
+    languageCode = 'zh-Hans'
+    languageName = '中文'
+    weight = 2
+    [languages.zh.params]
+      description = '企业级 IoT 设备管理平台 — 设备管理、安全网络、实时监控、自动化部署。'
+      ogLocale = 'zh_CN'
+      hreflang = 'zh-Hans'
+
+    [[languages.zh.menus.main]]
+      name = '解决方案'
+      url = '/zh/solutions/'
+      weight = 1
+    [[languages.zh.menus.main]]
+      name = '博客'
+      url = '/zh/blog/'
+      weight = 2
+    [[languages.zh.menus.main]]
+      name = '文档'
+      url = '/docs/'
+      weight = 3
+
+[params]
+  brandName = 'Umoo'
+  brandNameZh = '云牧'
+  githubURL = 'https://github.com/umoo-yun/umoo'
+  docsURL = '/docs/'
+  contactEmail = 'contact@umoo.yun'
+  consoleURL = 'https://console.umoo.yun/'

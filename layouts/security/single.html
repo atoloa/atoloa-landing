@@ -1,0 +1,35 @@
+{{ define "main" }}
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="container page-hero-inner">
+    <h1 class="page-hero-title">{{ .Title }}</h1>
+    <p class="page-hero-desc">{{ .Description }}</p>
+  </div>
+</section>
+
+<section class="security-page">
+  <div class="container">
+    {{ with .Params.highlights }}
+    <div class="security-features-grid">
+      {{ range . }}
+        <div class="security-feature-card">
+          <h3 class="security-feature-title">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="var(--color-teal)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L3 7v5c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
+            </svg>
+            {{ .title }}
+          </h3>
+          <p class="security-feature-desc">{{ .description }}</p>
+        </div>
+      {{ end }}
+    </div>
+    {{ end }}
+
+    <div class="blog-post-content" style="max-width:900px">
+      {{ .Content }}
+    </div>
+  </div>
+</section>
+
+{{ partial "cta-banner.html" . }}
+{{ end }}

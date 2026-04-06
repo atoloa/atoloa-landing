@@ -1,0 +1,39 @@
+<section class="security-section">
+  <div class="container">
+    <div class="security-grid">
+      <div>
+        <h2 class="section-heading" style="text-align:left">{{ T "security_heading" }}</h2>
+        <p class="section-subheading" style="text-align:left;margin-left:0">{{ T "security_subheading" }}</p>
+        <ul class="security-list">
+          {{ range .Params.securityItems }}
+            <li class="security-item">
+              <div class="security-check">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l4 4 6-6"/></svg>
+              </div>
+              <div>
+                <div class="security-item-title">{{ .title }}</div>
+                <div class="security-item-desc">{{ .description }}</div>
+              </div>
+            </li>
+          {{ end }}
+        </ul>
+      </div>
+      <div class="security-visual">
+        <svg viewBox="0 0 200 220" width="200" height="220" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2DD4BF"/>
+              <stop offset="50%" stop-color="#3B82F6"/>
+              <stop offset="100%" stop-color="#6366F1"/>
+            </linearGradient>
+          </defs>
+          <path d="M100 10L20 50v60c0 52 34 100 80 110 46-10 80-58 80-110V50L100 10z"
+                stroke="url(#shieldGrad)" stroke-width="4" fill="none" opacity="0.8"/>
+          <path d="M100 30L35 62v48c0 42 28 82 65 90 37-8 65-48 65-90V62L100 30z"
+                stroke="url(#shieldGrad)" stroke-width="2" fill="rgba(59,130,246,0.05)" opacity="0.5"/>
+          <path d="M75 110l18 18 32-36" stroke="url(#shieldGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>

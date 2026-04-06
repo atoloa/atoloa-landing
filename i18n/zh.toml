@@ -1,0 +1,169 @@
+[nav_docs]
+other = "文档"
+
+[nav_github]
+other = "GitHub"
+
+[nav_console]
+other = "控制台"
+
+# Hero
+[hero_badge]
+other = "开源 IoT 平台"
+
+[screenshot_dashboard]
+other = "控制台预览"
+
+# CTAs
+[cta_get_started]
+other = "开始使用"
+
+[cta_contact_sales]
+other = "联系我们"
+
+[cta_title]
+other = "准备好开始了吗？"
+
+[cta_subtitle]
+other = "几分钟内部署 Umoo，立即开始管理您的 IoT 设备。"
+
+[final_cta_title]
+other = "准备好管理您的设备了吗？"
+
+[final_cta_subtitle]
+other = "加入数千个团队，使用 Umoo 大规模管理 IoT 设备。"
+
+# Features
+[features_heading]
+other = "核心功能"
+
+[features_subheading]
+other = "企业级 IoT 设备管理所需的一切。"
+
+[learn_more]
+other = "了解更多"
+
+# How It Works
+[how_it_works_heading]
+other = "工作原理"
+
+[how_it_works_subheading]
+other = "四个简单步骤即可上手。"
+
+# Showcase
+[showcase_heading]
+other = "功能演示"
+
+[showcase_subheading]
+other = "通过交互式预览探索 Umoo 平台。"
+
+# Solutions
+[solutions_heading]
+other = "解决方案"
+
+[solutions_subheading]
+other = "专为您的行业和使用场景打造。"
+
+# Security
+[security_heading]
+other = "企业级安全"
+
+[security_subheading]
+other = "在技术栈的每一层都内置安全保障。"
+
+# Contact
+[contact_heading]
+other = "联系我们"
+
+[contact_scan_wechat]
+other = "扫码添加微信"
+
+[contact_long_press]
+other = "长按识别二维码"
+
+[contact_wechat]
+other = "微信"
+
+[contact_email_label]
+other = "邮箱"
+
+[contact_email_desc]
+other = "通过邮件直接联系我们。"
+
+[contact_form_heading]
+other = "发送消息"
+
+[contact_name]
+other = "姓名"
+
+[contact_email_field]
+other = "邮箱"
+
+[contact_message]
+other = "消息"
+
+[contact_submit]
+other = "发送"
+
+# Pricing
+[pricing_comparison]
+other = "功能对比"
+
+[faq_heading]
+other = "常见问题"
+
+[faq_subheading]
+other = "查找有关 Umoo 的常见问题解答。"
+
+# Challenges
+[challenges_heading]
+other = "挑战"
+
+# Footer
+[footer_copyright]
+other = "Umoo 云牧"
+
+[footer_desc]
+other = "企业级 IoT 设备管理平台。设备管理、安全网络、实时监控。"
+
+[footer_product]
+other = "产品"
+
+[footer_features]
+other = "功能"
+
+[footer_pricing]
+other = "定价"
+
+[footer_security]
+other = "安全"
+
+[footer_solutions]
+other = "解决方案"
+
+[footer_iot_management]
+other = "IoT 管理"
+
+[footer_edge_computing]
+other = "边缘计算"
+
+[footer_remote_access]
+other = "远程访问"
+
+[footer_mesh_networking]
+other = "Mesh 网络"
+
+[footer_resources]
+other = "资源"
+
+[footer_blog]
+other = "博客"
+
+[footer_contact]
+other = "联系我们"
+
+[footer_privacy]
+other = "隐私政策"
+
+[footer_terms]
+other = "服务条款"

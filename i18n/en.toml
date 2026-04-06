@@ -1,0 +1,169 @@
+[nav_docs]
+other = "Docs"
+
+[nav_github]
+other = "GitHub"
+
+[nav_console]
+other = "Console"
+
+# Hero
+[hero_badge]
+other = "Open Source IoT Platform"
+
+[screenshot_dashboard]
+other = "Dashboard Preview"
+
+# CTAs
+[cta_get_started]
+other = "Get Started"
+
+[cta_contact_sales]
+other = "Contact Sales"
+
+[cta_title]
+other = "Ready to get started?"
+
+[cta_subtitle]
+other = "Deploy Umoo in minutes and start managing your IoT fleet today."
+
+[final_cta_title]
+other = "Ready to manage your fleet?"
+
+[final_cta_subtitle]
+other = "Join thousands of teams using Umoo to manage IoT devices at scale."
+
+# Features
+[features_heading]
+other = "Features"
+
+[features_subheading]
+other = "Everything you need to manage IoT devices at enterprise scale."
+
+[learn_more]
+other = "Learn more"
+
+# How It Works
+[how_it_works_heading]
+other = "How It Works"
+
+[how_it_works_subheading]
+other = "Get up and running in four simple steps."
+
+# Showcase
+[showcase_heading]
+other = "See It in Action"
+
+[showcase_subheading]
+other = "Explore the Umoo platform through interactive previews."
+
+# Solutions
+[solutions_heading]
+other = "Solutions"
+
+[solutions_subheading]
+other = "Purpose-built for your industry and use case."
+
+# Security
+[security_heading]
+other = "Enterprise-Grade Security"
+
+[security_subheading]
+other = "Built with security at every layer of the stack."
+
+# Contact
+[contact_heading]
+other = "Contact"
+
+[contact_scan_wechat]
+other = "Scan to add on WeChat"
+
+[contact_long_press]
+other = "Long press to scan QR code"
+
+[contact_wechat]
+other = "WeChat"
+
+[contact_email_label]
+other = "Email"
+
+[contact_email_desc]
+other = "Reach out to us directly via email."
+
+[contact_form_heading]
+other = "Send a Message"
+
+[contact_name]
+other = "Name"
+
+[contact_email_field]
+other = "Email"
+
+[contact_message]
+other = "Message"
+
+[contact_submit]
+other = "Send Message"
+
+# Pricing
+[pricing_comparison]
+other = "Feature Comparison"
+
+[faq_heading]
+other = "Frequently Asked Questions"
+
+[faq_subheading]
+other = "Find answers to common questions about Umoo."
+
+# Challenges
+[challenges_heading]
+other = "The Challenge"
+
+# Footer
+[footer_copyright]
+other = "Umoo Project"
+
+[footer_desc]
+other = "Enterprise IoT device management platform. Fleet management, secure networking, and real-time monitoring at scale."
+
+[footer_product]
+other = "Product"
+
+[footer_features]
+other = "Features"
+
+[footer_pricing]
+other = "Pricing"
+
+[footer_security]
+other = "Security"
+
+[footer_solutions]
+other = "Solutions"
+
+[footer_iot_management]
+other = "IoT Management"
+
+[footer_edge_computing]
+other = "Edge Computing"
+
+[footer_remote_access]
+other = "Remote Access"
+
+[footer_mesh_networking]
+other = "Mesh Networking"
+
+[footer_resources]
+other = "Resources"
+
+[footer_blog]
+other = "Blog"
+
+[footer_contact]
+other = "Contact"
+
+[footer_privacy]
+other = "Privacy"
+
+[footer_terms]
+other = "Terms"

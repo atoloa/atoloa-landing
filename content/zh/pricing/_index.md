@@ -1,0 +1,60 @@
+---
+title: "定价"
+description: "免费起步，随需扩展"
+layout: "single"
+tiers:
+  - name: "社区版"
+    desc: "适用于个人和小型团队"
+    price: "免费"
+    period: "永久"
+    features:
+      - "自托管部署"
+      - "最多 5 台设备"
+      - "社区支持"
+      - "全部核心功能"
+      - "CLI 工具"
+    cta:
+      text: "快速开始"
+      url: "/docs/guide/getting-started"
+  - name: "专业版"
+    desc: "适用于成长中的团队和企业"
+    price: "$29"
+    period: "/设备/月"
+    featured: true
+    badge: "最受欢迎"
+    features:
+      - "包含社区版全部功能"
+      - "最多 100 台设备"
+      - "优先技术支持"
+      - "高级监控"
+      - "自定义仪表盘"
+      - "API 密钥"
+    cta:
+      text: "开始免费试用"
+      url: "/docs/guide/getting-started"
+  - name: "企业版"
+    desc: "适用于大规模部署"
+    price: "定制"
+    period: "联系我们"
+    features:
+      - "包含专业版全部功能"
+      - "专属技术支持"
+      - "SLA 服务等级协议"
+      - "定制集成"
+      - "私有化部署"
+      - "SSO/SAML"
+    cta:
+      text: "联系我们"
+      url: "/contact/"
+faq:
+  - q: "Umoo 是开源的吗？"
+    a: "是的。Umoo 基于 Apache 2.0 许可证完全开源，您可以免费自行部署。"
+  - q: "可以管理多少台设备？"
+    a: "社区版支持最多 5 台设备。专业版支持最多 100 台设备。企业版无设备数量限制。"
+  - q: "支持哪些部署方式？"
+    a: "Umoo 支持通过 Docker Compose 部署、在虚拟机上使用 systemd 部署，以及在 Kubernetes 集群中部署。"
+  - q: "需要云账号吗？"
+    a: "不需要。Umoo 完全自托管，您的数据始终保留在自己的基础设施上。"
+  - q: "提供什么技术支持？"
+    a: "社区版用户可通过 GitHub Issues 和社区论坛获取帮助。专业版用户享有优先邮件支持。企业版用户获得带 SLA 的专属技术支持。"
+---

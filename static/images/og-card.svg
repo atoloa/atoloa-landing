@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="ogGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="ogBrand" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="50%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#ogGrad)"/>
+  <!-- Glow -->
+  <circle cx="600" cy="280" r="200" fill="#3B82F6" opacity="0.08"/>
+  <!-- Logo hexagon -->
+  <g transform="translate(520, 120) scale(0.35)">
+    <path d="M 156 83 L 356 83 L 456 256 L 356 429 L 156 429 L 56 256 Z"
+          fill="none" stroke="url(#ogBrand)" stroke-width="28" stroke-linejoin="round" opacity="0.8"/>
+    <path d="M 176 170 V 256 A 80 80 0 0 0 336 256 V 170"
+          fill="none" stroke="url(#ogBrand)" stroke-width="32" stroke-linecap="round"/>
+    <circle cx="176" cy="170" r="22" fill="#2DD4BF"/>
+    <circle cx="336" cy="170" r="22" fill="#4F46E5"/>
+    <circle cx="256" cy="336" r="22" fill="#3B82F6"/>
+    <circle cx="256" cy="256" r="16" fill="#3B82F6"/>
+  </g>
+  <!-- Title -->
+  <text x="600" y="380" text-anchor="middle" fill="url(#ogBrand)" font-family="system-ui, sans-serif" font-size="64" font-weight="800">Umoo</text>
+  <!-- Subtitle -->
+  <text x="600" y="430" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="28" font-weight="400">IoT Device Management Platform</text>
+  <!-- Tagline -->
+  <text x="600" y="480" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="20">Multi-tenant fleet management with real-time monitoring</text>
+  <!-- Bottom accent line -->
+  <rect x="450" y="530" width="300" height="3" rx="1.5" fill="url(#ogBrand)" opacity="0.6"/>
+</svg>
