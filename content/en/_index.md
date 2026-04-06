@@ -6,7 +6,7 @@ hero:
   subtitle: "Enterprise-grade device management with real-time monitoring, secure networking, and automated deployments — all from a single platform."
   primaryAction:
     text: "Get Started"
-    url: "/docs/guide/getting-started"
+    url: "/docs/guide/getting-started.html"
   secondaryAction:
     text: "Contact Sales"
     url: "/contact/"

@@ -9,8 +9,8 @@
         {{ range site.Menus.main }}
           <a href="{{ .URL }}" class="nav-link">{{ .Name }}</a>
         {{ end }}
+        <a href="{{ site.Params.consoleURL }}" class="btn btn-primary btn-sm" target="_blank" rel="noopener">{{ T "nav_console" }}</a>
       </nav>
-      <a href="{{ site.Params.consoleURL }}" class="btn btn-primary btn-sm" target="_blank" rel="noopener">{{ T "nav_console" }}</a>
     </div>
     <button class="nav-toggle" aria-label="Toggle navigation" onclick="document.getElementById('main-nav').classList.toggle('open')">
       <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">

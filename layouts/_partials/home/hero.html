@@ -8,8 +8,8 @@
     <h1 class="hero-title gradient-text">{{ .Params.hero.title }}</h1>
     <p class="hero-subtitle">{{ .Params.hero.subtitle }}</p>
     <div class="hero-actions">
-      <a href="{{ "docs/guide/getting-started" | relLangURL }}" class="btn btn-primary btn-lg">{{ T "cta_get_started" }}</a>
-      <a href="{{ "contact/" | relLangURL }}" class="btn btn-secondary btn-lg">{{ T "cta_contact_sales" }}</a>
+      <a href="{{ .Params.hero.primaryAction.url }}" class="btn btn-primary btn-lg">{{ .Params.hero.primaryAction.text }}</a>
+      <a href="{{ .Params.hero.secondaryAction.url }}" class="btn btn-secondary btn-lg">{{ .Params.hero.secondaryAction.text }}</a>
     </div>
     <div class="hero-screenshot">
       <div class="screenshot-placeholder">

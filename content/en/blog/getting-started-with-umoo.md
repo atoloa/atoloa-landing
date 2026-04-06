@@ -44,4 +44,4 @@ The agent presents the claim token, receives its mTLS certificates, and register
 
 ## What's Next
 
-With your first device online, you can explore device groups for organizing your fleet, shadow state for pushing configuration, and the monitoring dashboard for real-time telemetry. Check the [full documentation](/docs/guide/getting-started) for detailed walkthroughs of every feature.
+With your first device online, you can explore device groups for organizing your fleet, shadow state for pushing configuration, and the monitoring dashboard for real-time telemetry. Check the [full documentation](/docs/guide/getting-started.html) for detailed walkthroughs of every feature.

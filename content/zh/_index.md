@@ -6,7 +6,7 @@ hero:
   subtitle: "企业级设备管理平台，集实时监控、安全网络和自动化部署于一体 —— 一个平台，全面掌控。"
   primaryAction:
     text: "快速开始"
-    url: "/docs/guide/getting-started"
+    url: "/docs/guide/getting-started.html"
   secondaryAction:
     text: "联系我们"
     url: "/contact/"
