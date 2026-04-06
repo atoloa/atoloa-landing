@@ -76,7 +76,7 @@ You have the right to:
 - **Export** your data
 - **Withdraw** consent to data processing
 
-To exercise these rights, contact us at: contact@umoo.yun
+To exercise these rights, contact us at: contact@grainpeak.com
 
 ## 7. Cookies
 
@@ -100,5 +100,5 @@ We may update this Privacy Policy from time to time. Updated policies will be po
 
 If you have questions about this Privacy Policy:
 
-- Email: contact@umoo.yun
+- Email: contact@grainpeak.com
 - GitHub: [umoo-yun/umoo](https://github.com/umoo-yun/umoo)

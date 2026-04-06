@@ -124,5 +124,5 @@ We reserve the right to modify these Terms of Service at any time. Updated terms
 
 If you have questions about these Terms of Service:
 
-- Email: contact@umoo.yun
+- Email: contact@grainpeak.com
 - GitHub: [umoo-yun/umoo](https://github.com/umoo-yun/umoo)

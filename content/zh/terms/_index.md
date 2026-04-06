@@ -124,5 +124,5 @@ Umoo 云牧是一个开源的企业级 IoT 设备管理平台，提供以下核�
 
 如对本服务条款有任何疑问，请联系：
 
-- 邮箱：contact@umoo.yun
+- 邮箱：contact@grainpeak.com
 - GitHub：[umoo-yun/umoo](https://github.com/umoo-yun/umoo)

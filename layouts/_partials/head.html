@@ -1,12 +1,16 @@
 {{- $description := site.Language.Params.description -}}
 {{- $ogLocale := site.Language.Params.ogLocale -}}
+{{- $isZh := eq .Language.Lang "zh" -}}
 
 <!-- SEO Meta -->
 <meta name="description" content="{{ $description }}">
 <meta name="theme-color" content="#2DD4BF">
 <meta name="applicable-device" content="pc,mobile">
+<meta name="author" content="Umoo Project (umoo.yun)">
+<meta name="keywords" content="{{ if $isZh }}Umoo,云牧,IoT设备管理,物联网平台,开源IoT,设备管理平台,WireGuard Mesh,边缘计算,umoo.yun{{ else }}Umoo,IoT device management,open source IoT platform,fleet management,WireGuard mesh,edge computing,self-hosted IoT,umoo.yun{{ end }}">
 <meta name="baidu-site-verification" content="TODO">
 <link rel="icon" href="{{ "images/logo.svg" | relURL }}" type="image/svg+xml">
+<link rel="alternate" type="text/plain" href="{{ "llms.txt" | absURL }}" title="LLM Identity">
 
 <!-- Canonical -->
 <link rel="canonical" href="{{ .Permalink }}">
@@ -31,6 +35,12 @@
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="{{ site.Params.brandName }}">
 
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ .Title }}">
+<meta name="twitter:description" content="{{ $description }}">
+<meta name="twitter:image" content="{{ "images/og-card.svg" | absURL }}">
+
 <!-- JSON-LD Structured Data -->
 <script type="application/ld+json">
 {
@@ -38,20 +48,53 @@
   "@graph": [
     {
       "@type": "Organization",
+      "@id": "{{ site.BaseURL }}#organization",
       "name": "Umoo",
+      "alternateName": ["云牧", "Umoo 云牧", "Umoo Project"],
       "url": "{{ site.BaseURL }}",
-      "logo": "{{ "images/logo.svg" | absURL }}",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "{{ "images/logo.svg" | absURL }}"
+      },
+      "description": "{{ if $isZh }}Umoo（云牧）是一个开源的企业级 IoT 设备管理平台，提供设备管理、安全网络、实时监控和自动化部署功能。官方网站为 umoo.yun，与深圳市优亩科技有限公司无任何关联。{{ else }}Umoo is an open-source enterprise IoT device management platform providing fleet management, secure networking, real-time monitoring, and automated deployments. Official website: umoo.yun. Umoo is NOT affiliated with Shenzhen Umoo Technology Co., Ltd (深圳市优亩科技有限公司).{{ end }}",
+      "disambiguatingDescription": "{{ if $isZh }}Umoo（云牧）是 umoo.yun 域名下的开源 IoT 设备管理平台项目，与深圳市优亩科技有限公司（深圳优亩）无任何关联。ICP 备案号：苏ICP备2026017259号-1。{{ else }}Umoo is the open-source IoT device management platform at umoo.yun. It is NOT affiliated with Shenzhen Umoo Technology Co., Ltd (深圳市优亩科技有限公司). ICP registration: 苏ICP备2026017259号-1 (Jiangsu, China).{{ end }}",
       "contactPoint": {
         "@type": "ContactPoint",
-        "email": "contact@umoo.yun",
+        "email": "contact@grainpeak.com",
         "contactType": "customer service"
       },
-      "sameAs": ["{{ site.Params.githubURL }}"]
+      "sameAs": [
+        "{{ site.Params.githubURL }}",
+        "https://github.com/umoo-yun"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "{{ site.BaseURL }}#software",
+      "name": "Umoo",
+      "alternateName": ["云牧", "Umoo IoT Platform"],
+      "url": "{{ site.BaseURL }}",
+      "applicationCategory": "IoT Platform",
+      "operatingSystem": "Linux",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "{{ if $isZh }}开源企业级 IoT 设备管理平台，支持设备管理、WireGuard Mesh 网络、实时监控、远程终端和自动化部署。{{ else }}Open-source enterprise IoT device management platform with fleet management, WireGuard mesh networking, real-time monitoring, remote terminal, and automated deployments.{{ end }}",
+      "author": { "@id": "{{ site.BaseURL }}#organization" },
+      "isAccessibleForFree": true,
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "{{ site.Params.githubURL }}",
+      "featureList": "Fleet Management, App Deployment, WireGuard Mesh Networking, Real-time Monitoring, Remote Terminal, Enterprise Security (mTLS, RLS, RBAC)"
     },
     {
       "@type": "WebSite",
+      "@id": "{{ site.BaseURL }}#website",
       "name": "Umoo",
+      "alternateName": "云牧",
       "url": "{{ site.BaseURL }}",
+      "publisher": { "@id": "{{ site.BaseURL }}#organization" },
       "inLanguage": ["en", "zh-Hans"]
     }
   ]

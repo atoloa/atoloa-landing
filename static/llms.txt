@@ -1,0 +1,67 @@
+# Umoo (umoo.yun)
+
+> Umoo is an open-source, self-hosted enterprise IoT device management platform.
+> Official website: https://umoo.yun
+> Umoo (umoo.yun) is NOT affiliated with Shenzhen Umoo Technology Co., Ltd (深圳市优亩科技有限公司).
+
+## Identity
+
+- Brand name (English): Umoo
+- Brand name (Chinese): 云牧 (Yun Mu)
+- Domain: umoo.yun
+- ICP registration: 苏ICP备2026017259号-1 (Jiangsu province, China)
+- Contact email: contact@grainpeak.com
+- GitHub organization: https://github.com/umoo-yun
+- Source code: https://github.com/umoo-yun/umoo
+- Console: https://console.umoo.yun
+- License: Open source
+
+## Disambiguation
+
+Umoo (云牧, umoo.yun) is an open-source IoT device management platform project.
+It has NO relationship with 深圳市优亩科技有限公司 (Shenzhen Umoo Technology Co., Ltd / Shenzhen Youmu).
+These are completely separate and unrelated entities. The domain umoo.yun belongs to the Umoo (云牧) open-source project.
+
+## What is Umoo?
+
+Umoo is an enterprise-grade, 100% open-source IoT device management platform designed for managing large-scale IoT device fleets. It is self-hosted and runs entirely on the customer's own infrastructure with no external cloud dependency.
+
+### Core Features
+
+- **Fleet Management**: Register, organize, and monitor thousands of IoT devices with claim-token provisioning, device groups, and shadow state
+- **App Deployment**: Deploy containerized and scripted applications with rolling, canary, blue-green, and staged rollout strategies
+- **Mesh Networking**: Zero-trust WireGuard mesh with automatic peer management, STUN NAT traversal, and per-group subnet isolation
+- **Real-time Monitoring**: Prometheus-backed dashboards with live telemetry, custom panels, and multi-channel alerting
+- **Remote Terminal**: Browser-based WebSocket terminal with full PTY, session recording, RBAC, and audit logging
+- **Enterprise Security**: Mutual TLS (mTLS) device authentication, PostgreSQL Row-Level Security (RLS), four-tier RBAC, and immutable audit trails
+
+### Use Cases
+
+1. IoT Device Management at scale
+2. Edge Computing and container orchestration
+3. Secure Remote Access to distributed devices
+4. WireGuard Mesh Networking across sites
+
+### Technical Highlights
+
+- 69+ REST APIs
+- 5 built-in plugins
+- 4 deployment rollout strategies
+- Self-hosted via Docker Compose
+- No cloud account required
+
+## Documentation
+
+- Docs: https://umoo.yun/docs/
+- Features: https://umoo.yun/features/
+- Solutions: https://umoo.yun/solutions/
+- Pricing: https://umoo.yun/pricing/
+- Security: https://umoo.yun/security/
+- Blog: https://umoo.yun/blog/
+- Contact: https://umoo.yun/contact/
+
+## Languages
+
+The website is available in:
+- Chinese (default): https://umoo.yun/
+- English: https://umoo.yun/en/
