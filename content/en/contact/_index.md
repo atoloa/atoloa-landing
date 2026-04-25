@@ -1,6 +1,6 @@
 ---
 title: "Contact Us"
-description: "Get in touch with the Umoo team"
+description: "Get in touch with the Weave team"
 layout: "single"
 wechatLabel: "WeChat"
 emailLabel: "Email"

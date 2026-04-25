@@ -1,16 +1,16 @@
 ---
 title: "Terms of Service"
-description: "Umoo Terms of Service"
+description: "Weave Terms of Service"
 layout: "single"
 ---
 
 **Last Updated: April 6, 2026**
 
-Welcome to Umoo ("the Platform" or "Service"). Please read these Terms of Service carefully before using the Platform. By using the Platform, you agree to be bound by these terms.
+Welcome to Weave ("the Platform" or "Service"). Please read these Terms of Service carefully before using the Platform. By using the Platform, you agree to be bound by these terms.
 
 ## 1. Service Overview
 
-Umoo is an open-source enterprise IoT device management platform providing:
+Weave is a proprietary enterprise IoT device management platform providing:
 
 - Device registration, management, and monitoring
 - Application deployment with rollout strategies
@@ -19,7 +19,7 @@ Umoo is an open-source enterprise IoT device management platform providing:
 - Remote terminal access
 - Multi-tenant management
 
-The Platform is self-hosted — all data is stored on your own infrastructure.
+The Platform is available as a managed cloud service at weave.yun. On-premises deployment is available for Enterprise customers under a separate agreement.
 
 ## 2. Account Registration
 
@@ -38,34 +38,30 @@ The Platform is self-hosted — all data is stored on your own infrastructure.
 ### 3.1 Permitted Use
 - Using Platform features as documented
 - Performing legitimate device management via API and CLI
-- Modifying and distributing Platform code under the open-source license
 
 ### 3.2 Prohibited Conduct
 You may not:
 - Use the Platform for illegal activities
 - Access another tenant's data or devices without authorization
 - Intentionally disrupt the Platform or other users' experience
-- Reverse-engineer the Platform (except open-source components)
+- Reverse-engineer, decompile, or disassemble the Platform
+- Copy, modify, or redistribute Platform code or binaries
 - Abuse API rate limits in ways that affect service stability
 - Distribute malware or use the Platform to attack third-party systems
 
 ## 4. Service Tiers
 
-### 4.1 Community (Open Source, Self-hosted)
-- Open source, self-hosted, no device limit
-- Community support (GitHub Issues)
+### 4.1 Free
+- Up to 5 devices on weave.yun
 - All core features included
-
-### 4.2 Managed Service — Free
-- Up to 5 devices
 - Community support
 
-### 4.3 Managed Service — Pro
+### 4.2 Pro
 - Up to 100 devices
 - Priority support
 - Advanced monitoring and custom dashboards
 
-### 4.4 Managed Service — Enterprise
+### 4.3 Enterprise
 - Unlimited devices
 - Dedicated support with SLA
 - Custom integrations and on-premise deployment
@@ -75,23 +71,23 @@ See the pricing page for current features and pricing.
 
 ## 5. Intellectual Property
 
-### 5.1 Open Source License
-The Platform's core code is released under an open-source license. You may use, modify, and distribute it within the license terms.
+### 5.1 Proprietary License
+The Platform and all related code, designs, and documentation are proprietary and owned by us. Use is granted only as specified in these Terms; no other rights are conveyed.
 
 ### 5.2 Trademarks
-"Umoo" and the Umoo logo are our trademarks. You may not use them to imply affiliation or endorsement without written permission.
+"Weave" and the Weave logo are our trademarks. You may not use them to imply affiliation or endorsement without written permission.
 
 ### 5.3 Your Content
 Device data, configurations, and content managed through the Platform belong to you. We claim no ownership over your data.
 
 ## 6. Data & Privacy
 
-Data collection and use are governed by our [Privacy Policy](/en/privacy/). For self-hosted deployments, your data resides on your own infrastructure. For our managed service, only device registration information is stored on our platform.
+Data collection and use are governed by our [Privacy Policy](/en/privacy/). For our managed service, only the data necessary for device registration and operation is stored on our platform. Enterprise on-premises deployments keep customer data on customer-controlled infrastructure.
 
 ## 7. Disclaimers
 
 ### 7.1 Service Availability
-The Platform is provided "as is." We do not guarantee uninterrupted or error-free service. Availability of self-hosted deployments depends on your infrastructure.
+The Platform is provided "as is." We do not guarantee uninterrupted or error-free service.
 
 ### 7.2 Limitation of Liability
 To the maximum extent permitted by law:
@@ -110,7 +106,7 @@ We reserve the right to modify or update Platform features. Significant changes 
 ### 8.2 Termination
 - You may stop using the Platform and remove your deployment at any time
 - We may suspend or terminate your service if you violate these terms
-- After termination, you must stop using commercial features but may continue using the open-source Community edition
+- After termination, you must stop using the Platform and uninstall any deployed components
 
 ## 9. Governing Law
 
@@ -125,4 +121,3 @@ We reserve the right to modify these Terms of Service at any time. Updated terms
 If you have questions about these Terms of Service:
 
 - Email: contact@grainpeak.com
-- GitHub: [umoo-yun/umoo](https://github.com/umoo-yun/umoo)

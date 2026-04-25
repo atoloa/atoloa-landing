@@ -18,7 +18,7 @@ solutions:
     description: "View every device in your fleet from a single dashboard. Filter by group, status, or tenant. See connectivity, last check-in time, and shadow state at a glance."
     icon: "dashboard"
   - title: "Shadow State Sync"
-    description: "Define the desired configuration in the shadow state document. Umoo pushes changes to devices and tracks reported state, so you always know whether a device has converged or drifted."
+    description: "Define the desired configuration in the shadow state document. Weave pushes changes to devices and tracks reported state, so you always know whether a device has converged or drifted."
     icon: "sync"
 results:
   - value: "Minutes"

@@ -35,12 +35,12 @@
   <!-- Terminal content: docker compose -->
   <text x="220" y="140" font-family="monospace" font-size="13" fill="#64748b">$</text>
   <text x="235" y="140" font-family="monospace" font-size="13" fill="#2DD4BF">docker compose up -d</text>
-  <text x="220" y="162" font-family="monospace" font-size="12" fill="#64748b">Creating umoo-postgres ... done</text>
-  <text x="220" y="180" font-family="monospace" font-size="12" fill="#64748b">Creating umoo-redis   ... done</text>
-  <text x="220" y="198" font-family="monospace" font-size="12" fill="#64748b">Creating umoo-nats    ... done</text>
-  <text x="220" y="216" font-family="monospace" font-size="12" fill="#22c55e">Creating umoo-server  ... done</text>
+  <text x="220" y="162" font-family="monospace" font-size="12" fill="#64748b">Creating weave-postgres ... done</text>
+  <text x="220" y="180" font-family="monospace" font-size="12" fill="#64748b">Creating weave-redis   ... done</text>
+  <text x="220" y="198" font-family="monospace" font-size="12" fill="#64748b">Creating weave-nats    ... done</text>
+  <text x="220" y="216" font-family="monospace" font-size="12" fill="#22c55e">Creating weave-server  ... done</text>
   <text x="220" y="244" font-family="monospace" font-size="13" fill="#64748b">$</text>
-  <text x="235" y="244" font-family="monospace" font-size="13" fill="#3B82F6">umoo-cli device add</text>
+  <text x="235" y="244" font-family="monospace" font-size="13" fill="#3B82F6">weave-cli device add</text>
   <text x="220" y="266" font-family="monospace" font-size="12" fill="#f1f5f9">Device registered: rpi-001</text>
   <text x="220" y="284" font-family="monospace" font-size="12" fill="#2DD4BF">Claim token: umt_a8f3...</text>
   <!-- Blinking cursor -->

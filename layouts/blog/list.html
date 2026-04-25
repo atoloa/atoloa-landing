@@ -29,7 +29,7 @@
               {{ end }}
             </div>
             <h3 class="blog-card-title">{{ .Title }}</h3>
-            <p class="blog-card-excerpt">{{ .Summary | truncate 120 }}</p>
+            <p class="blog-card-excerpt">{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 120 }}{{ end }}</p>
           </div>
         </a>
       {{ end }}

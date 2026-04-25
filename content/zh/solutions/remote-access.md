@@ -12,10 +12,10 @@ challenges:
     description: "传统 SSH 访问无法留下集中记录，无法追溯谁在何时访问了哪台设备，或执行了什么命令。"
 solutions:
   - title: "浏览器终端"
-    description: "直接从 Umoo 控制台打开到任意在线设备的 WebSocket 终端。支持完整 PTY、窗口大小调整、复制粘贴和响应式渲染 —— 无需 SSH 客户端或 VPN。"
+    description: "直接从 Weave 控制台打开到任意在线设备的 WebSocket 终端。支持完整 PTY、窗口大小调整、复制粘贴和响应式渲染 —— 无需 SSH 客户端或 VPN。"
     icon: "terminal"
   - title: "基于角色的访问控制"
-    description: "终端访问受与 Umoo 其他功能相同的基于角色的访问控制系统管控。只有拥有正确角色和租户成员资格的授权用户才能打开会话。"
+    description: "终端访问受与 Weave 其他功能相同的基于角色的访问控制系统管控。只有拥有正确角色和租户成员资格的授权用户才能打开会话。"
     icon: "rbac"
   - title: "会话审计日志"
     description: "每个终端会话都记录在审计日志中，包含用户身份、目标设备、开始时间和持续时间。合规团队无需额外工具即可获得完整可见性。"

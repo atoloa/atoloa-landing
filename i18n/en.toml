@@ -9,7 +9,7 @@ other = "Console"
 
 # Hero
 [hero_badge]
-other = "Open Source IoT Platform"
+other = "Enterprise IoT Platform"
 
 [screenshot_dashboard]
 other = "Dashboard Preview"
@@ -25,13 +25,13 @@ other = "Contact Sales"
 other = "Ready to get started?"
 
 [cta_subtitle]
-other = "Deploy Umoo in minutes and start managing your IoT fleet today."
+other = "Deploy Weave in minutes and start managing your IoT fleet today."
 
 [final_cta_title]
 other = "Ready to manage your fleet?"
 
 [final_cta_subtitle]
-other = "Join thousands of teams using Umoo to manage IoT devices at scale."
+other = "Join thousands of teams using Weave to manage IoT devices at scale."
 
 # Features
 [features_heading]
@@ -55,7 +55,7 @@ other = "Get up and running in four simple steps."
 other = "See It in Action"
 
 [showcase_subheading]
-other = "Explore the Umoo platform through interactive previews."
+other = "Explore the Weave platform through interactive previews."
 
 # Solutions
 [solutions_heading]
@@ -113,7 +113,7 @@ other = "Feature Comparison"
 other = "Frequently Asked Questions"
 
 [faq_subheading]
-other = "Find answers to common questions about Umoo."
+other = "Find answers to common questions about Weave."
 
 # Challenges
 [challenges_heading]
@@ -121,7 +121,7 @@ other = "The Challenge"
 
 # Footer
 [footer_copyright]
-other = "Umoo Project"
+other = "Weave"
 
 [footer_desc]
 other = "Enterprise IoT device management platform. Fleet management, secure networking, and real-time monitoring at scale."

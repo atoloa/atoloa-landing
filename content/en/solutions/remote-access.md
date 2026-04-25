@@ -12,10 +12,10 @@ challenges:
     description: "Traditional SSH access leaves no centralized record of who accessed which device, when, or what commands were executed."
 solutions:
   - title: "Browser-Based Terminal"
-    description: "Open a WebSocket-based terminal to any online device directly from the Umoo dashboard. Full PTY support with window resizing, copy-paste, and responsive rendering — no SSH client or VPN required."
+    description: "Open a WebSocket-based terminal to any online device directly from the Weave dashboard. Full PTY support with window resizing, copy-paste, and responsive rendering — no SSH client or VPN required."
     icon: "terminal"
   - title: "RBAC-Enforced Access"
-    description: "Terminal access is governed by the same role-based access control system as every other Umoo feature. Only authorized users with the right role and tenant membership can open sessions."
+    description: "Terminal access is governed by the same role-based access control system as every other Weave feature. Only authorized users with the right role and tenant membership can open sessions."
     icon: "rbac"
   - title: "Session Audit Trail"
     description: "Every terminal session is recorded in the audit log with the user identity, target device, start time, and duration. Compliance teams get full visibility without additional tooling."

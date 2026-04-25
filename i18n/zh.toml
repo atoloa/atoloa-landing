@@ -9,7 +9,7 @@ other = "控制台"
 
 # Hero
 [hero_badge]
-other = "开源 IoT 平台"
+other = "企业级 IoT 平台"
 
 [screenshot_dashboard]
 other = "控制台预览"
@@ -25,13 +25,13 @@ other = "联系我们"
 other = "准备好开始了吗？"
 
 [cta_subtitle]
-other = "几分钟内部署 Umoo，立即开始管理您的 IoT 设备。"
+other = "几分钟内部署织云 Weave，立即开始管理您的 IoT 设备。"
 
 [final_cta_title]
 other = "准备好管理您的设备了吗？"
 
 [final_cta_subtitle]
-other = "加入数千个团队，使用 Umoo 大规模管理 IoT 设备。"
+other = "加入数千个团队，使用织云 Weave 大规模管理 IoT 设备。"
 
 # Features
 [features_heading]
@@ -55,7 +55,7 @@ other = "四个简单步骤即可上手。"
 other = "功能演示"
 
 [showcase_subheading]
-other = "通过交互式预览探索 Umoo 平台。"
+other = "通过交互式预览探索织云 Weave 平台。"
 
 # Solutions
 [solutions_heading]
@@ -113,7 +113,7 @@ other = "功能对比"
 other = "常见问题"
 
 [faq_subheading]
-other = "查找有关 Umoo 的常见问题解答。"
+other = "查找有关织云 Weave 的常见问题解答。"
 
 # Challenges
 [challenges_heading]
@@ -121,7 +121,7 @@ other = "挑战"
 
 # Footer
 [footer_copyright]
-other = "Umoo U牧"
+other = "织云 Weave"
 
 [footer_desc]
 other = "企业级 IoT 设备管理平台。设备管理、安全网络、实时监控。"

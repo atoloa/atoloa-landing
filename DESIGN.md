@@ -1,10 +1,10 @@
-# Design System: Umoo
+# Design System: Weave
 
 ## 1. Visual Theme & Atmosphere
 
-Umoo's portal is a dark-mode-native enterprise IoT platform website built on a deep slate canvas (`#0f172a`) — a navy-black that evokes the cool precision of infrastructure software and network dashboards. The design communicates technical authority and enterprise reliability while remaining approachable through a distinctive three-color brand gradient that flows from teal (`#2DD4BF`) through blue (`#3B82F6`) to indigo (`#6366F1`). This gradient is the visual heartbeat of the brand — appearing on CTAs, accent borders, stat values, hero text, and the logo's hexagonal mark.
+Weave's portal is a dark-mode-native enterprise IoT platform website built on a deep slate canvas (`#0f172a`) — a navy-black that evokes the cool precision of infrastructure software and network dashboards. The design communicates technical authority and enterprise reliability while remaining approachable through a distinctive three-color brand gradient that flows from teal (`#2DD4BF`) through blue (`#3B82F6`) to indigo (`#6366F1`). This gradient is the visual heartbeat of the brand — appearing on CTAs, accent borders, stat values, hero text, and the logo's hexagonal mark.
 
-The typography uses the system font stack with Inter as the preferred face, supplemented by Noto Sans SC and PingFang SC for Chinese (zh-Hans) content — Umoo is fully bilingual (English/Chinese). Display headlines use aggressive sizing (3.75rem/60px) with tight letter-spacing (-0.03em) and weight 800 for maximum authority. Body copy sits at 0.9375rem (15px) in the secondary text color (`#94a3b8`), creating a comfortable reading hierarchy against the dark backgrounds.
+The typography uses the system font stack with Inter as the preferred face, supplemented by Noto Sans SC and PingFang SC for Chinese (zh-Hans) content — Weave is fully bilingual (English/Chinese). Display headlines use aggressive sizing (3.75rem/60px) with tight letter-spacing (-0.03em) and weight 800 for maximum authority. Body copy sits at 0.9375rem (15px) in the secondary text color (`#94a3b8`), creating a comfortable reading hierarchy against the dark backgrounds.
 
 The component system is built on cards with slate backgrounds (`#1e293b`), 1px borders in `#334155`, and generous 16px border-radius. Hover states subtly lighten the card background and lift with translateY(-2px) + shadow. Feature cards gain a gradient top-border on hover via `::before` pseudo-elements. Screenshot placeholders use a browser-chrome motif with traffic-light dots and a shimmer animation, ready for real product images.
 

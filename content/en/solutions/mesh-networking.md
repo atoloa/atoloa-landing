@@ -12,10 +12,10 @@ challenges:
     description: "Traditional VPN setups require generating keys, distributing configurations, and maintaining peer lists manually — a process that breaks down at scale."
 solutions:
   - title: "Automated WireGuard Mesh"
-    description: "When a device joins a networking-enabled group, Umoo generates WireGuard keys, assigns an IP from the group subnet, and distributes peer configurations to all members. The mesh forms automatically."
+    description: "When a device joins a networking-enabled group, Weave generates WireGuard keys, assigns an IP from the group subnet, and distributes peer configurations to all members. The mesh forms automatically."
     icon: "mesh"
   - title: "STUN NAT Traversal"
-    description: "Devices behind NAT use STUN to discover their public IP and port. Umoo distributes these endpoints to peers, enabling direct connections without relay servers in most network topologies."
+    description: "Devices behind NAT use STUN to discover their public IP and port. Weave distributes these endpoints to peers, enabling direct connections without relay servers in most network topologies."
     icon: "stun"
   - title: "Per-Group Subnet Isolation"
     description: "Each device group operates on its own subnet and WireGuard interface. Devices can belong to multiple groups, maintaining isolated network segments for different applications or security zones."

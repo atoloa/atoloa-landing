@@ -12,10 +12,10 @@ challenges:
     description: "追踪每台设备运行的应用版本 —— 并在出现问题时回滚 —— 如果没有集中控制几乎不可能实现。"
 solutions:
   - title: "容器管理插件"
-    description: "通过 Umoo 控制台管理边缘设备上的完整 Docker 生命周期。拉取镜像、启动容器、查看日志和监控资源使用，无需 SSH 访问。"
+    description: "通过 Weave 控制台管理边缘设备上的完整 Docker 生命周期。拉取镜像、启动容器、查看日志和监控资源使用，无需 SSH 访问。"
     icon: "container"
   - title: "应用部署引擎"
-    description: "将应用定义为带有版本化配置的部署目标。Umoo 追踪每台设备的部署状态，处理间歇性连接的重试，并实时报告进度。"
+    description: "将应用定义为带有版本化配置的部署目标。Weave 追踪每台设备的部署状态，处理间歇性连接的重试，并实时报告进度。"
     icon: "deploy"
   - title: "滚动发布策略"
     description: "可选择滚动、金丝雀、蓝绿或按比例滚动发布。在错误率达到阈值时暂停部署，检查单台设备状态，并一键回滚。"

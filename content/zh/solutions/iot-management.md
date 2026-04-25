@@ -18,7 +18,7 @@ solutions:
     description: "在统一仪表盘中查看集群中的每一台设备。按分组、状态或租户筛选，一目了然地掌握连接状态、最近上报时间和影子状态。"
     icon: "dashboard"
   - title: "影子状态同步"
-    description: "在影子状态文档中定义期望配置。Umoo 将变更推送到设备并追踪上报状态，让您始终了解设备是否已收敛或发生漂移。"
+    description: "在影子状态文档中定义期望配置。Weave 将变更推送到设备并追踪上报状态，让您始终了解设备是否已收敛或发生漂移。"
     icon: "sync"
 results:
   - value: "分钟级"

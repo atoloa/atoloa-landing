@@ -1,12 +1,12 @@
 ---
 title: "Privacy Policy"
-description: "Umoo Privacy Policy"
+description: "Weave Privacy Policy"
 layout: "single"
 ---
 
 **Last Updated: April 6, 2026**
 
-Welcome to Umoo ("the Platform" or "we"). We value your privacy. This Privacy Policy explains how we collect, use, store, and protect your personal information.
+Welcome to Weave ("the Platform" or "we"). We value your privacy. This Privacy Policy explains how we collect, use, store, and protect your personal information.
 
 ## 1. Information We Collect
 
@@ -101,4 +101,3 @@ We may update this Privacy Policy from time to time. Updated policies will be po
 If you have questions about this Privacy Policy:
 
 - Email: contact@grainpeak.com
-- GitHub: [umoo-yun/umoo](https://github.com/umoo-yun/umoo)

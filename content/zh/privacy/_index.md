@@ -1,12 +1,12 @@
 ---
 title: "隐私政策"
-description: "Umoo U牧隐私政策"
+description: "Weave 织云隐私政策"
 layout: "single"
 ---
 
 **最后更新日期：2026 年 4 月 6 日**
 
-欢迎使用 Umoo U牧（以下简称"本平台"或"我们"）。我们重视您的隐私保护，本隐私政策说明我们如何收集、使用、存储和保护您的个人信息。
+欢迎使用 Weave 织云（以下简称"本平台"或"我们"）。我们重视您的隐私保护，本隐私政策说明我们如何收集、使用、存储和保护您的个人信息。
 
 ## 1. 信息收集
 
@@ -103,4 +103,3 @@ layout: "single"
 如果您对本隐私政策有任何疑问或建议，请通过以下方式联系我们：
 
 - 邮箱：contact@grainpeak.com
-- GitHub：[umoo-yun/umoo](https://github.com/umoo-yun/umoo)

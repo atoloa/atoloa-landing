@@ -1,12 +1,12 @@
 ---
-title: "Umoo - Enterprise IoT Device Management Platform"
+title: "Weave - Enterprise IoT Device Management Platform"
 hero:
-  badge: "Open Source IoT Platform"
+  badge: "Enterprise IoT Platform"
   title: "Manage Your IoT Fleet at Scale"
   subtitle: "Enterprise-grade device management with real-time monitoring, secure networking, and automated deployments — all from a single platform."
   primaryAction:
-    text: "Get Started"
-    url: "/docs/guide/getting-started.html"
+    text: "Start Free"
+    url: "https://console.weave.yun"
   secondaryAction:
     text: "Contact Sales"
     url: "/contact/"
@@ -17,8 +17,8 @@ stats:
     label: "Built-in Plugins"
   - value: "4"
     label: "Rollout Strategies"
-  - value: "100%"
-    label: "Open Source"
+  - value: "Cloud"
+    label: "Native"
 features:
   - icon: "fleet"
     title: "Fleet Management"
@@ -46,8 +46,8 @@ features:
     link: "/features/#security"
 steps:
   - number: 1
-    title: "Deploy Umoo"
-    description: "Start the platform with a single Docker Compose command. Umoo runs entirely on your infrastructure — no cloud account required."
+    title: "Sign Up"
+    description: "Create your free account at console.weave.yun — no installation or infrastructure setup required. You're up and running in seconds."
   - number: 2
     title: "Enroll Devices"
     description: "Generate claim tokens and provision devices using the agent binary or CLI. Devices authenticate automatically via mTLS certificates."

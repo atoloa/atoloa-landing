@@ -1,6 +1,6 @@
-# Umoo Landing Portal
+# Weave Landing Portal
 
-Enterprise landing site for [umoo.yun](https://umoo.yun) — the open-source IoT device management platform.
+Enterprise landing site for [weave.yun](https://weave.yun) — the enterprise IoT device management platform.
 
 Built with [Hugo](https://gohugo.io/) v0.160+. Dark theme, bilingual (English / Chinese), zero JavaScript.
 
@@ -55,7 +55,7 @@ layouts/
   security/                Security page
 assets/css/main.css        Design system (all styles, no frameworks)
 static/images/
-  logo.svg                 Umoo logo
+  logo.svg                 Weave logo
   screenshots/             Product screenshots from console
   blog/                    Blog cover images (SVG)
   wechat-qr-placeholder.svg  WeChat QR (replace with real image)
@@ -121,4 +121,4 @@ See [DESIGN.md](DESIGN.md) for the complete specification:
 
 ## License
 
-See the main [Umoo repository](https://github.com/umoo-yun/umoo) for license information.
+See the main [Weave repository](https://github.com/weave-yun/weave) for license information.

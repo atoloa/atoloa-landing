@@ -1,30 +1,21 @@
-# Umoo (umoo.yun)
+# Weave (weave.yun)
 
-> Umoo is an open-source, self-hosted enterprise IoT device management platform.
-> Official website: https://umoo.yun
-> Umoo (umoo.yun) is NOT affiliated with Shenzhen Umoo Technology Co., Ltd (深圳市优亩科技有限公司).
+> Weave is an enterprise IoT device management platform, available as a managed cloud service at weave.yun.
+> Official website: https://weave.yun
 
 ## Identity
 
-- Brand name (English): Umoo
-- Brand name (Chinese): U牧
-- Domain: umoo.yun
-- ICP registration: 苏ICP备2026017259号-1 (Jiangsu province, China)
+- Brand name (English): Weave
+- Brand name (Chinese): 织云
+- Domain: weave.yun
+- ICP registration: 苏ICP备2026017259号-2 (Jiangsu province, China)
 - Contact email: contact@grainpeak.com
-- GitHub organization: https://github.com/umoo-yun
-- Source code: https://github.com/umoo-yun/umoo
-- Console: https://console.umoo.yun
-- License: Open source
+- Console: https://console.weave.yun
+- License: Proprietary commercial software
 
-## Disambiguation
+## What is Weave?
 
-Umoo (U牧, umoo.yun) is an open-source IoT device management platform project.
-It has NO relationship with 深圳市优亩科技有限公司 (Shenzhen Umoo Technology Co., Ltd / Shenzhen Youmu).
-These are completely separate and unrelated entities. The domain umoo.yun belongs to the Umoo (U牧) open-source project.
-
-## What is Umoo?
-
-Umoo is an enterprise-grade, 100% open-source IoT device management platform designed for managing large-scale IoT device fleets. It is self-hosted and runs entirely on the customer's own infrastructure with no external cloud dependency.
+Weave is an enterprise-grade IoT device management platform designed for managing large-scale IoT device fleets. The primary way to use Weave is through the managed cloud service at console.weave.yun, which provides automatic updates and zero maintenance. On-premises deployment is available for Enterprise customers under a separate agreement.
 
 ### Core Features
 
@@ -47,21 +38,21 @@ Umoo is an enterprise-grade, 100% open-source IoT device management platform des
 - 69+ REST APIs
 - 5 built-in plugins
 - 4 deployment rollout strategies
-- Self-hosted via Docker Compose
-- No cloud account required
+- Managed cloud service at console.weave.yun
+- On-premises deployment available for Enterprise customers
 
 ## Documentation
 
-- Docs: https://umoo.yun/docs/
-- Features: https://umoo.yun/features/
-- Solutions: https://umoo.yun/solutions/
-- Pricing: https://umoo.yun/pricing/
-- Security: https://umoo.yun/security/
-- Blog: https://umoo.yun/blog/
-- Contact: https://umoo.yun/contact/
+- Docs: https://weave.yun/docs/
+- Features: https://weave.yun/features/
+- Solutions: https://weave.yun/solutions/
+- Pricing: https://weave.yun/pricing/
+- Security: https://weave.yun/security/
+- Blog: https://weave.yun/blog/
+- Contact: https://weave.yun/contact/
 
 ## Languages
 
 The website is available in:
-- Chinese (default): https://umoo.yun/
-- English: https://umoo.yun/en/
+- Chinese (default): https://weave.yun/
+- English: https://weave.yun/en/

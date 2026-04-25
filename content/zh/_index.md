@@ -1,12 +1,12 @@
 ---
-title: "Umoo U牧 - 企业级 IoT 设备管理平台"
+title: "织云 Weave - 企业级 IoT 设备管理平台"
 hero:
-  badge: "开源 IoT 平台"
+  badge: "企业级 IoT 平台"
   title: "大规模管理您的 IoT 设备集群"
   subtitle: "企业级设备管理平台，集实时监控、安全网络和自动化部署于一体 —— 一个平台，全面掌控。"
   primaryAction:
-    text: "快速开始"
-    url: "/docs/guide/getting-started.html"
+    text: "免费使用"
+    url: "https://console.weave.yun"
   secondaryAction:
     text: "联系我们"
     url: "/contact/"
@@ -17,8 +17,8 @@ stats:
     label: "内置插件"
   - value: "4"
     label: "滚动发布策略"
-  - value: "100%"
-    label: "开源"
+  - value: "云"
+    label: "原生架构"
 features:
   - icon: "fleet"
     title: "设备管理"
@@ -46,8 +46,8 @@ features:
     link: "/features/#security"
 steps:
   - number: 1
-    title: "部署 Umoo"
-    description: "只需一条 Docker Compose 命令即可启动平台。Umoo 完全运行在您的基础设施上 —— 无需云账号。"
+    title: "注册账号"
+    description: "在 console.weave.yun 免费注册 —— 无需安装、无需搭建基础设施，几秒钟即可开始使用。"
   - number: 2
     title: "注册设备"
     description: "生成注册令牌，通过 Agent 二进制文件或 CLI 工具配置设备。设备通过 mTLS 证书自动完成认证。"

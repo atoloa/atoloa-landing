@@ -1,4 +1,4 @@
 ---
 title: "Solutions"
-description: "See how Umoo solves real-world IoT challenges"
+description: "See how Weave solves real-world IoT challenges"
 ---

@@ -1,5 +1,5 @@
-baseURL = 'https://umoo.yun/'
-title = 'Umoo'
+baseURL = 'https://weave.yun/'
+title = 'Weave'
 defaultContentLanguage = 'zh'
 defaultContentLanguageInSubdir = false
 enableRobotsTXT = true
@@ -21,7 +21,7 @@ enableRobotsTXT = true
     languageName = '中文'
     weight = 1
     [languages.zh.params]
-      description = '企业级 IoT 设备管理平台 — 设备管理、安全网络、实时监控、自动化部署。'
+      description = '织云 Weave — 企业级 IoT 设备管理平台。设备管理、安全网络、实时监控、自动化部署。'
       ogLocale = 'zh_CN'
       hreflang = 'zh-Hans'
 
@@ -44,7 +44,7 @@ enableRobotsTXT = true
     languageName = 'English'
     weight = 2
     [languages.en.params]
-      description = 'Enterprise IoT Device Management Platform — Fleet management, secure networking, real-time monitoring, and automated deployments at scale.'
+      description = 'Weave — Enterprise IoT device management platform. Fleet management, secure networking, real-time monitoring, and automated deployments at scale.'
       ogLocale = 'en_US'
       hreflang = 'en'
 
@@ -62,9 +62,8 @@ enableRobotsTXT = true
       weight = 3
 
 [params]
-  brandName = 'Umoo'
-  brandNameZh = 'U牧'
-  githubURL = 'https://github.com/umoo-yun/umoo'
+  brandName = 'Weave'
+  brandNameZh = '织云'
   docsURL = '/docs/'
   contactEmail = 'contact@grainpeak.com'
-  consoleURL = 'https://console.umoo.yun/'
+  consoleURL = 'https://console.weave.yun/'
