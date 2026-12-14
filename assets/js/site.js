@@ -6,13 +6,28 @@
    - Pricing Fleet Cost Estimator driven strictly by data/pricing.json
 */
 (() => {
-  // 1. Mobile navigation toggle
+  // 1. Mobile navigation toggle (with Escape, outside-click & link-click close)
   const header = document.getElementById('site-header');
   const toggle = document.querySelector('.nav-toggle');
   if (header && toggle) {
+    const closeMenu = (restoreFocus) => {
+      if (!header.classList.contains('open')) return;
+      header.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) toggle.focus();
+    };
     toggle.addEventListener('click', () => {
       const open = header.classList.toggle('open');
       toggle.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu(true);
+    });
+    document.addEventListener('click', (e) => {
+      if (header.classList.contains('open') && !header.contains(e.target)) closeMenu(false);
+    });
+    header.querySelectorAll('.nav-wrap a').forEach((link) => {
+      link.addEventListener('click', () => closeMenu(false));
     });
   }
 
@@ -34,6 +49,7 @@
     const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
     const panels = Array.from(root.querySelectorAll('[role="tabpanel"]'));
     const svgNodes = Array.from(root.querySelectorAll('[data-node-target]'));
+    const svgEdges = Array.from(root.querySelectorAll('[data-edge-target]'));
     if (!tabs.length || tabs.length !== panels.length) return;
 
     function activate(idx, moveFocus) {
@@ -54,7 +70,13 @@
       });
       svgNodes.forEach((node) => {
         const target = Number(node.getAttribute('data-node-target'));
-        node.classList.toggle('is-active', target === idx);
+        const active = target === idx;
+        node.classList.toggle('is-active', active);
+        node.setAttribute('aria-pressed', String(active));
+      });
+      svgEdges.forEach((edge) => {
+        const target = Number(edge.getAttribute('data-edge-target'));
+        edge.classList.toggle('is-active', target === idx);
       });
       if (moveFocus) tabs[idx].focus();
     }
@@ -74,9 +96,16 @@
     });
 
     svgNodes.forEach((node) => {
-      node.addEventListener('click', () => {
+      const trigger = () => {
         const target = Number(node.getAttribute('data-node-target'));
         if (!Number.isNaN(target) && target < tabs.length) activate(target, false);
+      };
+      node.addEventListener('click', trigger);
+      node.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          trigger();
+        }
       });
     });
 
@@ -100,6 +129,13 @@
 
     function fmtUsd(v) {
       return Number.isInteger(v) ? '$' + v : '$' + v.toFixed(2);
+    }
+
+    function pluralizeAddon(str, count) {
+      if (count !== 1) return str;
+      return str
+        .replace(/EXTRA DEVICES\b/g, 'EXTRA DEVICE')
+        .replace(/add-on devices\b/g, 'add-on device');
     }
 
     function update(n) {
@@ -126,9 +162,9 @@
         const starterTotal = starterPrice + (n - starterMax) * starterAddon;
         if (n <= proMax && starterTotal < proPrice) {
           const add = n - starterMax;
-          planName = txt.starterAddonPlan.replace('{add}', add).replace('{rate}', fmtUsd(starterAddon));
+          planName = pluralizeAddon(txt.starterAddonPlan.replace('{add}', add).replace('{rate}', fmtUsd(starterAddon)), add);
           price = starterTotal;
-          detail = txt.starterAddonDetail.replace('{add}', add).replace('{per}', fmtUsd(price / n));
+          detail = pluralizeAddon(txt.starterAddonDetail.replace('{add}', add).replace('{per}', fmtUsd(price / n)), add);
         } else if (n <= proMax) {
           planName = txt.proPlan;
           price = proPrice;
@@ -137,9 +173,9 @@
           const proTotal = proPrice + (n - proMax) * proAddon;
           if (proTotal < bizPrice) {
             const add = n - proMax;
-            planName = txt.proAddonPlan.replace('{add}', add).replace('{rate}', fmtUsd(proAddon));
+            planName = pluralizeAddon(txt.proAddonPlan.replace('{add}', add).replace('{rate}', fmtUsd(proAddon)), add);
             price = proTotal;
-            detail = txt.proAddonDetail.replace('{add}', add).replace('{per}', fmtUsd(price / n));
+            detail = pluralizeAddon(txt.proAddonDetail.replace('{add}', add).replace('{per}', fmtUsd(price / n)), add);
           } else {
             planName = txt.bizPlan;
             price = bizPrice;

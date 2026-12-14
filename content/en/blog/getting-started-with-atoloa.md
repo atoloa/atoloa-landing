@@ -4,6 +4,8 @@ date: 2026-04-01
 tags: ["getting-started", "tutorial"]
 description: "Learn how to set up Atoloa and connect your first devices in minutes."
 image: "/images/blog/getting-started.svg"
+aliases:
+  - "/blog/getting-started-with-weave/"
 ---
 
 Atoloa is a zero-trust device network and fleet control plane delivered as a managed cloud service. The fastest way to get started is to sign up at [console.atoloa.com](https://console.atoloa.com) — no VPN server required. This guide walks through initial setup and your first device enrollment.

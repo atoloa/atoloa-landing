@@ -4,6 +4,8 @@ date: 2026-04-01
 tags: ["快速入门", "教程"]
 description: "了解如何在几分钟内开始使用 Atoloa 并接入你的首批设备。"
 image: "/images/blog/getting-started.svg"
+aliases:
+  - "/blog/getting-started-with-weave/"
 ---
 
 Atoloa 是面向设备、服务器与 AI Agent 的零信任私有网络与集群控制平面，以托管云服务形式提供。最快的上手方式是在 [console.atoloa.com](https://console.atoloa.com) 注册账号 —— 无需自建 VPN 服务器。本指南将带你完成初始设置和首台设备的注册接入。

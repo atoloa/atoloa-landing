@@ -18,6 +18,7 @@ nav_download = "Download"
 nav_signin = "Sign in"
 nav_start_free = "Start free"
 nav_menu = "Menu"
+nav_switch_lang = "切换到中文"
 
 # Footer
 footer_product = "Product"
@@ -40,6 +41,14 @@ schema_features = "Zero-trust WireGuard mesh with NAT traversal and encrypted re
 
 # FAQ / CTA
 rail_aria = "System telemetry"
+rail_inbound_k = "INBOUND_PORTS"
+rail_dataplane_k = "DATA_PLANE"
+rail_dataplane_v = "USERSPACE_WIREGUARD"
+rail_fallback_k = "FALLBACK"
+rail_watchdog_k = "WATCHDOG"
+rail_watchdog_v = "180S_ROLLBACK"
+rail_spool_k = "OFFLINE_SPOOL"
+rail_cloud_v = "GLOBAL CLOUD · USD"
 faq_eyebrow = "FAQ"
 faq_title = "Questions, answered"
 cta_eyebrow = "ZERO INBOUND · READY NOW"

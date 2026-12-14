@@ -18,10 +18,10 @@ llmsFacts:
   - "套餐：免费版（5 台设备、2 席位、5 台个人机器永久免费，无需绑卡）、Plus {price:plus:month}/月（20 台、1 席位个人档）、Starter {price:starter:month}/月（30 台、5 席位）、Pro {price:scale:month}/月（75 台）、Business {price:business:month}/月（250 台）、Enterprise {price:enterprise:year}/年（1,000 台）；按台加购 {addon:starter} / {addon:scale} / {addon:business}。"
 
 hero:
-  eyebrow: "ATOLL PROTOCOL // OUTBOUND-ONLY CONTROL PLANE"
+  eyebrow: "ATOLL PROTOCOL // 只出不进控制平面"
   title: '公网完全看不见你。<br>你随时接管<span class="gradient-text">每一台机器</span>。'
   lead: "就像环礁只留一道单向水道——<strong>Atoloa Agent 永远只主动外连，公网 0 监听端口。</strong>不必在 Tailscale、frp、balena 和 Prometheus 之间来回切账号：一个用户态进程，同时给你穿透一切 NAT 的 WireGuard 私网、浏览器终端、健康门控灰度发布与 AI Agent 零暴露运维。"
-  primary: "免费开始 · 5 台永久"
+  primary: "5 台永久免费"
   secondary:
     text: "看 4 场现场对比测试"
     url: "#stress"
@@ -33,14 +33,14 @@ hero:
     - code: "03 // 拒绝 4 套账单"
       text: "一套透明按设备计费，组网、终端、发布、监控、MCP 全在同台"
   sonar:
-    header: "ATOLL_SONAR // NE OUTBOUND CHANNEL"
-    status: "ONLINE · 0 OPEN PORTS"
+    header: "ATOLL_SONAR // 东北单向出站"
+    status: "在线 · 0 开放端口"
     ariaLabel: "检查环礁私网内的受保护节点"
     svgAria: "环礁声呐拓扑：入站扫描被挡在外环，已登记设备通过东北方向单向加密出站通道安全连通控制平面"
-    scanLabel: "INBOUND SCAN · DROPPED"
-    natLabel: "CGNAT / NO PUBLIC IP"
-    channelTitle: "NE OUTBOUND CHANNEL"
-    channelSub: "Console · CLI · MCP(32)"
+    scanLabel: "入站扫描 · 拦截"
+    natLabel: "CGNAT / 无公网 IP"
+    channelTitle: "东北单向出站通道"
+    channelSub: "控制台 · CLI · MCP(32)"
     hint: "点击下方节点，查看真实链路模式与运维优势 ↓"
     nodes:
       - name: "openclaw-home"
@@ -52,7 +52,7 @@ hero:
         meta: "ARM64 · 4G"
         badge: "TCP 443 DERP · SUBNET"
         badgeTone: "amber"
-        text: "<strong>gw-saopaulo-03：</strong>运营商 CGNAT 下直连受阻，自动经 Atoloa 自营 DERP 走 TCP 443 密文回退；作为子网路由把现场 PLC 与 ESP32 整网拉入。"
+        text: "<strong>gw-saopaulo：</strong>运营商 CGNAT 下直连受阻，自动经 Atoloa 自营 DERP 走 TCP 443 密文回退；作为子网路由把现场 PLC 与 ESP32 整网拉入。"
       - name: "rpi-berlin-12"
         meta: "集群 · 灰度"
         badge: "CANARY · 180S WD"
@@ -66,7 +66,7 @@ hero:
 
 incidents:
   eyebrow: "FIELD STRESS TEST · 为什么我们的架构胜出"
-  title: "4 场最让人头疼的现场事故：<br>看看单点工具怎么掉链子，Atoloa 怎么扛住。"
+  title: "4 场棘手现场事故：看单点工具怎么掉链子，Atoloa 怎么扛住。"
   lead: "组网顺风局大家都差不多。真正分出高下的，是机器藏在 CGNAT 后面、半夜升级出错、或者 AI 网关怕被扫爆的时候。"
   items:
     - id: "事故 01 // CGNAT + 严苛防火墙 + 老旧内核"
@@ -156,8 +156,8 @@ agent:
   downloadLink: "前往下载中心获取 Agent、CLI 与全平台客户端"
 
 workbench:
-  eyebrow: "LIVE CONSOLE // 单控制台实景演练"
-  title: "能连上的机器，立刻就能排障、发布、监控和托管给 AI。"
+  eyebrow: "LIVE CONSOLE · 单控制台实景演练"
+  title: '连得上的机器，<br>立刻排障、发布、监控与 AI 托管。'
   lead: "切换下方四个真实工作流——无需切换账号或拼接脚本，所有能力复用同一条只出不进的 Agent 通道。"
   ariaLabel: "Atoloa 控制台核心工作流预览"
   tabs:
@@ -213,7 +213,7 @@ workbench:
       simBadgeClass: "tag-warn"
       rows:
         - { key: "本地绑定目标", val: "127.0.0.1:3000（设备 0 入站端口）", color: "#34d399" }
-        - { key: "随机公网 HTTPS", val: "https://<random>.proxy.atoloa.com", color: "#22d3ee" }
+        - { key: "随机公网 HTTPS", val: "https://<random>.edge.atoloa.com", color: "#22d3ee" }
         - { key: "权限与审计", badge: "仅运维/管理员 · 全量审计", badgeClass: "tag-ok" }
     - tab: "32 工具 MCP & 30s 遥测"
       title: "30 秒全量遥测 + 让 AI 助手在审计边界内协助巡检"
@@ -252,7 +252,7 @@ security:
       text: "各组织数据由 PostgreSQL 行级安全策略经非属主角色物理隔离，不只靠应用层过滤。"
     - code: "05 // MFA + APPEND-ONLY"
       title: "强制 MFA 与只可追加审计"
-      text: "管理员强制 TOTP 多因素认证，控制平面变更与 MCP 调用记入不可篡改追加日志。"
+      text: "管理员强制 TOTP 多因素认证，控制平面变更与 MCP 调用记入只可追加审计日志。"
     - code: "06 // SUPPLY CHAIN"
       title: "cosign 签名 · SBOM · AES-256-GCM"
       text: "发布包均带 cosign 签名与 SBOM 物料清单；存储密钥全程使用 AES-256-GCM 加密。"

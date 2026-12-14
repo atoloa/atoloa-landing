@@ -18,6 +18,7 @@ nav_download = "下载"
 nav_signin = "登录"
 nav_start_free = "免费开始"
 nav_menu = "菜单"
+nav_switch_lang = "Switch to English"
 
 # 页脚
 footer_product = "产品"
@@ -40,6 +41,14 @@ schema_features = "零信任 WireGuard 网络，支持 NAT 穿透与加密中继
 
 # 常见问题 / 行动号召
 rail_aria = "系统遥测指标栏"
+rail_inbound_k = "入站端口"
+rail_dataplane_k = "数据面"
+rail_dataplane_v = "用户态 WIREGUARD"
+rail_fallback_k = "中继回退"
+rail_watchdog_k = "看门狗"
+rail_watchdog_v = "180S 回滚"
+rail_spool_k = "离线缓冲"
+rail_cloud_v = "全球托管 · USD"
 faq_eyebrow = "常见问题"
 faq_title = "你可能想知道"
 cta_eyebrow = "ZERO INBOUND · READY NOW"
