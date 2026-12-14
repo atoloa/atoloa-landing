@@ -15,7 +15,7 @@ clientReleasesURL = ''
 currency = 'USD'
 paymentProviders = ['stripe']
 
-contactEmail = 'contact@grainpeak.com'
+contactEmail = 'contact@atoloa.com'
 
 # Analytics (empty values render nothing).
 gaID = 'G-WE1RLPXGQR'

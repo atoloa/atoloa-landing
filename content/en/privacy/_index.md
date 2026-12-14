@@ -76,7 +76,7 @@ You have the right to:
 - **Export** your data
 - **Withdraw** consent to data processing
 
-To exercise these rights, contact us at: contact@grainpeak.com
+To exercise these rights, contact us at: contact@atoloa.com
 
 ## 7. Cookies
 
@@ -100,4 +100,4 @@ We may update this Privacy Policy from time to time. Updated policies will be po
 
 If you have questions about this Privacy Policy:
 
-- Email: contact@grainpeak.com
+- Email: contact@atoloa.com

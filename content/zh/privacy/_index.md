@@ -78,7 +78,7 @@ layout: "single"
 - **导出**您的数据
 - **撤回**对数据处理的同意
 
-如需行使上述权利，请联系我们：contact@grainpeak.com
+如需行使上述权利，请联系我们：contact@atoloa.com
 
 ## 7. Cookie 使用
 
@@ -102,4 +102,4 @@ layout: "single"
 
 如果您对本隐私政策有任何疑问或建议，请通过以下方式联系我们：
 
-- 邮箱：contact@grainpeak.com
+- 邮箱：contact@atoloa.com

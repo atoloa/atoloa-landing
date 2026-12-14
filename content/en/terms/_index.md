@@ -120,4 +120,4 @@ We reserve the right to modify these Terms of Service at any time. Updated terms
 
 If you have questions about these Terms of Service:
 
-- Email: contact@grainpeak.com
+- Email: contact@atoloa.com

@@ -120,4 +120,4 @@ Atoloa 是一款零信任设备网络与集群运维平台（商业软件），�
 
 如对本服务条款有任何疑问，请联系：
 
-- 邮箱：contact@grainpeak.com
+- 邮箱：contact@atoloa.com
