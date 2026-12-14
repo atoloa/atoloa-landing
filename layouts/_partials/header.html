@@ -7,16 +7,19 @@
   (dict "key" "nav_download" "path" "/download")
   (dict "key" "nav_blog" "path" "/blog")
 -}}
+{{- $other := "" -}}
+{{- range .Translations }}{{ $other = . }}{{ end -}}
+{{- if not $other }}{{ range site.Home.Translations }}{{ $other = . }}{{ end }}{{ end -}}
 <div class="telemetry-rail" role="region" aria-label="{{ T "rail_aria" | default "System telemetry" }}">
   <div class="rail-inner">
     <div class="rail-items">
-      <span>INBOUND_PORTS: <b class="ok">0</b></span>
-      <span>DATA_PLANE: <b>USERSPACE_WIREGUARD</b></span>
-      <span>FALLBACK: <b>DERP_TCP_443</b></span>
-      <span>WATCHDOG: <b>180S_ROLLBACK</b></span>
-      <span>OFFLINE_SPOOL: <b>32_MIB</b></span>
+      <span>{{ T "rail_inbound_k" }}: <b class="ok">0</b></span>
+      <span>{{ T "rail_dataplane_k" }}: <b>{{ T "rail_dataplane_v" }}</b></span>
+      <span class="rail-extra-lg">{{ T "rail_fallback_k" }}: <b>DERP_TCP_443</b></span>
+      <span class="rail-extra-sm">{{ T "rail_watchdog_k" }}: <b>{{ T "rail_watchdog_v" }}</b></span>
+      <span class="rail-extra-lg">{{ T "rail_spool_k" }}: <b>32_MIB</b></span>
     </div>
-    <span>ATOLOA.COM // <b>GLOBAL CLOUD · USD</b></span>
+    <span class="rail-origin">ATOLOA.COM // <b>{{ T "rail_cloud_v" }}</b></span>
   </div>
 </div>
 <header class="site-header" id="site-header">
@@ -35,12 +38,16 @@
         <a class="nav-link" href="{{ $docs }}">{{ T "nav_docs" }}</a>
       </nav>
       <div class="nav-actions">
+        {{- with $other }}
+        <a class="lang-switch" href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}" aria-label="{{ T "nav_switch_lang" }}">{{ if eq $.Language.Lang "en" }}中文{{ else }}EN{{ end }}</a>
+        {{- end }}
         <a class="btn btn-wire btn-sm" href="{{ site.Params.loginURL }}">{{ T "nav_signin" }}</a>
         <a class="btn btn-bone btn-sm" href="{{ site.Params.loginURL }}">{{ T "nav_start_free" }}</a>
       </div>
     </div>
     <button class="nav-toggle" type="button" aria-controls="nav-wrap" aria-expanded="false" aria-label="{{ T "nav_menu" }}">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
 </header>

@@ -1,7 +1,7 @@
 ---
 title: "Atoloa"
 seoTitle: "Atoloa — Outbound-Only Mesh Network & Fleet Control Plane"
-description: "Invisible to the public internet, reachable from anywhere. One outbound-only userspace WireGuard agent for devices, servers and self-hosted AI agents: works behind CGNAT with zero open ports, plus browser terminal, health-gated rollouts, 180s anti-brick watchdog, 30s telemetry and audited MCP ops. Free for 5 devices."
+description: "Invisible to the internet, reachable from anywhere. Outbound-only WireGuard mesh, browser terminal, health-gated rollouts and MCP ops. 5 devices free."
 
 llmsFacts:
   - "Atoloa is a zero-trust private network and fleet control plane for devices, servers and self-hosted AI agents wherever they run, operated as a managed cloud service at atoloa.com (USD)."
@@ -52,7 +52,7 @@ hero:
         meta: "ARM64 · 4G"
         badge: "TCP 443 DERP · SUBNET"
         badgeTone: "amber"
-        text: "<strong>gw-saopaulo-03:</strong> Carrier CGNAT blocks UDP; MeshCore falls back to Atoloa-operated DERP over TCP 443 (ciphertext only) and subnet-routes site PLCs &amp; ESP32s onto the mesh."
+        text: "<strong>gw-saopaulo:</strong> Carrier CGNAT blocks UDP; MeshCore falls back to Atoloa-operated DERP over TCP 443 (ciphertext only) and subnet-routes site PLCs &amp; ESP32s onto the mesh."
       - name: "rpi-berlin-12"
         meta: "Fleet · Canary"
         badge: "CANARY · 180S WD"
@@ -156,7 +156,7 @@ agent:
   downloadLink: "Download Atoloa Agent, CLI & desktop/mobile clients"
 
 workbench:
-  eyebrow: "LIVE CONSOLE // REAL WORKFLOWS"
+  eyebrow: "LIVE CONSOLE · REAL WORKFLOWS"
   title: "Every reachable machine is immediately operable."
   lead: "Switch through the four built-in workflows — no separate logins, no glued-together scripts, all running over the same outbound-only agent."
   ariaLabel: "Atoloa console workflow previews"
@@ -213,7 +213,7 @@ workbench:
       simBadgeClass: "tag-warn"
       rows:
         - { key: "Local target", val: "127.0.0.1:3000 (0 open ports on device)", color: "#34d399" }
-        - { key: "Random HTTPS URL", val: "https://<random>.proxy.atoloa.com", color: "#22d3ee" }
+        - { key: "Random HTTPS URL", val: "https://<random>.edge.atoloa.com", color: "#22d3ee" }
         - { key: "Governance", badge: "OPERATOR ONLY · AUDITED", badgeClass: "tag-ok" }
     - tab: "32-tool MCP & 30s telemetry"
       title: "30-second observability plus audited AI-assisted fleet ops"

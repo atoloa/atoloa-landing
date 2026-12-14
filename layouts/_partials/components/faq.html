@@ -1,19 +1,31 @@
-{{- /* FAQ from front matter `faq: [{q, a}]`. Native exclusive <details name="faq">
-       (Modern Web Guidance) — fully searchable and feeds FAQPage JSON-LD. */ -}}
+{{- /* FAQ from front matter `faq: [{q, a}]`. Two independent flex columns prevent
+       an expanded item from leaving an empty void under its neighbor. Native exclusive
+       <details name="faq"> stays searchable and feeds FAQPage JSON-LD. */ -}}
 {{- with .page.Params.faq }}
+{{- $mid := div (add (len .) 1) 2 }}
 <section class="section section-raise" id="faq">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">{{ T "faq_eyebrow" }}</span>
+      <span class="eyebrow">{{ with $.idx }}<span class="idx">{{ . }}</span>{{ end }}{{ T "faq_eyebrow" }}</span>
       <h2 class="h-section">{{ $.title | default (T "faq_title") }}</h2>
     </div>
     <div class="faq">
-      {{- range $i, $f := . }}
-      <details name="faq"{{ if eq $i 0 }} open{{ end }}>
-        <summary>{{ partial "func/fill.html" $f.q }}</summary>
-        <div class="answer-body">{{ $.page.RenderString (dict "display" "block") (partial "func/fill.html" $f.a) }}</div>
-      </details>
-      {{- end }}
+      <div class="faq-col">
+        {{- range $i, $f := first $mid . }}
+        <details name="faq"{{ if eq $i 0 }} open{{ end }}>
+          <summary>{{ partial "func/fill.html" $f.q }}</summary>
+          <div class="answer-body">{{ $.page.RenderString (dict "display" "block") (partial "func/fill.html" $f.a) }}</div>
+        </details>
+        {{- end }}
+      </div>
+      <div class="faq-col">
+        {{- range $f := after $mid . }}
+        <details name="faq">
+          <summary>{{ partial "func/fill.html" $f.q }}</summary>
+          <div class="answer-body">{{ $.page.RenderString (dict "display" "block") (partial "func/fill.html" $f.a) }}</div>
+        </details>
+        {{- end }}
+      </div>
     </div>
   </div>
 </section>
