@@ -1,0 +1,32 @@
+{{- /* 01 // Field Stress Test: 4 concrete failure modes where single-purpose tools break */ -}}
+{{- with .Params.incidents }}
+<section class="section section-alt" id="stress">
+  <div class="container">
+    <div class="section-head-split">
+      <div>
+        <span class="eyebrow"><span class="idx">01 //</span> {{ .eyebrow }}</span>
+        <h2 class="h-section">{{ .title | safeHTML }}</h2>
+      </div>
+      <p class="lead">{{ .lead }}</p>
+    </div>
+    <div class="stress-grid">
+      {{- range .items }}
+      <article class="stress-card">
+        <span class="stress-id">{{ .id }}</span>
+        <h3>{{ .title }}</h3>
+        <div class="vs-pair">
+          <div class="vs-fail">
+            <b>{{ .failLabel }}</b>
+            {{ .failText }}
+          </div>
+          <div class="vs-win">
+            <b>{{ .winLabel }}</b>
+            {{ .winText }}
+          </div>
+        </div>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}

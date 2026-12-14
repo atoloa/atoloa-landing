@@ -1,0 +1,14 @@
+{{- /* 1000000 → "1M", 5000000000 → "5B"; Chinese uses 万/亿. */ -}}
+{{- $n := float . -}}
+{{- $out := "" -}}
+{{- if eq site.Language.Lang "zh" -}}
+  {{- if ge $n 100000000.0 }}{{ $out = printf "%s 亿" (lang.FormatNumberCustom 0 (div $n 100000000.0)) }}
+  {{- else if ge $n 10000.0 }}{{ $out = printf "%s 万" (lang.FormatNumberCustom 0 (div $n 10000.0)) }}
+  {{- else }}{{ $out = lang.FormatNumberCustom 0 $n }}{{ end -}}
+{{- else -}}
+  {{- if ge $n 1000000000.0 }}{{ $out = printf "%sB" (lang.FormatNumberCustom 0 (div $n 1000000000.0)) }}
+  {{- else if ge $n 1000000.0 }}{{ $out = printf "%sM" (lang.FormatNumberCustom 0 (div $n 1000000.0)) }}
+  {{- else if ge $n 1000.0 }}{{ $out = printf "%sK" (lang.FormatNumberCustom 0 (div $n 1000.0)) }}
+  {{- else }}{{ $out = lang.FormatNumberCustom 0 $n }}{{ end -}}
+{{- end -}}
+{{- return $out -}}

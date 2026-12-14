@@ -1,8 +1,7 @@
 ---
 title: "Contact Us"
-description: "Get in touch with the Weave team"
+description: "Get in touch with the Atoloa team"
 layout: "single"
-wechatLabel: "WeChat"
 emailLabel: "Email"
 email: "contact@grainpeak.com"
 ---

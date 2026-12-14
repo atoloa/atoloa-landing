@@ -1,0 +1,61 @@
+# Atoloa marketing site — https://atoloa.com/ (Global, USD, English at /, Chinese at /zh/).
+
+baseURL = 'https://atoloa.com/'
+title = 'Atoloa'
+defaultContentLanguage = 'en'
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+enableGitInfo = false
+
+# No tag/category listing pages: the blog is small and those pages would be
+# thin duplicates competing with the posts themselves.
+disableKinds = ['taxonomy', 'term']
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[sitemap]
+  changeFreq = 'weekly'
+  priority = 0.5
+
+# llms.txt / llms-full.txt: plain-text descriptions of the product for answer
+# engines (https://llmstxt.org/). Generated from the same content as the HTML
+# pages, so they cannot drift from what the site says.
+[mediaTypes.'text/plain']
+  suffixes = ['txt']
+
+[outputFormats.llms]
+  baseName = 'llms'
+  mediaType = 'text/plain'
+  isPlainText = true
+  notAlternative = true
+
+[outputFormats.llmsfull]
+  baseName = 'llms-full'
+  mediaType = 'text/plain'
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ['html', 'rss', 'llms', 'llmsfull']
+  section = ['html']
+  page = ['html']
+
+[languages]
+  [languages.en]
+    contentDir = 'content/en'
+    locale = 'en'
+    label = 'English'
+    weight = 1
+    [languages.en.params]
+      description = 'Atoloa is one secure private network for your devices, servers and self-hosted AI agents: reach them behind NAT without a public IP or port forwarding, open a terminal from the browser, ship apps with health-gated rollouts, and monitor everything from one console.'
+      ogLocale = 'en_US'
+
+  [languages.zh]
+    contentDir = 'content/zh'
+    locale = 'zh-Hans'
+    label = '中文'
+    weight = 2
+    [languages.zh.params]
+      description = 'Atoloa 是面向设备、服务器和自建 AI Agent 的安全私有网络：无需公网 IP、无需端口映射，即可异地组网、远程终端运维、灰度发布应用，并在一个控制台中完成监控告警。'
+      ogLocale = 'zh_CN'

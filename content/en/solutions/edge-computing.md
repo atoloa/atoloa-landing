@@ -1,7 +1,11 @@
 ---
 title: "Edge Computing"
 description: "Deploy and orchestrate containers and applications at the edge with confidence"
-layout: "single"
+noindex: true  # stale: rewrite pending (STRATEGY.md §4)
+build:
+  list: never
+sitemap:
+  disable: true
 icon: "edge"
 challenges:
   - title: "Distributed Deployment"

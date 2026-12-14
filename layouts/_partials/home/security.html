@@ -1,0 +1,28 @@
+{{- /* 04 // Verifiable Zero Trust 3x2 Matrix (Scheme B) */ -}}
+{{- with .Params.security }}
+<section class="section" id="security">
+  <div class="container">
+    <div class="section-head-split">
+      <div>
+        <span class="eyebrow"><span class="idx">04 //</span> {{ .eyebrow }}</span>
+        <h2 class="h-section">{{ .title | safeHTML }}</h2>
+      </div>
+      <p class="lead">{{ .lead }}</p>
+    </div>
+
+    <div class="sec-strip">
+      {{- range .items }}
+      <div class="sec-cell">
+        <span class="k">{{ .code }}</span>
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+      </div>
+      {{- end }}
+    </div>
+
+    {{- with .link }}{{ with site.GetPage .path }}
+    <p class="addon-note"><a class="link-arrow" href="{{ .RelPermalink }}">{{ $.Params.security.link.text }}{{ partial "components/icon.html" "arrow" }}</a></p>
+    {{- end }}{{ end }}
+  </div>
+</section>
+{{- end }}

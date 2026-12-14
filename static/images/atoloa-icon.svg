@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="atoloa-bg" x1="12%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#0f2039"/>
+      <stop offset="54%" stop-color="#070f1d"/>
+      <stop offset="100%" stop-color="#03060c"/>
+    </linearGradient>
+    <radialGradient id="atoloa-glow" cx="58%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="atoloa-rim" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="rgba(186,230,253,0.22)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0.03)"/>
+    </linearGradient>
+    <linearGradient id="atoloa-wl" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="56%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#7dd3fc"/>
+    </linearGradient>
+    <linearGradient id="atoloa-wr" x1="15%" y1="10%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="52%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="atoloa-tail" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="atoloa-ring" x1="10%" y1="90%" x2="90%" y2="10%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.92"/>
+      <stop offset="55%" stop-color="#2563eb" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.38"/>
+    </linearGradient>
+    <filter id="atoloa-drop" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#020617" flood-opacity="0.62"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="116" fill="url(#atoloa-bg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#atoloa-glow)"/>
+  <rect x="2" y="2" width="508" height="508" rx="114" fill="none" stroke="url(#atoloa-rim)" stroke-width="3"/>
+
+  <!-- Luminous bathymetric / sonar Atoll contour rings with NE channel opening -->
+  <circle cx="256" cy="256" r="178" fill="none" stroke="#38bdf8" stroke-width="3" opacity="0.14"/>
+  <path d="M 433.0 237.4 A 178.0 178.0 0 1 1 274.6 79.0" fill="none" stroke="url(#atoloa-ring)" stroke-width="6.5" stroke-linecap="round" opacity="0.62"/>
+  <circle cx="256" cy="256" r="128" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.14"/>
+  <path d="M 374.7 208.1 A 128.0 128.0 0 1 1 303.9 137.3" fill="none" stroke="url(#atoloa-ring)" stroke-width="4.5" stroke-linecap="round" opacity="0.44"/>
+
+  <!-- Atoloa Stealth Manta gliding NE -->
+  <g transform="translate(268 248) rotate(40) scale(1.08)" filter="url(#atoloa-drop)">
+    <path d="M -9 76 L 0 184 L 9 76 Z" fill="url(#atoloa-tail)"/>
+    <path d="M 0 -86
+             C -12 -96 -25 -116 -34 -138
+             C -47 -112 -46 -82 -54 -64
+             C -98 -44 -156 -6 -188 32
+             C -142 36 -96 49 -56 70
+             C -32 84 -14 97 0 110 Z"
+          fill="url(#atoloa-wl)"/>
+    <path d="M 0 -86
+             C 12 -96 25 -116 34 -138
+             C 47 -112 46 -82 54 -64
+             C 98 -44 156 -6 188 32
+             C 142 36 96 49 56 70
+             C 32 84 14 97 0 110 Z"
+          fill="url(#atoloa-wr)"/>
+    <path d="M 0 -86 L -54 -64 L -120 14 L 0 110 Z" fill="#ffffff" opacity="0.16"/>
+    <path d="M 0 -86 L 54 -64 L 120 14 L 0 110 Z" fill="#0f172a" opacity="0.14"/>
+    <path d="M 0 -82 L 0 104" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity="0.62"/>
+  </g>
+</svg>

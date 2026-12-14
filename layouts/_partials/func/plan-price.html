@@ -1,0 +1,17 @@
+{{- /*
+  The catalog price row of a plan for this site's region and a billing period.
+  Free rows use the 'internal' provider and Enterprise rows 'manual', so those
+  are accepted for any region as long as the currency matches.
+
+  Usage: {{ $row := partial "func/plan-price.html" (dict "plan" $plan "period" "month") }}
+  Returns the row dict, or nil when the plan has no such price.
+*/ -}}
+{{- $currency := site.Params.currency -}}
+{{- $providers := site.Params.paymentProviders | append "internal" "manual" -}}
+{{- $match := "" -}}
+{{- range .plan.prices -}}
+  {{- if and (not $match) (eq .currency $currency) (eq .billing_period $.period) (in $providers .payment_provider) -}}
+    {{- $match = . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $match -}}

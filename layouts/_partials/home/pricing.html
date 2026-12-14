@@ -1,0 +1,81 @@
+{{- /* Homepage pricing: interactive Fleet Cost Estimator (driven strictly by
+       data/pricing.json) + plan cards with monthly/annual toggle. */ -}}
+{{- with .Params.pricing }}
+{{- $plans := hugo.Data.pricing.plans -}}
+{{- $free := index (where $plans "slug" "trial") 0 -}}
+{{- $plus := index (where $plans "slug" "plus") 0 -}}
+{{- $starter := index (where $plans "slug" "starter") 0 -}}
+{{- $pro := index (where $plans "slug" "scale") 0 -}}
+{{- $biz := index (where $plans "slug" "business") 0 -}}
+{{- $plusM := partial "func/plan-price.html" (dict "plan" $plus "period" "month") -}}
+{{- $starterM := partial "func/plan-price.html" (dict "plan" $starter "period" "month") -}}
+{{- $proM := partial "func/plan-price.html" (dict "plan" $pro "period" "month") -}}
+{{- $bizM := partial "func/plan-price.html" (dict "plan" $biz "period" "month") -}}
+{{- $catalog := dict
+  "freeMax" $free.max_devices
+  "plusMax" $plus.max_devices
+  "plusPrice" (div (float $plusM.amount_minor) 100)
+  "starterMax" $starter.max_devices
+  "starterPrice" (div (float $starterM.amount_minor) 100)
+  "starterAddon" (div (float $starter.overage_device_price_minor) 100)
+  "proMax" $pro.max_devices
+  "proPrice" (div (float $proM.amount_minor) 100)
+  "proAddon" (div (float $pro.overage_device_price_minor) 100)
+  "bizMax" $biz.max_devices
+  "bizPrice" (div (float $bizM.amount_minor) 100)
+-}}
+<section class="section section-alt" id="pricing">
+  <div class="container">
+    <div class="section-head-split">
+      <div>
+        <span class="eyebrow"><span class="idx">05 //</span> {{ .eyebrow }}</span>
+        <h2 class="h-section">{{ .title }}</h2>
+      </div>
+      <p class="lead">{{ .lead }}</p>
+    </div>
+
+    {{- with .estimator }}
+    {{- $i18n := dict
+      "freePlan" .freePlan
+      "freeDetail" .freeDetail
+      "plusPlan" .plusPlan
+      "plusDetail" .plusDetail
+      "starterPlan" .starterPlan
+      "starterDetail" .starterDetail
+      "starterAddonPlan" .starterAddonPlan
+      "starterAddonDetail" .starterAddonDetail
+      "proPlan" .proPlan
+      "proDetail" .proDetail
+      "proAddonPlan" .proAddonPlan
+      "proAddonDetail" .proAddonDetail
+      "bizPlan" .bizPlan
+      "bizDetail" .bizDetail
+      "foreverUnit" .foreverUnit
+      "monthUnit" .monthUnit
+    -}}
+    <div class="calc-box" data-fleet-calc data-catalog='{{ $catalog | jsonify }}' data-i18n='{{ $i18n | jsonify }}'>
+      <div class="calc-top">
+        <div>
+          <div class="mono" style="font-size:11.5px;color:var(--ink-3)">{{ .kicker }}</div>
+          <div style="font-weight:700;color:var(--ink);font-size:15px;margin-top:2px">{{ .subtitle }}</div>
+        </div>
+        <div class="calc-count"><span data-calc-num>20</span><span class="unit">{{ .unit }}</span></div>
+      </div>
+      <input type="range" class="calc-slider" min="1" max="{{ $biz.max_devices }}" value="20" aria-label="{{ .ariaLabel }}">
+      <div class="calc-result">
+        <div>
+          <div class="calc-plan-name" data-calc-plan>{{ .defaultPlan }}</div>
+          <div class="calc-price" data-calc-price>{{ .defaultPrice | safeHTML }}</div>
+          <p class="calc-detail" data-calc-detail>{{ .defaultDetail }}</p>
+        </div>
+        <div class="calc-includes">
+          {{- range .includes }}<span>{{ . }}</span>{{ end }}
+        </div>
+      </div>
+    </div>
+    {{- end }}
+
+    {{ partial "components/plans.html" (dict "page" $ "full" false) }}
+  </div>
+</section>
+{{- end }}

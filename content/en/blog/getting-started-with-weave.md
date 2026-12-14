@@ -1,35 +1,35 @@
 ---
-title: "Getting Started with Weave"
+title: "Getting Started with Atoloa"
 date: 2026-04-01
 tags: ["getting-started", "tutorial"]
-description: "Learn how to set up Weave and manage your first IoT devices in minutes."
+description: "Learn how to set up Atoloa and connect your first devices in minutes."
 image: "/images/blog/getting-started.svg"
 ---
 
-Weave is an enterprise IoT device management platform delivered as a managed cloud service. The fastest way to get started is to sign up at [console.weave.yun](https://console.weave.yun) — no installation required. This guide walks through the initial setup and your first device enrollment.
+Atoloa is a zero-trust device network and fleet control plane delivered as a managed cloud service. The fastest way to get started is to sign up at [console.atoloa.com](https://console.atoloa.com) — no VPN server required. This guide walks through initial setup and your first device enrollment.
 
 ## Sign Up
 
-Head to [console.weave.yun](https://console.weave.yun) and create a free account. The free tier includes up to 5 devices and all core features — no credit card required.
+Head to [console.atoloa.com](https://console.atoloa.com) and create a free account. The free tier includes 5 devices and core fleet operations — no credit card required.
 
-## Create Your First Tenant
+## Create Your First Organization
 
-Weave is multi-tenant by design. After signing up, create a new organization. Each organization is a fully isolated tenant with its own devices, groups, users, and configurations.
+Atoloa is multi-tenant by design. On first sign-in your organization is created automatically, isolated by PostgreSQL row-level security with its own devices, groups, members, and configurations.
 
 ## Enroll Your First Device
 
-Navigate to the Devices section and generate a claim token. On your edge device, download the Weave agent binary and run:
+Navigate to the Devices section and generate a claim token. On your Linux device, run the install command shown in the console:
 
 ```bash
-weave-agent --server https://console.weave.yun:8443 --token <claim-token>
+curl -fsSL https://console.atoloa.com/api/v1/agent/install.sh | CLAIM_TOKEN=<claim-token> sh
 ```
 
-The agent presents the claim token, receives its mTLS certificates, and registers with the platform. Within seconds, the device appears in your dashboard with its reported state.
+The installer verifies the checksum, generates a local RSA-2048 key, receives a 90-day mTLS certificate, and dials out to register with the control plane. Within seconds, the device appears online in your dashboard.
 
 ## What's Next
 
-With your first device online, you can explore device groups for organizing your fleet, shadow state for pushing configuration, and the monitoring dashboard for real-time telemetry. Check the [full documentation](/docs/guide/getting-started.html) for detailed walkthroughs of every feature.
+With your first device online, you can open a browser terminal, organize fleets, push container or script rollouts with health checks, and set up telemetry dashboards and alerts. Check the [full documentation](https://console.atoloa.com/docs/en/) for detailed walkthroughs.
 
 ## On-Premises Deployment (Enterprise)
 
-Need Weave to run inside your own network? On-premises deployment is available for Enterprise customers. [Contact us](/contact/) to discuss requirements and licensing.
+Need Atoloa to run inside your own infrastructure? On-premises deployment is available for Enterprise customers under a separate agreement. [Contact us](/contact/) to discuss requirements.

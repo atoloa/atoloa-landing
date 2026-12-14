@@ -1,27 +1,142 @@
+{{- /* Scheme B Hero: Tactical Bathymetric Atoll Sonar + 3 Differentiator Pillars */ -}}
+{{- with .Params.hero }}
 <section class="hero">
-  <div class="hero-bg"></div>
   <div class="container hero-inner">
-    <span class="hero-badge">
-      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg>
-      {{ T "hero_badge" }}
-    </span>
-    <h1 class="hero-title gradient-text">{{ .Params.hero.title }}</h1>
-    <p class="hero-subtitle">{{ .Params.hero.subtitle }}</p>
-    <div class="hero-actions">
-      <a href="{{ .Params.hero.primaryAction.url }}" class="btn btn-primary btn-lg">{{ .Params.hero.primaryAction.text }}</a>
-      <a href="{{ .Params.hero.secondaryAction.url }}" class="btn btn-secondary btn-lg">{{ .Params.hero.secondaryAction.text }}</a>
+    <div>
+      <div class="tag-coord">{{ .eyebrow }}</div>
+      <h1 class="h-display">{{ .title | safeHTML }}</h1>
+      <p class="lead">{{ .lead | safeHTML }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-bone btn-lg" href="{{ site.Params.loginURL }}">{{ .primary }}{{ partial "components/icon.html" "arrow" }}</a>
+        {{- with .secondary }}
+        <a class="btn btn-wire btn-lg" href="{{ .url }}">{{ .text }}</a>
+        {{- end }}
+      </div>
+      {{- with .pillars }}
+      <dl class="hero-pillars">
+        {{- range . }}
+        <div class="hp-item">
+          <dt>{{ .code }}</dt>
+          <dd>{{ .text }}</dd>
+        </div>
+        {{- end }}
+      </dl>
+      {{- end }}
     </div>
-    <div class="hero-screenshot">
-      <div class="screenshot-placeholder">
-        <div class="screenshot-chrome">
-          <span class="screenshot-dot"></span>
-          <span class="screenshot-dot"></span>
-          <span class="screenshot-dot"></span>
+
+    {{- with .sonar }}
+    <div class="sonar-deck" data-tabs data-sonar-deck>
+      <div class="sonar-bar">
+        <span>{{ .header }}</span>
+        <span class="live">{{ .status }}</span>
+      </div>
+
+      <svg class="sonar-svg" viewBox="0 0 520 335" role="img" aria-label="{{ .svgAria }}">
+        <defs>
+          <radialGradient id="sonarBg" cx="50%" cy="52%" r="55%">
+            <stop offset="0%" stop-color="#112233" stop-opacity="0.65"/>
+            <stop offset="100%" stop-color="#07090d" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="neBeam" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#34d399" stop-opacity="0.9"/>
+          </linearGradient>
+        </defs>
+
+        <rect width="520" height="335" fill="url(#sonarBg)"/>
+
+        <!-- Bathymetric Atoll Rings with NE Outbound Channel Opening (echoing atoloa-icon.svg) -->
+        <circle cx="260" cy="175" r="142" fill="none" stroke="rgba(245,158,11,0.22)" stroke-width="1" stroke-dasharray="3 5"/>
+        <path d="M 380 120 A 132 132 0 1 1 305 51" fill="none" stroke="rgba(34,211,238,0.42)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M 340 135 A 90 90 0 1 1 296 92" fill="none" stroke="rgba(34,211,238,0.28)" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="260" cy="175" r="46" fill="none" stroke="rgba(34,211,238,0.16)" stroke-width="1"/>
+
+        <!-- Subtle Radar Sweep -->
+        <g class="sweep-arm" opacity="0.22">
+          <line x1="260" y1="175" x2="370" y2="85" stroke="#22d3ee" stroke-width="1.2"/>
+        </g>
+
+        <!-- Blocked Inbound Probes hitting the outer NAT / Firewall reef -->
+        <g font-family="JetBrains Mono, monospace" font-size="9">
+          <line x1="36" y1="74" x2="132" y2="112" stroke="#f43f5e" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <circle cx="136" cy="114" r="5" fill="#1e090f" stroke="#f43f5e" stroke-width="1.3"/>
+          <text x="136" y="117" text-anchor="middle" fill="#f43f5e" font-size="8">&times;</text>
+          <text x="18" y="62" fill="#f43f5e">{{ .scanLabel }}</text>
+
+          <line x1="46" y1="286" x2="138" y2="246" stroke="#f43f5e" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <circle cx="142" cy="244" r="5" fill="#1e090f" stroke="#f43f5e" stroke-width="1.3"/>
+          <text x="142" y="247" text-anchor="middle" fill="#f43f5e" font-size="8">&times;</text>
+          <text x="18" y="302" fill="#f43f5e">{{ .natLabel }}</text>
+        </g>
+
+        <!-- NE Single Outbound Channel to Control Plane -->
+        <path d="M 260 175 L 392 66" stroke="url(#neBeam)" stroke-width="2.2"/>
+        <path class="out-flow" d="M 260 175 L 392 66" stroke="#f8fafc" stroke-width="1.6"/>
+        <rect x="348" y="22" width="154" height="44" fill="#0d1016" stroke="#22d3ee" stroke-width="1.2"/>
+        <text x="358" y="40" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="9.5">{{ .channelTitle }}</text>
+        <text x="358" y="55" fill="#f4f6f9" font-family="JetBrains Mono, monospace" font-size="10">{{ .channelSub }}</text>
+
+        <!-- Core Lagoon (Private Mesh) -->
+        <polygon points="260,152 280,175 260,198 240,175" fill="#0d1016" stroke="#22d3ee" stroke-width="1.6"/>
+        <circle cx="260" cy="175" r="4" fill="#34d399"/>
+        <text x="260" y="216" text-anchor="middle" fill="#f4f6f9" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">MESHCORE LAGOON</text>
+        <text x="260" y="229" text-anchor="middle" fill="#64738a" font-family="JetBrains Mono, monospace" font-size="8.5">USERSPACE WG · mTLS 90D</text>
+
+        <!-- 4 Interactive Nodes inside the protected Atoll -->
+        <g class="sonar-node is-active" data-node-target="0">
+          <line x1="260" y1="175" x2="188" y2="112" stroke="rgba(34,211,238,0.48)" stroke-width="1.2"/>
+          <circle class="node-ring" cx="188" cy="112" r="15" fill="none" stroke="#22d3ee" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <circle cx="188" cy="112" r="9" fill="#0d1016" stroke="#22d3ee" stroke-width="1.6"/>
+          <circle cx="188" cy="112" r="3" fill="#34d399"/>
+          <text x="188" y="94" text-anchor="middle" fill="#f4f6f9" font-family="JetBrains Mono, monospace" font-size="9.5">openclaw-home</text>
+        </g>
+
+        <g class="sonar-node" data-node-target="1">
+          <line x1="260" y1="175" x2="368" y2="186" stroke="rgba(245,158,11,0.55)" stroke-width="1.2" stroke-dasharray="3 4"/>
+          <circle class="node-ring" cx="368" cy="186" r="15" fill="none" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <circle cx="368" cy="186" r="9" fill="#0d1016" stroke="#f59e0b" stroke-width="1.5"/>
+          <circle cx="368" cy="186" r="3" fill="#f59e0b"/>
+          <text x="386" y="183" text-anchor="start" fill="#f4f6f9" font-family="JetBrains Mono, monospace" font-size="9.5">gw-saopaulo</text>
+          <text x="386" y="196" text-anchor="start" fill="#f59e0b" font-family="JetBrains Mono, monospace" font-size="8">TCP 443 DERP</text>
+        </g>
+
+        <g class="sonar-node" data-node-target="2">
+          <line x1="260" y1="175" x2="182" y2="242" stroke="rgba(34,211,238,0.45)" stroke-width="1.2"/>
+          <circle class="node-ring" cx="182" cy="242" r="15" fill="none" stroke="#22d3ee" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <circle cx="182" cy="242" r="9" fill="#0d1016" stroke="#22d3ee" stroke-width="1.5"/>
+          <circle cx="182" cy="242" r="3" fill="#34d399"/>
+          <text x="182" y="264" text-anchor="middle" fill="#f4f6f9" font-family="JetBrains Mono, monospace" font-size="9.5">rpi-berlin-12</text>
+        </g>
+
+        <g class="sonar-node" data-node-target="3">
+          <line x1="260" y1="175" x2="342" y2="274" stroke="rgba(34,211,238,0.45)" stroke-width="1.2"/>
+          <circle class="node-ring" cx="342" cy="274" r="15" fill="none" stroke="#22d3ee" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <circle cx="342" cy="274" r="9" fill="#0d1016" stroke="#22d3ee" stroke-width="1.5"/>
+          <circle cx="342" cy="274" r="3" fill="#34d399"/>
+          <text x="342" y="296" text-anchor="middle" fill="#f4f6f9" font-family="JetBrains Mono, monospace" font-size="9.5">gpu-box-01</text>
+        </g>
+
+        <text x="260" y="324" text-anchor="middle" fill="#64738a" font-family="JetBrains Mono, monospace" font-size="9">{{ .hint }}</text>
+      </svg>
+
+      <div class="node-bar" role="tablist" aria-label="{{ .ariaLabel }}">
+        {{- range $i, $n := .nodes }}
+        <button type="button" class="node-btn" role="tab" id="sonar-tab-{{ $i }}" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}"{{ if ne $i 0 }} tabindex="-1"{{ end }}><b>{{ $n.name }}</b>{{ $n.meta }}</button>
+        {{- end }}
+      </div>
+
+      <div class="sonar-panels">
+        {{- range $i, $n := .nodes }}
+        <div role="tabpanel" aria-labelledby="sonar-tab-{{ $i }}"{{ if eq $i 0 }} tabindex="0"{{ else }} hidden="until-found"{{ end }}>
+          <div class="node-readout">
+            <div>{{ $n.text | safeHTML }}</div>
+            <span class="badge-sig{{ with $n.badgeTone }} {{ . }}{{ end }}">{{ $n.badge }}</span>
+          </div>
         </div>
-        <div class="screenshot-body">
-          <img src="{{ "images/screenshots/dashboard.png" | relURL }}" alt="{{ T "screenshot_dashboard" }}" loading="eager">
-        </div>
+        {{- end }}
       </div>
     </div>
+    {{- end }}
   </div>
 </section>
+{{- end }}

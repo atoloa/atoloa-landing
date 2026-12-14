@@ -1,7 +1,9 @@
 ---
 title: "功能特性"
 description: "大规模管理 IoT 设备所需的一切"
-layout: "single"
+noindex: true  # stale: rewrite pending (STRATEGY.md §4)
+sitemap:
+  disable: true
 tabs:
   - id: "fleet"
     name: "设备管理"

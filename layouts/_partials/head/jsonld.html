@@ -1,0 +1,105 @@
+{{- /*
+  Structured data for search engines (entity resolution, breadcrumbs) and
+  answer engines (what the product is, what it costs, who makes it).
+  The Organization @id matches the one the product console publishes, so
+  both describe the same entity.
+*/ -}}
+{{- $global := site.Params.globalOrigin -}}
+{{- $siteURL := site.BaseURL -}}
+{{- $isZh := eq .Language.Lang "zh" -}}
+{{- $orgID := printf "%s/#organization" $global -}}
+{{- $graph := slice -}}
+
+{{- $org := dict
+  "@type" "Organization"
+  "@id" $orgID
+  "name" "Atoloa"
+  "url" (printf "%s/" $global)
+  "logo" (dict "@type" "ImageObject" "url" (printf "%s/images/atoloa-icon-512.png" $global) "width" 512 "height" 512)
+  "email" site.Params.contactEmail
+  "description" (T "org_description")
+-}}
+{{- $graph = $graph | append $org -}}
+
+{{- $graph = $graph | append (dict
+  "@type" "WebSite"
+  "@id" (printf "%s#website" $siteURL)
+  "url" $siteURL
+  "name" "Atoloa"
+  "inLanguage" site.Language.Locale
+  "publisher" (dict "@id" $orgID)
+) -}}
+
+{{- if or .IsHome (eq .Section "pricing") (eq .Section "features") -}}
+  {{- $offers := slice -}}
+  {{- range hugo.Data.pricing.plans -}}
+    {{- $plan := . -}}
+    {{- $row := partial "func/plan-price.html" (dict "plan" $plan "period" "month") -}}
+    {{- $dur := "P1M" -}}
+    {{- if not $row }}{{ $row = partial "func/plan-price.html" (dict "plan" $plan "period" "year") }}{{ $dur = "P1Y" }}{{ end -}}
+    {{- with $row -}}
+      {{- $price := div (float .amount_minor) 100 -}}
+      {{- $offers = $offers | append (dict
+        "@type" "Offer"
+        "name" (printf "Atoloa %s" $plan.display_name)
+        "price" (string $price)
+        "priceCurrency" .currency
+        "url" (printf "%s#plan-%s" ("pricing/" | absLangURL) $plan.slug)
+        "priceSpecification" (dict "@type" "UnitPriceSpecification" "price" (string $price) "priceCurrency" .currency "billingDuration" $dur)
+        "eligibleQuantity" (dict "@type" "QuantitativeValue" "maxValue" $plan.max_devices "unitText" "devices")
+      ) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $graph = $graph | append (dict
+    "@type" "SoftwareApplication"
+    "@id" (printf "%s/#software" $global)
+    "name" "Atoloa"
+    "applicationCategory" "BusinessApplication"
+    "applicationSubCategory" (T "schema_subcategory")
+    "operatingSystem" (T "schema_os")
+    "url" (printf "%s/" $global)
+    "description" site.Language.Params.description
+    "featureList" (T "schema_features")
+    "publisher" (dict "@id" $orgID)
+    "offers" $offers
+  ) -}}
+{{- end -}}
+
+{{- if not .IsHome -}}
+  {{- $items := slice (dict "@type" "ListItem" "position" 1 "name" (T "nav_home") "item" site.Home.Permalink) -}}
+  {{- $pos := 2 -}}
+  {{- range .Ancestors.Reverse -}}
+    {{- if not .IsHome -}}
+      {{- $items = $items | append (dict "@type" "ListItem" "position" $pos "name" .LinkTitle "item" .Permalink) -}}
+      {{- $pos = add $pos 1 -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $items = $items | append (dict "@type" "ListItem" "position" $pos "name" .LinkTitle "item" .Permalink) -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $items) -}}
+{{- end -}}
+
+{{- with .Params.faq -}}
+  {{- $qs := slice -}}
+  {{- range . -}}
+    {{- $a := partial "func/fill.html" .a | markdownify | plainify | htmlUnescape -}}
+    {{- $qs = $qs | append (dict "@type" "Question" "name" (partial "func/fill.html" .q) "acceptedAnswer" (dict "@type" "Answer" "text" $a)) -}}
+  {{- end -}}
+  {{- with $qs }}{{ $graph = $graph | append (dict "@type" "FAQPage" "mainEntity" .) }}{{ end -}}
+{{- end -}}
+
+{{- if and .IsPage (eq .Section "blog") -}}
+  {{- $graph = $graph | append (dict
+    "@type" "BlogPosting"
+    "headline" .Title
+    "description" (.Description | default .Summary | plainify)
+    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+    "inLanguage" site.Language.Locale
+    "mainEntityOfPage" .Permalink
+    "author" (dict "@id" $orgID)
+    "publisher" (dict "@id" $orgID)
+    "image" ((printf "images/og/atoloa-og-%s.png" .Language.Lang) | absURL)
+  ) -}}
+{{- end -}}
+
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

@@ -1,7 +1,11 @@
 ---
 title: "边缘计算"
 description: "自信地在边缘侧部署和编排容器与应用"
-layout: "single"
+noindex: true  # stale: rewrite pending (STRATEGY.md §4)
+build:
+  list: never
+sitemap:
+  disable: true
 icon: "edge"
 challenges:
   - title: "分布式部署"

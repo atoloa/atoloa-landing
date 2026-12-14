@@ -1,0 +1,20 @@
+{{- /* The body of a landing page (solutions, security), built from the same
+       front-matter blocks as the home page, in a fixed order: problem,
+       pillars (features), use cases, how (steps), checklist, the Markdown
+       body as a written guide, compare (matrix), FAQ, closing call to
+       action. A block renders only when the page defines it. */ -}}
+{{ partial "blocks/problem.html" . }}
+{{ partial "blocks/pillars.html" . }}
+{{ partial "blocks/usecases.html" . }}
+{{ partial "blocks/how.html" . }}
+{{ partial "blocks/checklist.html" . }}
+{{- with .Content }}
+<section class="section">
+  <div class="container">
+    <div class="prose">{{ . }}</div>
+  </div>
+</section>
+{{- end }}
+{{ partial "blocks/compare.html" . }}
+{{ partial "components/faq.html" (dict "page" .) }}
+{{ if not .Params.noCTA }}{{ partial "components/cta.html" . }}{{ end }}

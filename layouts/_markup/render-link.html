@@ -1,0 +1,10 @@
+{{- /* Site-internal links are written language-neutral ("/pricing/") and
+       resolved per language (/pricing/ for English, /zh/pricing/ for Chinese).
+       External links open normally. */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $href := .Destination -}}
+{{- if and (not $u.IsAbs) (hasPrefix .Destination "/") (not (hasPrefix .Destination "//")) -}}
+  {{- $href = strings.TrimPrefix "/" .Destination | relLangURL -}}
+{{- end -}}
+<a href="{{ $href }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $u.IsAbs }} rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- /* chomp trailing newline */ -}}

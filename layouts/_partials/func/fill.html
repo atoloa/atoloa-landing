@@ -1,0 +1,25 @@
+{{- /*
+  Replaces price tokens in copy with USD catalog values:
+    {price:<slug>:<month|year>}   plan price for the period
+    {addon:<slug>}                extra-device add-on price per device/month
+  Unknown tokens are left as they are, which makes them easy to spot.
+  Usage: {{ partial "func/fill.html" "From {price:starter:month} a month" }}
+*/ -}}
+{{- $text := . -}}
+{{- range findRESubmatch `\{(price|addon):([a-z]+)(?::(month|year))?\}` $text -1 -}}
+  {{- $token := index . 0 -}}
+  {{- $kind := index . 1 -}}
+  {{- $slug := index . 2 -}}
+  {{- $period := index . 3 | default "month" -}}
+  {{- range where hugo.Data.pricing.plans "slug" $slug -}}
+    {{- $plan := . -}}
+    {{- if eq $kind "price" -}}
+      {{- with partial "func/plan-price.html" (dict "plan" $plan "period" $period) -}}
+        {{- $text = replace $text $token (partial "func/money.html" (dict "minor" .amount_minor)) -}}
+      {{- end -}}
+    {{- else -}}
+      {{- $text = replace $text $token (partial "func/money.html" (dict "minor" $plan.overage_device_price_minor)) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $text -}}

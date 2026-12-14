@@ -1,0 +1,33 @@
+{{- /* Comparison matrix. .columns: header labels (first is the row label
+       header); .us: index of the Atoloa column (highlighted); .rows: {label,
+       cells: ["yes"|"no"|"part"|text, ...]}. Cell values yes/no/part render as
+       marks; anything else as text (Markdown and price tokens allowed).
+       home.llmsfull.txt renders the same rows as text; keep the two in step. */ -}}
+{{- $us := .us | default 1 -}}
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr>
+        {{- range $i, $c := .columns }}
+        <th scope="col"{{ if eq $i $us }} class="col-us"{{ end }}>{{ $c }}</th>
+        {{- end }}
+      </tr>
+    </thead>
+    <tbody>
+      {{- range .rows }}
+      <tr>
+        <th scope="row">{{ .label }}</th>
+        {{- range $i, $v := .cells }}
+        {{- $col := add $i 1 }}
+        <td{{ if eq $col $us }} class="col-us"{{ end }}>
+          {{- if eq $v "yes" }}<span class="yes"><span class="sr-only">{{ T "mark_yes" }}</span></span>
+          {{- else if eq $v "no" }}<span class="no"><span class="sr-only">{{ T "mark_no" }}</span></span>
+          {{- else if eq $v "part" }}<span class="part"><span class="sr-only">{{ T "mark_part" }}</span></span>
+          {{- else }}{{ partial "func/fill.html" $v | markdownify }}{{ end -}}
+        </td>
+        {{- end }}
+      </tr>
+      {{- end }}
+    </tbody>
+  </table>
+</div>

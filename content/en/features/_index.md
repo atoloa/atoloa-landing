@@ -1,7 +1,9 @@
 ---
 title: "Features"
 description: "Everything you need to manage IoT devices at scale"
-layout: "single"
+noindex: true  # stale: rewrite pending (STRATEGY.md §4)
+sitemap:
+  disable: true
 tabs:
   - id: "fleet"
     name: "Fleet Management"

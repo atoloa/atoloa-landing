@@ -1,21 +1,46 @@
-<header class="site-header">
-  <div class="container header-inner">
-    <a href="{{ site.Home.RelPermalink }}" class="brand">
-      <img src="{{ "images/logo.svg" | relURL }}" alt="Weave" class="brand-logo" width="32" height="32">
-      <span class="brand-name">{{ site.Params.brandName }}</span>
-    </a>
-    <div class="header-right">
-      <nav class="header-nav" id="main-nav">
-        {{ range site.Menus.main }}
-          <a href="{{ .URL }}" class="nav-link">{{ .Name }}</a>
-        {{ end }}
-        <a href="{{ site.Params.consoleURL }}" class="btn btn-primary btn-sm" target="_blank" rel="noopener">{{ T "nav_console" }}</a>
-      </nav>
+{{- $docs := partial "func/docs-url.html" (dict) -}}
+{{- $nav := slice
+  (dict "key" "nav_solutions" "path" "/solutions")
+  (dict "key" "nav_security" "path" "/security")
+  (dict "key" "nav_pricing" "path" "/pricing")
+  (dict "key" "nav_compare" "path" "/compare")
+  (dict "key" "nav_download" "path" "/download")
+  (dict "key" "nav_blog" "path" "/blog")
+-}}
+<div class="telemetry-rail" role="region" aria-label="{{ T "rail_aria" | default "System telemetry" }}">
+  <div class="rail-inner">
+    <div class="rail-items">
+      <span>INBOUND_PORTS: <b class="ok">0</b></span>
+      <span>DATA_PLANE: <b>USERSPACE_WIREGUARD</b></span>
+      <span>FALLBACK: <b>DERP_TCP_443</b></span>
+      <span>WATCHDOG: <b>180S_ROLLBACK</b></span>
+      <span>OFFLINE_SPOOL: <b>32_MIB</b></span>
     </div>
-    <button class="nav-toggle" aria-label="Toggle navigation" onclick="document.getElementById('main-nav').classList.toggle('open')">
-      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <path d="M4 6h16M4 12h16M4 18h16"/>
-      </svg>
+    <span>ATOLOA.COM // <b>GLOBAL CLOUD · USD</b></span>
+  </div>
+</div>
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a href="{{ site.Home.RelPermalink }}" class="brand" aria-label="{{ T "nav_home_aria" }}">
+      <img src="{{ "images/atoloa-icon.svg" | relURL }}" alt="" width="28" height="28">
+      <span>Atoloa</span>
+    </a>
+    <div class="nav-wrap" id="nav-wrap">
+      <nav class="nav" aria-label="{{ T "nav_primary" }}">
+        {{- range $item := $nav }}
+          {{- with site.GetPage $item.path }}
+        <a class="nav-link" href="{{ .RelPermalink }}"{{ if or (eq $.RelPermalink .RelPermalink) ($.IsDescendant .) }} aria-current="page"{{ end }}>{{ T $item.key | default .LinkTitle }}</a>
+          {{- end }}
+        {{- end }}
+        <a class="nav-link" href="{{ $docs }}">{{ T "nav_docs" }}</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-wire btn-sm" href="{{ site.Params.loginURL }}">{{ T "nav_signin" }}</a>
+        <a class="btn btn-bone btn-sm" href="{{ site.Params.loginURL }}">{{ T "nav_start_free" }}</a>
+      </div>
+    </div>
+    <button class="nav-toggle" type="button" aria-controls="nav-wrap" aria-expanded="false" aria-label="{{ T "nav_menu" }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
   </div>
 </header>

@@ -1,0 +1,5 @@
+{{- /* Product docs live on the console host: English at /docs/en/, Chinese at
+       /docs/. Optional .path appends a page path. */ -}}
+{{- $base := site.Params.docsBase -}}
+{{- if eq site.Language.Lang "en" }}{{ $base = printf "%sen/" $base }}{{ end -}}
+{{- return printf "%s%s" $base (.path | default "") -}}

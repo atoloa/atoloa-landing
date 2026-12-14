@@ -1,0 +1,525 @@
+{
+  "snapshot": {
+    "source": "atoloa/atoloa migration 000093_commercial_catalog_v4_plus_proxy_mcp (refresh with scripts/sync-pricing.sh from GET /api/v1/pricing)",
+    "taken": "2026-12-13"
+  },
+  "plans": [
+    {
+      "slug": "trial",
+      "version": 3,
+      "display_name": "Free",
+      "description": "Permanent free tier for hobbyists, labs, and proof-of-concept fleets.",
+      "trial_days": 0,
+      "max_devices": 5,
+      "max_members": 2,
+      "max_client_peers": 5,
+      "telemetry_retention_days": 7,
+      "log_retention_days": 7,
+      "alert_retention_days": 7,
+      "audit_retention_days": 7,
+      "max_relay_egress_bytes_month": 2147483648,
+      "max_terminal_sessions": 1,
+      "max_api_requests_minute": 60,
+      "max_telemetry_points_month": 1000000,
+      "max_log_bytes_month": 104857600,
+      "overage_device_price_minor": 0,
+      "overage_device_price_cny_minor": 0,
+      "features": {
+        "mcp_read": true,
+        "mcp_write": false,
+        "oidc_sso": false,
+        "custom_roles": false,
+        "log_export": false,
+        "dedicated_relay": false,
+        "audit_export": false,
+        "sla_tier": "community"
+      },
+      "soft_limits": {
+        "max_fleets": 2,
+        "max_alert_rules": 5,
+        "max_notification_channels": 2,
+        "max_api_keys": 2,
+        "max_apps": 2,
+        "max_wireguard_networks": 1,
+        "max_events_stored": 10000,
+        "relay_max_bandwidth_bytes_per_sec": 262144,
+        "proxy_max_bandwidth_bytes_per_sec": 262144,
+        "max_proxy_grant_ttl_seconds": 900
+      },
+      "mfa_required": false,
+      "plugin_ids": [
+        "container",
+        "logs",
+        "proxy",
+        "telemetry",
+        "terminal",
+        "wireguard"
+      ],
+      "prices": [
+        {
+          "payment_provider": "internal",
+          "currency": "CNY",
+          "billing_period": "month",
+          "amount_minor": 0,
+          "checkout_available": false
+        },
+        {
+          "payment_provider": "internal",
+          "currency": "USD",
+          "billing_period": "month",
+          "amount_minor": 0,
+          "checkout_available": false
+        }
+      ]
+    },
+    {
+      "slug": "plus",
+      "version": 1,
+      "display_name": "Plus",
+      "description": "For individual developers, homelabs, and AI agent builders managing personal fleets with full MCP read/write and public proxy URLs.",
+      "trial_days": 0,
+      "max_devices": 20,
+      "max_members": 1,
+      "max_client_peers": 10,
+      "telemetry_retention_days": 14,
+      "log_retention_days": 14,
+      "alert_retention_days": 14,
+      "audit_retention_days": 14,
+      "max_relay_egress_bytes_month": 16106127360,
+      "max_terminal_sessions": 2,
+      "max_api_requests_minute": 180,
+      "max_telemetry_points_month": 5000000,
+      "max_log_bytes_month": 1073741824,
+      "overage_device_price_minor": 0,
+      "overage_device_price_cny_minor": 0,
+      "features": {
+        "mcp_read": true,
+        "mcp_write": true,
+        "oidc_sso": false,
+        "custom_roles": false,
+        "log_export": false,
+        "dedicated_relay": false,
+        "audit_export": false,
+        "sla_tier": "email"
+      },
+      "soft_limits": {
+        "max_fleets": 3,
+        "max_alert_rules": 15,
+        "max_notification_channels": 3,
+        "max_api_keys": 5,
+        "max_apps": 5,
+        "max_wireguard_networks": 2,
+        "max_events_stored": 50000,
+        "relay_max_bandwidth_bytes_per_sec": 655360,
+        "proxy_max_bandwidth_bytes_per_sec": 655360
+      },
+      "mfa_required": false,
+      "plugin_ids": [
+        "container",
+        "logs",
+        "proxy",
+        "telemetry",
+        "terminal",
+        "wireguard"
+      ],
+      "prices": [
+        {
+          "payment_provider": "alipay",
+          "currency": "CNY",
+          "billing_period": "month",
+          "amount_minor": 2900,
+          "checkout_available": true
+        },
+        {
+          "payment_provider": "wechat",
+          "currency": "CNY",
+          "billing_period": "month",
+          "amount_minor": 2900,
+          "checkout_available": true
+        },
+        {
+          "payment_provider": "alipay",
+          "currency": "CNY",
+          "billing_period": "year",
+          "amount_minor": 29000,
+          "checkout_available": true
+        },
+        {
+          "payment_provider": "wechat",
+          "currency": "CNY",
+          "billing_period": "year",
+          "amount_minor": 29000,
+          "checkout_available": true
+        },
+        {
+          "payment_provider": "stripe",
+          "currency": "USD",
+          "billing_period": "month",
+          "amount_minor": 900,
+          "checkout_available": false
+        },
+        {
+          "payment_provider": "stripe",
+          "currency": "USD",
+          "billing_period": "year",
+          "amount_minor": 9000,
+          "checkout_available": false
+        }
+      ]
+    },
+    {
+      "slug": "starter",
+      "version": 3,
+      "display_name": "Starter",
+      "description": "For small production teams managing edge gateways and remote devices.",
+      "trial_days": 0,
+      "max_devices": 30,
+      "max_members": 5,
+      "max_client_peers": 20,
+      "telemetry_retention_days": 30,
+      "log_retention_days": 30,
+      "alert_retention_days": 30,
+      "audit_retention_days": 30,
+      "max_relay_egress_bytes_month": 32212254720,
+      "max_terminal_sessions": 3,
+      "max_api_requests_minute": 300,
+      "max_telemetry_points_month": 20000000,
+      "max_log_bytes_month": 2147483648,
+      "overage_device_price_minor": 250,
+      "overage_device_price_cny_minor": 1800,
+      "features": {
+        "mcp_read": true,
+        "mcp_write": true,
+        "oidc_sso": false,
+        "custom_roles": false,
+        "log_export": false,
+        "dedicated_relay": false,
+        "audit_export": false,
+        "sla_tier": "email"
+      },
+      "soft_limits": {
+        "max_fleets": 5,
+        "max_alert_rules": 25,
+        "max_notification_channels": 5,
+        "max_api_keys": 10,
+        "max_apps": 10,
+        "max_wireguard_networks": 3,
+        "max_events_stored": 100000,
+        "relay_max_bandwidth_bytes_per_sec": 1310720,
+        "proxy_max_bandwidth_bytes_per_sec": 1310720,
+        "max_proxy_grant_ttl_seconds": 3600
+      },
+      "mfa_required": false,
+      "plugin_ids": [
+        "container",
+        "logs",
+        "proxy",
+        "telemetry",
+        "terminal",
+        "wireguard"
+      ],
+      "prices": [
+        {
+          "payment_provider": "alipay",
+          "currency": "CNY",
+          "billing_period": "month",
+          "amount_minor": 19900,
+          "checkout_available": true
+        },
+        {
+          "payment_provider": "wechat",
+          "currency": "CNY",
+          "billing_period": "month",
+          "amount_minor": 19900,
+          "checkout_available": true
+        },
+        {
+          "payment_provider": "alipay",
+          "currency": "CNY",
+          "billing_period": "year",
+          "amount_minor": 199000,
+          "checkout_available": true
+        },
+        {
+          "payment_provider": "wechat",
+          "currency": "CNY",
+          "billing_period": "year",
+          "amount_minor": 199000,
+          "checkout_available": true
+        },
+        {
+          "payment_provider": "stripe",
+          "currency": "USD",
+          "billing_period": "month",
+          "amount_minor": 3900,
+          "checkout_available": true
+        },
+        {
+          "payment_provider": "stripe",
+          "currency": "USD",
+          "billing_period": "year",
+          "amount_minor": 38400,
+          "checkout_available": true
+        }
+      ]
+    },
+    {
+      "slug": "scale",
+      "version": 3,
+      "display_name": "Pro",
+      "description": "For growing operations teams needing AI-assisted ops, 90-day audit trails, and fleet automation.",
+      "trial_days": 0,
+      "max_devices": 75,
+      "max_members": 15,
+      "max_client_peers": 50,
+      "telemetry_retention_days": 30,
+      "log_retention_days": 30,
+      "alert_retention_days": 30,
+      "audit_retention_days": 90,
+      "max_relay_egress_bytes_month": 268435456000,
+      "max_terminal_sessions": 10,
+      "max_api_requests_minute": 1200,
+      "max_telemetry_points_month": 200000000,
+      "max_log_bytes_month": 21474836480,
+      "overage_device_price_minor": 180,
+      "overage_device_price_cny_minor": 1300,
+      "features": {
+        "mcp_read": true,
+        "mcp_write": true,
+        "oidc_sso": false,
+        "custom_roles": true,
+        "log_export": true,
+        "dedicated_relay": false,
+        "audit_export": true,
+        "sla_tier": "priority"
+      },
+      "soft_limits": {
+        "max_fleets": 25,
+        "max_alert_rules": 100,
+        "max_notification_channels": 20,
+        "max_api_keys": 30,
+        "max_apps": 50,
+        "max_wireguard_networks": 10,
+        "max_events_stored": 500000,
+        "relay_max_bandwidth_bytes_per_sec": 6553600,
+        "proxy_max_bandwidth_bytes_per_sec": 6553600,
+        "max_proxy_grant_ttl_seconds": 14400
+      },
+      "mfa_required": false,
+      "plugin_ids": [
+        "container",
+        "logs",
+        "proxy",
+        "telemetry",
+        "terminal",
+        "wireguard"
+      ],
+      "prices": [
+        {
+          "payment_provider": "alipay",
+          "currency": "CNY",
+          "billing_period": "month",
+          "amount_minor": 69900,
+          "checkout_available": true
+        },
+        {
+          "payment_provider": "wechat",
+          "currency": "CNY",
+          "billing_period": "month",
+          "amount_minor": 69900,
+          "checkout_available": true
+        },
+        {
+          "payment_provider": "alipay",
+          "currency": "CNY",
+          "billing_period": "year",
+          "amount_minor": 699000,
+          "checkout_available": true
+        },
+        {
+          "payment_provider": "wechat",
+          "currency": "CNY",
+          "billing_period": "year",
+          "amount_minor": 699000,
+          "checkout_available": true
+        },
+        {
+          "payment_provider": "stripe",
+          "currency": "USD",
+          "billing_period": "month",
+          "amount_minor": 12900,
+          "checkout_available": true
+        },
+        {
+          "payment_provider": "stripe",
+          "currency": "USD",
+          "billing_period": "year",
+          "amount_minor": 130800,
+          "checkout_available": true
+        }
+      ]
+    },
+    {
+      "slug": "business",
+      "version": 2,
+      "display_name": "Business",
+      "description": "For fleet-scale organizations requiring OIDC SSO, 1-year audit compliance, and high-volume observability.",
+      "trial_days": 0,
+      "max_devices": 250,
+      "max_members": 40,
+      "max_client_peers": 150,
+      "telemetry_retention_days": 90,
+      "log_retention_days": 90,
+      "alert_retention_days": 90,
+      "audit_retention_days": 365,
+      "max_relay_egress_bytes_month": 1099511627776,
+      "max_terminal_sessions": 25,
+      "max_api_requests_minute": 5000,
+      "max_telemetry_points_month": 1000000000,
+      "max_log_bytes_month": 107374182400,
+      "overage_device_price_minor": 140,
+      "overage_device_price_cny_minor": 1000,
+      "features": {
+        "mcp_read": true,
+        "mcp_write": true,
+        "oidc_sso": true,
+        "custom_roles": true,
+        "log_export": true,
+        "dedicated_relay": true,
+        "audit_export": true,
+        "sla_tier": "sla_99_9"
+      },
+      "soft_limits": {
+        "max_fleets": 100,
+        "max_alert_rules": 500,
+        "max_notification_channels": 50,
+        "max_api_keys": 100,
+        "max_apps": 200,
+        "max_wireguard_networks": 50,
+        "max_events_stored": 2000000,
+        "relay_max_bandwidth_bytes_per_sec": 26214400,
+        "proxy_max_bandwidth_bytes_per_sec": 26214400,
+        "max_proxy_grant_ttl_seconds": 43200
+      },
+      "mfa_required": false,
+      "plugin_ids": [
+        "container",
+        "logs",
+        "proxy",
+        "telemetry",
+        "terminal",
+        "wireguard"
+      ],
+      "prices": [
+        {
+          "payment_provider": "alipay",
+          "currency": "CNY",
+          "billing_period": "month",
+          "amount_minor": 199900,
+          "checkout_available": true
+        },
+        {
+          "payment_provider": "wechat",
+          "currency": "CNY",
+          "billing_period": "month",
+          "amount_minor": 199900,
+          "checkout_available": true
+        },
+        {
+          "payment_provider": "alipay",
+          "currency": "CNY",
+          "billing_period": "year",
+          "amount_minor": 1999000,
+          "checkout_available": true
+        },
+        {
+          "payment_provider": "wechat",
+          "currency": "CNY",
+          "billing_period": "year",
+          "amount_minor": 1999000,
+          "checkout_available": true
+        },
+        {
+          "payment_provider": "stripe",
+          "currency": "USD",
+          "billing_period": "month",
+          "amount_minor": 34900,
+          "checkout_available": true
+        },
+        {
+          "payment_provider": "stripe",
+          "currency": "USD",
+          "billing_period": "year",
+          "amount_minor": 346800,
+          "checkout_available": true
+        }
+      ]
+    },
+    {
+      "slug": "enterprise",
+      "version": 3,
+      "display_name": "Enterprise",
+      "description": "Annual contract with 3-year compliance retention, mandatory MFA, dedicated relay capacity, and custom SLA.",
+      "trial_days": 0,
+      "max_devices": 1000,
+      "max_members": 100,
+      "max_client_peers": 500,
+      "telemetry_retention_days": 365,
+      "log_retention_days": 365,
+      "alert_retention_days": 365,
+      "audit_retention_days": 1095,
+      "max_relay_egress_bytes_month": 5497558138880,
+      "max_terminal_sessions": 100,
+      "max_api_requests_minute": 10000,
+      "max_telemetry_points_month": 5000000000,
+      "max_log_bytes_month": 536870912000,
+      "overage_device_price_minor": 0,
+      "overage_device_price_cny_minor": 0,
+      "features": {
+        "mcp_read": true,
+        "mcp_write": true,
+        "oidc_sso": true,
+        "custom_roles": true,
+        "log_export": true,
+        "dedicated_relay": true,
+        "audit_export": true,
+        "sla_tier": "custom_99_95"
+      },
+      "soft_limits": {
+        "max_fleets": 1000,
+        "max_alert_rules": 2000,
+        "max_notification_channels": 200,
+        "max_api_keys": 500,
+        "max_apps": 1000,
+        "max_wireguard_networks": 200,
+        "max_events_stored": 10000000,
+        "max_proxy_grant_ttl_seconds": 86400
+      },
+      "mfa_required": true,
+      "plugin_ids": [
+        "container",
+        "logs",
+        "proxy",
+        "telemetry",
+        "terminal",
+        "wireguard"
+      ],
+      "prices": [
+        {
+          "payment_provider": "manual",
+          "currency": "CNY",
+          "billing_period": "year",
+          "amount_minor": 8398800,
+          "checkout_available": false
+        },
+        {
+          "payment_provider": "manual",
+          "currency": "USD",
+          "billing_period": "year",
+          "amount_minor": 1198800,
+          "checkout_available": false
+        }
+      ]
+    }
+  ]
+}

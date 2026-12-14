@@ -1,124 +1,55 @@
-# Weave Landing Portal
+# Atoloa marketing site
 
-Enterprise landing site for [weave.yun](https://weave.yun) — the enterprise IoT device management platform.
+Hugo source for **https://atoloa.com/**, the global public marketing site of **Atoloa** — the zero-trust device network and fleet control plane (English at `/`, global Chinese at `/zh/`, USD pricing via Stripe).
 
-Built with [Hugo](https://gohugo.io/) v0.160+. Dark theme, bilingual (English / Chinese), zero JavaScript.
+Requires Hugo **v0.158+ extended**.
 
-## Quick Start
+## Quick start
 
 ```bash
-# Preview locally
-hugo server -D
-
-# Production build
-hugo --minify
+hugo server --renderToMemory   # preview atoloa.com → http://localhost:1313/
+hugo --minify                  # build atoloa.com into ./public
 ```
 
-Requires Hugo v0.160.0+ (extended). Install via `brew install hugo` on macOS.
-
-## Site Structure
+## Layout
 
 ```
-/                          Homepage
-/features/                 Detailed features (tabbed)
-/solutions/                Solution use cases
-  /iot-management/         IoT Device Management
-  /edge-computing/         Edge Computing & Containers
-  /remote-access/          Secure Remote Access
-  /mesh-networking/        WireGuard Mesh VPN
-/pricing/                  Pricing tiers + FAQ
-/blog/                     Blog listing + posts
-/contact/                  Contact (WeChat QR + email)
-/security/                 Security overview
-/zh/...                    All pages mirrored in Chinese
-```
-
-## Project Layout
-
-```
-hugo.toml                  Site config (multilingual, menus)
-DESIGN.md                  Design system specification
-content/
-  en/                      English content (front matter driven)
-  zh/                      Chinese content mirror
-i18n/
-  en.toml / zh.toml        UI translation strings
+config/_default/   hugo.toml (languages, outputs), params.toml (atoloa.com)
+content/{en,zh}/   pages; homepage, pricing and FAQs are front-matter driven
+data/pricing.json  commercial catalog snapshot (shape of GET /api/v1/pricing)
+i18n/{en,zh}.toml  UI strings
 layouts/
-  baseof.html              Base template (dark theme)
-  home.html                Homepage (8 section partials)
-  _partials/home/          Homepage sections (hero, stats, features, etc.)
-  blog/                    Blog list + single templates
-  features/                Tabbed features page
-  solutions/               Solution list + single templates
-  pricing/                 Pricing + FAQ accordion
-  contact/                 Contact page
-  security/                Security page
-assets/css/main.css        Design system (all styles, no frameworks)
-static/images/
-  logo.svg                 Weave logo
-  screenshots/             Product screenshots from console
-  blog/                    Blog cover images (SVG)
-  wechat-qr-placeholder.svg  WeChat QR (replace with real image)
+  home.html, page.html, section.html, pricing/section.html, 404.html
+  solutions/page.html, security/section.html   landing pages built from blocks
+  compare/page.html   comparison pages: short answer, when to choose each,
+                      table, guide with dated sources, FAQ (hub: section.html)
+  home.llms.txt, home.llmsfull.txt   → /llms.txt and /llms-full.txt per language
+  robots.txt
+  _markup/render-link.html           language-neutral internal links
+  _partials/head/   meta (canonical, hreflang, OG), JSON-LD, assets, analytics
+  _partials/home/   homepage-only sections (hero, pricing)
+  _partials/blocks/ front-matter sections shared by the homepage and landing pages
+  _partials/components/  topology, terminal, plans, matrix, FAQ, CTA, icons…
+  _partials/func/   helpers: alternates, prices, money, bytes, docs URL, fill
+assets/css/main.css   design system (see DESIGN.md)
+static/fonts          self-hosted Inter Tight / Inter / JetBrains Mono (OFL)
+static/images         icon, favicons, OG cards (1200×630, en + zh)
+scripts/sync-pricing.sh   refresh data/pricing.json from the live catalog
 ```
 
-## Customization
+## Pricing
 
-### Replace WeChat QR Code
+Plan cards, the limits table, JSON-LD offers and `llms.txt` all render in USD from `data/pricing.json`. Refresh after a catalog change:
 
-Swap `static/images/wechat-qr-placeholder.svg` with your real QR image (PNG or SVG).
-
-### Add Product Screenshots
-
-Place screenshots in `static/images/screenshots/`. The homepage showcase references:
-- `dashboard.png`
-- `devices.png`
-- `terminal.png`
-- `monitoring.png`
-
-### Add Blog Posts
-
-Create a new file in `content/en/blog/your-post.md`:
-
-```yaml
----
-title: "Your Post Title"
-date: 2026-04-06
-tags: ["tag1", "tag2"]
-description: "Brief description."
-image: "/images/blog/your-cover.svg"
----
-
-Post content in Markdown.
+```bash
+scripts/sync-pricing.sh
 ```
 
-Mirror in `content/zh/blog/your-post.md` for Chinese.
+In copy, write price tokens instead of hardcoded amounts — `{price:starter:month}`, `{price:enterprise:year}`, `{addon:scale}`.
 
-### Baidu Verification
+## SEO and answer engines
 
-Update the placeholder in `layouts/_partials/head.html`:
-
-```html
-<meta name="baidu-site-verification" content="YOUR_CODE_HERE">
-```
-
-## Design System
-
-See [DESIGN.md](DESIGN.md) for the complete specification:
-- Color palette and token reference
-- Typography hierarchy (16 roles)
-- Component styling specs
-- Layout and spacing system
-- Responsive breakpoints
-- Agent prompt guide for AI-assisted development
-
-## Tech Stack
-
-- **Hugo** v0.160+ (static site generator)
-- **CSS** custom properties (no Tailwind, no frameworks)
-- **Zero JavaScript** (tabs, accordions, mobile nav all CSS-only)
-- **i18n** via Hugo multilingual mode (en default, zh at /zh/)
-- **SEO** hreflang, canonical, Open Graph (WeChat-optimized), JSON-LD, sitemap
-
-## License
-
-See the main [Weave repository](https://github.com/weave-yun/weave) for license information.
+- Per-page title/description, canonical, `en` / `zh-Hans` / `x-default` hreflang, Open Graph and Twitter cards.
+- JSON-LD: `Organization`, `WebSite`, `SoftwareApplication` with live USD offers, `BreadcrumbList`, `FAQPage`, `BlogPosting`.
+- `/llms.txt` and `/llms-full.txt` per language, generated from the same content and catalog as the HTML pages.
+- No client-side rendering required: all copy is in the static HTML.

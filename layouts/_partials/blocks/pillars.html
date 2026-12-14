@@ -1,0 +1,33 @@
+{{- with .Params.pillars }}
+<section class="section" id="platform">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{{ .eyebrow }}</span>
+      <h2 class="h-section">{{ .title }}</h2>
+      {{- with .lead }}<p class="lead">{{ . }}</p>{{ end }}
+    </div>
+    <div class="bento">
+      {{- range .items }}
+        {{- $href := "" }}{{ with .link }}{{ with site.GetPage . }}{{ $href = .RelPermalink }}{{ end }}{{ end }}
+        {{- $cls := printf "card%s" (cond (ne (.size | default "") "") (printf " %s" .size) "") }}
+        {{- if $href }}
+      <a href="{{ $href }}" class="{{ $cls }}">{{ template "pillar-body" (dict "item" . "page" $ "link" true) }}</a>
+        {{- else }}
+      <div class="{{ $cls }}">{{ template "pillar-body" (dict "item" . "page" $ "link" false) }}</div>
+        {{- end }}
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{- define "pillar-body" }}
+  {{- $i := .item }}
+        <span class="icon-box">{{ partial "components/icon.html" $i.icon }}</span>
+        <h3 class="h-card">{{ $i.title }}</h3>
+        <p>{{ $i.text }}</p>
+        {{- with $i.points }}
+        <ul class="ticks">{{ range . }}<li>{{ $.page.RenderString . }}</li>{{ end }}</ul>
+        {{- end }}
+        {{- if .link }}<span class="link-arrow">{{ T "learn_more" }}{{ partial "components/icon.html" "arrow" }}</span>{{ end }}
+{{- end }}

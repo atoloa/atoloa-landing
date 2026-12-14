@@ -1,0 +1,9 @@
+{{- /*
+  Formats a USD amount in minor units.
+  Usage: {{ partial "func/money.html" (dict "minor" 3900) }}            → $39
+         {{ partial "func/money.html" (dict "minor" 16583 "precision" 0) }}
+*/ -}}
+{{- $major := div (float .minor) 100 -}}
+{{- $precision := .precision | default 0 -}}
+{{- if and (eq $precision 0) (ne (math.Floor $major) $major) }}{{ $precision = 2 }}{{ end -}}
+{{- return printf "$%s" (lang.FormatNumberCustom $precision $major) -}}

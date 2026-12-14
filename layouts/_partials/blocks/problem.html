@@ -1,0 +1,25 @@
+{{- /* Problem cards, then Atoloa's answer to them: front matter
+       `problem: {eyebrow, title, lead, items: [{kicker, title, text}], answer}`. */ -}}
+{{- with .Params.problem }}
+<section class="section section-raise">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{{ .eyebrow }}</span>
+      <h2 class="h-section">{{ .title }}</h2>
+      {{- with .lead }}<p class="lead">{{ . }}</p>{{ end }}
+    </div>
+    <div class="problem">
+      {{- range .items }}
+      <div>
+        <span class="card-kicker">{{ .kicker }}</span>
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+      </div>
+      {{- end }}
+    </div>
+    {{- with .answer }}
+    <div class="answer">{{ partial "components/icon.html" "bolt" }}<span>{{ . }}</span></div>
+    {{- end }}
+  </div>
+</section>
+{{- end }}

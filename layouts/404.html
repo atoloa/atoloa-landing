@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section class="page-hero" style="border-bottom:0;text-align:center">
+  <div class="bg-grid"></div>
+  <div class="container" style="position:relative">
+    <span class="eyebrow">404</span>
+    <h1 class="h-display">{{ if eq .Language.Lang "zh" }}这个页面不在网络里{{ else }}This page isn’t on the mesh{{ end }}</h1>
+    <p class="lead" style="margin-left:auto;margin-right:auto">{{ if eq .Language.Lang "zh" }}链接可能已经失效，或页面已被移动。{{ else }}The link may be stale, or the page has moved.{{ end }}</p>
+    <div class="hero-actions" style="justify-content:center">
+      <a class="btn btn-primary" href="{{ site.Home.RelPermalink }}">{{ T "nav_home" }}</a>
+      {{- with site.GetPage "/pricing" }}<a class="btn btn-ghost" href="{{ .RelPermalink }}">{{ T "nav_pricing" }}</a>{{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

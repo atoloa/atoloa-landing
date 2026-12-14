@@ -1,0 +1,23 @@
+{{- with .Params.how }}
+<section class="section section-raise" id="how-it-works">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{{ .eyebrow }}</span>
+      <h2 class="h-section">{{ .title }}</h2>
+      {{- with .lead }}<p class="lead">{{ . }}</p>{{ end }}
+    </div>
+    <ol class="steps" style="list-style:none;margin:0;padding:0">
+      {{- range $i, $s := .steps }}
+      <li class="step">
+        <span class="step-n">{{ printf "%02d" (add $i 1) }}</span>
+        <h3>{{ $s.title }}</h3>
+        <p>{{ $.RenderString $s.text }}</p>
+        {{- with $s.code }}
+        {{ partial "components/terminal.html" (dict "title" $s.codeTitle "lines" .) }}
+        {{- end }}
+      </li>
+      {{- end }}
+    </ol>
+  </div>
+</section>
+{{- end }}

@@ -1,0 +1,175 @@
+{{ define "main" }}
+{{- $api := strings.TrimRight "/" site.Params.consoleURL -}}
+{{- $releases := site.Params.clientReleasesURL -}}
+{{- $contact := "" }}{{ with site.GetPage "/contact" }}{{ $contact = .RelPermalink }}{{ end -}}
+
+{{ partial "components/page-hero.html" . }}
+
+{{- /* 01 // Desktop & Mobile Clients (Atoloa Client — macOS, Windows, Linux, Android, iOS) */ -}}
+{{- with .Params.clients }}
+<section class="section section-alt" id="clients">
+  <div class="container">
+    <div class="section-head-split">
+      <div>
+        <span class="eyebrow"><span class="idx">01 //</span> {{ .eyebrow }}</span>
+        <h2 class="h-section">{{ .title | safeHTML }}</h2>
+      </div>
+      <p class="lead">{{ .lead }}</p>
+    </div>
+
+    <div class="dl-grid">
+      {{- range .platforms }}
+      <article class="dl-card">
+        <div class="dl-card-head">
+          <div class="icon-box">{{ partial "components/icon.html" .icon }}</div>
+          <span class="dl-status{{ with .tone }} {{ . }}{{ end }}">{{ .status }}</span>
+        </div>
+        <h3>{{ .name }}</h3>
+        <div class="dl-meta">{{ .arch }}</div>
+        <p>{{ .desc }}</p>
+        <div class="dl-actions">
+          {{- if $releases }}
+          <a class="btn btn-bone btn-sm btn-block" href="{{ $releases }}">{{ partial "components/icon.html" "download" }}{{ $.Params.clients.downloadBtn }}</a>
+          {{- else }}
+          <a class="btn btn-wire btn-sm btn-block" href="{{ $contact }}">{{ .cta | default $.Params.clients.previewBtn }}</a>
+          {{- end }}
+        </div>
+      </article>
+      {{- end }}
+    </div>
+
+    {{- with .note }}
+    <div class="notice info" style="margin-top:1.25rem">
+      <div><strong>{{ .title }}</strong> {{ .text | safeHTML }}</div>
+    </div>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+{{- /* 02 // Atoloa CLI (atoloa-cli — direct binaries available now) */ -}}
+{{- with .Params.cli }}
+<section class="section" id="cli">
+  <div class="container">
+    <div class="section-head-split">
+      <div>
+        <span class="eyebrow"><span class="idx">02 //</span> {{ .eyebrow }}</span>
+        <h2 class="h-section">{{ .title | safeHTML }}</h2>
+      </div>
+      <p class="lead">{{ .lead }}</p>
+    </div>
+
+    <div class="dl-cli-layout">
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">{{ .colPlatform }}</th>
+              <th scope="col">{{ .colArch }}</th>
+              <th scope="col">{{ .colDownload }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{- range .binaries }}
+            <tr>
+              <th scope="row">{{ .osLabel }}</th>
+              <td class="mono">{{ .archLabel }}</td>
+              <td>
+                <a class="dl-bin-link" href="{{ $api }}/api/v1/cli/download/{{ .os }}/{{ .arch }}">
+                  {{ partial "components/icon.html" "download" }}<span>{{ .file }}</span>
+                </a>
+              </td>
+            </tr>
+            {{- end }}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="agent-box">
+        <div>
+          <div class="tag-coord" style="margin-bottom:.6rem">{{ .quickTag }}</div>
+          <h3>{{ .quickTitle }}</h3>
+          <p>{{ .quickText }}</p>
+        </div>
+        <div class="cmd-strip">
+          <div class="cmd-strip-bar">
+            <span>{{ .cmdLabel }}</span>
+            <button type="button" class="cmd-copy" data-copy-text="{{ .copyText }}" data-copied-label="{{ .copied }}">{{ .copy }}</button>
+          </div>
+          <pre>{{ .cmdHtml | safeHTML }}</pre>
+        </div>
+        <div class="cmd-strip">
+          <div class="cmd-strip-bar">
+            <span>{{ .sshLabel }}</span>
+            <button type="button" class="cmd-copy" data-copy-text='ssh -o ProxyCommand="atoloa-cli ssh %h" root@<device>' data-copied-label="{{ .copied }}">{{ .copy }}</button>
+          </div>
+          <pre><span class="c">{{ .sshComment }}</span>
+<span class="p">$</span> ssh -o ProxyCommand=<span class="s">"atoloa-cli ssh %h"</span> root@&lt;device&gt;</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{- /* 03 // Atoloa Agent (atoloa-agent — servers, edge boxes, Raspberry Pi, Jetson, AI hosts) */ -}}
+{{- with .Params.agent }}
+<section class="section section-alt" id="agent">
+  <div class="container">
+    <div class="section-head-split">
+      <div>
+        <span class="eyebrow"><span class="idx">03 //</span> {{ .eyebrow }}</span>
+        <h2 class="h-section">{{ .title | safeHTML }}</h2>
+      </div>
+      <p class="lead">{{ .lead }}</p>
+    </div>
+
+    <div class="dl-agent-install">
+      <div class="cmd-strip">
+        <div class="cmd-strip-bar">
+          <span>{{ .installLabel }}</span>
+          <button type="button" class="cmd-copy" data-copy-text="curl -fsSL {{ $api }}/api/v1/agent/install.sh | CLAIM_TOKEN=<token> sh" data-copied-label="{{ .copied }}">{{ .copy }}</button>
+        </div>
+        <pre><span class="p">$</span> curl -fsSL {{ $api }}/api/v1/agent/install.sh | CLAIM_TOKEN=<span class="s">&lt;token&gt;</span> sh
+<span class="c">{{ .installComment }}</span></pre>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-top:1.35rem">
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">{{ .colPlatform }}</th>
+            <th scope="col">{{ .colArch }}</th>
+            <th scope="col">{{ .colTargets }}</th>
+            <th scope="col">{{ .colBinary }}</th>
+            <th scope="col">{{ .colChecksum }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{- range .binaries }}
+          <tr>
+            <th scope="row">{{ .osLabel }}</th>
+            <td class="mono">{{ .archLabel }}</td>
+            <td>{{ .targets }}</td>
+            <td>
+              <a class="dl-bin-link" href="{{ $api }}/api/v1/agent/download/{{ .os }}/{{ .arch }}">
+                {{ partial "components/icon.html" "download" }}<span>atoloa-agent-{{ .os }}-{{ .arch }}</span>
+              </a>
+            </td>
+            <td class="mono">
+              <a href="{{ $api }}/api/v1/agent/checksum/{{ .os }}/{{ .arch }}">SHA-256</a>
+            </td>
+          </tr>
+          {{- end }}
+        </tbody>
+      </table>
+    </div>
+    <p class="addon-note">{{ .verifyNote | safeHTML }}</p>
+  </div>
+</section>
+{{- end }}
+
+{{ partial "components/faq.html" (dict "page" .) }}
+{{ partial "components/cta.html" . }}
+{{ end }}

@@ -1,0 +1,38 @@
+{{- $docs := partial "func/docs-url.html" (dict) -}}
+{{- $isZh := eq .Language.Lang "zh" -}}
+# Atoloa
+
+> {{ site.Language.Params.description }}
+
+{{ T "org_description" }}
+{{ with .Params.llmsFacts }}
+{{ if $isZh }}## 关键事实{{ else }}## Key facts{{ end }}
+{{ range . }}
+- {{ partial "func/fill.html" . }}
+{{- end }}
+{{ end }}
+{{ if $isZh }}## 价格（{{ site.Params.currency }}，{{ site.BaseURL }}）{{ else }}## Pricing ({{ site.Params.currency }}, {{ site.BaseURL }}){{ end }}
+{{ range hugo.Data.pricing.plans }}
+  {{- $m := partial "func/plan-price.html" (dict "plan" . "period" "month") -}}
+  {{- $y := partial "func/plan-price.html" (dict "plan" . "period" "year") }}
+- {{ .display_name }}: {{ with $m }}{{ partial "func/money.html" (dict "minor" .amount_minor) }}{{ if $isZh }}/月{{ else }}/month{{ end }}{{ end }}{{ with $y }}{{ if $m }}, {{ end }}{{ partial "func/money.html" (dict "minor" .amount_minor) }}{{ if $isZh }}/年{{ else }}/year{{ end }}{{ end }} — {{ if $isZh }}{{ .max_devices }} 台设备，{{ .max_members }} 个席位，{{ .max_client_peers }} 台个人机器，遥测与日志保留 {{ .telemetry_retention_days }} 天，审计保留 {{ .audit_retention_days }} 天，每月中继流量 {{ partial "func/bytes.html" .max_relay_egress_bytes_month }}。{{ else }}{{ .max_devices }} devices, {{ .max_members }} seats, {{ .max_client_peers }} personal machines, {{ .telemetry_retention_days }}-day telemetry and log retention, {{ .audit_retention_days }}-day audit retention, {{ partial "func/bytes.html" .max_relay_egress_bytes_month }} relay egress per month.{{ end }}
+{{- end }}
+
+{{ if $isZh }}## 页面{{ else }}## Pages{{ end }}
+{{ range where site.Pages "Kind" "in" (slice "section" "page") }}
+  {{- if not .Params.noindex }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ partial "func/fill.html" . }}{{ end }}
+  {{- end }}
+{{- end }}
+
+{{ if $isZh }}## 文档{{ else }}## Documentation{{ end }}
+
+- [{{ if $isZh }}产品文档{{ else }}Product documentation{{ end }}]({{ $docs }})
+- [{{ if $isZh }}控制台{{ else }}Console{{ end }}]({{ site.Params.consoleURL }})
+
+## Optional
+
+- [{{ if $isZh }}本站全文{{ else }}Full text of this site{{ end }}]({{ "llms-full.txt" | absLangURL }})
+{{- range .Translations }}
+- [{{ .Language.Label }}]({{ .Permalink }}llms.txt)
+{{- end }}

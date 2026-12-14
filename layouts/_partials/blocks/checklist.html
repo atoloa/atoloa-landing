@@ -1,0 +1,28 @@
+{{- /* A compact list of facts with icons, two or three to a row: front matter
+       `checklist: {eyebrow, title, lead, items: [{icon, title, text}],
+       link?: {path, text}}`. */ -}}
+{{- with .Params.checklist }}
+<section class="section section-raise">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{{ .eyebrow }}</span>
+      <h2 class="h-section">{{ .title }}</h2>
+      {{- with .lead }}<p class="lead">{{ . }}</p>{{ end }}
+    </div>
+    <div class="checklist">
+      {{- range .items }}
+      <div class="check-item">
+        <span class="icon-box">{{ partial "components/icon.html" (.icon | default "check") }}</span>
+        <div>
+          <h3>{{ .title }}</h3>
+          <p>{{ $.RenderString .text }}</p>
+        </div>
+      </div>
+      {{- end }}
+    </div>
+    {{- with .link }}{{ with site.GetPage .path }}
+    <p class="addon-note"><a class="link-arrow" href="{{ .RelPermalink }}">{{ $.Params.checklist.link.text }}{{ partial "components/icon.html" "arrow" }}</a></p>
+    {{- end }}{{ end }}
+  </div>
+</section>
+{{- end }}

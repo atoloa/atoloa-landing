@@ -1,0 +1,17 @@
+{{- /*
+  Returns every published language URL of a page on atoloa.com, as a slice of
+  dicts {hreflang, href, lang}.
+
+    en at /
+    zh at /zh/
+
+  Usage: {{ $alts := partial "func/alternates.html" . }}
+*/ -}}
+{{- $origin := site.Params.globalOrigin -}}
+{{- $out := slice -}}
+{{- range .AllTranslations -}}
+  {{- $lang := .Language.Lang -}}
+  {{- $hreflang := cond (eq $lang "zh") "zh-Hans" "en" -}}
+  {{- $out = $out | append (dict "hreflang" $hreflang "href" (printf "%s%s" $origin .RelPermalink) "lang" $lang) -}}
+{{- end -}}
+{{- return $out -}}

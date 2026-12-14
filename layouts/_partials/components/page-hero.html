@@ -1,0 +1,36 @@
+{{- /* Subpage header: breadcrumbs, eyebrow, H1 (front matter `heading`, else
+       the title), lead (front matter `lead`, else the description).
+       Front matter `glance: {title, rows: [{label, text, verdict?, side?}]}`
+       adds an "at a glance" panel in a right-hand column. */ -}}
+{{- $g := .Params.glance -}}
+<section class="page-hero">
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+  <div class="container{{ with $g }} page-hero-split{{ end }}" style="position:relative">
+    <div>
+      {{ partial "components/breadcrumbs.html" . }}
+      {{- with .Params.eyebrow }}<span class="eyebrow">{{ . }}</span>{{ end }}
+      <h1 class="h-display">{{ .Params.heading | default .Title | safeHTML }}</h1>
+      {{- with .Params.lead | default .Description }}<p class="lead">{{ . }}</p>{{ end }}
+      {{- if .Params.heroCTA }}
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="{{ site.Params.loginURL }}">{{ T "nav_start_free" }}{{ partial "components/icon.html" "arrow" }}</a>
+        {{- with .Params.heroCTA.secondary }}<a class="btn btn-ghost btn-lg" href="{{ if strings.HasPrefix .url "#" }}{{ .url }}{{ else }}{{ .url | relLangURL }}{{ end }}">{{ .text }}</a>{{ end }}
+      </div>
+      {{- end }}
+    </div>
+    {{- with $g }}
+    <aside class="glance" aria-label="{{ .title }}">
+      <div class="panel-bar"><span class="dots"><i></i><i></i><i></i></span><span class="grow">{{ .title }}</span></div>
+      <dl>
+        {{- range $r := .rows }}
+        <div class="glance-row">
+          <dt>{{ $r.label }}</dt>
+          <dd>{{ with $r.verdict }}<span class="verdict v-{{ $r.side | default "even" }}">{{ . }}</span>{{ end }}{{ partial "func/fill.html" $r.text | markdownify }}</dd>
+        </div>
+        {{- end }}
+      </dl>
+    </aside>
+    {{- end }}
+  </div>
+</section>

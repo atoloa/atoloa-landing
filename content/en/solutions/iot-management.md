@@ -1,7 +1,11 @@
 ---
 title: "IoT Device Management"
 description: "Provision, organize, and manage your entire IoT fleet from a single platform"
-layout: "single"
+noindex: true  # stale: rewrite pending (STRATEGY.md §4)
+build:
+  list: never
+sitemap:
+  disable: true
 icon: "devices"
 challenges:
   - title: "Manual Provisioning"

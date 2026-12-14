@@ -1,0 +1,108 @@
+{{ define "main" }}
+{{- $plans := hugo.Data.pricing.plans -}}
+{{ partial "components/page-hero.html" . }}
+
+<section class="section" style="padding-top:3.5rem">
+  <div class="container">
+    {{ partial "components/plans.html" (dict "page" . "full" true) }}
+    <p class="addon-note">{{ T "price_payment" }}</p>
+  </div>
+</section>
+
+<section class="section section-raise" id="compare-plans">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{{ T "price_table_eyebrow" }}</span>
+      <h2 class="h-section">{{ T "price_table_title" }}</h2>
+      <p class="lead">{{ T "price_table_lead" }}</p>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col"></th>
+            {{- range $plans }}<th scope="col"{{ if eq .slug "scale" }} class="col-us"{{ end }}>{{ .display_name }}</th>{{ end }}
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">{{ T "row_price_month" }}</th>
+            {{- range $plans }}{{ $m := partial "func/plan-price.html" (dict "plan" . "period" "month") }}
+            <td{{ if eq .slug "scale" }} class="col-us"{{ end }}>{{ with $m }}{{ partial "func/money.html" (dict "minor" .amount_minor) }}{{ else }}—{{ end }}</td>{{ end }}</tr>
+          <tr><th scope="row">{{ T "row_price_year" }}</th>
+            {{- range $plans }}{{ $y := partial "func/plan-price.html" (dict "plan" . "period" "year") }}
+            <td{{ if eq .slug "scale" }} class="col-us"{{ end }}>{{ with $y }}{{ partial "func/money.html" (dict "minor" .amount_minor) }}{{ else }}—{{ end }}</td>{{ end }}</tr>
+          {{- $rows := slice
+            (dict "k" "row_devices" "f" "max_devices")
+            (dict "k" "row_members" "f" "max_members")
+            (dict "k" "row_client_peers" "f" "max_client_peers")
+            (dict "k" "row_terminals" "f" "max_terminal_sessions")
+            (dict "k" "row_api" "f" "max_api_requests_minute")
+          }}
+          {{- range $rows }}{{ $f := .f }}
+          <tr><th scope="row">{{ T .k }}</th>
+            {{- range $plans }}<td{{ if eq .slug "scale" }} class="col-us"{{ end }}>{{ lang.FormatNumberCustom 0 (index . $f) }}</td>{{ end }}</tr>
+          {{- end }}
+          <tr><th scope="row">{{ T "row_extra_device" }}</th>
+            {{- range $plans }}{{ $o := .overage_device_price_minor }}
+            <td{{ if eq .slug "scale" }} class="col-us"{{ end }}>{{ if gt $o 0 }}{{ partial "func/money.html" (dict "minor" $o) }}{{ T "per_device_month" }}{{ else }}—{{ end }}</td>{{ end }}</tr>
+          {{- $days := slice
+            (dict "k" "row_telemetry_days" "f" "telemetry_retention_days")
+            (dict "k" "row_log_days" "f" "log_retention_days")
+            (dict "k" "row_alert_days" "f" "alert_retention_days")
+            (dict "k" "row_audit_days" "f" "audit_retention_days")
+          }}
+          {{- range $days }}{{ $f := .f }}
+          <tr><th scope="row">{{ T .k }}</th>
+            {{- range $plans }}<td{{ if eq .slug "scale" }} class="col-us"{{ end }}>{{ T "days_n" (dict "n" (index . $f)) }}</td>{{ end }}</tr>
+          {{- end }}
+          <tr><th scope="row">{{ T "row_relay" }}</th>
+            {{- range $plans }}<td{{ if eq .slug "scale" }} class="col-us"{{ end }}>{{ partial "func/bytes.html" .max_relay_egress_bytes_month }}</td>{{ end }}</tr>
+          <tr><th scope="row">{{ T "row_telemetry_points" }}</th>
+            {{- range $plans }}<td{{ if eq .slug "scale" }} class="col-us"{{ end }}>{{ partial "func/compact.html" .max_telemetry_points_month }}</td>{{ end }}</tr>
+          <tr><th scope="row">{{ T "row_log_bytes" }}</th>
+            {{- range $plans }}<td{{ if eq .slug "scale" }} class="col-us"{{ end }}>{{ partial "func/bytes.html" .max_log_bytes_month }}</td>{{ end }}</tr>
+          {{- $soft := slice
+            (dict "k" "row_fleets" "f" "max_fleets")
+            (dict "k" "row_apps" "f" "max_apps")
+            (dict "k" "row_networks" "f" "max_wireguard_networks")
+            (dict "k" "row_alert_rules" "f" "max_alert_rules")
+            (dict "k" "row_channels" "f" "max_notification_channels")
+            (dict "k" "row_api_keys" "f" "max_api_keys")
+          }}
+          {{- range $soft }}{{ $f := .f }}
+          <tr><th scope="row">{{ T .k }}</th>
+            {{- range $plans }}<td{{ if eq .slug "scale" }} class="col-us"{{ end }}>{{ lang.FormatNumberCustom 0 (index .soft_limits $f) }}</td>{{ end }}</tr>
+          {{- end }}
+          {{- $flags := slice
+            (dict "k" "row_mcp_write" "f" "mcp_write")
+            (dict "k" "row_log_export" "f" "log_export")
+            (dict "k" "row_audit_export" "f" "audit_export")
+            (dict "k" "row_dedicated_relay" "f" "dedicated_relay")
+          }}
+          <tr><th scope="row">{{ T "row_public_proxy" }}</th>
+            {{- range $plans }}<td{{ if eq .slug "scale" }} class="col-us"{{ end }}>{{ if in .plugin_ids "proxy" }}<span class="yes"><span class="sr-only">{{ T "mark_yes" }}</span></span>{{ else }}<span class="no"><span class="sr-only">{{ T "mark_no" }}</span></span>{{ end }}</td>{{ end }}</tr>
+          <tr><th scope="row">{{ T "row_mcp_read" }}</th>
+            {{- range $plans }}<td{{ if eq .slug "scale" }} class="col-us"{{ end }}>{{ if .features.mcp_read }}<span class="yes"><span class="sr-only">{{ T "mark_yes" }}</span></span>{{ else }}<span class="no"><span class="sr-only">{{ T "mark_no" }}</span></span>{{ end }}</td>{{ end }}</tr>
+          {{- range $flags }}{{ $f := .f }}
+          <tr><th scope="row">{{ T .k }}</th>
+            {{- range $plans }}<td{{ if eq .slug "scale" }} class="col-us"{{ end }}>{{ if index .features $f }}<span class="yes"><span class="sr-only">{{ T "mark_yes" }}</span></span>{{ else }}<span class="no"><span class="sr-only">{{ T "mark_no" }}</span></span>{{ end }}</td>{{ end }}</tr>
+          {{- end }}
+          <tr><th scope="row">{{ T "row_mfa" }}</th>
+            {{- range $plans }}<td{{ if eq .slug "scale" }} class="col-us"{{ end }}>{{ if .mfa_required }}{{ T "mfa_all" }}{{ else }}{{ T "mfa_admins" }}{{ end }}</td>{{ end }}</tr>
+          <tr><th scope="row">{{ T "row_support" }}</th>
+            {{- range $plans }}<td{{ if eq .slug "scale" }} class="col-us"{{ end }}>{{ T (printf "sla_%s" .features.sla_tier) }}</td>{{ end }}</tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="addon-note">{{ T "price_finite_note" }}</p>
+  </div>
+</section>
+
+{{- with .Content }}
+<section class="section">
+  <div class="container"><div class="prose">{{ . }}</div></div>
+</section>
+{{- end }}
+{{ partial "components/faq.html" (dict "page" .) }}
+{{ partial "components/cta.html" . }}
+{{ end }}

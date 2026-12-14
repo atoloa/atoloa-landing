@@ -1,0 +1,10 @@
+{{- /* A terminal window. .title is the bar text; .lines are strings that may
+       carry <span class="p|c|k|s|ok|w|dim"> markup for colour, <wbr> and
+       <span class="nowrap"> to steer wrapping in narrow cards, and the token
+       {console} for site.Params.consoleURL. .class adds wrapper classes. */ -}}
+{{- $console := strings.TrimSuffix "/" site.Params.consoleURL -}}
+<div class="term{{ with .class }} {{ . }}{{ end }}">
+  <div class="panel-bar"><span class="dots"><i></i><i></i><i></i></span><span class="grow">{{ .title }}</span></div>
+  <div class="term-body">{{ range $i, $l := .lines }}{{ if $i }}
+{{ end }}{{ replace $l "{console}" $console | safeHTML }}{{ end }}</div>
+</div>

@@ -1,0 +1,32 @@
+{{- /* A comparison page: Atoloa against one tool, or one kind of tool. Order:
+       the hero gives the short answer; "which one fits" (pillars) says when
+       to choose each, the other tool included; the comparison table; the
+       written guide, ending with dated sources; FAQ; closing call to action.
+       Every fact about another product comes from its own official pages
+       and is listed with the date it was checked (DESIGN.md §6). */ -}}
+{{ define "main" }}
+  {{ partial "components/page-hero.html" . }}
+  {{ partial "blocks/pillars.html" . }}
+  {{ partial "blocks/compare.html" . }}
+  {{- $sources := .Params.sources }}
+  {{- if or .Content $sources }}
+  <section class="section">
+    <div class="container">
+      <div class="prose">
+        {{- .Content }}
+        {{- with $sources }}
+        <h2 id="sources">{{ T "compare_sources" }}</h2>
+        <p>{{ T "compare_checked" (dict "date" (time.Format ":date_long" $.Params.checked)) }}</p>
+        <ul class="sources">
+          {{- range . }}
+          <li><a href="{{ .url }}" rel="noopener">{{ .title }}</a></li>
+          {{- end }}
+        </ul>
+        {{- end }}
+      </div>
+    </div>
+  </section>
+  {{- end }}
+  {{ partial "components/faq.html" (dict "page" .) }}
+  {{ if not .Params.noCTA }}{{ partial "components/cta.html" . }}{{ end }}
+{{ end }}

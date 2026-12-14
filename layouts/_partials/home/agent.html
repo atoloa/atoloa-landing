@@ -1,0 +1,72 @@
+{{- /* 02 // One Agent · Six Built-In Plugins + Copyable Install + 4-Tools-Replaced Strip */ -}}
+{{- with .Params.agent }}
+<section class="section" id="agent">
+  <div class="container">
+    <div class="section-head-split">
+      <div>
+        <span class="eyebrow"><span class="idx">02 //</span> {{ .eyebrow }}</span>
+        <h2 class="h-section">{{ .title | safeHTML }}</h2>
+      </div>
+      <p class="lead">{{ .lead }}</p>
+    </div>
+
+    <div class="bus-layout">
+      <div class="plugin-matrix">
+        {{- range .plugins }}
+        <div class="plug">
+          <div class="plug-head">
+            <span class="plug-name">{{ .code }}</span>
+            <span class="plug-stat">{{ .stat }}</span>
+          </div>
+          <h4>{{ .title }}</h4>
+          <p>{{ .text }}</p>
+        </div>
+        {{- end }}
+      </div>
+
+      <div class="agent-box">
+        <div>
+          <div class="tag-coord" style="margin-bottom:.65rem">{{ .deployTag }}</div>
+          <h3>{{ .deployTitle }}</h3>
+          <p>{{ .deployText }}</p>
+        </div>
+
+        {{- with .install }}
+        <div class="cmd-strip">
+          <div class="cmd-strip-bar">
+            <span>{{ .label }}</span>
+            <button type="button" class="cmd-copy" data-copy-text="curl -fsSL https://console.atoloa.com/api/v1/agent/install.sh | CLAIM_TOKEN=<token> sh" data-copied-label="{{ .copied }}">{{ .copy }}</button>
+          </div>
+          <pre><span class="p">$</span> curl -fsSL https://console.atoloa.com/api/v1/agent/install.sh \
+  | CLAIM_TOKEN=<span class="s">&lt;token&gt;</span> sh
+<span class="c">{{ .comment }}</span></pre>
+        </div>
+        {{- end }}
+
+        <div class="iface-list">
+          {{- range .interfaces }}
+          <div class="iface">
+            <strong>{{ .title }}</strong>{{ .text }}
+          </div>
+          {{- end }}
+        </div>
+      </div>
+    </div>
+
+    {{- with .replaces }}
+    <div class="replaces-bar">
+      {{- range . }}
+      <div class="rep-cell">
+        <div class="rep-old"><s>{{ .name }}</s><span class="rep-tag">{{ .tag }}</span></div>
+        <p>{{ .text }}</p>
+      </div>
+      {{- end }}
+    </div>
+    {{- end }}
+
+    {{- with site.GetPage "/download" }}
+    <p class="addon-note"><a class="link-arrow" href="{{ .RelPermalink }}">{{ $.Params.agent.downloadLink | default (T "nav_download") }}{{ partial "components/icon.html" "arrow" }}</a></p>
+    {{- end }}
+  </div>
+</section>
+{{- end }}

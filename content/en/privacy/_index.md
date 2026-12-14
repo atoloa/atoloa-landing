@@ -1,12 +1,12 @@
 ---
 title: "Privacy Policy"
-description: "Weave Privacy Policy"
+description: "Atoloa Privacy Policy"
 layout: "single"
 ---
 
-**Last Updated: April 6, 2026**
+**Last Updated: December 12, 2026**
 
-Welcome to Weave ("the Platform" or "we"). We value your privacy. This Privacy Policy explains how we collect, use, store, and protect your personal information.
+Welcome to Atoloa ("the Platform" or "we"). We value your privacy. This Privacy Policy explains how we collect, use, store, and protect your personal information.
 
 ## 1. Information We Collect
 

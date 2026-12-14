@@ -1,16 +1,16 @@
 ---
 title: "Terms of Service"
-description: "Weave Terms of Service"
+description: "Atoloa Terms of Service"
 layout: "single"
 ---
 
-**Last Updated: April 6, 2026**
+**Last Updated: December 12, 2026**
 
-Welcome to Weave ("the Platform" or "Service"). Please read these Terms of Service carefully before using the Platform. By using the Platform, you agree to be bound by these terms.
+Welcome to Atoloa ("the Platform" or "Service"). Please read these Terms of Service carefully before using the Platform. By using the Platform, you agree to be bound by these terms.
 
 ## 1. Service Overview
 
-Weave is a proprietary enterprise IoT device management platform providing:
+Atoloa is a proprietary zero-trust device network and fleet operations platform providing:
 
 - Device registration, management, and monitoring
 - Application deployment with rollout strategies
@@ -19,7 +19,7 @@ Weave is a proprietary enterprise IoT device management platform providing:
 - Remote terminal access
 - Multi-tenant management
 
-The Platform is available as a managed cloud service at weave.yun. On-premises deployment is available for Enterprise customers under a separate agreement.
+The Platform is available as a managed cloud service at atoloa.com. On-premises deployment is available for Enterprise customers under a separate agreement.
 
 ## 2. Account Registration
 
@@ -52,7 +52,7 @@ You may not:
 ## 4. Service Tiers
 
 ### 4.1 Free
-- Up to 5 devices on weave.yun
+- Up to 5 devices on atoloa.com
 - All core features included
 - Community support
 
@@ -75,14 +75,14 @@ See the pricing page for current features and pricing.
 The Platform and all related code, designs, and documentation are proprietary and owned by us. Use is granted only as specified in these Terms; no other rights are conveyed.
 
 ### 5.2 Trademarks
-"Weave" and the Weave logo are our trademarks. You may not use them to imply affiliation or endorsement without written permission.
+"Atoloa" and the Atoloa logo are our trademarks. You may not use them to imply affiliation or endorsement without written permission.
 
 ### 5.3 Your Content
 Device data, configurations, and content managed through the Platform belong to you. We claim no ownership over your data.
 
 ## 6. Data & Privacy
 
-Data collection and use are governed by our [Privacy Policy](/en/privacy/). For our managed service, only the data necessary for device registration and operation is stored on our platform. Enterprise on-premises deployments keep customer data on customer-controlled infrastructure.
+Data collection and use are governed by our [Privacy Policy](/privacy/). For our managed service, only the data necessary for device registration and operation is stored on our platform. Enterprise on-premises deployments keep customer data on customer-controlled infrastructure.
 
 ## 7. Disclaimers
 
@@ -110,7 +110,7 @@ We reserve the right to modify or update Platform features. Significant changes 
 
 ## 9. Governing Law
 
-These terms are governed by the laws of the People's Republic of China. Disputes shall first be resolved through good-faith negotiation; failing that, either party may submit the dispute to a court of competent jurisdiction.
+Disputes arising from these terms shall first be resolved through good-faith negotiation; failing that, either party may submit the dispute to a court of competent jurisdiction in accordance with applicable law.
 
 ## 10. Changes to Terms
 

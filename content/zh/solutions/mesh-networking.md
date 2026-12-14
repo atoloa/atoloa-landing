@@ -1,30 +1,104 @@
 ---
-title: "Mesh 网络"
-description: "零手动配置，将分布式设备连接成安全的 WireGuard Mesh 网络"
-layout: "single"
+title: "异地组网：自带运维能力的 WireGuard 网络"
+linkTitle: "异地组网"
+seoTitle: "Tailscale、ZeroTier 替代方案：WireGuard 异地组网工具 + 设备运维 | Atoloa"
+description: "WireGuard 异地组网工具：穿透 NAT 点对点直连，Atoloa 自营加密中继兜底，无需自建中继服务器；组网之外还有浏览器终端、灰度发布与监控告警，免费版 5 台设备。"
 icon: "mesh"
-challenges:
-  - title: "站点间连接"
-    description: "跨多个站点、云区域和网络边界连接设备，需要复杂的路由和防火墙配置。"
-  - title: "NAT 穿透"
-    description: "位于运营商级 NAT、对称 NAT 或限制性防火墙后的设备无法接受入站连接，导致直接通信不可能实现。"
-  - title: "手动 VPN 配置"
-    description: "传统 VPN 方案需要手动生成密钥、分发配置和维护对等节点列表 —— 这种方式在规模化时难以为继。"
-solutions:
-  - title: "自动化 WireGuard Mesh"
-    description: "设备加入启用网络的分组后，Weave 自动生成 WireGuard 密钥、从分组子网分配 IP，并将对等节点配置分发给所有成员。Mesh 网络自动形成。"
-    icon: "mesh"
-  - title: "STUN NAT 穿透"
-    description: "NAT 后的设备使用 STUN 发现其公网 IP 和端口。Weave 将这些端点分发给对等节点，在大多数网络拓扑中实现无中继服务器的直接连接。"
-    icon: "stun"
-  - title: "按组子网隔离"
-    description: "每个设备分组在独立的子网和 WireGuard 接口上运行。设备可以属于多个分组，为不同应用或安全区域维护隔离的网络段。"
-    icon: "subnet"
-results:
-  - value: "零"
-    label: "手动 VPN 配置"
-  - value: "自动"
-    label: "NAT 穿透"
-  - value: "完整"
-    label: "子网隔离"
+weight: 3
+eyebrow: "异地组网"
+heading: 'WireGuard 异地组网，<span class="gradient-text">自带运维能力</span>'
+lead: "在比较 Tailscale、ZeroTier、NetBird 或 Headscale？Atoloa 用 WireGuard 把你的机器穿透 NAT 连成一张端到端加密的网络——不论它们在哪个国家、哪朵云、哪条宽带后面——并提供运维这些机器所需的工具。"
+heroCTA:
+  secondary:
+    text: "选组网工具前先问这五个问题"
+    url: "#choosing"
+
+glance:
+  title: "一眼看懂"
+  rows:
+    - { label: "数据面", text: "用户态 WireGuard：无需内核模块和 TUN 设备" }
+    - { label: "路径", text: "优先直连；不通时走加密中继，必要时经 TCP 443" }
+    - { label: "中继", text: "由 Atoloa 运营，只转发密文，只放行已登记的密钥" }
+    - { label: "整个现场", text: "一台 Linux 网关即可子网路由" }
+    - { label: "免费版", text: "5 台设备，无需绑卡" }
+
+pillars:
+  eyebrow: "组网能力"
+  title: "穿透 NAT 的加密网络"
+  items:
+    - icon: "mesh"
+      size: "wide"
+      title: "用户态 WireGuard，无需 root"
+      text: "MeshCore 让 WireGuard 完全运行在用户态（wireguard-go + 用户态网络栈），数据面无需内核模块、TUN 设备，也不需要设备的 root 权限。"
+      points:
+        - "通过 NAT 打洞（STUN、UPnP、NAT-PMP、PCP）建立点对点直连"
+        - "加密中继兜底，网络只放行 443 端口时可切换为纯 TCP 443 模式"
+        - "每个节点都会上报当前是直连还是中继、最近一次握手时间和流量"
+    - icon: "server"
+      size: "wide"
+      title: "不用自建中继服务器"
+      text: "中继由 Atoloa 运营：不必像 Headscale 或自建 DERP 那样自己维护协调服务器和中继。中继只转发 WireGuard 密文，只放行已登记的设备与客户端密钥。"
+      points:
+        - "中继流量按组织计量，每个套餐都写明额度"
+        - "商业版和企业版可为你的组织分配专属中继"
+    - icon: "globe"
+      size: "full"
+      title: "机器在哪里，网络就到哪里"
+      text: "法兰克福的服务器、圣保罗的网关、家里的显卡主机，各自只需一条出站连接就能加入，不挑云厂商和宽带运营商。能直连时点对点直连，不能时经加密中继转发，所有机器都在同一个控制台里运维。"
+    - icon: "link"
+      title: "子网路由"
+      text: "一台 Linux 网关就能把整个现场局域网——摄像头、PLC、打印机、NAS——路由进网络，再在 Linux 或 macOS 上用 `atoloa-cli` 访问（高级）。"
+    - icon: "terminal"
+      title: "组网和运维在同一张网里"
+      text: "网络里的每个节点同时也是受管设备：浏览器终端、容器与脚本发布、遥测、日志和告警。"
+    - icon: "users"
+      title: "组织、角色与审计"
+      text: "内置管理员、运维、只读三种角色，API Key 与角色绑定，控制平面的变更都写入只可追加的审计日志。"
+compare:
+  eyebrow: "对比"
+  title: "只要组网，还是组网加运维"
+  lead: "如果你只需要给几台笔记本组个网，纯组网工具可能更合适；如果网络里是需要运维的机器，Atoloa 能帮你省掉第二套、第三套工具。"
+  us: 1
+  columns: ["", "Atoloa", "常见组网工具", "自建方案（如 Headscale）"]
+  rows:
+    - label: "穿透 NAT 的点对点 WireGuard"
+      cells: ["yes", "yes", "yes"]
+    - label: "托管中继，无需自建"
+      cells: ["yes", "yes", "no"]
+    - label: "按角色授权的浏览器终端"
+      cells: ["yes", "part", "no"]
+    - label: "基于健康检查的应用灰度发布"
+      cells: ["yes", "no", "no"]
+    - label: "设备遥测、日志与告警"
+      cells: ["yes", "no", "no"]
+
+faq:
+  - q: "Atoloa 能替代 Tailscale 吗？"
+    a: "如果你要的是穿透 NAT 的 WireGuard 组网，可以。区别在于组网之外的部分：Atoloa 是为运维网络里的机器而设计的——终端、发布、遥测、日志和告警由同一套角色授权，控制平面的变更记入同一份审计日志，中继由 Atoloa 运营，无需自建。目前通过浏览器控制台运维机器，并可在 Linux 和 macOS 上用 `atoloa-cli` 访问网络内的服务；桌面和移动客户端正在开发中。如果你现在就需要给团队的笔记本和手机装 VPN，纯组网产品会更合适。逐项对比见 [Atoloa 对比 Tailscale](/compare/tailscale/)。"
+  - q: "ZeroTier 有哪些替代方案，怎么选？"
+    a: "选组网工具时，重点看中继由谁运营、能不能穿透最严格的网络、除了连通之外还能做什么、机器分散在各处时能不能都连上，以及按你的设备数和人数算下来的价格。Atoloa 在这几项上的做法，见本页下方的五个问题；与 ZeroTier 的逐项对比见 [Atoloa 对比 ZeroTier](/compare/zerotier/)。"
+  - q: "机器分布在不同国家，能连成一张网吗？"
+    a: "能。Agent 只需要出站连接，所以不论机器在哪朵云、哪个机房、哪条家庭宽带后面，都能加入同一张网络：能直连时点对点直连，不能时经 Atoloa 运营的加密中继转发。"
+  - q: "需要自建中继服务器吗？"
+    a: "不需要。控制平面和中继都由 Atoloa 运营；商业版和企业版还可以为你的组织分配专属中继。"
+  - q: "用的是 WireGuard 吗？"
+    a: "是。MeshCore 在用户态运行 WireGuard（wireguard-go + 用户态网络栈），通过 NAT 打洞点对点直连，打洞失败时回退到经 TLS（TCP 443）的加密中继。"
+  - q: "怎么通过网络访问设备上的服务？"
+    a: "目前在 Linux 和 macOS 上用 `atoloa-cli`：本地 SOCKS5 代理或端口转发，让你的连接走加密网络。每台设备需要在 Agent 配置里按端口开放，未开放的端口一律不可达。暂不支持自动域名解析，桌面和移动客户端正在开发中。"
+  - q: "中继能看到我的流量吗？"
+    a: "不能。中继从不持有网络私钥，只在已登记的节点之间转发 WireGuard 密文，未登记的密钥一律拒绝。"
+  - q: "异地组网怎么接入监控摄像头、NVR？"
+    a: "在摄像头所在的现场放一台 Linux 网关，开启子网路由，把现场局域网接入网络；之后在 Linux 或 macOS 上用 `atoloa-cli` 经网关访问摄像头和 NVR（高级用法），不必把它们映射到公网。"
+  - q: "手机和笔记本怎么接入？"
+    a: "目前可以用任意浏览器通过控制台访问设备，Linux 和 macOS 上还可以用 `atoloa-cli`。macOS、Windows、Linux、iOS 和 Android 客户端正在开发中。"
+  - q: "免费版能连多少台设备？"
+    a: "免费版包含 5 台设备、2 个成员和 5 台个人机器，无需绑卡；Plus 个人档 {price:plus:month}/月起（20 台设备），Starter 团队档 {price:starter:month}/月（30 台设备、5 席位）。详见[价格](/pricing/)。"
 ---
+
+## 选组网工具前，先问这五个问题 {#choosing}
+
+1. **中继在哪、由谁运营？** 直连失败时，流量都要经过中继。Atoloa 自营中继，中继只能看到密文。
+2. **最严格的网络下还能不能通？** 看看是否有只用 TCP 443 也能工作的中继模式。
+3. **除了连通，还能做什么？** 连上机器只是第一步，重启服务、发布更新、掉线告警才是日常。
+4. **机器分散在各处时，能不能都连上？** 机器分布在不同现场、不同云和家庭宽带时，网络最好只要求出站连接，在 CGNAT 和只放行 TCP 443 的防火墙后面也能工作。
+5. **规模变大后要花多少钱？** 用你自己的设备数、人数和需要接入的个人机器数来算。

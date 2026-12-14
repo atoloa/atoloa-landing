@@ -1,0 +1,32 @@
+{{- /* Use-case cards: front matter `usecases: {eyebrow, title, lead, items:
+       [{icon, kicker, title, text, link?}]}`. */ -}}
+{{- with .Params.usecases }}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{{ .eyebrow }}</span>
+      <h2 class="h-section">{{ .title }}</h2>
+      {{- with .lead }}<p class="lead">{{ . }}</p>{{ end }}
+    </div>
+    <div class="grid-2">
+      {{- range .items }}
+        {{- $href := "" }}{{ with .link }}{{ with site.GetPage . }}{{ $href = .RelPermalink }}{{ end }}{{ end }}
+        {{- if $href }}
+      <a class="card usecase" href="{{ $href }}">{{ template "usecase-body" (dict "item" . "link" true) }}</a>
+        {{- else }}
+      <div class="card usecase">{{ template "usecase-body" (dict "item" . "link" false) }}</div>
+        {{- end }}
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{- define "usecase-body" }}
+  {{- $i := .item }}
+        <span class="icon-box">{{ partial "components/icon.html" $i.icon }}</span>
+        {{- with $i.kicker }}<span class="card-kicker">{{ . }}</span>{{ end }}
+        <h3 class="h-card">{{ $i.title }}</h3>
+        <p>{{ $i.text }}</p>
+        {{- if .link }}<span class="link-arrow">{{ T "learn_more" }}{{ partial "components/icon.html" "arrow" }}</span>{{ end }}
+{{- end }}

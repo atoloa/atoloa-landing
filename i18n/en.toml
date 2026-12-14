@@ -1,169 +1,151 @@
-[nav_docs]
-other = "Docs"
+# UI strings (English). Page copy lives in content/en front matter.
 
-[nav_github]
-other = "GitHub"
+skip_to_content = "Skip to content"
+learn_more = "Learn more"
 
-[nav_console]
-other = "Console"
-
-# Hero
-[hero_badge]
-other = "Enterprise IoT Platform"
-
-[screenshot_dashboard]
-other = "Dashboard Preview"
-
-# CTAs
-[cta_get_started]
-other = "Get Started"
-
-[cta_contact_sales]
-other = "Contact Sales"
-
-[cta_title]
-other = "Ready to get started?"
-
-[cta_subtitle]
-other = "Deploy Weave in minutes and start managing your IoT fleet today."
-
-[final_cta_title]
-other = "Ready to manage your fleet?"
-
-[final_cta_subtitle]
-other = "Join thousands of teams using Weave to manage IoT devices at scale."
-
-# Features
-[features_heading]
-other = "Features"
-
-[features_subheading]
-other = "Everything you need to manage IoT devices at enterprise scale."
-
-[learn_more]
-other = "Learn more"
-
-# How It Works
-[how_it_works_heading]
-other = "How It Works"
-
-[how_it_works_subheading]
-other = "Get up and running in four simple steps."
-
-# Showcase
-[showcase_heading]
-other = "See It in Action"
-
-[showcase_subheading]
-other = "Explore the Weave platform through interactive previews."
-
-# Solutions
-[solutions_heading]
-other = "Solutions"
-
-[solutions_subheading]
-other = "Purpose-built for your industry and use case."
-
-# Security
-[security_heading]
-other = "Enterprise-Grade Security"
-
-[security_subheading]
-other = "Built with security at every layer of the stack."
-
-# Contact
-[contact_heading]
-other = "Contact"
-
-[contact_scan_wechat]
-other = "Scan to add on WeChat"
-
-[contact_long_press]
-other = "Long press to scan QR code"
-
-[contact_wechat]
-other = "WeChat"
-
-[contact_email_label]
-other = "Email"
-
-[contact_email_desc]
-other = "Reach out to us directly via email."
-
-[contact_form_heading]
-other = "Send a Message"
-
-[contact_name]
-other = "Name"
-
-[contact_email_field]
-other = "Email"
-
-[contact_message]
-other = "Message"
-
-[contact_submit]
-other = "Send Message"
-
-# Pricing
-[pricing_comparison]
-other = "Feature Comparison"
-
-[faq_heading]
-other = "Frequently Asked Questions"
-
-[faq_subheading]
-other = "Find answers to common questions about Weave."
-
-# Challenges
-[challenges_heading]
-other = "The Challenge"
+# Navigation
+nav_home = "Home"
+nav_home_aria = "Atoloa home"
+nav_primary = "Primary"
+nav_platform = "Platform"
+nav_solutions = "Solutions"
+nav_security = "Security"
+nav_pricing = "Pricing"
+nav_compare = "Compare"
+nav_blog = "Blog"
+nav_docs = "Docs"
+nav_download = "Download"
+nav_signin = "Sign in"
+nav_start_free = "Start free"
+nav_menu = "Menu"
 
 # Footer
-[footer_copyright]
-other = "Weave"
+footer_product = "Product"
+footer_solutions = "Solutions"
+footer_compare = "Compare"
+footer_resources = "Resources"
+footer_security = "Security"
+footer_contact = "Contact"
+footer_legal = "Legal"
+footer_language = "Language"
+footer_privacy = "Privacy"
+footer_terms = "Terms"
+footer_tagline = "One secure network for your devices, servers and AI agents — reachable from anywhere, private by default."
 
-[footer_desc]
-other = "Enterprise IoT device management platform. Fleet management, secure networking, and real-time monitoring at scale."
+# Structured data
+org_description = "Atoloa builds a secure private network for devices, servers and self-hosted AI agents: an outbound-only agent puts each machine on an encrypted WireGuard mesh, with remote terminal access, health-gated application rollouts, telemetry and alerting in one multi-tenant console."
+schema_subcategory = "Zero-trust mesh networking, remote access and device fleet management"
+schema_os = "Linux (amd64, arm64, armv7), macOS"
+schema_features = "Zero-trust WireGuard mesh with NAT traversal and encrypted relay fallback; remote terminal and SSH without port forwarding; remote operation of self-hosted AI agents and local models without exposed ports; fleets, enrollment tokens and device shadow; container and script app deployment with rolling and canary rollouts gated on device health checks; telemetry, dashboards, alerts and logs; per-device certificates, PostgreSQL row-level tenant isolation, RBAC, MFA and append-only audit logs"
 
-[footer_product]
-other = "Product"
+# FAQ / CTA
+rail_aria = "System telemetry"
+faq_eyebrow = "FAQ"
+faq_title = "Questions, answered"
+cta_eyebrow = "ZERO INBOUND · READY NOW"
+cta_title = "Put your first device on the mesh in minutes"
+cta_lead = "Free forever for 5 devices. No credit card, no VPN server to run, no ports to open."
+cta_primary = "Start free"
+cta_secondary = "See pricing"
 
-[footer_features]
-other = "Features"
+# Comparison marks
+compare_sources = "Sources"
+compare_checked = "Facts about other products come from their own pages, checked on {{ .date }}."
+mark_yes = "Yes"
+mark_no = "No"
+mark_part = "Partial"
 
-[footer_pricing]
-other = "Pricing"
+# Pricing
+price_monthly = "Monthly"
+price_annual = "Annual"
+price_save_upto = "save up to {{ .pct }}%"
+price_recommended = "Recommended"
+price_forever = "/ forever"
+price_per_month = "/ month"
+price_per_year = "/ year"
+price_no_card = "No credit card required"
+price_billed_monthly = "Billed monthly"
+price_billed_annually = "Billed annually ({{ .total }}/yr)"
+price_billed_annually_short = "Billed annually"
+price_annual_contract = "Annual contract · {{ .total }}/yr"
+price_cta_free = "Start free"
+price_cta_plan = "Choose {{ .plan }}"
+price_contact_sales = "Contact sales"
+price_see_all = "Compare every plan and limit"
+limit_devices = "Devices"
+limit_members = "Seats"
+limit_client_peers = "Personal machines"
+limit_relay = "Relay & proxy egress / month"
+limit_terminals = "Concurrent terminals"
+limit_retention = "Telemetry & log retention"
+limit_audit = "Audit log retention"
+days_n = "{{ .n }} days"
+feat_public_proxy = "Public reverse-proxy HTTPS URLs (custom & permanent)"
+feat_mcp_ro = "MCP AI Ops — 20 read-only tools"
+feat_mcp_rw = "MCP AI Ops — all 32 read & write tools"
+feat_custom_roles = "Custom RBAC roles"
+feat_log_export = "Log export"
+feat_audit_export = "Compliance audit export"
+feat_dedicated_relay = "Dedicated relay routing"
+feat_addon_devices = "Extra devices {{ .price }} each / month"
+sla_community = "Community support"
+sla_email = "Email support"
+sla_priority = "Priority support"
+sla_sla_99_9 = "99.9% uptime SLA"
+sla_custom_99_95 = "Custom SLA up to 99.95%"
+plan_desc_trial = "Free forever for hobbyists, labs and proof-of-concept fleets."
+plan_desc_plus = "For solo developers, homelabs and AI agent builders needing 20 devices and full MCP write."
+plan_desc_starter = "For small production teams managing edge gateways and remote devices."
+plan_desc_scale = "For growing ops teams that need 90-day audit trails, log and audit exports, and AI-assisted fleet automation."
+plan_desc_business = "For fleet-scale organizations that need 1-year audit retention, dedicated relay routing and high-volume observability."
+plan_desc_enterprise = "Annual contract with 3-year compliance retention, mandatory MFA, dedicated relay capacity and a custom SLA."
+ent_limits = "Up to {{ .devices }} devices, {{ .members }} seats and {{ .peers }} personal machines"
+ent_retention = "{{ .days }}-day telemetry and logs, {{ .audit }}-day audit trail"
+ent_mfa_sla = "Mandatory MFA, dedicated relay capacity and a custom SLA"
 
-[footer_security]
-other = "Security"
+# Pages
+updated_on = "Updated {{ .date }}"
+read_time = "{{ .n }} min read"
+on_this_page = "On this page"
+related = "Related"
+back_to_blog = "All posts"
 
-[footer_solutions]
-other = "Solutions"
-
-[footer_iot_management]
-other = "IoT Management"
-
-[footer_edge_computing]
-other = "Edge Computing"
-
-[footer_remote_access]
-other = "Remote Access"
-
-[footer_mesh_networking]
-other = "Mesh Networking"
-
-[footer_resources]
-other = "Resources"
-
-[footer_blog]
-other = "Blog"
-
-[footer_contact]
-other = "Contact"
-
-[footer_privacy]
-other = "Privacy"
-
-[footer_terms]
-other = "Terms"
+# Pricing page
+price_payment = "Prices in USD. Pay by card through Stripe; Enterprise is invoiced annually."
+price_table_eyebrow = "Every limit"
+price_table_title = "Compare plans line by line"
+price_table_lead = "The same numbers the product enforces. Quotas are finite on every plan, including Enterprise."
+price_finite_note = "Logs use automatic ring-buffer eviction, so the newest entries are never blocked; telemetry degrades to 5-minute core health metrics if a month's points run out. Nothing is billed automatically beyond your plan — extra devices are an explicit add-on."
+row_price_month = "Monthly price"
+row_price_year = "Annual price"
+row_devices = "Devices"
+row_members = "Seats"
+row_client_peers = "Personal machines"
+row_terminals = "Concurrent terminal sessions"
+row_api = "API requests / minute"
+row_extra_device = "Extra device add-on"
+per_device_month = " / device / month"
+row_telemetry_days = "Telemetry retention"
+row_log_days = "Log retention"
+row_alert_days = "Alert history retention"
+row_audit_days = "Audit log retention"
+row_relay = "Relay & proxy egress / month"
+row_telemetry_points = "Telemetry points / month"
+row_log_bytes = "Log ingestion / month"
+row_fleets = "Fleets"
+row_apps = "Apps"
+row_networks = "Mesh networks"
+row_alert_rules = "Alert rules"
+row_channels = "Notification channels"
+row_api_keys = "API keys"
+row_public_proxy = "Public reverse-proxy HTTPS URLs"
+row_mcp_read = "MCP AI Ops — 20 read tools"
+row_mcp_write = "MCP AI Ops — 12 write tools"
+row_custom_roles = "Custom RBAC roles"
+row_log_export = "Log export"
+row_audit_export = "Compliance audit export"
+row_dedicated_relay = "Dedicated relay routing"
+row_mfa = "Mandatory MFA"
+mfa_all = "All members"
+mfa_admins = "Admins"
+row_support = "Support"

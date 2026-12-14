@@ -1,169 +1,151 @@
-[nav_docs]
-other = "文档"
+# 界面文案（中文）。页面正文写在 content/zh 的 front matter 中。
 
-[nav_github]
-other = "GitHub"
+skip_to_content = "跳到正文"
+learn_more = "了解更多"
 
-[nav_console]
-other = "控制台"
+# 导航
+nav_home = "首页"
+nav_home_aria = "Atoloa 首页"
+nav_primary = "主导航"
+nav_platform = "产品"
+nav_solutions = "解决方案"
+nav_security = "安全"
+nav_pricing = "价格"
+nav_compare = "对比"
+nav_blog = "博客"
+nav_docs = "文档"
+nav_download = "下载"
+nav_signin = "登录"
+nav_start_free = "免费开始"
+nav_menu = "菜单"
 
-# Hero
-[hero_badge]
-other = "企业级 IoT 平台"
+# 页脚
+footer_product = "产品"
+footer_solutions = "解决方案"
+footer_compare = "产品对比"
+footer_resources = "资源"
+footer_security = "安全"
+footer_contact = "联系我们"
+footer_legal = "法律信息"
+footer_language = "语言切换"
+footer_privacy = "隐私政策"
+footer_terms = "服务条款"
+footer_tagline = "设备、服务器、AI Agent，一张安全网络全连通：随处可达，默认私有。"
 
-[screenshot_dashboard]
-other = "控制台预览"
+# 结构化数据
+org_description = "Atoloa 提供面向设备、服务器和自建 AI Agent 的安全私有网络：只需出站连接的 Agent 把每台机器接入加密 WireGuard 网络，并在同一个多租户控制台中提供远程终端、健康门控的应用灰度发布、遥测监控与告警。"
+schema_subcategory = "零信任组网、远程访问与设备集群运维"
+schema_os = "Linux（amd64、arm64、armv7）、macOS"
+schema_features = "零信任 WireGuard 网络，支持 NAT 穿透与加密中继回退；无需端口映射的远程终端与 SSH；不暴露端口即可远程运维自建 AI Agent 与本地大模型；设备分组、注册令牌与设备影子；容器与脚本应用部署，支持基于设备健康检查门控的滚动与金丝雀发布；遥测、仪表盘、告警与日志；设备证书、PostgreSQL 行级租户隔离、RBAC、MFA 与只可追加的审计日志"
 
-# CTAs
-[cta_get_started]
-other = "开始使用"
+# 常见问题 / 行动号召
+rail_aria = "系统遥测指标栏"
+faq_eyebrow = "常见问题"
+faq_title = "你可能想知道"
+cta_eyebrow = "ZERO INBOUND · READY NOW"
+cta_title = "几分钟内，把第一台设备接入你的私有网络"
+cta_lead = "5 台设备永久免费。无需绑卡，无需自建 VPN 服务器，无需开放任何端口。"
+cta_primary = "免费开始"
+cta_secondary = "查看价格"
 
-[cta_contact_sales]
-other = "联系我们"
+# 对比标记
+compare_sources = "资料来源"
+compare_checked = "其他产品的信息均来自其官方页面，核对日期：{{ .date }}。"
+mark_yes = "支持"
+mark_no = "不支持"
+mark_part = "部分支持"
 
-[cta_title]
-other = "准备好开始了吗？"
+# 价格
+price_monthly = "按月"
+price_annual = "按年"
+price_save_upto = "最高省 {{ .pct }}%"
+price_recommended = "推荐"
+price_forever = "/ 永久"
+price_per_month = "/ 月"
+price_per_year = "/ 年"
+price_no_card = "无需绑卡"
+price_billed_monthly = "按月计费"
+price_billed_annually = "按年计费（{{ .total }}/年）"
+price_billed_annually_short = "按年计费"
+price_annual_contract = "年度合同 · {{ .total }}/年"
+price_cta_free = "免费开始使用"
+price_cta_plan = "选择 {{ .plan }}"
+price_contact_sales = "联系销售"
+price_see_all = "查看全部套餐与额度"
+limit_devices = "设备"
+limit_members = "席位"
+limit_client_peers = "个人机器"
+limit_relay = "中继与代理流量 / 月"
+limit_terminals = "并发终端"
+limit_retention = "遥测与日志保留"
+limit_audit = "审计日志保留"
+days_n = "{{ .n }} 天"
+feat_public_proxy = "公网反向代理 HTTPS 链接（支持自定义与永久）"
+feat_mcp_ro = "MCP AI 运维 · 20 个只读工具"
+feat_mcp_rw = "MCP AI 运维 · 全部 32 个读写工具"
+feat_custom_roles = "自定义 RBAC 角色"
+feat_log_export = "日志导出"
+feat_audit_export = "合规审计导出"
+feat_dedicated_relay = "专属中继节点路由"
+feat_addon_devices = "额外设备 {{ .price }} / 台 / 月"
+sla_community = "社区支持"
+sla_email = "邮件支持"
+sla_priority = "优先支持"
+sla_sla_99_9 = "99.9% 可用性 SLA"
+sla_custom_99_95 = "定制 SLA（最高 99.95%）"
+plan_desc_trial = "永久免费版，适合个人开发者、实验室与早期 PoC 验证。"
+plan_desc_plus = "面向个人开发者、Homelab 与 AI Agent 玩家，含 20 台设备与完整 32 工具 MCP 读写。"
+plan_desc_starter = "适合管理边缘网关与远程设备的小型生产团队。"
+plan_desc_scale = "适合需要 90 天审计合规、日志与审计导出、AI 辅助自动化运维的成长型团队。"
+plan_desc_business = "适合需要 1 年审计合规、专属中继路由与大规模可观测性的成熟企业。"
+plan_desc_enterprise = "年度合同套餐，提供 3 年合规审计、强制 MFA、专属中继与定制 SLA。"
+ent_limits = "最多 {{ .devices }} 台设备、{{ .members }} 个席位、{{ .peers }} 台个人机器"
+ent_retention = "遥测与日志保留 {{ .days }} 天，审计日志保留 {{ .audit }} 天"
+ent_mfa_sla = "强制 MFA、专属中继容量与定制 SLA"
 
-[cta_subtitle]
-other = "几分钟内部署织云 Weave，立即开始管理您的 IoT 设备。"
+# 页面
+updated_on = "更新于 {{ .date }}"
+read_time = "约 {{ .n }} 分钟阅读"
+on_this_page = "本页内容"
+related = "相关内容"
+back_to_blog = "全部文章"
 
-[final_cta_title]
-other = "准备好管理您的设备了吗？"
-
-[final_cta_subtitle]
-other = "加入数千个团队，使用织云 Weave 大规模管理 IoT 设备。"
-
-# Features
-[features_heading]
-other = "核心功能"
-
-[features_subheading]
-other = "企业级 IoT 设备管理所需的一切。"
-
-[learn_more]
-other = "了解更多"
-
-# How It Works
-[how_it_works_heading]
-other = "工作原理"
-
-[how_it_works_subheading]
-other = "四个简单步骤即可上手。"
-
-# Showcase
-[showcase_heading]
-other = "功能演示"
-
-[showcase_subheading]
-other = "通过交互式预览探索织云 Weave 平台。"
-
-# Solutions
-[solutions_heading]
-other = "解决方案"
-
-[solutions_subheading]
-other = "专为您的行业和使用场景打造。"
-
-# Security
-[security_heading]
-other = "企业级安全"
-
-[security_subheading]
-other = "在技术栈的每一层都内置安全保障。"
-
-# Contact
-[contact_heading]
-other = "联系我们"
-
-[contact_scan_wechat]
-other = "扫码添加微信"
-
-[contact_long_press]
-other = "长按识别二维码"
-
-[contact_wechat]
-other = "微信"
-
-[contact_email_label]
-other = "邮箱"
-
-[contact_email_desc]
-other = "通过邮件直接联系我们。"
-
-[contact_form_heading]
-other = "发送消息"
-
-[contact_name]
-other = "姓名"
-
-[contact_email_field]
-other = "邮箱"
-
-[contact_message]
-other = "消息"
-
-[contact_submit]
-other = "发送"
-
-# Pricing
-[pricing_comparison]
-other = "功能对比"
-
-[faq_heading]
-other = "常见问题"
-
-[faq_subheading]
-other = "查找有关织云 Weave 的常见问题解答。"
-
-# Challenges
-[challenges_heading]
-other = "挑战"
-
-# Footer
-[footer_copyright]
-other = "织云 Weave"
-
-[footer_desc]
-other = "企业级 IoT 设备管理平台。设备管理、安全网络、实时监控。"
-
-[footer_product]
-other = "产品"
-
-[footer_features]
-other = "功能"
-
-[footer_pricing]
-other = "定价"
-
-[footer_security]
-other = "安全"
-
-[footer_solutions]
-other = "解决方案"
-
-[footer_iot_management]
-other = "IoT 管理"
-
-[footer_edge_computing]
-other = "边缘计算"
-
-[footer_remote_access]
-other = "远程访问"
-
-[footer_mesh_networking]
-other = "Mesh 网络"
-
-[footer_resources]
-other = "资源"
-
-[footer_blog]
-other = "博客"
-
-[footer_contact]
-other = "联系我们"
-
-[footer_privacy]
-other = "隐私政策"
-
-[footer_terms]
-other = "服务条款"
+# 价格页
+price_payment = "价格以美元计，通过 Stripe 刷卡支付；企业版按年度合同开票。"
+price_table_eyebrow = "全部额度"
+price_table_title = "逐项对比各套餐"
+price_table_lead = "与产品实际执行的额度完全一致。所有套餐（包括企业版）的额度都是有限且明确的。"
+price_finite_note = "日志采用环形滚动淘汰策略，新日志永不中断写入；当月遥测点数用尽后自动降级为 5 分钟核心健康监控。套餐之外不会自动产生任何费用——额外设备需要你主动购买加量包。"
+row_price_month = "月付价格"
+row_price_year = "年付价格"
+row_devices = "设备"
+row_members = "席位"
+row_client_peers = "个人机器"
+row_terminals = "并发终端会话"
+row_api = "API 请求 / 分钟"
+row_extra_device = "额外设备加量包"
+per_device_month = " / 台 / 月"
+row_telemetry_days = "遥测保留"
+row_log_days = "日志保留"
+row_alert_days = "告警历史保留"
+row_audit_days = "审计日志保留"
+row_relay = "中继与代理流量 / 月"
+row_telemetry_points = "遥测数据点 / 月"
+row_log_bytes = "日志写入量 / 月"
+row_fleets = "设备集群"
+row_apps = "应用"
+row_networks = "Mesh 网络"
+row_alert_rules = "告警规则"
+row_channels = "通知渠道"
+row_api_keys = "API 密钥"
+row_public_proxy = "公网反向代理 HTTPS 链接"
+row_mcp_read = "MCP AI 运维 · 20 个只读工具"
+row_mcp_write = "MCP AI 运维 · 12 个写入工具"
+row_custom_roles = "自定义 RBAC 角色"
+row_log_export = "日志导出"
+row_audit_export = "合规审计导出"
+row_dedicated_relay = "专属中继路由"
+row_mfa = "强制 MFA"
+mfa_all = "全部成员"
+mfa_admins = "管理员"
+row_support = "支持服务"

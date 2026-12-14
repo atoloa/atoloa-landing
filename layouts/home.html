@@ -1,10 +1,10 @@
 {{ define "main" }}
   {{ partial "home/hero.html" . }}
-  {{ partial "home/stats.html" . }}
-  {{ partial "home/features-overview.html" . }}
-  {{ partial "home/how-it-works.html" . }}
-  {{ partial "home/screenshot-showcase.html" . }}
-  {{ partial "home/solutions-grid.html" . }}
-  {{ partial "home/security-brief.html" . }}
-  {{ partial "home/final-cta.html" . }}
+  {{ partial "home/incidents.html" . }}
+  {{ partial "home/agent.html" . }}
+  {{ partial "home/workbench.html" . }}
+  {{ partial "home/security.html" . }}
+  {{ partial "home/pricing.html" . }}
+  {{ partial "components/faq.html" (dict "page" .) }}
+  {{ partial "components/cta.html" . }}
 {{ end }}

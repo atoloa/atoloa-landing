@@ -1,0 +1,24 @@
+{{- /* Closing call to action: Scheme B chamfered carbon tactical panel. */ -}}
+{{- $c := .Params.cta | default dict -}}
+<section class="section section-alt">
+  <div class="container">
+    <div class="cta-band chamfer">
+      <svg class="rings" viewBox="0 0 520 520" fill="none" aria-hidden="true">
+        <circle cx="260" cy="260" r="110" stroke="rgba(34,211,238,.26)"/>
+        <circle cx="260" cy="260" r="175" stroke="rgba(34,211,238,.16)"/>
+        <circle cx="260" cy="260" r="240" stroke="rgba(34,211,238,.09)"/>
+      </svg>
+      <div class="cta-copy">
+        <span class="eyebrow">{{ T "cta_eyebrow" }}</span>
+        <h2 class="h-section">{{ $c.title | default (T "cta_title") }}</h2>
+        <p class="lead">{{ $c.lead | default (T "cta_lead") }}</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-bone btn-lg" href="{{ site.Params.loginURL }}">{{ T "cta_primary" }}{{ partial "components/icon.html" "arrow" }}</a>
+        {{- with site.GetPage "/pricing" }}{{ if ne .RelPermalink $.RelPermalink }}
+        <a class="btn btn-wire btn-lg" href="{{ .RelPermalink }}">{{ T "cta_secondary" }}</a>
+        {{- end }}{{ end }}
+      </div>
+    </div>
+  </div>
+</section>

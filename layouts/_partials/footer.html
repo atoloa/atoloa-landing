@@ -1,49 +1,77 @@
+{{- $docs := partial "func/docs-url.html" (dict) -}}
+{{- $cols := slice
+  (dict "title" "footer_product" "links" (slice
+    (dict "path" "/pricing" "key" "nav_pricing")
+    (dict "path" "/download" "key" "nav_download")
+    (dict "path" "/security" "key" "footer_security")
+  ))
+  (dict "title" "footer_solutions" "links" (slice
+    (dict "path" "/solutions/ai-agents")
+    (dict "path" "/solutions/remote-access")
+    (dict "path" "/solutions/mesh-networking")
+  ))
+  (dict "title" "footer_compare" "links" (slice
+    (dict "path" "/compare/tailscale")
+    (dict "path" "/compare/zerotier")
+    (dict "path" "/compare/frp-ngrok")
+    (dict "path" "/compare/balena")
+  ))
+  (dict "title" "footer_resources" "links" (slice
+    (dict "url" $docs "key" "nav_docs")
+    (dict "path" "/blog" "key" "nav_blog")
+    (dict "path" "/contact" "key" "footer_contact")
+  ))
+-}}
 <footer class="site-footer">
-  <div class="container">
+  <div class="footer-shell">
     <div class="footer-grid">
       <div class="footer-brand">
-        <div class="footer-brand-logo">
-          <img src="{{ "images/logo.svg" | relURL }}" alt="Weave" width="32" height="32">
-          <span>{{ site.Params.brandName }}</span>
-        </div>
-        <p class="footer-brand-desc">{{ T "footer_desc" }}</p>
+        <a href="{{ site.Home.RelPermalink }}" class="brand">
+          <img src="{{ "images/atoloa-icon.svg" | relURL }}" alt="" width="26" height="26">
+          <span>Atoloa</span>
+        </a>
+        <p>{{ T "footer_tagline" }}</p>
       </div>
-      <div>
-        <h4 class="footer-column-title">{{ T "footer_product" }}</h4>
-        <ul class="footer-links">
-          <li><a href="{{ "features/" | relLangURL }}">{{ T "footer_features" }}</a></li>
-          <li><a href="{{ "pricing/" | relLangURL }}">{{ T "footer_pricing" }}</a></li>
-          <li><a href="{{ "security/" | relLangURL }}">{{ T "footer_security" }}</a></li>
-          <li><a href="{{ site.Params.docsURL }}">{{ T "nav_docs" }}</a></li>
+      {{- range $cols }}
+      <div class="footer-col">
+        <h4>{{ T .title }}</h4>
+        <ul>
+          {{- range .links }}
+            {{- if .url }}
+          <li><a href="{{ .url }}">{{ T .key }}</a></li>
+            {{- else }}
+              {{- $key := .key }}
+              {{- with site.GetPage .path }}
+          <li><a href="{{ .RelPermalink }}">{{ if $key }}{{ T $key }}{{ else }}{{ .LinkTitle }}{{ end }}</a></li>
+              {{- end }}
+            {{- end }}
+          {{- end }}
         </ul>
       </div>
-      <div>
-        <h4 class="footer-column-title">{{ T "footer_solutions" }}</h4>
-        <ul class="footer-links">
-          <li><a href="{{ "solutions/iot-management/" | relLangURL }}">{{ T "footer_iot_management" }}</a></li>
-          <li><a href="{{ "solutions/edge-computing/" | relLangURL }}">{{ T "footer_edge_computing" }}</a></li>
-          <li><a href="{{ "solutions/remote-access/" | relLangURL }}">{{ T "footer_remote_access" }}</a></li>
-          <li><a href="{{ "solutions/mesh-networking/" | relLangURL }}">{{ T "footer_mesh_networking" }}</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="footer-column-title">{{ T "footer_resources" }}</h4>
-        <ul class="footer-links">
-          <li><a href="{{ "blog/" | relLangURL }}">{{ T "footer_blog" }}</a></li>
-          <li><a href="{{ "contact/" | relLangURL }}">{{ T "footer_contact" }}</a></li>
-        </ul>
-      </div>
+      {{- end }}
     </div>
     <div class="footer-bottom">
-      <p>&copy; {{ now.Year }} {{ T "footer_copyright" }} <span style="color:var(--text-muted);margin-left:1rem">苏ICP备2026017259号-2</span></p>
-      <div class="footer-bottom-links">
-        <a href="{{ "privacy/" | relLangURL }}">{{ T "footer_privacy" }}</a>
-        <a href="{{ "terms/" | relLangURL }}">{{ T "footer_terms" }}</a>
-        {{ range .AllTranslations }}
-          {{ if ne .Language.Lang $.Language.Lang }}
-            <a href="{{ .RelPermalink }}" hreflang="{{ .Language.LanguageCode }}">{{ .Language.LanguageName }}</a>
-          {{ end }}
-        {{ end }}
+      <div>&copy; {{ now.Year }} Atoloa.</div>
+      <div class="footer-bottom-right">
+        <nav aria-label="{{ T "footer_legal" }}">
+          {{- with site.GetPage "/security" }}<a href="{{ .RelPermalink }}">{{ T "footer_security" }}</a>{{ end }}
+          {{- with site.GetPage "/privacy" }}<a href="{{ .RelPermalink }}">{{ T "footer_privacy" }}</a>{{ end }}
+          {{- with site.GetPage "/terms" }}<a href="{{ .RelPermalink }}">{{ T "footer_terms" }}</a>{{ end }}
+        </nav>
+        {{- $other := "" }}
+        {{- range .Translations }}{{ $other = . }}{{ end }}
+        {{- if not $other }}{{ range site.Home.Translations }}{{ $other = . }}{{ end }}{{ end }}
+        {{- with $other }}
+        <div class="footer-lang" role="group" aria-label="{{ T "footer_language" | default "Language" }}">
+          {{- if eq $.Language.Lang "en" }}
+          <span class="active" aria-current="true">English</span>
+          <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}">中文</a>
+          {{- else }}
+          <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}">English</a>
+          <span class="active" aria-current="true">中文</span>
+          {{- end }}
+        </div>
+        {{- end }}
       </div>
     </div>
   </div>

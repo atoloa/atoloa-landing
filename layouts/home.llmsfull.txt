@@ -1,0 +1,152 @@
+{{- $isZh := eq .Language.Lang "zh" -}}
+# Atoloa — {{ if $isZh }}站点全文{{ else }}full site text{{ end }}
+
+{{ if $isZh }}本文件在构建时由网站内容自动生成，与页面保持一致。{{ else }}Generated at build time from the same content as the pages, so it cannot drift from them.{{ end }}
+Source: {{ site.BaseURL }}
+
+---
+
+# {{ .Params.seoTitle | default .Title }}
+URL: {{ .Permalink }}
+
+{{ site.Language.Params.description }}
+{{ with .Params.hero }}
+{{ .title | plainify }}
+{{ .lead | plainify }}
+{{ end }}
+{{- template "blocktext" . }}
+{{- template "faqtext" . }}
+{{ range where site.Pages "Kind" "in" (slice "section" "page") }}
+{{- if not .Params.noindex }}
+---
+
+# {{ partial "func/fill.html" (.Params.seoTitle | default .Title) }}
+URL: {{ .Permalink }}
+{{ with .Description }}
+{{ partial "func/fill.html" . }}
+{{ end }}
+{{ with .Params.lead }}{{ . }}
+{{ end }}
+{{- template "blocktext" . }}
+{{ .Plain }}
+{{- $page := . }}
+{{- with .Params.sources }}
+{{ T "compare_sources" }} ({{ time.Format ":date_long" $page.Params.checked }}):
+{{ range . }}- {{ .title }}: {{ .url }}
+{{ end }}
+{{- end }}
+{{ template "faqtext" . }}
+{{- end }}
+{{- end }}
+
+{{- define "faqtext" }}
+{{- with .Params.faq }}
+## FAQ
+{{ range . }}
+Q: {{ partial "func/fill.html" .q }}
+A: {{ partial "func/fill.html" .a | markdownify | plainify | htmlUnescape }}
+{{ end }}
+{{- end }}
+{{- end }}
+
+{{- define "blocktext" }}
+{{- with .Params.specs }}
+## {{ .ariaLabel | default "Specifications" }}
+{{ range .items }}
+- {{ .value }} {{ .unit }} — {{ .label }}: {{ .desc }}
+{{- end }}
+{{ end }}
+{{- with .Params.collapse }}
+## {{ .title | plainify }}
+{{ .lead | plainify }}
+{{ range .replaces }}
+- {{ .name }} ({{ .flaw }}): {{ .text }}
+{{- end }}
+### {{ .atoloaTitle }}
+{{ range .wins }}
+- {{ .title }} {{ .text }}
+{{- end }}
+{{ end }}
+{{- with .Params.incidents }}
+## {{ .title | plainify }}
+{{ .lead }}
+{{ range .items }}
+### {{ .title }}
+- {{ .failLabel }}: {{ .failText }}
+- {{ .winLabel }}: {{ .winText }}
+{{- end }}
+{{ end }}
+{{- with .Params.workbench }}
+## {{ .title | plainify }}
+{{ .lead }}
+{{ range .tabs }}
+### {{ .title }}
+{{ .text | plainify }}
+{{- range .facts }}
+- {{ . | plainify }}
+{{- end }}
+{{ end }}
+{{ end }}
+{{- with .Params.architecture }}
+## {{ .title | plainify }}
+{{ .lead }}
+{{ range .columns }}
+### {{ .title }}
+{{ range .items }}
+- {{ .code }} — {{ .title }} {{ .text }}
+{{- end }}
+{{ end }}
+{{ end }}
+{{- with .Params.glance }}
+## {{ .title }}
+{{ range .rows }}
+- {{ .label }}: {{ with .verdict }}{{ . }} — {{ end }}{{ partial "func/fill.html" .text | markdownify | plainify | htmlUnescape }}
+{{ end }}
+{{ end }}
+{{- with .Params.problem }}
+## {{ .title }}
+{{ .lead }}
+{{ range .items }}
+- {{ .title }}: {{ .text }}
+{{ end }}
+{{ .answer }}
+{{ end }}
+{{- with .Params.pillars }}
+## {{ .title }}
+{{ .lead }}
+{{ range .items }}
+### {{ .title }}
+{{ .text }}
+{{- range .points }}
+- {{ . | markdownify | plainify | htmlUnescape }}
+{{- end }}
+{{ end }}
+{{ end }}
+{{- with .Params.usecases }}
+## {{ .title }}
+{{ range .items }}
+- {{ .title }}: {{ .text }}
+{{ end }}
+{{ end }}
+{{- with .Params.how }}
+## {{ .title }}
+{{ range $i, $s := .steps }}
+{{ add $i 1 }}. {{ $s.title }} — {{ $s.text | markdownify | plainify | htmlUnescape }}
+{{ end }}
+{{ end }}
+{{- with .Params.checklist }}
+## {{ .title }}
+{{ .lead }}
+{{ range .items }}
+- {{ .title }}: {{ .text | markdownify | plainify | htmlUnescape }}
+{{ end }}
+{{ end }}
+{{- with .Params.compare }}
+{{- $cols := .columns }}
+## {{ .title }}
+{{ .lead }}
+{{ range .rows }}
+- {{ .label }}: {{ range $i, $v := .cells }}{{ if $i }}; {{ end }}{{ index $cols (add $i 1) }}: {{ if eq $v "yes" }}{{ T "mark_yes" }}{{ else if eq $v "no" }}{{ T "mark_no" }}{{ else if eq $v "part" }}{{ T "mark_part" }}{{ else }}{{ partial "func/fill.html" $v | markdownify | plainify | htmlUnescape }}{{ end }}{{ end }}
+{{ end }}
+{{ end }}
+{{- end }}

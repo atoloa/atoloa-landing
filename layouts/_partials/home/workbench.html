@@ -1,0 +1,74 @@
+{{- /* 03 // Interactive 4-tab Live Console Workbench (Scheme B carbon instrument style).
+       Uses hidden="until-found" + beforematch sync (Modern Web Guidance). */ -}}
+{{- with .Params.workbench }}
+<section class="section section-alt" id="workbench">
+  <div class="container">
+    <div class="section-head-split">
+      <div>
+        <span class="eyebrow"><span class="idx">03 //</span> {{ .eyebrow }}</span>
+        <h2 class="h-section">{{ .title | safeHTML }}</h2>
+      </div>
+      <p class="lead">{{ .lead }}</p>
+    </div>
+
+    <div data-tabs>
+      <div class="wb-tabs" role="tablist" aria-label="{{ .ariaLabel }}">
+        {{- range $i, $t := .tabs }}
+        <button type="button" role="tab" id="wb-tab-{{ $i }}" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}"{{ if ne $i 0 }} tabindex="-1"{{ end }}><span class="t-num">{{ printf "%02d" (add $i 1) }}</span>{{ $t.tab }}</button>
+        {{- end }}
+      </div>
+
+      <div class="wb-panels">
+        {{- range $i, $t := .tabs }}
+        <div role="tabpanel" aria-labelledby="wb-tab-{{ $i }}"{{ if eq $i 0 }} tabindex="0"{{ else }} hidden="until-found"{{ end }}>
+          <div class="wb-panel-inner">
+            <div class="wb-copy">
+              <h3>{{ $t.title }}</h3>
+              <p>{{ $t.text | safeHTML }}</p>
+              {{- with $t.facts }}
+              <ul class="wb-facts">
+                {{- range . }}<li>{{ . | safeHTML }}</li>{{ end }}
+              </ul>
+              {{- end }}
+              {{- with $t.link }}
+                {{- with site.GetPage .path }}
+              <p style="margin-top:1.1rem;margin-bottom:0"><a class="link-arrow" href="{{ .RelPermalink }}">{{ $t.link.text }}{{ partial "components/icon.html" "arrow" }}</a></p>
+                {{- end }}
+              {{- end }}
+            </div>
+            <div class="sim-box">
+              <div class="sim-head">
+                <span>{{ $t.simHead }}</span>
+                <span class="{{ $t.simBadgeClass | default "tag-ok" }}">{{ $t.simBadge }}</span>
+              </div>
+              <div class="sim-body">
+                {{- range $t.rows }}
+                  {{- if .progress }}
+                <div class="sim-row" style="display:block">
+                  <div style="display:flex;justify-content:space-between;gap:.75rem"><strong>{{ .key }}</strong><span style="color:var(--cyan)">{{ .val }}</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:{{ .progress }}%"></div></div>
+                </div>
+                  {{- else }}
+                <div class="sim-row">
+                  <strong>{{ .key }}</strong>
+                  {{- if .badge }}
+                  <span class="{{ .badgeClass | default "tag-ok" }}">{{ .badge }}</span>
+                  {{- else }}
+                  <span{{ with .color }} style="color:{{ . }}"{{ end }}>{{ .val }}</span>
+                  {{- end }}
+                </div>
+                  {{- end }}
+                {{- end }}
+                {{- with $t.code }}
+                <div class="sim-code">{{ range $j, $line := . }}{{ if $j }}<br>{{ end }}{{ $line | safeHTML }}{{ end }}</div>
+                {{- end }}
+              </div>
+            </div>
+          </div>
+        </div>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</section>
+{{- end }}

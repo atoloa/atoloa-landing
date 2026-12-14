@@ -1,0 +1,21 @@
+<link rel="icon" href="{{ "images/atoloa-icon.svg" | relURL }}" type="image/svg+xml">
+<link rel="icon" href="{{ "images/favicon-32.png" | relURL }}" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="{{ "images/apple-touch-icon.png" | relURL }}">
+{{- if eq site.Language.Lang "en" }}
+<link rel="preload" href="{{ "fonts/inter-latin-400-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/inter-tight-latin-800-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- end }}
+{{- with resources.Get "css/main.css" }}
+  {{- $css := . }}
+  {{- if not hugo.IsDevelopment }}{{ $css = $css | minify }}{{ end }}
+  {{- with $css | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+  {{- end }}
+{{- end }}
+{{- with resources.Get "js/site.js" }}
+  {{- $js := . }}
+  {{- if not hugo.IsDevelopment }}{{ $js = $js | minify }}{{ end }}
+  {{- with $js | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
+  {{- end }}
+{{- end }}

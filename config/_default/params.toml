@@ -1,0 +1,21 @@
+# Global site configuration (atoloa.com).
+
+brandName = 'Atoloa'
+globalOrigin = 'https://atoloa.com'
+
+# Product endpoints.
+consoleURL = 'https://console.atoloa.com/'
+loginURL = 'https://console.atoloa.com/login'
+# Product documentation is served by the console under /docs/ (English at /docs/en/).
+docsBase = 'https://console.atoloa.com/docs/'
+# Optional public desktop/mobile client release URL (leave empty while apps are in preview).
+clientReleasesURL = ''
+
+# Commercial catalog (data/pricing.json, matching GET /api/v1/pricing).
+currency = 'USD'
+paymentProviders = ['stripe']
+
+contactEmail = 'contact@grainpeak.com'
+
+# Analytics (empty values render nothing).
+gaID = 'G-WE1RLPXGQR'

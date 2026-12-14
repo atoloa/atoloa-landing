@@ -1,7 +1,11 @@
 ---
 title: "IoT 设备管理"
 description: "在统一平台上配置、组织和管理您的整个 IoT 设备集群"
-layout: "single"
+noindex: true  # stale: rewrite pending (STRATEGY.md §4)
+build:
+  list: never
+sitemap:
+  disable: true
 icon: "devices"
 challenges:
   - title: "手动配置"

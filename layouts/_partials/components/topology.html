@@ -1,0 +1,90 @@
+{{- /* Stylised live mesh: devices on the atoll rings, direct WireGuard paths,
+       one relayed path, and the control plane at the centre. Labels come from
+       front matter so both languages share the drawing. Pure SVG + CSS. */ -}}
+{{- $l := .labels -}}
+<figure class="topo" aria-label="{{ $l.aria }}">
+  <div class="panel-bar">
+    <span class="dots"><i></i><i></i><i></i></span>
+    <span class="grow">{{ $l.title }}</span>
+    <span class="live">{{ $l.live }}</span>
+  </div>
+  <svg class="topo-svg" viewBox="0 20 560 352" role="img" aria-hidden="true">
+    <defs>
+      <radialGradient id="coreGrad" cx="50%" cy="40%" r="60%">
+        <stop offset="0%" stop-color="#7dd3fc"/>
+        <stop offset="55%" stop-color="#2563eb"/>
+        <stop offset="100%" stop-color="#1e3a8a"/>
+      </radialGradient>
+      <linearGradient id="arcGrad" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0%" stop-color="#38bdf8" stop-opacity=".9"/>
+        <stop offset="100%" stop-color="#2563eb" stop-opacity=".2"/>
+      </linearGradient>
+    </defs>
+
+    <!-- atoll contour rings -->
+    <circle class="ring" cx="280" cy="190" r="72"/>
+    <circle class="ring" cx="280" cy="190" r="132"/>
+    <circle class="ring" cx="280" cy="190" r="196"/>
+    <g class="spin-slow"><path d="M 409 160 A 132 132 0 1 1 300 59" fill="none" stroke="url(#arcGrad)" stroke-width="1.6" stroke-linecap="round" opacity=".7"/></g>
+    <g class="spin-rev"><path d="M 340 126 A 72 72 0 1 1 296 120" fill="none" stroke="url(#arcGrad)" stroke-width="1.4" stroke-linecap="round" opacity=".55"/></g>
+
+    <!-- coordination (control plane ↔ peers) -->
+    <g stroke="rgba(59,130,246,.22)" stroke-width="1" stroke-dasharray="1 5" fill="none">
+      <path d="M280 190 L92 108"/><path d="M280 190 L470 92"/><path d="M280 190 L474 286"/>
+      <path d="M280 190 L96 292"/><path d="M280 190 L300 334"/>
+    </g>
+
+    <!-- direct peer-to-peer paths -->
+    <path class="edge" d="M92 108 C 220 150, 360 230, 474 286"/>
+    <path class="edge-flow" d="M92 108 C 220 150, 360 230, 474 286"/>
+    <path class="edge" d="M92 108 C 60 180, 70 240, 96 292"/>
+    <path class="edge-flow" d="M92 108 C 60 180, 70 240, 96 292"/>
+    <path class="edge" d="M300 334 C 380 336, 440 318, 474 286"/>
+    <path class="edge-flow" d="M300 334 C 380 336, 440 318, 474 286"/>
+
+    <!-- relayed path (no direct route: CGNAT on both ends) -->
+    <path class="edge-relay" d="M92 108 C 160 60, 230 46, 300 50 C 380 54, 440 70, 470 92"/>
+    <path class="edge-relay-flow" d="M92 108 C 160 60, 230 46, 300 50 C 380 54, 440 70, 470 92"/>
+
+    <!-- relay -->
+    <rect class="node-relay" x="289" y="39" width="22" height="22" rx="5"/>
+    <text x="318" y="36" class="lbl-dim">{{ $l.relay }}</text>
+
+    <!-- control plane -->
+    <circle class="halo" cx="280" cy="190" r="22"/>
+    <circle class="node-core" cx="280" cy="190" r="20"/>
+    <path d="M272 192 l6 -10 l6 10 l-6 6 z" fill="#e0f2fe" opacity=".9"/>
+    <text x="280" y="232" text-anchor="middle" class="lbl-strong">{{ $l.core }}</text>
+    <text x="280" y="246" text-anchor="middle" class="lbl-dim">{{ $l.coreSub }}</text>
+
+    <!-- peers -->
+    <circle class="node-you" cx="92" cy="108" r="11"/>
+    <circle class="node-dot" cx="92" cy="108" r="3.2"/>
+    <text x="70" y="84" class="lbl-strong">{{ $l.you }}</text>
+    <text x="70" y="97" class="lbl-dim">{{ $l.youSub }}</text>
+
+    <circle class="node" cx="470" cy="92" r="10"/>
+    <circle class="node-dot" cx="470" cy="92" r="3"/>
+    <text x="388" y="122" class="lbl-strong">{{ $l.gw | default "gw-saopaulo-03" }}</text>
+    <text x="388" y="135" class="lbl-dim">{{ $l.gwSub }}</text>
+
+    <circle class="node" cx="474" cy="286" r="10"/>
+    <circle class="node-dot" cx="474" cy="286" r="3"/>
+    <text x="398" y="262" class="lbl-strong">{{ $l.rpi | default "rpi-berlin-12" }}</text>
+    <text x="398" y="275" class="lbl-dim">{{ $l.rpiSub }}</text>
+
+    <circle class="node" cx="96" cy="292" r="10"/>
+    <circle class="node-dot" cx="96" cy="292" r="3"/>
+    <text x="116" y="318" class="lbl-strong">{{ $l.kiosk | default "openclaw-home" }}</text>
+    <text x="116" y="331" class="lbl-dim">{{ $l.kioskSub }}</text>
+
+    <circle class="node" cx="300" cy="334" r="10"/>
+    <circle class="node-dot" cx="300" cy="334" r="3"/>
+    <text x="248" y="365" class="lbl-strong">{{ $l.jetson | default "gpu-box-01" }}</text>
+    <text x="352" y="365" class="lbl-dim">{{ $l.jetsonSub }}</text>
+  </svg>
+  <figcaption class="topo-legend">
+    <span><i></i>{{ $l.legendDirect }}</span>
+    <span><i class="relay"></i>{{ $l.legendRelay }}</span>
+  </figcaption>
+</figure>

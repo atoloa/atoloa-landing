@@ -1,0 +1,19 @@
+{{- with .Params.platforms }}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{{ .eyebrow }}</span>
+      <h2 class="h-section">{{ .title }}</h2>
+      {{- with .lead }}<p class="lead">{{ . }}</p>{{ end }}
+    </div>
+    {{- range .groups }}
+    <p class="card-kicker" style="text-align:center;margin:2rem 0 1rem">{{ .label }}</p>
+    <div class="platforms">
+      {{- range .items }}
+      <span class="platform">{{ partial "components/icon.html" .icon }}{{ .name }}{{ with .sub }}<small>{{ . }}</small>{{ end }}</span>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
