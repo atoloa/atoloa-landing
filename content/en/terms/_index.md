@@ -4,7 +4,7 @@ description: "Atoloa Terms of Service"
 layout: "single"
 ---
 
-**Last Updated: December 12, 2026**
+**Last Updated: December 14, 2026**
 
 Welcome to Atoloa ("the Platform" or "Service"). Please read these Terms of Service carefully before using the Platform. By using the Platform, you agree to be bound by these terms.
 
@@ -51,23 +51,30 @@ You may not:
 
 ## 4. Service Tiers
 
+Every plan on atoloa.com carries finite, published quotas for devices, team seats, personal machines, data retention, and monthly data-plane egress. There are no hidden unlimited quotas or automatic overage charges; extra device capacity on supported team plans is purchased explicitly as an add-on.
+
 ### 4.1 Free
-- Up to 5 devices on atoloa.com
-- All core features included
+- Up to 5 devices, 2 team seats, and 5 personal machines
+- 7-day telemetry, log, alert, and audit retention; 2 GB monthly relay & proxy egress
+- Core mesh networking, browser terminal, rollouts, public reverse-proxy URLs, and 20 read-only MCP tools
 - Community support
 
-### 4.2 Pro
-- Up to 100 devices
-- Priority support
-- Advanced monitoring and custom dashboards
+### 4.2 Plus (Personal)
+- Up to 15 devices, 2 seats, and 15 personal machines
+- 14-day retention; 15 GB monthly relay & proxy egress; full 32-tool MCP read & write access
+- Email support
 
-### 4.3 Enterprise
-- Unlimited devices
-- Dedicated support with SLA
-- Custom integrations and on-premise deployment
-- SSO/SAML authentication
+### 4.3 Starter, Pro & Business (Team Plans)
+- **Starter**: up to 25 devices, 5 seats, 25 personal machines, 30-day retention, 40 GB monthly egress, email support, and single-device add-ons
+- **Pro**: up to 90 devices, 15 seats, 60 personal machines, 30-day telemetry/log retention, 90-day audit retention, 250 GB monthly egress, log & audit export, priority support, and single-device add-ons
+- **Business**: up to 300 devices, 40 seats, 150 personal machines, 90-day telemetry/log retention, 365-day audit retention, 1 TB monthly egress, dedicated relay routing, 99.9% uptime SLA, and single-device add-ons
 
-See the pricing page for current features and pricing.
+### 4.4 Enterprise
+- Annual contract with published baseline quotas (1,000 devices, 100 seats, 500 personal machines, 365-day telemetry/log retention, 1,095-day audit retention, 5 TB monthly egress with uncapped bandwidth)
+- Mandatory TOTP multi-factor authentication for all members, dedicated relay capacity, and custom SLA up to 99.95%
+- Optional on-premises deployment under a separate written agreement
+
+See the [Pricing](/pricing/) page for current USD prices, annual billing discounts, add-on rates, and complete line-by-line limits.
 
 ## 5. Intellectual Property
 

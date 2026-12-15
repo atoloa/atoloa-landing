@@ -1,7 +1,7 @@
 ---
 title: "价格"
 seoTitle: "Atoloa 价格 — 5 台设备永久免费，付费套餐 {price:plus:month}/月起"
-description: "Atoloa 价格：5 台设备永久免费，Plus 个人档 20 台设备，以及 Starter、Pro、Business 团队套餐；设备数、数据保留与中继代理流量额度一目了然，团队版支持按台加购；企业版按年度合同签约。"
+description: "Atoloa 价格：5 台设备永久免费，Plus 个人档 15 台设备、2 席位，以及 Starter、Pro、Business 团队套餐；设备数、数据保留与中继代理流量额度一目了然，团队版支持按台加购；企业版按年度合同签约。"
 eyebrow: "套餐与价格"
 heading: '价格明确，<span class="gradient-text">额度有限</span>'
 lead: "每个套餐都明确标注价格、容量和保留期限，不设隐藏的“无限”额度，也不会自动产生计划外的超额费用——先免费用起来，再为真正在跑的设备付费。"

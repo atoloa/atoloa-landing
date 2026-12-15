@@ -69,7 +69,7 @@ compare:
     - label: "Self-hosted option"
       cells: ["Enterprise on-premises deployment, by agreement", "openBalena: open source (AGPL-3.0), without the web dashboard or delta updates"]
     - label: "Pricing model"
-      cells: ["Per device: Free for 5 devices; Plus {price:plus:month}/mo (20 devices, solo); Starter {price:starter:month}/mo (30 devices, 5 seats)", "Per device: a free tier for the first devices, then plans sized by fleet"]
+      cells: ["Per device: Free for 5 devices; Plus {price:plus:month}/mo (15 devices, 2 seats); Starter {price:starter:month}/mo (25 devices, 5 seats)", "Per device: a free tier for the first devices, then plans sized by fleet"]
   link:
     path: "/solutions"
     text: "What people connect with Atoloa"
@@ -99,7 +99,7 @@ faq:
   - q: "What about Mender?"
     a: "Mender focuses on over-the-air updates: full root filesystem A/B updates that roll back automatically on failure, plus application updates through update modules. Its client and server are open source (Apache 2.0), and a remote terminal and port forwarding come with its Troubleshoot add-on. Atoloa doesn't update OS images; it adds the private network, container and script rollouts, telemetry and alerts, so the two cover different layers."
   - q: "How does pricing compare?"
-    a: "Both charge per device. balena has a free tier for the first devices, then plans sized by fleet. Atoloa Free covers 5 devices and 2 members with no credit card; Plus starts at {price:plus:month} a month for 20 solo devices, and Starter is {price:starter:month} a month for 30 devices and 5 team seats."
+    a: "Both charge per device. balena has a free tier for the first devices, then plans sized by fleet. Atoloa Free covers 5 devices and 2 members with no credit card; Plus starts at {price:plus:month} a month for 15 devices and 2 seats, and Starter is {price:starter:month} a month for 25 devices and 5 team seats."
 ---
 
 ## The short version

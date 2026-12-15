@@ -20,7 +20,7 @@ glance:
     - { label: "开放端口", text: "无" }
     - { label: "任意浏览器", text: "终端、实时日志、监控、重启容器" }
     - { label: "Web 控制台", text: "公网反向代理：随机 HTTPS 链接（预设、最长 365 天自定义或永久），随时撤销" }
-    - { label: "免费版", text: "5 台设备、5 台个人机器（Plus 个人档 {price:plus:month}/月含 20 台）" }
+    - { label: "免费版", text: "5 台设备、5 台个人机器（Plus 个人档 {price:plus:month}/月含 15 台）" }
 
 problem:
   eyebrow: "痛点"
@@ -127,7 +127,7 @@ faq:
   - q: "AI 助手能通过 Atoloa 操作我的机器吗？"
     a: "可以。Atoloa 内置 MCP 服务（/api/v1/mcp）生产默认开启，为 Claude Code、Cursor 等支持 MCP 的 AI 助手提供 32 个工具——免费版含 20 个只读工具，Plus 及以上全部付费套餐解锁全部 32 个读写工具。查询被限定在你的组织内，每次调用都有审计。"
   - q: "有免费版吗？"
-    a: "有。免费版包含 5 台设备和 5 台个人机器（含公网反向代理链接），无需绑卡——足够一台 AI 主机、一台显卡主机和一块树莓派；个人设备更多可选 Plus（{price:plus:month}/月，20 台设备）。详见[价格](/pricing/)。"
+    a: "有。免费版包含 5 台设备和 5 台个人机器（含公网反向代理链接），无需绑卡——足够一台 AI 主机、一台显卡主机和一块树莓派；个人设备更多可选 Plus（{price:plus:month}/月，15 台设备、2 席位）。详见[价格](/pricing/)。"
 ---
 
 ## 更安全地运行 OpenClaw、Hermes Agent 和本地大模型

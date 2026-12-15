@@ -92,7 +92,7 @@ faq:
   - q: "手机和笔记本怎么接入？"
     a: "目前可以用任意浏览器通过控制台访问设备，Linux 和 macOS 上还可以用 `atoloa-cli`。macOS、Windows、Linux、iOS 和 Android 客户端正在开发中。"
   - q: "免费版能连多少台设备？"
-    a: "免费版包含 5 台设备、2 个成员和 5 台个人机器，无需绑卡；Plus 个人档 {price:plus:month}/月起（20 台设备），Starter 团队档 {price:starter:month}/月（30 台设备、5 席位）。详见[价格](/pricing/)。"
+    a: "免费版包含 5 台设备、2 个成员和 5 台个人机器，无需绑卡；Plus 个人档 {price:plus:month}/月起（15 台设备、2 席位），Starter 团队档 {price:starter:month}/月（25 台设备、5 席位）。详见[价格](/pricing/)。"
 ---
 
 ## 选组网工具前，先问这五个问题 {#choosing}

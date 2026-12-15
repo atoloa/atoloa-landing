@@ -1,7 +1,7 @@
 ---
 title: "Pricing"
 seoTitle: "Atoloa Pricing — Free for 5 Devices, Plans from {price:plus:month}/month"
-description: "Atoloa pricing: a permanent Free plan for 5 devices, Plus for solo labs and AI hosts (20 devices), then Starter, Pro and Business plans with clear device, retention and egress limits, plus per-device add-ons. Enterprise on annual contract."
+description: "Atoloa pricing: a permanent Free plan for 5 devices, Plus for developers and homelabs (15 devices, 2 seats), then Starter, Pro and Business plans with clear device, retention and egress limits, plus per-device add-ons. Enterprise on annual contract."
 eyebrow: "Plans and pricing"
 heading: 'Finite plans with <span class="gradient-text">clear limits</span>'
 lead: "Every plan states its price, capacity and retention. There are no hidden unlimited quotas and no surprise overage bills — start free, then pay for the devices you actually run."

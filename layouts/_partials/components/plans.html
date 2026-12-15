@@ -50,7 +50,7 @@
       <div class="price-year">
         {{- if $y }}
           {{- /* Show a monthly equivalent when it is an exact whole or half dollar
-                 ($90/yr → $7.50/mo, $384/yr → $32/mo); otherwise the annual total. */}}
+                 ($90/yr → $7.50/mo, $390/yr → $32.50/mo); otherwise the annual total. */}}
           {{- if eq (mod $y.amount_minor 600) 0 }}
         <div class="plan-price"><span class="amt">{{ partial "func/money.html" (dict "minor" (div $y.amount_minor 12)) }}</span><span class="per">{{ T "price_per_month" }}</span></div>
         <div class="plan-billing">{{ T "price_billed_annually" (dict "total" (partial "func/money.html" (dict "minor" $y.amount_minor))) }}</div>

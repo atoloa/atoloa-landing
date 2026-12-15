@@ -66,7 +66,7 @@ compare:
     - label: "设备的终端、发布、遥测与告警"
       cells: ["yes", "ZeroTier 文档说明其不提供监控仪表盘；网络通过 UI、CLI、API 和 Webhook 管理"]
     - label: "计费方式"
-      cells: ["按设备计费：免费版 5 台；Plus 个人档 {price:plus:month}/月（20 台）；Starter 团队档 {price:starter:month}/月（30 台、5 席位）", "按设备计费；免费版仅限个人非商业用途"]
+      cells: ["按设备计费：免费版 5 台；Plus 个人档 {price:plus:month}/月（15 台、2 席位）；Starter 团队档 {price:starter:month}/月（25 台、5 席位）", "按设备计费；免费版仅限个人非商业用途"]
   link:
     path: "/solutions/mesh-networking"
     text: "详细了解 Atoloa 异地组网"
@@ -93,7 +93,7 @@ faq:
   - q: "Atoloa 可以自建吗？"
     a: "Atoloa 以托管服务形式提供；企业版客户可另行签约私有化部署。"
   - q: "价格怎么比？"
-    a: "两者都按设备计费。ZeroTier 的免费版仅限个人非商业用途，商业用途要从付费套餐起步。Atoloa 免费版包含 5 台设备和 2 个成员，无需绑卡；Plus 个人档 {price:plus:month}/月起（20 台设备），Starter 团队档 {price:starter:month}/月（30 台设备、5 席位），并包含终端、发布、遥测和告警。"
+    a: "两者都按设备计费。ZeroTier 的免费版仅限个人非商业用途，商业用途要从付费套餐起步。Atoloa 免费版包含 5 台设备和 2 个成员，无需绑卡；Plus 个人档 {price:plus:month}/月起（15 台设备、2 席位），Starter 团队档 {price:starter:month}/月（25 台设备、5 席位），并包含终端、发布、遥测和告警。"
 ---
 
 ## 一句话总结

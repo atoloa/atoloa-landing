@@ -67,7 +67,7 @@ compare:
     - label: "For device fleets"
       cells: ["Terminal, container and script rollouts, telemetry, logs and alerts", "A dashboard of proxies and their traffic", "A device gateway: an endpoint and credentials per device, for remote access"]
     - label: "Pricing model"
-      cells: ["Per device: Free for 5 devices; Plus {price:plus:month}/mo (20 devices, solo); Starter {price:starter:month}/mo (30 devices, 5 seats)", "Free and open source (Apache-2.0); you pay for the server", "A free plan with usage limits; paid plans, some billed by usage"]
+      cells: ["Per device: Free for 5 devices; Plus {price:plus:month}/mo (15 devices, 2 seats); Starter {price:starter:month}/mo (25 devices, 5 seats)", "Free and open source (Apache-2.0); you pay for the server", "A free plan with usage limits; paid plans, some billed by usage"]
   link:
     path: "/solutions/remote-access"
     text: "Remote access without port forwarding"
@@ -95,7 +95,7 @@ faq:
   - q: "Can I receive webhooks or share a demo with Atoloa?"
     a: "Yes. Public reverse-proxy access gives any device HTTP/WebSocket port a random HTTPS link that browsers and webhook senders can reach directly — choose 15m–24h presets, any custom duration up to 365 days, or a permanent link, and revoke it anytime. It is included on every plan including Free. For custom vanity domains or raw TCP/UDP ports, keep a tunnel."
   - q: "How does pricing compare?"
-    a: "frp is free and open source (Apache-2.0); you pay for, run and patch the server for frps. ngrok has a free plan with usage limits and paid plans, some billed by usage. Atoloa charges per device: Free covers 5 devices and 2 members (with public proxy links included), Plus starts at {price:plus:month} a month for 20 solo devices, and Starter is {price:starter:month} a month for 30 devices and 5 team seats."
+    a: "frp is free and open source (Apache-2.0); you pay for, run and patch the server for frps. ngrok has a free plan with usage limits and paid plans, some billed by usage. Atoloa charges per device: Free covers 5 devices and 2 members (with public proxy links included), Plus starts at {price:plus:month} a month for 15 devices and 2 seats, and Starter is {price:starter:month} a month for 25 devices and 5 team seats."
 ---
 
 ## The short version

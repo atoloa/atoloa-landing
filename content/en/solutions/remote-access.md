@@ -117,5 +117,5 @@ faq:
   - q: "Can I access a Windows PC?"
     a: "The device agent runs on Linux and macOS. A Windows machine on a site LAN can be reached through a Linux gateway with subnet routing and `atoloa-cli` (advanced); a Windows desktop app is in development."
   - q: "Is it free?"
-    a: "Free covers 5 devices and 5 personal machines (plus public reverse-proxy links) with no credit card; Plus covers 20 solo devices for {price:plus:month}/month. See [pricing](/pricing/)."
+    a: "Free covers 5 devices and 5 personal machines (plus public reverse-proxy links) with no credit card; Plus covers 15 devices and 2 seats for {price:plus:month}/month. See [pricing](/pricing/)."
 ---
