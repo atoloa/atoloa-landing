@@ -88,7 +88,7 @@ faq:
   - q: "Can my machines be in different countries?"
     a: "Yes. The agent only needs an outbound connection, so machines in any cloud, data centre or home network join the same mesh and reach each other directly when NAT allows, or through Atoloa's encrypted relays when it doesn't."
   - q: "How many devices can I connect for free?"
-    a: "Free covers 5 devices, 2 members and 5 personal machines with no credit card; Plus starts at {price:plus:month} a month for 20 solo devices, and Starter is {price:starter:month} a month for 30 devices and 5 team seats. See [pricing](/pricing/)."
+    a: "Free covers 5 devices, 2 members and 5 personal machines with no credit card; Plus starts at {price:plus:month} a month for 15 devices and 2 seats, and Starter is {price:starter:month} a month for 25 devices and 5 team seats. See [pricing](/pricing/)."
 ---
 
 ## Questions to ask any mesh VPN {#choosing}

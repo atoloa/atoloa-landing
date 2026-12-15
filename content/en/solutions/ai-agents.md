@@ -20,7 +20,7 @@ glance:
     - { label: "Open ports", text: "None" }
     - { label: "From any browser", text: "Terminal, live logs, telemetry, container restarts" }
     - { label: "Web dashboards", text: "Public reverse proxy: random HTTPS link (preset, custom up to 365d, or permanent), revocable anytime" }
-    - { label: "Free plan", text: "5 devices and 5 personal machines (Plus: 20 devices at {price:plus:month}/mo)" }
+    - { label: "Free plan", text: "5 devices and 5 personal machines (Plus: 15 devices at {price:plus:month}/mo)" }
 
 problem:
   eyebrow: "The problem"
@@ -127,7 +127,7 @@ faq:
   - q: "Can an AI assistant operate my machines through Atoloa?"
     a: "Yes. Atoloa's built-in MCP server (/api/v1/mcp) is enabled by default and exposes 32 tools — 20 read-only on Free, and all 32 read & write tools on every paid plan from Plus upward — to Claude Code, Cursor and any MCP-capable assistant. Queries are confined to your organization and every call is audited."
   - q: "Is there a free plan?"
-    a: "Yes. Free covers 5 devices and 5 personal machines (plus public reverse-proxy URLs) with no credit card — enough for an AI host, a GPU box and a Raspberry Pi. Need more? Plus covers 20 devices for {price:plus:month}/month. See [pricing](/pricing/)."
+    a: "Yes. Free covers 5 devices and 5 personal machines (plus public reverse-proxy URLs) with no credit card — enough for an AI host, a GPU box and a Raspberry Pi. Need more? Plus covers 15 devices and 2 seats for {price:plus:month}/month. See [pricing](/pricing/)."
 ---
 
 ## A safer way to run OpenClaw, Hermes Agent and local models

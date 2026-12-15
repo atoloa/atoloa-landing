@@ -119,5 +119,5 @@ faq:
   - q: "支持 Windows 电脑吗？"
     a: "设备 Agent 支持 Linux 和 macOS。现场局域网里的 Windows 电脑可以通过 Linux 网关的子网路由和 `atoloa-cli` 访问（高级）；Windows 桌面客户端正在开发中。"
   - q: "免费吗？"
-    a: "免费版包含 5 台设备和 5 台个人机器（含公网反向代理链接），无需绑卡；个人设备较多可选 Plus（{price:plus:month}/月，20 台设备）。详见[价格](/pricing/)。"
+    a: "免费版包含 5 台设备和 5 台个人机器（含公网反向代理链接），无需绑卡；个人设备较多可选 Plus（{price:plus:month}/月，15 台设备、2 席位）。详见[价格](/pricing/)。"
 ---

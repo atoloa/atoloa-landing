@@ -1,7 +1,7 @@
 {
   "snapshot": {
-    "source": "atoloa/atoloa migration 000093_commercial_catalog_v4_plus_proxy_mcp (refresh with scripts/sync-pricing.sh from GET /api/v1/pricing)",
-    "taken": "2026-12-13"
+    "source": "atoloa/atoloa migration 000095_commercial_catalog_v5_cogs_differentiated (refresh with scripts/sync-pricing.sh from GET /api/v1/pricing)",
+    "taken": "2026-12-14"
   },
   "plans": [
     {
@@ -20,7 +20,7 @@
       "max_relay_egress_bytes_month": 2147483648,
       "max_terminal_sessions": 1,
       "max_api_requests_minute": 60,
-      "max_telemetry_points_month": 1000000,
+      "max_telemetry_points_month": 5000000,
       "max_log_bytes_month": 104857600,
       "overage_device_price_minor": 0,
       "overage_device_price_cny_minor": 0,
@@ -43,8 +43,7 @@
         "max_wireguard_networks": 1,
         "max_events_stored": 10000,
         "relay_max_bandwidth_bytes_per_sec": 262144,
-        "proxy_max_bandwidth_bytes_per_sec": 262144,
-        "max_proxy_grant_ttl_seconds": 900
+        "proxy_max_bandwidth_bytes_per_sec": 262144
       },
       "mfa_required": false,
       "plugin_ids": [
@@ -78,17 +77,17 @@
       "display_name": "Plus",
       "description": "For individual developers, homelabs, and AI agent builders managing personal fleets with full MCP read/write and public proxy URLs.",
       "trial_days": 0,
-      "max_devices": 20,
-      "max_members": 1,
-      "max_client_peers": 10,
+      "max_devices": 15,
+      "max_members": 2,
+      "max_client_peers": 15,
       "telemetry_retention_days": 14,
       "log_retention_days": 14,
       "alert_retention_days": 14,
       "audit_retention_days": 14,
       "max_relay_egress_bytes_month": 16106127360,
-      "max_terminal_sessions": 2,
+      "max_terminal_sessions": 3,
       "max_api_requests_minute": 180,
-      "max_telemetry_points_month": 5000000,
+      "max_telemetry_points_month": 25000000,
       "max_log_bytes_month": 1073741824,
       "overage_device_price_minor": 0,
       "overage_device_price_cny_minor": 0,
@@ -127,28 +126,28 @@
           "payment_provider": "alipay",
           "currency": "CNY",
           "billing_period": "month",
-          "amount_minor": 2900,
+          "amount_minor": 3900,
           "checkout_available": true
         },
         {
           "payment_provider": "wechat",
           "currency": "CNY",
           "billing_period": "month",
-          "amount_minor": 2900,
+          "amount_minor": 3900,
           "checkout_available": true
         },
         {
           "payment_provider": "alipay",
           "currency": "CNY",
           "billing_period": "year",
-          "amount_minor": 29000,
+          "amount_minor": 39000,
           "checkout_available": true
         },
         {
           "payment_provider": "wechat",
           "currency": "CNY",
           "billing_period": "year",
-          "amount_minor": 29000,
+          "amount_minor": 39000,
           "checkout_available": true
         },
         {
@@ -173,20 +172,20 @@
       "display_name": "Starter",
       "description": "For small production teams managing edge gateways and remote devices.",
       "trial_days": 0,
-      "max_devices": 30,
+      "max_devices": 25,
       "max_members": 5,
-      "max_client_peers": 20,
+      "max_client_peers": 25,
       "telemetry_retention_days": 30,
       "log_retention_days": 30,
       "alert_retention_days": 30,
       "audit_retention_days": 30,
-      "max_relay_egress_bytes_month": 32212254720,
-      "max_terminal_sessions": 3,
+      "max_relay_egress_bytes_month": 42949672960,
+      "max_terminal_sessions": 5,
       "max_api_requests_minute": 300,
-      "max_telemetry_points_month": 20000000,
+      "max_telemetry_points_month": 45000000,
       "max_log_bytes_month": 2147483648,
-      "overage_device_price_minor": 250,
-      "overage_device_price_cny_minor": 1800,
+      "overage_device_price_minor": 190,
+      "overage_device_price_cny_minor": 1000,
       "features": {
         "mcp_read": true,
         "mcp_write": true,
@@ -206,8 +205,7 @@
         "max_wireguard_networks": 3,
         "max_events_stored": 100000,
         "relay_max_bandwidth_bytes_per_sec": 1310720,
-        "proxy_max_bandwidth_bytes_per_sec": 1310720,
-        "max_proxy_grant_ttl_seconds": 3600
+        "proxy_max_bandwidth_bytes_per_sec": 1310720
       },
       "mfa_required": false,
       "plugin_ids": [
@@ -258,7 +256,7 @@
           "payment_provider": "stripe",
           "currency": "USD",
           "billing_period": "year",
-          "amount_minor": 38400,
+          "amount_minor": 39000,
           "checkout_available": true
         }
       ]
@@ -269,25 +267,25 @@
       "display_name": "Pro",
       "description": "For growing operations teams needing AI-assisted ops, 90-day audit trails, and fleet automation.",
       "trial_days": 0,
-      "max_devices": 75,
+      "max_devices": 90,
       "max_members": 15,
-      "max_client_peers": 50,
+      "max_client_peers": 60,
       "telemetry_retention_days": 30,
       "log_retention_days": 30,
       "alert_retention_days": 30,
       "audit_retention_days": 90,
       "max_relay_egress_bytes_month": 268435456000,
-      "max_terminal_sessions": 10,
+      "max_terminal_sessions": 15,
       "max_api_requests_minute": 1200,
       "max_telemetry_points_month": 200000000,
       "max_log_bytes_month": 21474836480,
-      "overage_device_price_minor": 180,
-      "overage_device_price_cny_minor": 1300,
+      "overage_device_price_minor": 150,
+      "overage_device_price_cny_minor": 800,
       "features": {
         "mcp_read": true,
         "mcp_write": true,
         "oidc_sso": false,
-        "custom_roles": true,
+        "custom_roles": false,
         "log_export": true,
         "dedicated_relay": false,
         "audit_export": true,
@@ -302,8 +300,7 @@
         "max_wireguard_networks": 10,
         "max_events_stored": 500000,
         "relay_max_bandwidth_bytes_per_sec": 6553600,
-        "proxy_max_bandwidth_bytes_per_sec": 6553600,
-        "max_proxy_grant_ttl_seconds": 14400
+        "proxy_max_bandwidth_bytes_per_sec": 6553600
       },
       "mfa_required": false,
       "plugin_ids": [
@@ -354,7 +351,7 @@
           "payment_provider": "stripe",
           "currency": "USD",
           "billing_period": "year",
-          "amount_minor": 130800,
+          "amount_minor": 129000,
           "checkout_available": true
         }
       ]
@@ -363,9 +360,9 @@
       "slug": "business",
       "version": 2,
       "display_name": "Business",
-      "description": "For fleet-scale organizations requiring OIDC SSO, 1-year audit compliance, and high-volume observability.",
+      "description": "For fleet-scale organizations needing 1-year audit compliance, dedicated relay routing, and high-volume observability.",
       "trial_days": 0,
-      "max_devices": 250,
+      "max_devices": 300,
       "max_members": 40,
       "max_client_peers": 150,
       "telemetry_retention_days": 90,
@@ -373,17 +370,17 @@
       "alert_retention_days": 90,
       "audit_retention_days": 365,
       "max_relay_egress_bytes_month": 1099511627776,
-      "max_terminal_sessions": 25,
+      "max_terminal_sessions": 30,
       "max_api_requests_minute": 5000,
       "max_telemetry_points_month": 1000000000,
       "max_log_bytes_month": 107374182400,
-      "overage_device_price_minor": 140,
-      "overage_device_price_cny_minor": 1000,
+      "overage_device_price_minor": 120,
+      "overage_device_price_cny_minor": 600,
       "features": {
         "mcp_read": true,
         "mcp_write": true,
-        "oidc_sso": true,
-        "custom_roles": true,
+        "oidc_sso": false,
+        "custom_roles": false,
         "log_export": true,
         "dedicated_relay": true,
         "audit_export": true,
@@ -398,8 +395,7 @@
         "max_wireguard_networks": 50,
         "max_events_stored": 2000000,
         "relay_max_bandwidth_bytes_per_sec": 26214400,
-        "proxy_max_bandwidth_bytes_per_sec": 26214400,
-        "max_proxy_grant_ttl_seconds": 43200
+        "proxy_max_bandwidth_bytes_per_sec": 26214400
       },
       "mfa_required": false,
       "plugin_ids": [
@@ -450,7 +446,7 @@
           "payment_provider": "stripe",
           "currency": "USD",
           "billing_period": "year",
-          "amount_minor": 346800,
+          "amount_minor": 349000,
           "checkout_available": true
         }
       ]
@@ -478,8 +474,8 @@
       "features": {
         "mcp_read": true,
         "mcp_write": true,
-        "oidc_sso": true,
-        "custom_roles": true,
+        "oidc_sso": false,
+        "custom_roles": false,
         "log_export": true,
         "dedicated_relay": true,
         "audit_export": true,
@@ -492,8 +488,7 @@
         "max_api_keys": 500,
         "max_apps": 1000,
         "max_wireguard_networks": 200,
-        "max_events_stored": 10000000,
-        "max_proxy_grant_ttl_seconds": 86400
+        "max_events_stored": 10000000
       },
       "mfa_required": true,
       "plugin_ids": [

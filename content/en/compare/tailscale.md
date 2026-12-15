@@ -72,7 +72,7 @@ compare:
     - label: "Device telemetry, logs and alerts"
       cells: ["CPU, memory, disk and network every 30 seconds; journald and file logs; alerts to email, Slack or webhooks", "Network metrics, flow logs and audit logs; webhooks for tailnet events"]
     - label: "Pricing model"
-      cells: ["Per device: Free for 5 devices; Plus {price:plus:month}/mo (20 devices, solo); Starter {price:starter:month}/mo (30 devices, 5 seats)", "Per user (seat): user devices unlimited; tagged servers and devices beyond an included number are charged each"]
+      cells: ["Per device: Free for 5 devices; Plus {price:plus:month}/mo (15 devices, 2 seats); Starter {price:starter:month}/mo (25 devices, 5 seats)", "Per user (seat): user devices unlimited; tagged servers and devices beyond an included number are charged each"]
   link:
     path: "/solutions/mesh-networking"
     text: "Atoloa's mesh networking in detail"
@@ -108,7 +108,7 @@ faq:
   - q: "Can I self-host Atoloa, the way people self-host Headscale?"
     a: "Atoloa is a managed service; on-premises deployment is available to Enterprise customers under a separate agreement. Tailscale's own coordination server is closed source. Headscale is an independent, community-maintained implementation of it, which Tailscale documents but doesn't support as part of its product."
   - q: "How does pricing compare?"
-    a: "Tailscale charges per user (seat): people's own devices are unlimited, and machines you tag as resources — servers and the like — are counted separately beyond an included number. Atoloa charges per device, with members included in each plan: Free covers 5 devices and 2 members, Plus starts at {price:plus:month} a month for 20 solo devices, and Starter is {price:starter:month} a month for 30 devices and 5 seats. If the network is all you need, compare on your own numbers; Atoloa's price also covers the terminal, rollouts, telemetry and alerts."
+    a: "Tailscale charges per user (seat): people's own devices are unlimited, and machines you tag as resources — servers and the like — are counted separately beyond an included number. Atoloa charges per device, with members included in each plan: Free covers 5 devices and 2 members, Plus starts at {price:plus:month} a month for 15 devices and 2 seats, and Starter is {price:starter:month} a month for 25 devices and 5 seats. If the network is all you need, compare on your own numbers; Atoloa's price also covers the terminal, rollouts, telemetry and alerts."
 ---
 
 ## The short version

@@ -66,7 +66,7 @@ compare:
     - label: "Terminal, rollouts, telemetry and alerts for devices"
       cells: ["yes", "ZeroTier's docs say it supplies no monitoring dashboard; the network is managed through its UI, CLI, API and webhooks"]
     - label: "Pricing model"
-      cells: ["Per device: Free for 5 devices; Plus {price:plus:month}/mo (20 devices, solo); Starter {price:starter:month}/mo (30 devices, 5 seats)", "Per device; the free plan is for personal, non-commercial use"]
+      cells: ["Per device: Free for 5 devices; Plus {price:plus:month}/mo (15 devices, 2 seats); Starter {price:starter:month}/mo (25 devices, 5 seats)", "Per device; the free plan is for personal, non-commercial use"]
   link:
     path: "/solutions/mesh-networking"
     text: "Atoloa's mesh networking in detail"
@@ -93,7 +93,7 @@ faq:
   - q: "Can I self-host Atoloa?"
     a: "Atoloa is a managed service; on-premises deployment is available to Enterprise customers under a separate agreement."
   - q: "How does pricing compare?"
-    a: "Both charge per device. ZeroTier's free plan is for personal, non-commercial use, and commercial use starts on a paid plan. Atoloa Free covers 5 devices and 2 members with no credit card; Plus starts at {price:plus:month} a month for 20 solo devices, and Starter is {price:starter:month} a month for 30 devices and 5 team seats — including the terminal, rollouts, telemetry and alerts."
+    a: "Both charge per device. ZeroTier's free plan is for personal, non-commercial use, and commercial use starts on a paid plan. Atoloa Free covers 5 devices and 2 members with no credit card; Plus starts at {price:plus:month} a month for 15 devices and 2 seats, and Starter is {price:starter:month} a month for 25 devices and 5 team seats — including the terminal, rollouts, telemetry and alerts."
 ---
 
 ## The short version

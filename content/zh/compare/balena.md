@@ -69,7 +69,7 @@ compare:
     - label: "自建方案"
       cells: ["企业版可另行签约私有化部署", "openBalena：开源（AGPL-3.0），不含 Web 控制台和增量更新"]
     - label: "计费方式"
-      cells: ["按设备计费：免费版 5 台；Plus 个人档 {price:plus:month}/月（20 台）；Starter 团队档 {price:starter:month}/月（30 台、5 席位）", "按设备计费：前几台设备免费，之后按集群规模选套餐"]
+      cells: ["按设备计费：免费版 5 台；Plus 个人档 {price:plus:month}/月（15 台、2 席位）；Starter 团队档 {price:starter:month}/月（25 台、5 席位）", "按设备计费：前几台设备免费，之后按集群规模选套餐"]
   link:
     path: "/solutions"
     text: "大家用 Atoloa 连接什么"
@@ -99,7 +99,7 @@ faq:
   - q: "Mender 呢？"
     a: "Mender 专注于 OTA 更新：根文件系统 A/B 整体更新，失败时自动回滚；应用则通过 update module 更新。它的客户端和服务端都以 Apache 2.0 开源，远程终端和端口转发属于 Troubleshoot 附加功能。Atoloa 不更新系统镜像，它提供私有网络、容器与脚本发布、遥测和告警，两者负责的是不同层面。"
   - q: "价格怎么比？"
-    a: "两者都按设备计费。balena 前几台设备免费，之后按集群规模选套餐。Atoloa 免费版包含 5 台设备和 2 个成员，无需绑卡；Plus 个人档 {price:plus:month}/月起（20 台设备），Starter 团队档 {price:starter:month}/月（30 台设备、5 席位）。"
+    a: "两者都按设备计费。balena 前几台设备免费，之后按集群规模选套餐。Atoloa 免费版包含 5 台设备和 2 个成员，无需绑卡；Plus 个人档 {price:plus:month}/月起（15 台设备、2 席位），Starter 团队档 {price:starter:month}/月（25 台设备、5 席位）。"
 ---
 
 ## 一句话总结

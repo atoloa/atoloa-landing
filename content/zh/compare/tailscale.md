@@ -72,7 +72,7 @@ compare:
     - label: "设备遥测、日志与告警"
       cells: ["每 30 秒采集 CPU、内存、磁盘和网络；journald 与文件日志；告警推送到邮件、Slack 或 Webhook", "网络指标、流量日志和审计日志；tailnet 事件 Webhook"]
     - label: "计费方式"
-      cells: ["按设备计费：免费版 5 台；Plus 个人档 {price:plus:month}/月（20 台）；Starter 团队档 {price:starter:month}/月（30 台、5 席位）", "按用户（席位）计费：成员自己的设备不限；打了标签的服务器和设备超出包含数量后单独计费"]
+      cells: ["按设备计费：免费版 5 台；Plus 个人档 {price:plus:month}/月（15 台、2 席位）；Starter 团队档 {price:starter:month}/月（25 台、5 席位）", "按用户（席位）计费：成员自己的设备不限；打了标签的服务器和设备超出包含数量后单独计费"]
   link:
     path: "/solutions/mesh-networking"
     text: "详细了解 Atoloa 异地组网"
@@ -108,7 +108,7 @@ faq:
   - q: "能像 Headscale 那样自建 Atoloa 吗？"
     a: "Atoloa 以托管服务形式提供；企业版客户可另行签约私有化部署。Tailscale 自己的协调服务器是闭源的；Headscale 是社区维护的独立实现，Tailscale 在文档中有介绍，但不作为其产品提供支持。"
   - q: "价格怎么比？"
-    a: "Tailscale 按用户（席位）计费：成员自己的设备不限数量，打了标签的服务器等资源超出包含数量后单独计费。Atoloa 按设备计费，每个套餐含一定数量的成员：免费版包含 5 台设备和 2 个成员，Plus 个人档 {price:plus:month}/月起（20 台设备），Starter 团队档 {price:starter:month}/月（30 台设备、5 席位）。如果只需要组网，请按你自己的设备数和人数来算；Atoloa 的价格还包含终端、发布、遥测和告警。"
+    a: "Tailscale 按用户（席位）计费：成员自己的设备不限数量，打了标签的服务器等资源超出包含数量后单独计费。Atoloa 按设备计费，每个套餐含一定数量的成员：免费版包含 5 台设备和 2 个成员，Plus 个人档 {price:plus:month}/月起（15 台设备、2 席位），Starter 团队档 {price:starter:month}/月（25 台设备、5 席位）。如果只需要组网，请按你自己的设备数和人数来算；Atoloa 的价格还包含终端、发布、遥测和告警。"
 ---
 
 ## 一句话总结

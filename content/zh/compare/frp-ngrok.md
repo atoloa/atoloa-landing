@@ -67,7 +67,7 @@ compare:
     - label: "面向设备集群"
       cells: ["终端、容器与脚本发布、遥测、日志和告警", "显示各代理及其流量的仪表盘", "设备网关：每台设备一个入口和一套凭据，用于远程访问"]
     - label: "计费方式"
-      cells: ["按设备计费：免费版 5 台；Plus 个人档 {price:plus:month}/月（20 台）；Starter 团队档 {price:starter:month}/月（30 台、5 席位）", "免费开源（Apache-2.0），服务器费用自理", "免费版有用量限制；付费套餐，部分按用量计费"]
+      cells: ["按设备计费：免费版 5 台；Plus 个人档 {price:plus:month}/月（15 台、2 席位）；Starter 团队档 {price:starter:month}/月（25 台、5 席位）", "免费开源（Apache-2.0），服务器费用自理", "免费版有用量限制；付费套餐，部分按用量计费"]
   link:
     path: "/solutions/remote-access"
     text: "不用端口映射的远程访问"
@@ -95,7 +95,7 @@ faq:
   - q: "能用 Atoloa 接收 Webhook 或分享演示吗？"
     a: "可以。公网反向代理可为设备上的 HTTP/WebSocket 服务生成随机 HTTPS 链接，浏览器和 Webhook 发送方均可直接访问——支持 15m–24h 预设、最长 365 天自定义时长或永久有效，随时一键撤销，含免费版全套餐开放。如需绑定自有域名或原始 TCP/UDP 端口，请继续用内网穿透。"
   - q: "价格怎么比？"
-    a: "frp 免费开源（Apache-2.0），但 frps 所在服务器的费用、运维和补丁都由你负责。ngrok 有带用量限制的免费版，付费套餐中部分按用量计费。Atoloa 按设备计费：免费版包含 5 台设备和 2 个成员（含公网代理链接），Plus 个人档 {price:plus:month}/月起（20 台设备），Starter 团队档 {price:starter:month}/月（30 台设备、5 席位）。"
+    a: "frp 免费开源（Apache-2.0），但 frps 所在服务器的费用、运维和补丁都由你负责。ngrok 有带用量限制的免费版，付费套餐中部分按用量计费。Atoloa 按设备计费：免费版包含 5 台设备和 2 个成员（含公网代理链接），Plus 个人档 {price:plus:month}/月起（15 台设备、2 席位），Starter 团队档 {price:starter:month}/月（25 台设备、5 席位）。"
 ---
 
 ## 一句话总结
