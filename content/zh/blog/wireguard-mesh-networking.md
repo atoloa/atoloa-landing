@@ -29,4 +29,4 @@ image: "/images/blog/wireguard-mesh.svg"
 
 WireGuard Mesh 网络实现了传统 VPN 难以支持的场景：分布式计算中的安全设备间通信、无需暴露端口即可远程访问设备，以及无需自建中继基础设施的多站点互联。结合 Atoloa 集群级 WireGuard 网络与子网路由，您可以按应用、站点或安全边界灵活隔离不同环境。
 
-访问 [Mesh 网络解决方案页面](/solutions/mesh-networking/)了解更多信息，或阅读[文档](https://console.atoloa.com/docs/guide/network)获取分步设置指南。
+访问 [Mesh 网络解决方案页面](/solutions/mesh-networking/)了解更多信息，或阅读[文档](https://docs.atoloa.com/zh/guide/network)获取分步设置指南。

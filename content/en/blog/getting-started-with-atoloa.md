@@ -30,7 +30,7 @@ The installer verifies the checksum, generates a local post-quantum ML-DSA-65 ke
 
 ## What's Next
 
-With your first device online, you can open a browser terminal, organize fleets, push container rollouts with health checks, and set up telemetry dashboards and alerts. Check the [full documentation](https://console.atoloa.com/docs/en/) for detailed walkthroughs.
+With your first device online, you can open a browser terminal, organize fleets, push container rollouts with health checks, and set up telemetry dashboards and alerts. Check the [full documentation](https://docs.atoloa.com/) for detailed walkthroughs.
 
 ## On-Premises Deployment (Enterprise)
 
