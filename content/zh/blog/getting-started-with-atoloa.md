@@ -26,7 +26,7 @@ Atoloa 采用多租户架构设计。首次登录后系统会自动创建你的�
 curl -fsSL https://console.atoloa.com/api/v1/agent/install.sh | CLAIM_TOKEN=<claim-token> sh
 ```
 
-安装脚本会校验 checksum，在本机生成 RSA-2048 密钥、获取 90 天 mTLS 证书，并主动出站完成注册。几秒钟后，该设备就会在线出现在控制台中。
+安装脚本会校验 checksum，在本机生成后量子 ML-DSA-65 密钥、获取 90 天 mTLS 证书，并主动出站完成注册。几秒钟后，该设备就会在线出现在控制台中。
 
 ## 后续步骤
 

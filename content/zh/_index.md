@@ -14,7 +14,7 @@ llmsFacts:
   - "抗弱网与防变砖：每机 32 MiB 本地磁盘离线缓冲；Agent 升级触发 180 秒看门狗，失联自动恢复上一个可用版本。"
   - "可观测性：每 30 秒采集 CPU/内存/磁盘/网络，实时跟踪 journald 与文件日志，PromQL 仪表盘，支持邮件、Slack 与 Webhook 告警。"
   - "MCP AI 运维：生产默认开启（/api/v1/mcp），内置 32 个工具（免费版含 20 个只读工具，Plus 及以上全部付费套餐解锁全部 32 个读写工具），PromQL 强制限定在调用者所属组织，每次调用写入只可追加审计日志。"
-  - "安全：只出不进 mTLS；本机生成 RSA-2048 密钥与 90 天证书、每次握手核验 CRL；PostgreSQL 行级安全（RLS）物理隔离租户；管理员强制 TOTP MFA；只可追加审计日志；AES-256-GCM 密钥加密；cosign 签名发布包与 SBOM。"
+  - "安全：只出不进双向 TLS 1.3（X25519MLKEM768）；本机生成后量子 ML-DSA-65（NIST FIPS 204）密钥与 90 天证书、每次握手核验 CRL；WireGuard 默认采用 X25519+ML-KEM-768 混合后量子握手；PostgreSQL 行级安全（RLS）物理隔离租户；管理员强制 TOTP MFA；只可追加审计日志；AES-256-GCM 密钥加密；cosign 签名发布包与 SBOM。"
   - "套餐：免费版（5 台设备、2 席位、5 台个人机器永久免费，无需绑卡）、Plus {price:plus:month}/月（15 台、2 席位个人档）、Starter {price:starter:month}/月（25 台、5 席位）、Pro {price:scale:month}/月（90 台）、Business {price:business:month}/月（300 台）、Enterprise {price:enterprise:year}/年（1,000 台）；按台加购 {addon:starter} / {addon:scale} / {addon:business}。"
 
 hero:
@@ -130,7 +130,7 @@ agent:
     label: "INSTALL // 单机认领或集群批量注册令牌"
     copy: "复制命令"
     copied: "已复制 ✓"
-    comment: "# 校验 SHA-256 · 本机 RSA-2048 密钥 · 0 开放端口"
+    comment: "# 校验 SHA-256 · 本机 ML-DSA-65 密钥 · 0 开放端口"
   interfaces:
     - title: "REST & ConnectRPC"
       text: "按角色授权 API Key"
@@ -176,7 +176,7 @@ workbench:
       simBadgeClass: "tag-ok"
       rows:
         - { key: "数据通道", val: "用户态 WireGuard 直连 · 0 入站开放端口", color: "#34d399" }
-        - { key: "设备身份", val: "RSA-2048 90d 证书 · 握手实时核验 CRL", color: "#9aa7ba" }
+        - { key: "设备身份", val: "ML-DSA-65 90d 证书 · 握手实时核验 CRL", color: "#9aa7ba" }
       code:
         - '<span class="c"># 浏览器内直接排障，或本地经 Mesh 安全 SSH：</span>'
         - '<span class="p">$</span> ssh -o ProxyCommand="atoloa-cli ssh %h" root@rpi-berlin-12'
@@ -243,7 +243,7 @@ security:
       text: "Agent 只建立出站 mTLS 连接，设备在公网上无监听地址，扫描器彻底失明。"
     - code: "02 // DEVICE IDENTITY"
       title: "90 天短证书 + 每次校验 CRL"
-      text: "RSA-2048 密钥在设备本地生成不出境，每次连接握手实时核对吊销列表。"
+      text: "后量子 ML-DSA-65 密钥在设备本地生成不出境，每次 mTLS 1.3 连接握手实时核对吊销列表。"
     - code: "03 // E2E CIPHERTEXT"
       title: "中继只转发 WireGuard 密文"
       text: "Atoloa 自营 DERP 中继只放行已登记密钥，技术上无法读取你的业务流量。"
