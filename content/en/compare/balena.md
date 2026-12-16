@@ -7,7 +7,7 @@ icon: "chip"
 weight: 4
 eyebrow: "Atoloa vs balena"
 heading: 'Atoloa vs balena: <span class="gradient-text">a managed OS, or the Linux you already run</span>'
-lead: "balena is a full platform for container fleets: every device runs balenaOS, which balena updates and can roll back. Atoloa installs on the Linux your devices already run, connects them over a private WireGuard network, and rolls out containers and scripts behind health checks."
+lead: "balena is a full platform for container fleets: every device runs balenaOS, which balena updates and can roll back. Atoloa installs on the Linux your devices already run, connects them over a private WireGuard network, and rolls out containers behind health checks."
 checked: 2026-12-10
 
 glance:
@@ -31,7 +31,6 @@ pillars:
       points:
         - "You can flash balenaOS onto every device and want host OS updates with automatic rollback"
         - "Your apps are containers, shipped as docker-compose releases with delta updates"
-        - "A public URL for a device's web server is useful"
         - "You want an open-source server you can host yourself (openBalena), with fewer features"
     - icon: "server"
       size: "wide"
@@ -55,7 +54,7 @@ compare:
     - label: "Host OS updates with automatic rollback"
       cells: ["no", "yes"]
     - label: "What you deploy"
-      cells: ["Container images or scripts", "Containers, as docker-compose releases with delta updates"]
+      cells: ["Container images (plus opt-in script execution where explicitly enabled)", "Containers, as docker-compose releases with delta updates"]
     - label: "Rollout control"
       cells: ["Rolling or canary batches, each gated by health checks", "Release pinning per fleet or per device; update locks"]
     - label: "Network between devices"
@@ -65,7 +64,7 @@ compare:
     - label: "Reach a device's web UI"
       cells: ["Public reverse proxy: random HTTPS link for any port (preset, custom up to 365d, or permanent), revocable anytime", "A public device URL for port 80"]
     - label: "Device metrics and logs"
-      cells: ["CPU, memory, disk and network every 30 seconds; journald and file logs", "CPU, temperature, memory and disk; logs and diagnostics"]
+      cells: ["CPU, memory, disk and network (30s default; 60s min on Free, down to 10s on Pro+); journald and file logs", "CPU, temperature, memory and disk; logs and diagnostics"]
     - label: "Self-hosted option"
       cells: ["Enterprise on-premises deployment, by agreement", "openBalena: open source (AGPL-3.0), without the web dashboard or delta updates"]
     - label: "Pricing model"
@@ -91,13 +90,13 @@ sources:
 
 faq:
   - q: "Should I switch from balena to Atoloa?"
-    a: "Switch if your devices run their own Linux, you deploy containers or scripts, and you want a private network and alerts alongside. Stay with balena if you want the OS image managed for you, with host OS updates and rollback: Atoloa doesn't update the operating system."
+    a: "Switch if your devices run their own Linux, you deploy containers, and you want a private network and alerts alongside. Stay with balena if you want the OS image managed for you, with host OS updates and rollback: Atoloa doesn't update the operating system."
   - q: "Does Atoloa update the operating system or firmware?"
-    a: "No. Atoloa rolls out containers, scripts and its own agent; it doesn't replace the device's operating system or firmware. Agent upgrades are protected by a 180-second watchdog that restores the previous version if the new one fails."
+    a: "No. Atoloa rolls out containers and its own agent (plus opt-in scripts where enabled); it doesn't replace the device's operating system or firmware. Agent upgrades are protected by a 180-second watchdog that restores the previous version if the new one fails."
   - q: "Do I have to reflash my devices?"
     a: "No. One command installs the agent on the Linux that is already there and sets it up as a systemd, OpenWrt procd, SysV init or launchd service."
   - q: "What about Mender?"
-    a: "Mender focuses on over-the-air updates: full root filesystem A/B updates that roll back automatically on failure, plus application updates through update modules. Its client and server are open source (Apache 2.0), and a remote terminal and port forwarding come with its Troubleshoot add-on. Atoloa doesn't update OS images; it adds the private network, container and script rollouts, telemetry and alerts, so the two cover different layers."
+    a: "Mender focuses on over-the-air updates: full root filesystem A/B updates that roll back automatically on failure, plus application updates through update modules. Its client and server are open source (Apache 2.0), and a remote terminal and port forwarding come with its Troubleshoot add-on. Atoloa doesn't update OS images; it adds the private network, health-gated container rollouts, telemetry and alerts, so the two cover different layers."
   - q: "How does pricing compare?"
     a: "Both charge per device. balena has a free tier for the first devices, then plans sized by fleet. Atoloa Free covers 5 devices and 2 members with no credit card; Plus starts at {price:plus:month} a month for 15 devices and 2 seats, and Starter is {price:starter:month} a month for 25 devices and 5 team seats."
 ---
@@ -113,7 +112,7 @@ updates, and updates the host OS with automatic rollback.
 
 Atoloa leaves the operating system alone. It installs on the Linux your devices
 already run, puts devices and people on a private WireGuard network, and rolls
-out containers or scripts in batches that each pass a health check.
+out containers in batches that each pass a health check.
 
 ## Where balena is ahead
 
@@ -121,8 +120,6 @@ out containers or scripts in batches that each pass a health check.
   Atoloa doesn't update the OS or firmware.
 - **The container pipeline.** Builds on balena's servers, docker-compose
   releases, delta updates and release pinning.
-- **Public device URLs.** A device's web server on port 80 can be given a public
-  address.
 - **An open-source server.** openBalena (AGPL-3.0) can be self-hosted, without
   the web dashboard and some other features.
 

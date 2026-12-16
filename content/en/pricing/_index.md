@@ -19,7 +19,7 @@ faq:
   - q: "Which payment methods do you accept?"
     a: "Plans are priced in USD and paid by card through Stripe. Enterprise contracts are invoiced annually."
   - q: "Is MCP AI Ops included?"
-    a: "Yes — Atoloa's built-in MCP server (/api/v1/mcp) is enabled by default. Its 20 read-only tools are part of every plan including Free; all 12 write tools (editing groups, setting desired state, deploying, sending commands) are unlocked on every paid plan from Plus upward. Every call is written to your audit log."
+    a: "Yes — Atoloa's built-in MCP server (/api/v1/mcp) is enabled by default. Its 20 read-only tools are part of every plan including Free; all 13 write tools (managing devices, setting desired state, deploying rollouts, sending commands) are unlocked on every paid plan from Plus upward. Every call is written to your audit log."
   - q: "Can we run Atoloa on our own infrastructure?"
     a: "Atoloa is a managed cloud service. On-premises deployment is available to Enterprise customers under a separate agreement — [talk to us](/contact/)."
 ---

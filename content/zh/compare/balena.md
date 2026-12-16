@@ -7,7 +7,7 @@ icon: "chip"
 weight: 4
 eyebrow: "Atoloa 对比 balena"
 heading: 'Atoloa 与 balena：<span class="gradient-text">托管系统，还是沿用你现有的 Linux</span>'
-lead: "balena 是一整套容器集群平台：每台设备运行 balenaOS，由 balena 负责更新，失败时可回滚。Atoloa 直接装在设备现有的 Linux 上，用私有 WireGuard 网络把设备连起来，并按健康检查分批发布容器和脚本。"
+lead: "balena 是一整套容器集群平台：每台设备运行 balenaOS，由 balena 负责更新，失败时可回滚。Atoloa 直接装在设备现有的 Linux 上，用私有 WireGuard 网络把设备连起来，并按健康检查分批发布容器镜像。"
 checked: 2026-12-10
 
 glance:
@@ -31,7 +31,6 @@ pillars:
       points:
         - "每台设备都可以刷写 balenaOS，并且需要带自动回滚的系统更新"
         - "应用都是容器，用 docker-compose 发布，并支持增量（delta）更新"
-        - "需要给设备上的 Web 服务一个公网地址"
         - "希望有一个可以自己部署的开源服务端（openBalena），功能少一些也可以"
     - icon: "server"
       size: "wide"
@@ -55,7 +54,7 @@ compare:
     - label: "带自动回滚的系统更新"
       cells: ["no", "yes"]
     - label: "发布什么"
-      cells: ["容器镜像或脚本", "容器，以 docker-compose 发布，支持增量更新"]
+      cells: ["容器镜像（以及按需显式开启的脚本执行）", "容器，以 docker-compose 发布，支持增量更新"]
     - label: "发布控制"
       cells: ["滚动或金丝雀分批发布，每批由健康检查把关", "按集群或按设备锁定版本；更新锁"]
     - label: "设备之间的网络"
@@ -65,7 +64,7 @@ compare:
     - label: "访问设备的 Web 界面"
       cells: ["公网反向代理：任意端口的随机 HTTPS 链接（预设、最长 365 天自定义或永久），随时撤销", "设备公网地址（80 端口）"]
     - label: "设备指标与日志"
-      cells: ["每 30 秒采集 CPU、内存、磁盘和网络；journald 与文件日志", "CPU、温度、内存和磁盘；日志与诊断"]
+      cells: ["10–60 秒可配间隔采集 CPU、内存、磁盘和网络（默认 30 秒，免费版最低 60 秒）；journald 与文件日志", "CPU、温度、内存和磁盘；日志与诊断"]
     - label: "自建方案"
       cells: ["企业版可另行签约私有化部署", "openBalena：开源（AGPL-3.0），不含 Web 控制台和增量更新"]
     - label: "计费方式"
@@ -91,13 +90,13 @@ sources:
 
 faq:
   - q: "要不要从 balena 换到 Atoloa？"
-    a: "如果设备跑的是自己的 Linux，你发布的是容器或脚本，同时还需要私有网络和告警，换过来更合适。如果你希望系统镜像也由厂商托管，需要带回滚的系统更新，继续用 balena：Atoloa 不更新操作系统。"
+    a: "如果设备跑的是自己的 Linux，你发布的是容器应用，同时还需要私有网络和告警，换过来更合适。如果你希望系统镜像也由厂商托管，需要带回滚的系统更新，继续用 balena：Atoloa 不更新操作系统。"
   - q: "Atoloa 会更新操作系统或固件吗？"
-    a: "不会。Atoloa 发布的是容器、脚本和它自己的 Agent，不会替换设备的操作系统或固件。Agent 升级有 180 秒看门狗保护，新版本出问题时会自动恢复上一版。"
+    a: "不会。Atoloa 发布的是容器镜像与它自己的 Agent（亦支持按需显式开启脚本执行），不会替换设备的操作系统或固件。Agent 升级有 180 秒看门狗保护，新版本出问题时会自动恢复上一版。"
   - q: "需要重刷设备吗？"
     a: "不需要。一条命令就能在设备现有的 Linux 上装好 Agent，并配置为 systemd、OpenWrt procd、SysV init 或 launchd 服务。"
   - q: "Mender 呢？"
-    a: "Mender 专注于 OTA 更新：根文件系统 A/B 整体更新，失败时自动回滚；应用则通过 update module 更新。它的客户端和服务端都以 Apache 2.0 开源，远程终端和端口转发属于 Troubleshoot 附加功能。Atoloa 不更新系统镜像，它提供私有网络、容器与脚本发布、遥测和告警，两者负责的是不同层面。"
+    a: "Mender 专注于 OTA 更新：根文件系统 A/B 整体更新，失败时自动回滚；应用则通过 update module 更新。它的客户端和服务端都以 Apache 2.0 开源，远程终端和端口转发属于 Troubleshoot 附加功能。Atoloa 不更新系统镜像，它提供私有网络、健康门控容器灰度发布、遥测和告警，两者负责的是不同层面。"
   - q: "价格怎么比？"
     a: "两者都按设备计费。balena 前几台设备免费，之后按集群规模选套餐。Atoloa 免费版包含 5 台设备和 2 个成员，无需绑卡；Plus 个人档 {price:plus:month}/月起（15 台设备、2 席位），Starter 团队档 {price:starter:month}/月（25 台设备、5 席位）。"
 ---
@@ -110,13 +109,12 @@ balena 管的是整套软件栈：每台设备运行 balenaOS，这是要刷写�
 balena 负责构建你的容器、以增量方式发布新版本，并更新系统、失败时自动回滚。
 
 Atoloa 不碰操作系统：它装在设备现有的 Linux 上，把设备和人放进一张私有 WireGuard
-网络，并分批发布容器或脚本，每一批都要通过健康检查。
+网络，并分批发布容器镜像，每一批都要通过健康检查。
 
 ## balena 领先的地方
 
 - **操作系统。** 系统更新有两条自动回滚路径。Atoloa 不更新操作系统或固件。
 - **容器流水线。** 在 balena 的服务器上构建、以 docker-compose 发布、增量更新、锁定版本。
-- **设备公网地址。** 设备 80 端口上的 Web 服务可以获得一个公网地址。
 - **开源服务端。** openBalena（AGPL-3.0）可以自己部署，但没有 Web 控制台等部分功能。
 
 ## Atoloa 多出来的部分

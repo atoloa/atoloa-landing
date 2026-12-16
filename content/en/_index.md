@@ -2,6 +2,8 @@
 title: "Atoloa"
 seoTitle: "Atoloa — Outbound-Only Mesh Network & Fleet Control Plane"
 description: "Invisible to the internet, reachable from anywhere. Outbound-only WireGuard mesh, browser terminal, health-gated rollouts and MCP ops. 5 devices free."
+aliases:
+  - "/features/"
 
 llmsFacts:
   - "Atoloa is a zero-trust private network and fleet control plane for devices, servers and self-hosted AI agents wherever they run, operated as a managed cloud service at atoloa.com (USD)."
@@ -10,10 +12,10 @@ llmsFacts:
   - "Relays are operated by Atoloa (no third-party coordination server), forward WireGuard ciphertext only, admit only enrolled keys, and meter egress per organization. One Linux gateway can route an entire site LAN (cameras, PLCs, ESP32s) onto the mesh."
   - "Self-hosted AI agents and local models (OpenClaw, Hermes Agent, Ollama, ComfyUI) stay bound to localhost with zero open ports; operate them from any browser with terminal, live logs, telemetry and container rollouts."
   - "Public reverse-proxy access publishes a device's local HTTP/WebSocket port at a random public HTTPS link — preset, custom duration (up to 365 days), or permanent, direct access by default (no SSO bounce), revocable at any time, included on every plan including Free, operator/admin only, audited, with zero ports opened on the device."
-  - "Fleet operations on the Linux you already run (no OS reflashing): one-shot claim and reusable fleet enrollment tokens, device shadow desired/reported state, rolling or canary container/script rollouts gated on per-device TCP/HTTP health probes."
+  - "Fleet operations on the Linux you already run (no OS reflashing): one-shot claim and reusable fleet enrollment tokens, device shadow desired/reported state, rolling or canary container rollouts gated on per-device TCP/HTTP health probes (plus opt-in script execution where explicitly enabled)."
   - "Field resilience: 32 MiB on-disk offline spool buffers telemetry and logs during outages; a 180-second anti-brick watchdog restores the last known-good agent automatically if an upgrade cannot reconnect."
-  - "Observability: 30-second CPU, memory, disk and network telemetry, live journald and file log tail, PromQL dashboards, and alert routing to email, Slack and webhooks."
-  - "MCP AI Ops: 32 built-in tools enabled by default at /api/v1/mcp (20 read-only on Free, all 32 read & write on every paid plan from Plus upward); PromQL queries are rewritten to the caller's organization and every tool call is written to the append-only audit log."
+  - "Observability: configurable 10s–60s CPU, memory, disk and network telemetry (30s default; 60s minimum on Free, down to 10s on Pro+), live journald and file log tail, PromQL dashboards, and alert routing to email, Slack, webhooks, DingTalk and Feishu."
+  - "MCP AI Ops: 33 built-in tools enabled by default at /api/v1/mcp (20 read-only on Free, all 33 read & write on every paid plan from Plus upward); PromQL queries are rewritten to the caller's organization and every tool call is written to the append-only audit log."
   - "Security: outbound-only mTLS 1.3 (X25519MLKEM768) with on-device post-quantum ML-DSA-65 (NIST FIPS 204) keys and 90-day certificates checked against a CRL on every connection; hybrid X25519+ML-KEM-768 WireGuard handshakes; PostgreSQL row-level security (RLS) tenant isolation; mandatory TOTP MFA for admins; append-only audit log; AES-256-GCM secret encryption; cosign-signed releases with SBOMs."
   - "Plans: Free forever (5 devices, 2 seats, 5 personal machines, no credit card), Plus {price:plus:month}/month (15 devices, 2 seats, 15 personal machines), Starter {price:starter:month}/month (25 devices, 5 seats, 25 personal machines), Pro {price:scale:month}/month (90 devices), Business {price:business:month}/month (300 devices), Enterprise {price:enterprise:year}/year (1,000 devices). Single-device add-ons: {addon:starter} / {addon:scale} / {addon:business}."
 
@@ -40,7 +42,7 @@ hero:
     scanLabel: "INBOUND SCAN · DROPPED"
     natLabel: "CGNAT / NO PUBLIC IP"
     channelTitle: "NE OUTBOUND CHANNEL"
-    channelSub: "Console · CLI · MCP(32)"
+    channelSub: "Console · CLI · MCP(33)"
     hint: "Select any node below to inspect link path and fleet ops ↓"
     nodes:
       - name: "openclaw-home"
@@ -60,9 +62,9 @@ hero:
         text: "<strong>rpi-berlin-12:</strong> Runs on existing Linux (no OS reflashing) via fleet enrollment token. Canary waves pass local HTTP health probes; agent self-updates arm a 180s rollback watchdog."
       - name: "gpu-box-01"
         meta: "Ollama · MCP"
-        badge: "30S TELEMETRY · MCP"
+        badge: "TELEMETRY · MCP"
         badgeTone: ""
-        text: "<strong>gpu-box-01:</strong> Streams 30s metrics with a 32 MiB disk buffer through outages; exposes 32 tenant-scoped MCP tools so AI assistants can inspect and operate fleets safely under audit."
+        text: "<strong>gpu-box-01:</strong> Streams configurable 10s–60s metrics (30s default) with a 32 MiB disk buffer through outages; exposes 33 tenant-scoped MCP tools so AI assistants can inspect and operate fleets safely under audit."
 
 incidents:
   eyebrow: "FIELD STRESS TEST · WHY OUR ARCHITECTURE HOLDS"
@@ -91,8 +93,8 @@ incidents:
       title: "A cellular gateway loses signal for three hours — and your team wants AI assistants to help triage without root SSH keys"
       failLabel: "Where stitched monitoring stacks fail"
       failText: "Metrics and logs vanish during the outage, leaving blind spots during postmortems. Giving an LLM raw SSH credentials across production hosts is a non-starter."
-      winLabel: "Atoloa 32 MiB spool + 32-tool MCP advantage"
-      winText: "Each agent spools up to 32 MiB of telemetry and logs on disk and flushes on reconnect. Built-in MCP AI Ops exposes 32 scoped tools (20 read on Free, all 32 read & write on every paid plan) with PromQL forced to your org and every call logged."
+      winLabel: "Atoloa 32 MiB spool + 33-tool MCP advantage"
+      winText: "Each agent spools up to 32 MiB of telemetry and logs on disk and flushes on reconnect. Built-in MCP AI Ops exposes 33 scoped tools (20 read on Free, all 33 read & write on every paid plan) with PromQL forced to your org and every call logged."
 
 agent:
   eyebrow: "ONE AGENT · SIX BUILT-IN PLUGINS"
@@ -109,12 +111,12 @@ agent:
       text: "Included on every plan over the outbound mTLS stream — zero port 22. Supports OpenSSH via atoloa-cli."
     - code: "03 // plugin.container"
       stat: "CANARY"
-      title: "Container & script rollouts"
-      text: "Rolling or canary batches reconciled via device shadow and gated on per-device TCP/HTTP health probes."
+      title: "Health-gated container rollouts"
+      text: "Rolling or canary container batches reconciled via device shadow and gated on per-device TCP/HTTP health probes."
     - code: "04 // plugin.telemetry"
-      stat: "30S · 32MIB"
+      stat: "10S–60S · 32MIB"
       title: "Metrics & multi-channel alerts"
-      text: "30-second CPU, memory, disk and network telemetry, PromQL dashboards, and email, Slack and webhook alerts."
+      text: "Configurable CPU, memory, disk and network telemetry (30s default; 60s min on Free, down to 10s on Pro+), PromQL dashboards, and multi-channel alerts."
     - code: "05 // plugin.logs"
       stat: "LIVE TAIL"
       title: "Live log streaming"
@@ -139,7 +141,7 @@ agent:
     - title: "Webhook Alerts"
       text: "Slack, email & ops tools"
     - title: "MCP Server"
-      text: "32 audited AI ops tools"
+      text: "33 audited AI ops tools"
   replaces:
     - name: "Tailscale / ZeroTier"
       tag: "NO OPS"
@@ -183,7 +185,7 @@ workbench:
         - '<span class="c"># No public IP · no port 22 · role-gated access</span>'
     - tab: "Canary rollouts & 180s watchdog"
       title: "Health-gated rollouts on the Linux you already run"
-      text: "Deploy container images or scripts in rolling batches or canary waves. Each wave must pass on-device TCP or HTTP health checks before continuing, while agent self-updates carry a <strong>180-second anti-brick watchdog</strong>."
+      text: "Deploy container images in rolling batches or canary waves. Each wave must pass on-device TCP or HTTP health checks before continuing, while agent self-updates carry a <strong>180-second anti-brick watchdog</strong>."
       facts:
         - "Zero OS reflashing — runs on systemd, OpenWrt procd, SysV init or launchd"
         - "Desired / reported device shadow reconciles automatically when offline nodes return"
@@ -203,7 +205,7 @@ workbench:
       text: "Self-hosted agents hold your files, shell access and API keys. Keep them bound to <code>127.0.0.1</code> and manage the host from your browser; when you need remote web UI or webhook access, publish a random HTTPS link with a preset, custom (up to 365d) or permanent lifetime."
       facts:
         - "Included on every plan including Free; direct access by default, operator/admin audited"
-        - "Choose 15m–24h presets, any custom duration up to 365 days, or permanent — revocable in one click"
+        - "Choose 5m–30d presets, any custom duration up to 365 days, or permanent — revocable in one click"
         - "Live container logs, restarts and disk-full alerts before large model runs stall"
       link:
         path: "/solutions/ai-agents"
@@ -215,23 +217,23 @@ workbench:
         - { key: "Local target", val: "127.0.0.1:3000 (0 open ports on device)", color: "#34d399" }
         - { key: "Random HTTPS URL", val: "https://<random>.edge.atoloa.com", color: "#22d3ee" }
         - { key: "Governance", badge: "OPERATOR ONLY · AUDITED", badgeClass: "tag-ok" }
-    - tab: "32-tool MCP & 30s telemetry"
-      title: "30-second observability plus audited AI-assisted fleet ops"
-      text: "Every device streams CPU, memory, disk and network telemetry every 30 seconds alongside live journald and file logs, PromQL dashboards and email/Slack/webhook alerts. Atoloa's built-in <strong>32-tool MCP server</strong> lets Claude Code, Cursor and AI assistants inspect and operate fleets safely."
+    - tab: "33-tool MCP & live telemetry"
+      title: "Live observability plus audited AI-assisted fleet ops"
+      text: "Every device streams CPU, memory, disk and network telemetry (30s default; 60s minimum on Free, down to 10s on Pro+) alongside live journald and file logs, PromQL dashboards and email/Slack/webhook alerts. Atoloa's built-in <strong>33-tool MCP server</strong> lets Claude Code, Cursor and AI assistants inspect and operate fleets safely."
       facts:
-        - "20 read-only tools on Free; all 32 read & write tools unlocked from Plus upward"
+        - "20 read-only tools on Free; all 33 read & write tools unlocked from Plus upward"
         - "PromQL is rewritten to the caller's organization — no cross-tenant leaks"
         - "Every MCP tool call is recorded in the append-only audit log"
       link:
         path: "/security"
         text: "Inspect Atoloa's security architecture"
-      simHead: "OBSERVABILITY + MCP SERVER · 32 TOOLS"
+      simHead: "OBSERVABILITY + MCP SERVER · 33 TOOLS"
       simBadge: "TENANT-SCOPED"
       simBadgeClass: "tag-ok"
       rows:
-        - { key: "Telemetry & resilience", val: "30s interval · 32 MiB offline disk spool", color: "#22d3ee" }
-        - { key: "Alert routing", val: "Email · Slack · Webhooks", color: "#cbd5e1" }
-        - { key: "MCP scope", badge: "20 READ · 12 WRITE · ALL AUDITED", badgeClass: "tag-sky" }
+        - { key: "Telemetry & resilience", val: "10s–60s interval (30s default) · 32 MiB offline disk spool", color: "#22d3ee" }
+        - { key: "Alert routing", val: "Email · Slack · Webhooks · DingTalk · Feishu", color: "#cbd5e1" }
+        - { key: "MCP scope", badge: "20 READ · 13 WRITE · ALL AUDITED", badgeClass: "tag-sky" }
 
 security:
   eyebrow: "VERIFIABLE ZERO TRUST · RUNNING IN CODE"
@@ -271,15 +273,15 @@ pricing:
     ariaLabel: "Select number of devices"
     defaultPlan: "PLUS · PERSONAL"
     defaultPrice: "{price:plus:month} <small>/ month</small>"
-    defaultDetail: "Personal & homelab plan — 15 devices, 2 seats, 15 personal machines, 15 GB egress/mo, 14-day retention, public proxy URLs and full 32-tool MCP ({per}/device/month). Need 5 team seats? Starter is {price:starter:month}/mo."
+    defaultDetail: "Personal & homelab plan — 15 devices, 2 seats, 15 personal machines, 15 GB egress/mo, 14-day retention, public proxy URLs and full 33-tool MCP ({per}/device/month). Need 5 team seats? Starter is {price:starter:month}/mo."
     freePlan: "FREE · PERMANENT FREE TIER"
     freeDetail: "Free forever for up to 5 devices, 2 seats, 5 personal machines, 2 GB egress/mo, 7-day retention and public proxy URLs — no credit card required."
     plusPlan: "PLUS · PERSONAL"
-    plusDetail: "Personal & homelab plan — 15 devices, 2 seats, 15 personal machines, 15 GB egress/mo, 14-day retention, public proxy URLs and full 32-tool MCP ({per}/device/month). Need 5 team seats? Starter is {price:starter:month}/mo."
+    plusDetail: "Personal & homelab plan — 15 devices, 2 seats, 15 personal machines, 15 GB egress/mo, 14-day retention, public proxy URLs and full 33-tool MCP ({per}/device/month). Need 5 team seats? Starter is {price:starter:month}/mo."
     starterPlan: "STARTER"
-    starterDetail: "Includes 25 devices, 5 seats, 25 personal machines, 40 GB egress/mo, 30-day retention and full 32-tool MCP ({per}/device/month, ops included)."
+    starterDetail: "Includes 25 devices, 5 seats, 25 personal machines, 40 GB egress/mo, 30-day retention and full 33-tool MCP ({per}/device/month, ops included)."
     starterAddonPlan: "STARTER + {add} EXTRA DEVICES ({rate}/EA)"
-    starterAddonDetail: "Starter {price:starter:month} + {add} add-on devices — 5 seats, 30-day retention and full 32-tool MCP ({per}/device/month). Need >5 seats or 90-day audit exports? Upgrade directly to Pro ({price:scale:month})."
+    starterAddonDetail: "Starter {price:starter:month} + {add} add-on devices — 5 seats, 30-day retention and full 33-tool MCP ({per}/device/month). Need >5 seats or 90-day audit exports? Upgrade directly to Pro ({price:scale:month})."
     proPlan: "PRO · RECOMMENDED"
     proDetail: "Includes 90 devices, 15 seats, 60 personal machines, 250 GB relay/mo, 90-day audit exports and MCP write tools ({per}/device/month)."
     proAddonPlan: "PRO + {add} EXTRA DEVICES ({rate}/EA)"
@@ -292,11 +294,11 @@ pricing:
       - "Userspace WireGuard mesh + TCP 443 relay fallback"
       - "Role-gated browser terminal (0 open ports)"
       - "Health-gated canary rollouts + 180s watchdog"
-      - "30s telemetry · 32 MiB offline spool · alerts"
+      - "10s–60s telemetry · 32 MiB offline spool · alerts"
 
 faq:
   - q: "How is Atoloa different from Tailscale, ZeroTier or NetBird?"
-    a: "Those are networking tools built mainly for people's laptops and phones. Atoloa includes the userspace WireGuard mesh — with Atoloa-operated encrypted relays — and builds full machine operations right on top: browser terminal, health-gated container/script rollouts, 180-second anti-brick watchdog, 32 MiB offline spool, telemetry, logs, alerts and audited MCP ops under one RBAC model. See [Atoloa vs Tailscale](/compare/tailscale/) and [Atoloa vs ZeroTier](/compare/zerotier/)."
+    a: "Those are networking tools built mainly for people's laptops and phones. Atoloa includes the userspace WireGuard mesh — with Atoloa-operated encrypted relays — and builds full machine operations right on top: browser terminal, health-gated container rollouts, 180-second anti-brick watchdog, 32 MiB offline spool, telemetry, logs, alerts and audited MCP ops under one RBAC model. See [Atoloa vs Tailscale](/compare/tailscale/) and [Atoloa vs ZeroTier](/compare/zerotier/)."
   - q: "How is it safer than frp, ngrok or port forwarding for OpenClaw and Ollama?"
     a: "Tunnels keep a local service exposed at a public URL where scanners can probe it. Atoloa keeps AI agent gateways and model APIs bound to localhost with zero open ports, giving you a browser terminal and live logs over an authenticated outbound channel. When you do want to publish a web UI or webhook endpoint, public reverse-proxy access issues a random HTTPS link — temporary, custom (up to 365 days) or permanent — that you can revoke in one click on any plan including Free. See [Atoloa vs frp and ngrok](/compare/frp-ngrok/)."
   - q: "Do I have to flash a custom OS like balenaOS?"
@@ -304,7 +306,7 @@ faq:
   - q: "Which hardware and networks are supported?"
     a: "Linux (amd64, arm64, armv7 — servers, Raspberry Pi, NVIDIA Jetson, industrial ARM PCs, OpenWrt) and macOS. Microcontrollers like ESP32, PLCs and IP cameras join via a Linux subnet-router gateway. Because agents only dial out and fall back to encrypted TCP 443 relays, machines work behind CGNAT, Starlink, 4G/5G and locked-down corporate firewalls."
   - q: "How does MCP AI Ops work?"
-    a: "Atoloa's built-in MCP server (/api/v1/mcp) gives Claude Code, Cursor and any MCP-capable AI assistant 32 scoped tools — 20 read-only on Free and all 32 read & write tools on every paid plan from Plus upward. PromQL queries are automatically rewritten to your organization's boundary, and every tool invocation is recorded in the append-only audit log."
+    a: "Atoloa's built-in MCP server (/api/v1/mcp) gives Claude Code, Cursor and any MCP-capable AI assistant 33 scoped tools — 20 read-only on Free and all 33 read & write tools on every paid plan from Plus upward. PromQL queries are automatically rewritten to your organization's boundary, and every tool invocation is recorded in the append-only audit log."
   - q: "Is there a free plan, and can we deploy on-premises?"
     a: "Yes. Free is permanent for 5 devices, 2 seats, 5 personal machines, 7-day retention and public proxy links — no credit card required. For larger personal labs, Plus covers 15 devices and 2 seats for {price:plus:month}/month. On-premises deployment is available for Enterprise customers under a separate annual contract ([contact us](/contact/))."
 

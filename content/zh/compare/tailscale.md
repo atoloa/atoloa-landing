@@ -7,7 +7,7 @@ icon: "mesh"
 weight: 1
 eyebrow: "Atoloa 对比 Tailscale"
 heading: 'Atoloa 与 Tailscale：<span class="gradient-text">同一类网络，不同的分工</span>'
-lead: "两者都用 WireGuard 把你的机器穿透 NAT 连起来，直连失败时经中继转发。Tailscale 围绕人和人手里的设备：各平台都有客户端，还有 MagicDNS、访问策略和出口节点。Atoloa 围绕你要运维的机器：网络之外，还自带终端、发布、遥测和告警。"
+lead: "两者都用 WireGuard 把你的机器穿透 NAT 连起来，直连失败时经中继转发。Tailscale 围绕人和人手里的设备：各平台都有客户端，还有 MagicDNS、访问策略与企业身份提供商登录。Atoloa 围绕你要运维的机器：网络之外，还自带终端、发布、遥测和告警。"
 checked: 2026-12-10
 
 glance:
@@ -31,14 +31,13 @@ pillars:
       points:
         - "每个人现在就要装客户端：Tailscale 支持 macOS、Windows、Linux、iOS、Android 等平台"
         - "希望按名字访问设备（MagicDNS），并用 ACL 或 grants 策略文件写访问权限"
-        - "希望成员通过你的身份提供商登录，比如 Google、Microsoft、GitHub 或 Okta"
-        - "需要出口节点，让设备的上网流量从另一台机器出去"
+        - "希望成员通过你的企业身份提供商登录，比如 Microsoft Entra ID、Okta、OneLogin 或自定义 OIDC"
     - icon: "server"
       size: "wide"
       title: "这些情况，Atoloa 更合适"
       text: "网络是给你要运维的机器用的：服务器、网关、AI 主机和现场设备。"
       points:
-        - "希望网络旁边就有浏览器终端、容器与脚本发布、遥测、日志和告警"
+        - "希望网络旁边就有浏览器终端、健康门控容器灰度发布、遥测、日志和告警"
         - "机器用认领令牌或集群令牌无人值守接入，断网期间遥测和日志先缓存在本地"
         - "希望按机器数量计费，而不是按人数"
 
@@ -56,8 +55,8 @@ compare:
     - label: "笔记本和手机客户端"
       cells: ["开发中；目前可用浏览器控制台，Linux 和 macOS 上可用 `atoloa-cli`", "macOS、Windows、Linux、iOS、Android 等"]
     - label: "成员如何登录"
-      cells: ["Atoloa 账号；管理员必须开启双因素认证；暂不支持企业单点登录", "通过身份提供商登录（Google、Microsoft、GitHub、Apple、Okta、OneLogin 或 OIDC），Tailscale 本身不设密码"]
-    - label: "按名字访问设备"
+      cells: ["Atoloa 账号或 Google / GitHub 登录；管理员必须开启双因素认证；暂不支持企业自有 IdP（OIDC/SAML）单点登录", "通过身份提供商登录（Google、Microsoft、GitHub、Apple、Okta、OneLogin 或 OIDC），Tailscale 本身不设密码"]
+    - label: "自动域名解析（MagicDNS）"
       cells: ["no", "yes"]
     - label: "网络访问策略"
       cells: ["成员按角色授权；每台设备逐个端口向网络开放（高级）", "策略文件中的 ACL 与 grants，支持标签"]
@@ -67,10 +66,10 @@ compare:
       cells: ["任意浏览器，按角色授权，走 Agent 的出站连接", "管理后台里的 SSH 控制台，仅限管理员，且机器需配置 Tailscale SSH"]
     - label: "把本地 Web 服务放到公网地址上"
       cells: ["公网反向代理：随机 HTTPS 链接（预设、最长 365 天自定义或永久），随时撤销，含免费版可用", "Funnel 对所有人公开；Serve 只在你的 tailnet 内共享"]
-    - label: "容器与脚本发布，按健康检查分批灰度"
+    - label: "容器灰度发布，按健康检查分批推进"
       cells: ["yes", "不在 Tailscale 的功能列表中；Tailscale 客户端可以自动更新"]
     - label: "设备遥测、日志与告警"
-      cells: ["每 30 秒采集 CPU、内存、磁盘和网络；journald 与文件日志；告警推送到邮件、Slack 或 Webhook", "网络指标、流量日志和审计日志；tailnet 事件 Webhook"]
+      cells: ["10–60 秒可配间隔采集 CPU、内存、磁盘和网络（默认 30 秒，免费版最低 60 秒）；journald 与文件日志；告警推送到邮件、Slack 或 Webhook", "网络指标、流量日志和审计日志；tailnet 事件 Webhook"]
     - label: "计费方式"
       cells: ["按设备计费：免费版 5 台；Plus 个人档 {price:plus:month}/月（15 台、2 席位）；Starter 团队档 {price:starter:month}/月（25 台、5 席位）", "按用户（席位）计费：成员自己的设备不限；打了标签的服务器和设备超出包含数量后单独计费"]
   link:
@@ -102,9 +101,9 @@ faq:
   - q: "Atoloa 用到了 Tailscale 吗？"
     a: "没有用 Tailscale 的服务：Atoloa 自己运营控制平面和中继，也不需要 Tailscale 账号。不过它的网络引擎基于 Tailscale 公开的开源组件（wireguard-go 和 NAT 穿透代码），所以两者的组网表现相近。"
   - q: "Atoloa 有 MagicDNS 或出口节点吗？"
-    a: "目前没有。Atoloa 暂不支持自动域名解析，也不提供出口节点。如果你现在就需要其中之一，Tailscale 更合适。"
+    a: "Atoloa 在全球版 WireGuard 网络中已支持出口节点（`0.0.0.0/0` 与 `::/0`），可在控制台按网络和节点开关。系统级自动域名解析（MagicDNS）暂未提供——你目前可在控制台和 `atoloa-cli` 中直接按设备名访问。如果现在就需要在每台笔记本和手机上使用 MagicDNS，Tailscale 更合适。"
   - q: "Atoloa 支持企业单点登录吗？比如 Okta 或 Microsoft Entra ID？"
-    a: "暂时不支持：Atoloa 目前不提供企业单点登录，管理员必须开启双因素认证。Tailscale 正好相反：所有登录都经过身份提供商，它自己不保存任何密码。"
+    a: "暂时不支持：Atoloa 目前支持 Google 和 GitHub 登录，暂不提供企业自有 IdP（Okta、Microsoft Entra ID、自定义 OIDC/SAML）单点登录，管理员必须开启双因素认证。Tailscale 正好相反：所有登录都经过身份提供商，它自己不保存任何密码。"
   - q: "能像 Headscale 那样自建 Atoloa 吗？"
     a: "Atoloa 以托管服务形式提供；企业版客户可另行签约私有化部署。Tailscale 自己的协调服务器是闭源的；Headscale 是社区维护的独立实现，Tailscale 在文档中有介绍，但不作为其产品提供支持。"
   - q: "价格怎么比？"
@@ -120,7 +119,7 @@ Tailscale 是更完整的"给人用"的 VPN：各主流平台都有客户端，�
 有访问策略语言，还能通过你的身份提供商登录。
 
 Atoloa 作为 VPN 目前功能更少，但它还负责运维网络里的机器：任意浏览器打开终端，
-容器与脚本按健康检查分批发布，遥测、日志和告警，全部在同一套角色和同一份控制平面
+容器镜像按健康检查分批发布，遥测、日志和告警，全部在同一套角色和同一份控制平面
 审计日志之下。
 
 ## Tailscale 领先的地方
@@ -131,18 +130,19 @@ Atoloa 作为 VPN 目前功能更少，但它还负责运维网络里的机器�
 - **名字。** MagicDNS 给每台设备一个名字。Atoloa 暂不支持自动域名解析。
 - **策略。** 用策略文件写 ACL 和 grants，支持标签。Atoloa 按角色给成员授权，
   每台设备逐个端口向网络开放。
-- **身份。** 通过你的身份提供商登录。Atoloa 使用自己的账号，管理员必须开启双因素
-  认证，暂不支持企业单点登录。
-- **更多网络功能。** peer relay 可以让你自己的设备替其他设备中继流量，Funnel 可以
-  把本地服务发布到公网。
+- **企业身份集成。** 通过你的企业身份提供商登录。Atoloa 支持自有账号与 Google /
+  GitHub 登录，管理员必须开启双因素认证，暂不支持企业自有 IdP 单点登录。
+- **更多网络功能。** peer relay 可以让你自己的设备替其他设备中继流量，Serve 可在
+  tailnet 内部自动签发证书共享 HTTPS 服务。
 
 ## Atoloa 多出来的部分
 
 - **任意浏览器打开终端，** 走 Agent 的出站连接，设备上不用配置 SSH。
-- **应用发布。** 容器镜像或脚本，分批或金丝雀发布，每一批都由设备上的 TCP 或 HTTP
+- **应用发布。** 容器镜像分批或金丝雀发布，每一批都由设备上的 TCP 或 HTTP
   健康检查把关。
-- **遥测、日志与告警。** 每 30 秒采集 CPU、内存、磁盘和网络；journald 与文件日志
-  支持实时跟踪；仪表盘；设备离线或磁盘快满时，告警推送到邮件、Slack 或 Webhook。
+- **遥测、日志与告警。** 10–60 秒可配间隔采集 CPU、内存、磁盘和网络（默认 30 秒，
+  免费版最低 60 秒）；journald 与文件日志支持实时跟踪；仪表盘；设备离线或磁盘
+  快满时，告警推送到邮件、Slack 或 Webhook。
 - **集群基础能力。** 一次性认领令牌和可复用的集群令牌、设备分组、期望与上报状态、
   断网期间缓存遥测和日志的 32 MiB 本地缓冲，以及升级失败时 180 秒内恢复上一版
   Agent 的看门狗。
