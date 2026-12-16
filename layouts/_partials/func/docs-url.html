@@ -1,5 +1,5 @@
-{{- /* Product docs live on the console host: English at /docs/en/, Chinese at
-       /docs/. Optional .path appends a page path. */ -}}
+{{- /* Standalone product docs live at https://docs.atoloa.com/: English at /,
+       Chinese at /zh/. Optional .path appends a page path. */ -}}
 {{- $base := site.Params.docsBase -}}
-{{- if eq site.Language.Lang "en" }}{{ $base = printf "%sen/" $base }}{{ end -}}
+{{- if eq site.Language.Lang "zh" }}{{ $base = printf "%szh/" $base }}{{ end -}}
 {{- return printf "%s%s" $base (.path | default "") -}}

@@ -29,4 +29,4 @@ Most edge and IoT devices sit behind NAT or carrier-grade NAT (CGNAT). Atoloa di
 
 WireGuard mesh networking unlocks scenarios that are difficult with traditional VPNs: secure device-to-device communication for distributed computing, remote access to devices without exposing ports to the internet, and multi-site connectivity without dedicated relay infrastructure. Combined with Atoloa's fleet-scoped WireGuard networks and subnet routing, you can isolate environments across applications, sites, or security boundaries.
 
-Visit the [Mesh Networking solution page](/solutions/mesh-networking/) to learn more, or read the [documentation](https://console.atoloa.com/docs/en/guide/network) for a step-by-step setup guide.
+Visit the [Mesh Networking solution page](/solutions/mesh-networking/) to learn more, or read the [documentation](https://docs.atoloa.com/guide/network) for a step-by-step setup guide.

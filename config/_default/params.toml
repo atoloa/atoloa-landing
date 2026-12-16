@@ -6,8 +6,8 @@ globalOrigin = 'https://atoloa.com'
 # Product endpoints.
 consoleURL = 'https://console.atoloa.com/'
 loginURL = 'https://console.atoloa.com/login'
-# Product documentation is served by the console under /docs/ (English at /docs/en/).
-docsBase = 'https://console.atoloa.com/docs/'
+# Product documentation is hosted independently on Cloudflare Workers (English at /, Chinese at /zh/).
+docsBase = 'https://docs.atoloa.com/'
 # Optional public desktop/mobile client release URL (leave empty while apps are in preview).
 clientReleasesURL = ''
 
