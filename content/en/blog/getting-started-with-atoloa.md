@@ -26,7 +26,7 @@ Navigate to the Devices section and generate a claim token. On your Linux device
 curl -fsSL https://console.atoloa.com/api/v1/agent/install.sh | CLAIM_TOKEN=<claim-token> sh
 ```
 
-The installer verifies the checksum, generates a local RSA-2048 key, receives a 90-day mTLS certificate, and dials out to register with the control plane. Within seconds, the device appears online in your dashboard.
+The installer verifies the checksum, generates a local post-quantum ML-DSA-65 key, receives a 90-day mTLS certificate, and dials out to register with the control plane. Within seconds, the device appears online in your dashboard.
 
 ## What's Next
 

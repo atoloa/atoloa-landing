@@ -14,7 +14,7 @@ glance:
   title: "At a glance"
   rows:
     - { label: "Agents", text: "Outbound connections only" }
-    - { label: "Device keys", text: "RSA-2048, generated on the device; 90-day certificates" }
+    - { label: "Device keys", text: "ML-DSA-65 (NIST FIPS 204 post-quantum), generated on the device; 90-day certificates" }
     - { label: "Accounts", text: "Two-factor authentication required for admins" }
     - { label: "Audit", text: "Append-only log of control-plane changes" }
     - { label: "Data", text: "Row-level security per organization; stored secrets encrypted with AES-256-GCM" }
@@ -28,9 +28,9 @@ pillars:
       title: "Network: no open ports"
       text: "The agent only makes outbound connections, so devices never listen on a public address."
       points:
-        - "WireGuard end to end between peers; relays forward ciphertext only"
+        - "WireGuard end to end between peers with hybrid post-quantum key exchange (X25519 + ML-KEM-768); relays forward ciphertext only"
         - "Relays admit only enrolled device and client keys, and fail closed"
-        - "Control-plane connections use mutual TLS, version 1.2 or later"
+        - "Control-plane connections use mutual TLS 1.3 with hybrid post-quantum key exchange (X25519MLKEM768)"
         - "A TCP 443-only relay mode for networks that block everything else"
         - "Public reverse-proxy access is opt-in: only operators and admins can publish a device's web port, each link uses a random hostname with a preset, custom (up to 365 days) or permanent lifetime, links can be revoked at any time, and every grant is recorded in the audit log"
     - icon: "key"
@@ -38,7 +38,7 @@ pillars:
       title: "Device identity"
       text: "Each device proves who it is with a key that never leaves it."
       points:
-        - "RSA-2048 key generated on the device during enrollment"
+        - "Post-quantum ML-DSA-65 (NIST FIPS 204) key generated on the device during enrollment"
         - "90-day certificates, renewed automatically with 30 days left"
         - "Revocation list reloaded every 5 minutes and checked on every connection"
         - "Certificates revoked as soon as a device is deleted; enrollment tokens are single-use or scoped to a fleet"

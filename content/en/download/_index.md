@@ -94,7 +94,7 @@ agent:
   installLabel: "RECOMMENDED // AUTO-DETECT OS & ARCH · VERIFIES SHA-256"
   copy: "Copy"
   copied: "Copied ✓"
-  installComment: "# Installs systemd / OpenWrt procd / SysV / launchd service · generates local RSA-2048 key · 0 open ports"
+  installComment: "# Installs systemd / OpenWrt procd / SysV / launchd service · generates local ML-DSA-65 key · 0 open ports"
   colPlatform: "OS"
   colArch: "Architecture"
   colTargets: "Typical hardware"

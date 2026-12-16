@@ -94,7 +94,7 @@ agent:
   installLabel: "推荐方式 // 自动识别系统与架构 · 自动校验 SHA-256"
   copy: "复制命令"
   copied: "已复制 ✓"
-  installComment: "# 自动配置 systemd / OpenWrt procd / SysV / launchd 服务 · 本机生成 RSA-2048 密钥 · 0 开放端口"
+  installComment: "# 自动配置 systemd / OpenWrt procd / SysV / launchd 服务 · 本机生成 ML-DSA-65 密钥 · 0 开放端口"
   colPlatform: "系统"
   colArch: "架构"
   colTargets: "典型硬件"

@@ -14,7 +14,7 @@ llmsFacts:
   - "Field resilience: 32 MiB on-disk offline spool buffers telemetry and logs during outages; a 180-second anti-brick watchdog restores the last known-good agent automatically if an upgrade cannot reconnect."
   - "Observability: 30-second CPU, memory, disk and network telemetry, live journald and file log tail, PromQL dashboards, and alert routing to email, Slack and webhooks."
   - "MCP AI Ops: 32 built-in tools enabled by default at /api/v1/mcp (20 read-only on Free, all 32 read & write on every paid plan from Plus upward); PromQL queries are rewritten to the caller's organization and every tool call is written to the append-only audit log."
-  - "Security: outbound-only mTLS with on-device RSA-2048 keys and 90-day certificates checked against a CRL on every connection; PostgreSQL row-level security (RLS) tenant isolation; mandatory TOTP MFA for admins; append-only audit log; AES-256-GCM secret encryption; cosign-signed releases with SBOMs."
+  - "Security: outbound-only mTLS 1.3 (X25519MLKEM768) with on-device post-quantum ML-DSA-65 (NIST FIPS 204) keys and 90-day certificates checked against a CRL on every connection; hybrid X25519+ML-KEM-768 WireGuard handshakes; PostgreSQL row-level security (RLS) tenant isolation; mandatory TOTP MFA for admins; append-only audit log; AES-256-GCM secret encryption; cosign-signed releases with SBOMs."
   - "Plans: Free forever (5 devices, 2 seats, 5 personal machines, no credit card), Plus {price:plus:month}/month (15 devices, 2 seats, 15 personal machines), Starter {price:starter:month}/month (25 devices, 5 seats, 25 personal machines), Pro {price:scale:month}/month (90 devices), Business {price:business:month}/month (300 devices), Enterprise {price:enterprise:year}/year (1,000 devices). Single-device add-ons: {addon:starter} / {addon:scale} / {addon:business}."
 
 hero:
@@ -130,7 +130,7 @@ agent:
     label: "INSTALL // CLAIM OR FLEET ENROLLMENT TOKEN"
     copy: "Copy"
     copied: "Copied ✓"
-    comment: "# SHA-256 verified · local RSA-2048 · 0 open ports"
+    comment: "# SHA-256 verified · local ML-DSA-65 key · 0 open ports"
   interfaces:
     - title: "REST & ConnectRPC"
       text: "Role-scoped API keys"
@@ -176,7 +176,7 @@ workbench:
       simBadgeClass: "tag-ok"
       rows:
         - { key: "Data path", val: "Userspace WireGuard P2P · 0 inbound ports", color: "#34d399" }
-        - { key: "Device identity", val: "RSA-2048 90d cert · CRL verified on handshake", color: "#9aa7ba" }
+        - { key: "Device identity", val: "ML-DSA-65 90d cert · CRL verified on handshake", color: "#9aa7ba" }
       code:
         - '<span class="c"># Instant shell in browser, or plain OpenSSH over the mesh:</span>'
         - '<span class="p">$</span> ssh -o ProxyCommand="atoloa-cli ssh %h" root@rpi-berlin-12'
@@ -243,7 +243,7 @@ security:
       text: "Agents dial out only over mTLS. Machines expose no public listening address, leaving internet scanners blind."
     - code: "02 // DEVICE IDENTITY"
       title: "90-day certs + CRL on every handshake"
-      text: "RSA-2048 keys are generated on-device during enrollment and never leave it; every connection checks the revocation list."
+      text: "Post-quantum ML-DSA-65 keys are generated on-device during enrollment and never leave it; every mTLS 1.3 connection checks the revocation list."
     - code: "03 // E2E CIPHERTEXT"
       title: "Relays forward WireGuard ciphertext only"
       text: "Atoloa-operated DERP relays admit enrolled keys only and cannot inspect your private application traffic."
