@@ -7,7 +7,7 @@ icon: "mesh"
 weight: 1
 eyebrow: "Atoloa vs Tailscale"
 heading: 'Atoloa vs Tailscale: <span class="gradient-text">the same kind of network, a different job</span>'
-lead: "Both connect your machines over WireGuard through NAT and fall back to relays when a direct path fails. Tailscale is built around people and their devices: apps on every platform, MagicDNS, access policies, exit nodes. Atoloa is built around the machines you operate: the network comes with a terminal, rollouts, telemetry and alerts."
+lead: "Both connect your machines over WireGuard through NAT and fall back to relays when a direct path fails. Tailscale is built around people and their devices: apps on every platform, MagicDNS, access policies and enterprise identity-provider sign-in. Atoloa is built around the machines you operate: the network comes with a terminal, rollouts, telemetry and alerts."
 checked: 2026-12-10
 
 glance:
@@ -31,14 +31,13 @@ pillars:
       points:
         - "Everyone needs an app today: Tailscale has clients for macOS, Windows, Linux, iOS, Android and more"
         - "You want devices reachable by name (MagicDNS) and access written as a policy of ACLs or grants"
-        - "People should sign in through your identity provider, such as Google, Microsoft, GitHub or Okta"
-        - "You need exit nodes, to send a device's internet traffic out through another machine"
+        - "People should sign in through your enterprise identity provider, such as Microsoft Entra ID, Okta, OneLogin or custom OIDC"
     - icon: "server"
       size: "wide"
       title: "Atoloa fits better when…"
       text: "…the network is for machines you operate: servers, gateways, AI hosts and devices in the field."
       points:
-        - "You want a browser terminal, container and script rollouts, telemetry, logs and alerts next to the network"
+        - "You want a browser terminal, health-gated container rollouts, telemetry, logs and alerts next to the network"
         - "Machines enroll unattended with claim or fleet tokens, and buffer telemetry and logs through outages"
         - "Your bill should follow the number of machines, not the number of people"
 
@@ -56,8 +55,8 @@ compare:
     - label: "Apps for laptops and phones"
       cells: ["In development; today the browser console, and `atoloa-cli` on Linux and macOS", "macOS, Windows, Linux, iOS, Android and more"]
     - label: "How people sign in"
-      cells: ["An Atoloa account; two-factor authentication required for admins; enterprise single sign-on not available yet", "Through an identity provider (Google, Microsoft, GitHub, Apple, Okta, OneLogin or OIDC); there are no Tailscale passwords"]
-    - label: "Devices reachable by name"
+      cells: ["Atoloa account or Google / GitHub sign-in; two-factor authentication required for admins; enterprise IdP single sign-on (OIDC/SAML) not available yet", "Through an identity provider (Google, Microsoft, GitHub, Apple, Okta, OneLogin or OIDC); there are no Tailscale passwords"]
+    - label: "Automatic DNS names (MagicDNS)"
       cells: ["no", "yes"]
     - label: "Network access policy"
       cells: ["Roles for people; each device opens ports to the mesh one by one (advanced)", "ACLs and grants in a policy file, with tags"]
@@ -67,10 +66,10 @@ compare:
       cells: ["From any browser, by role, over the agent's outbound connection", "An SSH console in the admin console, for admins, on machines set up for Tailscale SSH"]
     - label: "Share a local web service at a public address"
       cells: ["Public reverse proxy: random HTTPS link (preset, custom up to 365d, or permanent), revocable anytime, included on Free", "Funnel publishes it to anyone; Serve shares it inside your tailnet"]
-    - label: "Deploy containers and scripts with health-gated rollouts"
+    - label: "Deploy containers with health-gated rollouts"
       cells: ["yes", "Not on Tailscale's feature list; the Tailscale client can update itself"]
     - label: "Device telemetry, logs and alerts"
-      cells: ["CPU, memory, disk and network every 30 seconds; journald and file logs; alerts to email, Slack or webhooks", "Network metrics, flow logs and audit logs; webhooks for tailnet events"]
+      cells: ["CPU, memory, disk and network (30s default; 60s min on Free, down to 10s on Pro+); journald and file logs; alerts to email, Slack or webhooks", "Network metrics, flow logs and audit logs; webhooks for tailnet events"]
     - label: "Pricing model"
       cells: ["Per device: Free for 5 devices; Plus {price:plus:month}/mo (15 devices, 2 seats); Starter {price:starter:month}/mo (25 devices, 5 seats)", "Per user (seat): user devices unlimited; tagged servers and devices beyond an included number are charged each"]
   link:
@@ -102,9 +101,9 @@ faq:
   - q: "Does Atoloa use Tailscale?"
     a: "Not the service: Atoloa runs its own control plane and relays, and you don't need a Tailscale account. Its network engine does build on open-source components that Tailscale publishes — wireguard-go and the NAT-traversal code — which is why the two networks behave alike."
   - q: "Does Atoloa have MagicDNS or exit nodes?"
-    a: "Not today. Atoloa has no automatic name resolution, and exit nodes are not available. If you need either now, Tailscale is the better choice."
+    a: "Atoloa supports exit nodes (`0.0.0.0/0` and `::/0`) on its WireGuard mesh, controlled per network and peer in the console. It does not yet offer OS-level automatic DNS name resolution (MagicDNS) — you reference devices by name inside the console and `atoloa-cli`. If you need MagicDNS across every laptop and phone today, Tailscale is the better choice."
   - q: "Does Atoloa support enterprise single sign-on, such as Okta or Microsoft Entra ID?"
-    a: "Not yet: enterprise single sign-on is not available in Atoloa today, and two-factor authentication is required for admins. Tailscale works the other way round — every sign-in goes through an identity provider, and it keeps no passwords of its own."
+    a: "Not yet: Google and GitHub sign-in are supported today, while enterprise single sign-on (Okta, Microsoft Entra ID, custom OIDC/SAML) is not available yet, and two-factor authentication is required for admins. Tailscale works the other way round — every sign-in goes through an identity provider, and it keeps no passwords of its own."
   - q: "Can I self-host Atoloa, the way people self-host Headscale?"
     a: "Atoloa is a managed service; on-premises deployment is available to Enterprise customers under a separate agreement. Tailscale's own coordination server is closed source. Headscale is an independent, community-maintained implementation of it, which Tailscale documents but doesn't support as part of its product."
   - q: "How does pricing compare?"
@@ -122,7 +121,7 @@ platform, names for every device, a policy language for access, and sign-in
 through your identity provider.
 
 Atoloa is narrower as a VPN today, but it also operates the machines on the
-network: a terminal in any browser, container and script rollouts gated by
+network: a terminal in any browser, container rollouts gated by
 health checks, telemetry, logs and alerts, under one set of roles and one
 audit log of control-plane changes.
 
@@ -135,22 +134,23 @@ audit log of control-plane changes.
   resolution yet.
 - **Policy.** ACLs and grants in a policy file, with tags. Atoloa gives people
   roles, and each device opens its ports to the mesh one by one.
-- **Identity.** Sign-in goes through your identity provider. Atoloa has its
-  own accounts, with two-factor authentication required for admins;
-  enterprise single sign-on is not available yet.
+- **Enterprise identity.** Sign-in goes through your enterprise identity provider.
+  Atoloa supports Atoloa accounts plus Google and GitHub sign-in with mandatory
+  admin MFA; enterprise BYO-IdP single sign-on is not available yet.
 - **More network features.** Peer relays let your own devices relay traffic
-  for others, and Funnel can publish a local service to the internet.
+  for others, and Serve shares HTTPS services inside your tailnet with automatic
+  certificates.
 
 ## What Atoloa adds
 
 - **A terminal from any browser,** over the agent's outbound connection, with
   no SSH setup on the device.
-- **App rollouts.** Container images or scripts, released in batches or as a
+- **App rollouts.** Container images released in batches or as a
   canary, each batch gated by TCP or HTTP health checks on the device.
-- **Telemetry, logs and alerts.** CPU, memory, disk and network every 30
-  seconds; journald and file logs with live tail; dashboards; alerts to email,
-  Slack or webhooks when a device goes offline or a disk
-  fills up.
+- **Telemetry, logs and alerts.** Configurable CPU, memory, disk and network
+  telemetry (30s default; 60s min on Free, down to 10s on Pro+); journald and
+  file logs with live tail; dashboards; alerts to email, Slack or webhooks when
+  a device goes offline or a disk fills up.
 - **Fleet plumbing.** One-time claim tokens and reusable fleet tokens, device
   groups, desired and reported state, a 32 MiB buffer that keeps telemetry
   and logs through an outage, and a 180-second watchdog that restores the

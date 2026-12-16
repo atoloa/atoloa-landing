@@ -4,19 +4,20 @@ description: "Atoloa Privacy Policy"
 layout: "single"
 ---
 
-**Last Updated: December 12, 2026**
+**Last Updated: December 16, 2026**
 
 Welcome to Atoloa ("the Platform" or "we"). We value your privacy. This Privacy Policy explains how we collect, use, store, and protect your personal information.
 
 ## 1. Information We Collect
 
 ### 1.1 Information You Provide
-- **Account information**: Email address, username, and password during registration
+- **Account information**: Email address, username, and password during registration, or basic profile details (email, display name, provider user ID) when signing in via Google or GitHub OAuth
 - **Contact information**: Name, company name, and contact details submitted via forms or email
 - **Payment information**: Billing details for paid services (processed by third-party payment providers)
 
 ### 1.2 Automatically Collected Information
-- **Device information**: Browser type, operating system, IP address, device identifiers
+- **Device & network information**: Browser type, operating system, IP address, device identifiers
+- **Locale & timezone defaults**: At registration, we read your browser language/timezone settings and look up approximate country/timezone from your IP address against an offline GeoIP database on our servers (your IP is not sent to third-party GeoIP APIs) to initialize your account language and timezone preferences
 - **Usage data**: Page views, feature usage frequency, activity logs
 - **Log data**: Server logs, error reports, performance metrics
 
@@ -39,16 +40,16 @@ We use collected information to:
 ## 3. Data Storage & Security
 
 ### 3.1 Storage
-- **Self-hosted deployments**: Data is stored on your own infrastructure — we do not access or store your data
+- **Enterprise on-premises deployments**: Data is stored on your own infrastructure — we do not access or store your data
 - **Managed service**: When using our managed service, device registration information is stored on our platform; device telemetry, business data, and other content remain under your control
 - PostgreSQL Row-Level Security (RLS) enforces tenant data isolation
 
 ### 3.2 Security Measures
-- Mutual TLS (mTLS) certificate authentication for device communication
-- JWT token-based user authentication
+- Mutual TLS 1.3 (mTLS) with on-device ML-DSA-65 certificates for device communication
+- Short-lived JWT and HttpOnly session cookie authentication for users, with mandatory TOTP MFA for administrators
 - TLS/HTTPS encryption for all API communications
 - Role-Based Access Control (RBAC) with least-privilege enforcement
-- Immutable audit logs for all administrative actions
+- Append-only audit logs for tenant control-plane changes, device secret lookups, plugin configuration updates, public reverse-proxy grants/revocations, and MCP tool calls
 
 ## 4. Data Sharing
 
@@ -62,8 +63,8 @@ We do not sell, rent, or trade your personal information. Exceptions include:
 ## 5. Data Retention
 
 - Account data is retained for the duration of your active account
-- Device telemetry data is automatically cleaned per tenant retention policies (default 30 days)
-- Audit logs are retained per compliance requirements
+- Device telemetry and log data are retained and cleaned automatically according to your subscription plan (7 to 365 days depending on tier)
+- Audit logs are retained according to your subscription plan (7 days to 3 years)
 - After account deletion, we will delete or anonymize your personal data within a reasonable timeframe
 
 ## 6. Your Rights
@@ -78,15 +79,10 @@ You have the right to:
 
 To exercise these rights, contact us at: contact@atoloa.com
 
-## 7. Cookies
+## 7. Cookies & Analytics
 
-The Platform uses essential cookies and local storage to:
-
-- Maintain user login sessions
-- Remember user preferences (language, theme)
-- Ensure platform security
-
-We do not use third-party tracking or advertising cookies.
+- **Console (`console.atoloa.com`)**: Uses strictly essential cookies and local storage to maintain authenticated sessions, protect against CSRF, and remember UI preferences (language, timezone, theme). The authenticated console does not load third-party tracking or advertising cookies.
+- **Marketing website (`atoloa.com`)**: Uses Google Analytics 4 (GA4) to measure aggregate page traffic and site performance, which may set analytics cookies (such as `_ga`). We do not use advertising cookies or cross-site ad retargeting, and you can block analytics cookies at any time using your browser settings or content blockers.
 
 ## 8. Children's Privacy
 

@@ -4,7 +4,7 @@ description: "Atoloa Terms of Service"
 layout: "single"
 ---
 
-**Last Updated: December 14, 2026**
+**Last Updated: December 16, 2026**
 
 Welcome to Atoloa ("the Platform" or "Service"). Please read these Terms of Service carefully before using the Platform. By using the Platform, you agree to be bound by these terms.
 
@@ -61,7 +61,7 @@ Every plan on atoloa.com carries finite, published quotas for devices, team seat
 
 ### 4.2 Plus (Personal)
 - Up to 15 devices, 2 seats, and 15 personal machines
-- 14-day retention; 15 GB monthly relay & proxy egress; full 32-tool MCP read & write access
+- 14-day retention; 15 GB monthly relay & proxy egress; full 33-tool MCP read & write access
 - Email support
 
 ### 4.3 Starter, Pro & Business (Team Plans)
@@ -100,7 +100,7 @@ The Platform is provided "as is." We do not guarantee uninterrupted or error-fre
 To the maximum extent permitted by law:
 - We are not liable for indirect, incidental, special, or consequential damages
 - Our total liability shall not exceed fees paid in the preceding 12 months
-- For Community (free) users, we assume no liability
+- For Free plan users, we assume no liability
 
 ### 7.3 Device Management Risk
 Operations performed on IoT devices through the Platform (firmware updates, configuration changes, remote commands) are at your own risk. We recommend canary deployments to mitigate batch operation risks.

@@ -30,7 +30,7 @@ curl -fsSL https://console.atoloa.com/api/v1/agent/install.sh | CLAIM_TOKEN=<cla
 
 ## 后续步骤
 
-首台设备上线后，你可以直接打开浏览器终端、按集群分组、通过健康探针灰度发布容器或脚本，并配置遥测仪表盘与告警。请查阅[完整文档](https://console.atoloa.com/docs/)获取详细说明。
+首台设备上线后，你可以直接打开浏览器终端、按集群分组、通过健康探针灰度发布容器应用，并配置遥测仪表盘与告警。请查阅[完整文档](https://console.atoloa.com/docs/)获取详细说明。
 
 ## 私有化部署（企业版）
 

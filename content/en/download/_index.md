@@ -1,7 +1,7 @@
 ---
 title: "Download"
 seoTitle: "Download Atoloa — Desktop & Mobile Clients, CLI and Outbound Agent"
-description: "Download Atoloa CLI and outbound-only Atoloa Agent binaries for Linux, macOS and Windows with SHA-256 verification, and track upcoming desktop and mobile apps."
+description: "Download Atoloa CLI and outbound-only Atoloa Agent binaries for Linux and macOS with SHA-256 verification, and track upcoming desktop and mobile apps."
 eyebrow: "DOWNLOAD CENTER // CLIENTS · CLI · AGENT"
 heading: 'Get Atoloa on <span class="gradient-text">every machine</span>.'
 lead: "Install the outbound-only agent on servers, edge gateways and AI hosts in one command, download atoloa-cli for your laptop, or join early access for the 5-OS desktop and mobile apps."
@@ -13,10 +13,10 @@ glance:
   title: "Release overview"
   rows:
     - { label: "Browser console", text: "Works today with zero client install — terminal, logs, rollouts & alerts" }
-    - { label: "atoloa-cli", text: "macOS, Linux & Windows (`amd64 · arm64`) — direct downloads below" }
+    - { label: "atoloa-cli", text: "macOS (`arm64 · amd64`) & Linux (`amd64 · arm64 · armv7`) — direct downloads below" }
     - { label: "atoloa-agent", text: "Linux (`amd64 · arm64 · armv7`) & macOS — 1-command installer + SHA-256" }
     - { label: "Desktop & mobile", text: "macOS, Windows, Linux, Android & iOS apps — currently in development" }
-    - { label: "Integrity", text: "Every agent download ships with SHA-256 checksums, cosign signatures & SBOMs" }
+    - { label: "Integrity", text: "SHA-256 checksums via /api/v1/agent/checksum/<os>/<arch>; cosign signatures & SBOMs on GitHub Releases" }
 
 clients:
   eyebrow: "DESKTOP & MOBILE APPS · PERSONAL MACHINES"
@@ -71,19 +71,19 @@ cli:
     - { os: "darwin", arch: "amd64", osLabel: "macOS", archLabel: "amd64 (Intel)", file: "atoloa-cli-darwin-amd64" }
     - { os: "linux", arch: "amd64", osLabel: "Linux", archLabel: "amd64 (x86_64)", file: "atoloa-cli-linux-amd64" }
     - { os: "linux", arch: "arm64", osLabel: "Linux", archLabel: "arm64 (ARM64)", file: "atoloa-cli-linux-arm64" }
-    - { os: "windows", arch: "amd64", osLabel: "Windows", archLabel: "amd64 (x64)", file: "atoloa-cli-windows-amd64.exe" }
-    - { os: "windows", arch: "arm64", osLabel: "Windows", archLabel: "arm64", file: "atoloa-cli-windows-arm64.exe" }
+    - { os: "linux", arch: "armv7", osLabel: "Linux", archLabel: "armv7 (32-bit ARM)", file: "atoloa-cli-linux-armv7" }
   quickTag: "QUICK INSTALL (MACOS / LINUX)"
   quickTitle: "Download and make executable"
-  quickText: "Adjust darwin/linux and arm64/amd64 to match your workstation, then authenticate with your workspace token or API key."
+  quickText: "Adjust darwin/linux and arm64/amd64/armv7 to match your workstation (use ~/.local/bin if you prefer no sudo), then authenticate with your workspace token or API key."
   cmdLabel: "SHELL // INSTALL ATOLOA-CLI"
   copy: "Copy"
   copied: "Copied ✓"
-  copyText: "curl -fsSL -o /usr/local/bin/atoloa-cli https://console.atoloa.com/api/v1/cli/download/$(uname -s | tr '[:upper:]' '[:lower:]')/$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/') && chmod +x /usr/local/bin/atoloa-cli"
+  copyText: "curl -fsSL -o /tmp/atoloa-cli https://console.atoloa.com/api/v1/cli/download/$(uname -s | tr '[:upper:]' '[:lower:]')/$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/;s/armv7l/armv7/') && chmod +x /tmp/atoloa-cli && sudo mv /tmp/atoloa-cli /usr/local/bin/atoloa-cli"
   cmdHtml: |
-    <span class="p">$</span> curl -fsSL -o /usr/local/bin/atoloa-cli \
+    <span class="p">$</span> curl -fsSL -o /tmp/atoloa-cli \
       https://console.atoloa.com/api/v1/cli/download/darwin/arm64 \
-      &amp;&amp; chmod +x /usr/local/bin/atoloa-cli
+      &amp;&amp; chmod +x /tmp/atoloa-cli \
+      &amp;&amp; sudo mv /tmp/atoloa-cli /usr/local/bin/atoloa-cli
   sshLabel: "MESH SSH // NO PORT 22 REQUIRED"
   sshComment: "# Plain OpenSSH over encrypted userspace WireGuard:"
 
@@ -106,7 +106,7 @@ agent:
     - { os: "linux", arch: "armv7", osLabel: "Linux", archLabel: "armv7", targets: "Raspberry Pi 2/3, 32-bit ARM edge gateways, OpenWrt routers" }
     - { os: "darwin", arch: "arm64", osLabel: "macOS", archLabel: "arm64", targets: "Apple Silicon Mac mini / Mac Studio AI agent hosts" }
     - { os: "darwin", arch: "amd64", osLabel: "macOS", archLabel: "amd64", targets: "Intel Mac hosts and CI runners" }
-  verifyNote: 'Every binary response also returns <code>X-Checksum-SHA256</code> and RFC <code>Digest: sha-256=...</code> headers. Signed releases include cosign signatures and SBOMs — see <a href="/security/">Security architecture</a>.'
+  verifyNote: 'Every agent binary has a matching SHA-256 digest at <code>/api/v1/agent/checksum/&lt;os&gt;/&lt;arch&gt;</code>. GitHub Releases also ship with cosign signatures and SBOMs — see <a href="/security/">Security architecture</a>.'
 
 faq:
   - q: "What is the difference between Atoloa Agent, atoloa-cli and the desktop/mobile apps?"
@@ -116,7 +116,7 @@ faq:
   - q: "How do I connect ESP32 microcontrollers, IP cameras or PLCs?"
     a: "You do not install an agent on them. Install `atoloa-agent` on one Linux box on the same site LAN and enable subnet routing to reach the entire local network over the encrypted mesh."
   - q: "How do I verify the integrity of downloaded agent binaries?"
-    a: "The one-line installer automatically fetches `/api/v1/agent/checksum/<os>/<arch>` and checks the SHA-256 digest before installing. Manual downloads can compare against the same checksum URL or the `X-Checksum-SHA256` response header."
+    a: "The one-line installer automatically fetches `/api/v1/agent/checksum/<os>/<arch>` and checks the SHA-256 digest before installing. Manual downloads can compare against that same checksum URL or verify the cosign signatures and SBOMs published on GitHub Releases."
 
 cta:
   title: "Ready to enroll your first machine?"

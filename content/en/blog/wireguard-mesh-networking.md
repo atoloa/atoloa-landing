@@ -14,19 +14,19 @@ In a hub-and-spoke VPN topology, all traffic flows through a central server. Thi
 
 ## How It Works in Atoloa
 
-When you enable networking on a device group, Atoloa handles the full lifecycle automatically:
+When you enable networking on a fleet, Atoloa manages the full lifecycle automatically using MeshCore (userspace `wireguard-go` plus a userspace network stack — no kernel WireGuard module or TUN device required):
 
-1. **Key Generation** -- Each device gets a unique WireGuard key pair generated on the device itself. The private key never leaves the device.
-2. **IP Assignment** -- Atoloa assigns each device an IP address from the group's subnet, ensuring no conflicts across groups.
-3. **Peer Distribution** -- The platform distributes peer configurations (public keys, allowed IPs, and endpoints) to every member of the group.
-4. **Interface Management** -- The agent configures the WireGuard interface, applies peer settings, and maintains the tunnel.
+1. **Key Generation** -- Each device generates its own WireGuard key pair locally on the device. Private keys never leave the device, and peers negotiate hybrid post-quantum handshakes (`X25519 + ML-KEM-768`) by default.
+2. **IP Assignment** -- Atoloa assigns each device an IP address from the fleet's WireGuard network subnet, preventing address conflicts across networks.
+3. **Peer Distribution** -- The control plane distributes peer configurations (public keys, allowed IPs, and endpoints) to every enrolled member of the fleet network.
+4. **Userspace Tunneling** -- The agent runs MeshCore in userspace, applies peer updates automatically, and maintains the encrypted tunnel.
 
-## NAT Traversal with STUN
+## NAT Traversal & Encrypted DERP Relays
 
-Most IoT devices sit behind NAT. Atoloa uses STUN (Session Traversal Utilities for NAT) to discover each device's public IP and port mapping. These external endpoints are distributed to peers, enabling direct WireGuard connections without relay servers. This works for full-cone, restricted-cone, and port-restricted NAT types. For symmetric NAT, Atoloa can fall back to a relay peer within the mesh.
+Most edge and IoT devices sit behind NAT or carrier-grade NAT (CGNAT). Atoloa discovers external endpoints via STUN, UPnP, NAT-PMP, and PCP to establish direct peer-to-peer WireGuard connections wherever the network allows. When symmetric NAT or strict firewalls block direct UDP hole punching, MeshCore automatically falls back to Atoloa-operated DERP relays over TLS (TCP 443). Relays admit only enrolled peer keys and forward WireGuard ciphertext exclusively — they never hold peer private keys and cannot inspect your traffic.
 
 ## Use Cases
 
-WireGuard mesh networking unlocks scenarios that are difficult with traditional VPNs: secure device-to-device communication for distributed computing, remote access to devices without exposing ports to the internet, and multi-site connectivity without dedicated network infrastructure. Combined with Atoloa's group-based subnet isolation, you can create separate network segments for different applications, security zones, or compliance boundaries.
+WireGuard mesh networking unlocks scenarios that are difficult with traditional VPNs: secure device-to-device communication for distributed computing, remote access to devices without exposing ports to the internet, and multi-site connectivity without dedicated relay infrastructure. Combined with Atoloa's fleet-scoped WireGuard networks and subnet routing, you can isolate environments across applications, sites, or security boundaries.
 
-Visit the [Mesh Networking solution page](/solutions/mesh-networking/) to learn more, or read the [documentation](/docs/guide/networking) for a step-by-step setup guide.
+Visit the [Mesh Networking solution page](/solutions/mesh-networking/) to learn more, or read the [documentation](https://console.atoloa.com/docs/en/guide/network) for a step-by-step setup guide.

@@ -38,7 +38,7 @@ pillars:
       title: "Atoloa fits better when…"
       text: "…the network is for machines you operate: servers, gateways, AI hosts and devices in the field."
       points:
-        - "You want a browser terminal, container and script rollouts, telemetry, logs and alerts for the machines on the network"
+        - "You want a browser terminal, health-gated container rollouts, telemetry, logs and alerts for the machines on the network"
         - "WireGuard and routed IP suit you, with a gateway that brings a whole site LAN onto the mesh"
         - "One set of roles and one audit log should cover the network and the work done on it"
 
@@ -60,7 +60,7 @@ compare:
     - label: "Network rules"
       cells: ["Roles for people; each device opens ports to the mesh one by one (advanced)", "Flow rules enforced on every device; custom rules on higher plans"]
     - label: "Single sign-on"
-      cells: ["Not available yet; two-factor authentication required for admins", "OIDC single sign-on on paid plans"]
+      cells: ["Google & GitHub sign-in supported; enterprise OIDC/SAML SSO not available yet; two-factor authentication required for admins", "OIDC single sign-on on paid plans"]
     - label: "Self-hosting"
       cells: ["Enterprise on-premises deployment, by agreement", "A source-available controller, free for non-commercial use only; self-hosted and air-gapped deployments on Enterprise"]
     - label: "Terminal, rollouts, telemetry and alerts for devices"
@@ -105,7 +105,7 @@ ZeroTier is a general-purpose virtual network. It speaks its own protocol,
 emulates an Ethernet network, and runs on desktops, phones and routers.
 
 Atoloa is a WireGuard mesh built for machines you operate. Next to the network
-you get a terminal in any browser, container and script rollouts gated by
+you get a terminal in any browser, container rollouts gated by
 health checks, telemetry, logs and alerts.
 
 ## Where ZeroTier is ahead
@@ -124,11 +124,11 @@ health checks, telemetry, logs and alerts.
 ## What Atoloa adds
 
 - **A terminal from any browser,** over the agent's outbound connection.
-- **App rollouts.** Container images or scripts, released in batches or as a
+- **App rollouts.** Container images released in batches or as a
   canary, each batch gated by health checks on the device.
-- **Telemetry, logs and alerts.** CPU, memory, disk and network every 30
-  seconds, journald and file logs, dashboards, and alerts when a device goes
-  offline or a disk fills up.
+- **Telemetry, logs and alerts.** Configurable CPU, memory, disk and network
+  telemetry (30s default; 60s min on Free, down to 10s on Pro+), journald and
+  file logs, dashboards, and alerts when a device goes offline or a disk fills up.
 - **Fleet plumbing.** Claim and fleet enrollment tokens, device groups, desired
   and reported state, and a buffer that keeps telemetry and logs through an
   outage.

@@ -50,7 +50,7 @@ pillars:
       text: "One Linux gateway routes a whole site LAN — cameras, PLCs, printers, NAS — onto the mesh; reach it from Linux or macOS with `atoloa-cli` (advanced)."
     - icon: "terminal"
       title: "Operations on the same network"
-      text: "Every peer is also a managed device: browser terminal, container and script rollouts, telemetry, logs and alerts."
+      text: "Every peer is also a managed device: browser terminal, health-gated container rollouts, telemetry, logs and alerts."
     - icon: "users"
       title: "Organizations, roles, audit"
       text: "Built-in admin, operator and viewer roles, role-bound API keys, and an append-only audit log of control-plane changes."

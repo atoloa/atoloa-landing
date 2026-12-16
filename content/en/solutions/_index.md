@@ -5,4 +5,7 @@ description: "Secure remote access to AI agents, to machines behind CGNAT and to
 eyebrow: "Solutions"
 heading: "What people connect with Atoloa"
 lead: "Start with the machine you can't reach today. The same network and console carry you from a home lab to a fleet."
+aliases:
+  - "/solutions/edge-computing/"
+  - "/solutions/iot-management/"
 ---

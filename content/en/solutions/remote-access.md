@@ -62,7 +62,7 @@ pillars:
       text: "Devices that can't run the agent — cameras, PLCs, printers — join through a Linux gateway that routes its site LAN onto the mesh; you reach them from Linux or macOS with `atoloa-cli` (advanced)."
     - icon: "chart"
       title: "Know it's up before you connect"
-      text: "Telemetry every 30 seconds and a built-in device-offline alert tell you a machine went down before you need it."
+      text: "Configurable telemetry (30s default; 60s minimum on Free, down to 10s on Pro+) and a built-in device-offline alert tell you a machine went down before you need it."
 
 how:
   eyebrow: "How it works"
