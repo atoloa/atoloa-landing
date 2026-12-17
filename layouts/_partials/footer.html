@@ -60,9 +60,15 @@
         </nav>
         {{- if gt (len hugo.Sites) 1 }}
         {{- $langLabel := T "footer_language" | default "Language" }}
-        <div class="footer-lang">
-          <svg class="footer-lang-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-          <select class="footer-lang-select" data-lang-select aria-label="{{ $langLabel }}">
+        <details class="footer-lang" data-lang-menu>
+          <summary class="footer-lang-trigger" aria-label="{{ $langLabel }}">
+            <span class="footer-lang-current">
+              <svg class="footer-lang-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+              <span>{{ $.Language.Label | default $.Language.Lang }}</span>
+            </span>
+            <svg class="footer-lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="footer-lang-menu" role="menu" aria-label="{{ $langLabel }}">
             {{- range $s := hugo.Sites }}
               {{- $target := $s.Home.RelPermalink }}
               {{- if ne $.Kind "404" }}
@@ -70,11 +76,14 @@
                   {{- if eq .Language.Lang $s.Language.Lang }}{{ $target = .RelPermalink }}{{ end }}
                 {{- end }}
               {{- end }}
-            <option value="{{ $target }}" lang="{{ $s.Language.Locale }}"{{ if eq $s.Language.Lang $.Language.Lang }} selected{{ end }}>{{ $s.Language.Label | default $s.Language.Lang }}</option>
+              {{- $active := eq $s.Language.Lang $.Language.Lang }}
+            <a class="footer-lang-option{{ if $active }} is-active{{ end }}" role="menuitemradio" aria-checked="{{ if $active }}true{{ else }}false{{ end }}" href="{{ $target }}" hreflang="{{ $s.Language.Locale }}" lang="{{ $s.Language.Locale }}"{{ if $active }} aria-current="true"{{ end }}>
+              <span>{{ $s.Language.Label | default $s.Language.Lang }}</span>
+              {{- if $active }}<span class="footer-lang-dot" aria-hidden="true"></span>{{ end }}
+            </a>
             {{- end }}
-          </select>
-          <svg class="footer-lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </div>
+          </div>
+        </details>
         {{- end }}
       </div>
     </div>

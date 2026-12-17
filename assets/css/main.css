@@ -845,32 +845,57 @@ table.table { width: 100%; border-collapse: collapse; font-size: .88rem; min-wid
 .footer-bottom a:hover { color: var(--cyan); }
 .footer-bottom-right { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 1.5rem; }
 .footer-bottom nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
-.footer-lang {
-  position: relative; display: inline-flex; align-items: center;
-  border: 1px solid var(--line-2); border-radius: var(--r-xs); background: var(--panel);
-  color: var(--ink-2);
+.footer-lang { position: relative; display: inline-block; }
+.footer-lang-trigger {
+  list-style: none;
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 10px;
+  min-width: 108px; height: 28px; padding: 0 9px;
+  border: 1px solid var(--line-2); border-radius: var(--r-xs);
+  background: var(--panel); color: var(--ink-2);
+  font-family: var(--font-mono); font-size: 11.5px; line-height: 1;
+  cursor: pointer; user-select: none;
   transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
 }
-.footer-lang:hover, .footer-lang:focus-within {
-  border-color: var(--cyan); color: var(--ink); background: var(--panel-2);
+.footer-lang-trigger::-webkit-details-marker { display: none; }
+.footer-lang-current { display: inline-flex; align-items: center; gap: 6px; }
+.footer-lang-icon { width: 13px; height: 13px; flex: none; color: var(--ink-3); transition: color 140ms ease; }
+.footer-lang-chevron { width: 12px; height: 12px; flex: none; color: var(--ink-3); transition: color 140ms ease, transform 140ms ease; }
+.footer-lang-trigger:hover,
+.footer-lang[open] > .footer-lang-trigger {
+  border-color: var(--cyan-line); background: var(--panel-2); color: var(--ink);
 }
-.footer-lang-icon, .footer-lang-chevron {
-  position: absolute; pointer-events: none; color: var(--ink-3);
-  transition: color 140ms ease;
+.footer-lang-trigger:hover .footer-lang-icon,
+.footer-lang-trigger:hover .footer-lang-chevron,
+.footer-lang[open] > .footer-lang-trigger .footer-lang-icon,
+.footer-lang[open] > .footer-lang-trigger .footer-lang-chevron { color: var(--cyan); }
+.footer-lang[open] > .footer-lang-trigger .footer-lang-chevron { transform: rotate(180deg); }
+.footer-lang-menu {
+  position: absolute; right: 0; bottom: calc(100% + 6px); z-index: 40;
+  min-width: 100%; padding: 4px;
+  display: flex; flex-direction: column; gap: 2px;
+  border: 1px solid var(--line-2); border-radius: var(--r-xs);
+  background: var(--panel);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .72), 0 0 0 1px rgba(34, 211, 238, .08);
 }
-.footer-lang-icon { left: 8px; width: 13px; height: 13px; }
-.footer-lang-chevron { right: 7px; width: 12px; height: 12px; }
-.footer-lang:hover .footer-lang-icon,
-.footer-lang:hover .footer-lang-chevron,
-.footer-lang:focus-within .footer-lang-icon,
-.footer-lang:focus-within .footer-lang-chevron { color: var(--cyan); }
-.footer-lang-select {
-  appearance: none; -webkit-appearance: none;
-  background: transparent; border: 0; color: inherit; cursor: pointer;
-  font-family: var(--font-mono); font-size: 11.5px; line-height: 1.4;
-  padding: 5px 24px 5px 26px; margin: 0; outline: none;
+.footer-lang-menu .footer-lang-option {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 6px 9px; border-radius: var(--r-xs);
+  font-family: var(--font-mono); font-size: 11.5px; line-height: 1.35;
+  color: var(--ink-2); text-decoration: none; white-space: nowrap;
+  transition: background-color 120ms ease, color 120ms ease;
 }
-.footer-lang-select option { background: var(--panel-2); color: var(--ink); }
+.footer-lang-menu .footer-lang-option:hover,
+.footer-lang-menu .footer-lang-option:focus-visible {
+  background: var(--panel-2); color: var(--cyan); text-decoration: none; outline: none;
+  box-shadow: inset 0 0 0 1px var(--cyan-line);
+}
+.footer-lang-menu .footer-lang-option.is-active {
+  background: var(--panel-2); color: var(--ink); font-weight: 500;
+}
+.footer-lang-dot {
+  width: 5px; height: 5px; border-radius: 50%; flex: none;
+  background: var(--cyan); box-shadow: 0 0 6px rgba(34, 211, 238, .6);
+}
 
 /* ---- Animations ------------------------------------------------------------ */
 @keyframes spin { to { transform: rotate(360deg); } }
