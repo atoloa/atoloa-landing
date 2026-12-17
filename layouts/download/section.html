@@ -1,5 +1,6 @@
 {{ define "main" }}
-{{- $api := strings.TrimRight "/" site.Params.consoleURL -}}
+{{- $api := strings.TrimRight "/" (site.Params.apiURL | default site.Params.consoleURL) -}}
+{{- $dl := strings.TrimRight "/" (site.Params.downloadsURL | default "https://dl.atoloa.com/latest") -}}
 {{- $releases := site.Params.clientReleasesURL -}}
 {{- $contact := "" }}{{ with site.GetPage "/contact" }}{{ $contact = .RelPermalink }}{{ end -}}
 
@@ -75,7 +76,7 @@
               <th scope="row">{{ .osLabel }}</th>
               <td class="mono">{{ .archLabel }}</td>
               <td>
-                <a class="dl-bin-link" href="{{ $api }}/api/v1/cli/download/{{ .os }}/{{ .arch }}">
+                <a class="dl-bin-link" href="{{ $dl }}/{{ .file }}">
                   {{ partial "components/icon.html" "download" }}<span>{{ .file }}</span>
                 </a>
               </td>
@@ -153,7 +154,7 @@
             <td class="mono">{{ .archLabel }}</td>
             <td>{{ .targets }}</td>
             <td>
-              <a class="dl-bin-link" href="{{ $api }}/api/v1/agent/download/{{ .os }}/{{ .arch }}">
+              <a class="dl-bin-link" href="{{ $dl }}/atoloa-agent-{{ .os }}-{{ .arch }}">
                 {{ partial "components/icon.html" "download" }}<span>atoloa-agent-{{ .os }}-{{ .arch }}</span>
               </a>
             </td>

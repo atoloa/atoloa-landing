@@ -13,8 +13,8 @@ glance:
   title: "客户端与安装包一览"
   rows:
     - { label: "浏览器控制台", text: "免装客户端立即可用——浏览器终端、实时日志、灰度发布与告警" }
-    - { label: "atoloa-cli", text: "macOS（`arm64 · amd64`）与 Linux（`amd64 · arm64 · armv7`）现已提供直接下载" }
-    - { label: "atoloa-agent", text: "Linux（`amd64 · arm64 · armv7`）与 macOS——一条命令安装 + SHA-256 校验" }
+    - { label: "atoloa-cli", text: "macOS（`arm64 · amd64`）与 Linux（`amd64 · arm64 · armv7 · mips/mipsle · mips64/mips64le`）现已提供直链下载" }
+    - { label: "atoloa-agent", text: "Linux（`amd64 · arm64 · armv7 · mips/mipsle · mips64/mips64le`）与 macOS——一条命令安装 + SHA-256 校验" }
     - { label: "桌面 / 移动 App", text: "macOS、Windows、Linux、Android 与 iOS 客户端正在开发中" }
     - { label: "完整性校验", text: "Agent 二进制提供 SHA-256 校验接口；GitHub Release 附带 cosign 签名与 SBOM" }
 
@@ -72,16 +72,20 @@ cli:
     - { os: "linux", arch: "amd64", osLabel: "Linux", archLabel: "amd64（x86_64）", file: "atoloa-cli-linux-amd64" }
     - { os: "linux", arch: "arm64", osLabel: "Linux", archLabel: "arm64（ARM64）", file: "atoloa-cli-linux-arm64" }
     - { os: "linux", arch: "armv7", osLabel: "Linux", archLabel: "armv7（32 位 ARM）", file: "atoloa-cli-linux-armv7" }
+    - { os: "linux", arch: "mipsle", osLabel: "Linux", archLabel: "mipsle（MIPS32 小端，softfloat）", file: "atoloa-cli-linux-mipsle" }
+    - { os: "linux", arch: "mips", osLabel: "Linux", archLabel: "mips（MIPS32 大端，softfloat）", file: "atoloa-cli-linux-mips" }
+    - { os: "linux", arch: "mips64le", osLabel: "Linux", archLabel: "mips64le（MIPS64 小端，softfloat）", file: "atoloa-cli-linux-mips64le" }
+    - { os: "linux", arch: "mips64", osLabel: "Linux", archLabel: "mips64（MIPS64 大端，softfloat）", file: "atoloa-cli-linux-mips64" }
   quickTag: "快速安装（MACOS / LINUX）"
   quickTitle: "下载并赋予可执行权限"
-  quickText: "按你的开发机系统与架构调整 darwin/linux 和 arm64/amd64/armv7（无需 sudo 也可放到 ~/.local/bin），随后使用工作空间 Token 或 API Key 登录即可。"
+  quickText: "直接从 dl.atoloa.com CDN 下载（无需 sudo 也可放到 ~/.local/bin；SHA-256 校验值见 dl.atoloa.com/latest/checksums.txt），随后登录工作空间即可。"
   cmdLabel: "SHELL // 安装 ATOLOA-CLI"
   copy: "复制命令"
   copied: "已复制 ✓"
-  copyText: "curl -fsSL -o /tmp/atoloa-cli https://console.atoloa.com/api/v1/cli/download/$(uname -s | tr '[:upper:]' '[:lower:]')/$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/;s/armv7l/armv7/') && chmod +x /tmp/atoloa-cli && sudo mv /tmp/atoloa-cli /usr/local/bin/atoloa-cli"
+  copyText: "OS=$(uname -s | tr '[:upper:]' '[:lower:]'); ARCH=$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/;s/armv7l/armv7/;s/armhf/armv7/;s/mipsel/mipsle/;s/mips64el/mips64le/'); if [ \"$ARCH\" = mips ] || [ \"$ARCH\" = mips64 ]; then [ \"$(dd if=/bin/sh bs=1 skip=5 count=1 2>/dev/null | LC_ALL=C tr '\\001\\002' 'LB')\" = L ] && ARCH=\"${ARCH}le\"; fi; curl -fsSL -o /tmp/atoloa-cli \"https://dl.atoloa.com/latest/atoloa-cli-${OS}-${ARCH}\" && chmod +x /tmp/atoloa-cli && sudo mv /tmp/atoloa-cli /usr/local/bin/atoloa-cli"
   cmdHtml: |
     <span class="p">$</span> curl -fsSL -o /tmp/atoloa-cli \
-      https://console.atoloa.com/api/v1/cli/download/darwin/arm64 \
+      https://dl.atoloa.com/latest/atoloa-cli-darwin-arm64 \
       &amp;&amp; chmod +x /tmp/atoloa-cli \
       &amp;&amp; sudo mv /tmp/atoloa-cli /usr/local/bin/atoloa-cli
   sshLabel: "MESH SSH // 无需开放 22 端口"
@@ -104,6 +108,10 @@ agent:
     - { os: "linux", arch: "amd64", osLabel: "Linux", archLabel: "amd64", targets: "云服务器、裸金属服务器、x86 工控机、GPU 主机" }
     - { os: "linux", arch: "arm64", osLabel: "Linux", archLabel: "arm64", targets: "树莓派 4/5、NVIDIA Jetson、ARM64 路由器与边缘盒" }
     - { os: "linux", arch: "armv7", osLabel: "Linux", archLabel: "armv7", targets: "树莓派 2/3、32 位 ARM 网关、OpenWrt 路由器" }
+    - { os: "linux", arch: "mipsle", osLabel: "Linux", archLabel: "mipsle（softfloat）", targets: "联发科 MT7620/MT7621/MT7628 OpenWrt 路由器、Ubiquiti EdgeRouter X" }
+    - { os: "linux", arch: "mips", osLabel: "Linux", archLabel: "mips（softfloat）", targets: "高通 Atheros AR71xx/AR93xx/QCA95xx OpenWrt 路由器" }
+    - { os: "linux", arch: "mips64le", osLabel: "Linux", archLabel: "mips64le（softfloat）", targets: "龙芯 3A/3B 及 64 位小端 MIPS Linux 设备" }
+    - { os: "linux", arch: "mips64", osLabel: "Linux", archLabel: "mips64（softfloat）", targets: "Cavium Octeon、EdgeRouter Pro/Lite 64 位 MIPS 网关" }
     - { os: "darwin", arch: "arm64", osLabel: "macOS", archLabel: "arm64", targets: "Apple Silicon Mac mini / Mac Studio AI 主机" }
     - { os: "darwin", arch: "amd64", osLabel: "macOS", archLabel: "amd64", targets: "Intel Mac 主机与构建节点" }
   verifyNote: '每个 Agent 二进制都提供对应的 SHA-256 校验接口（<code>/api/v1/agent/checksum/&lt;os&gt;/&lt;arch&gt;</code>）；GitHub Release 发布包同时附带 cosign 签名与 SBOM，详见<a href="/zh/security/">安全架构</a>。'

@@ -13,8 +13,8 @@ glance:
   title: "Release overview"
   rows:
     - { label: "Browser console", text: "Works today with zero client install — terminal, logs, rollouts & alerts" }
-    - { label: "atoloa-cli", text: "macOS (`arm64 · amd64`) & Linux (`amd64 · arm64 · armv7`) — direct downloads below" }
-    - { label: "atoloa-agent", text: "Linux (`amd64 · arm64 · armv7`) & macOS — 1-command installer + SHA-256" }
+    - { label: "atoloa-cli", text: "macOS (`arm64 · amd64`) & Linux (`amd64 · arm64 · armv7 · mips/mipsle · mips64/mips64le`) — direct downloads below" }
+    - { label: "atoloa-agent", text: "Linux (`amd64 · arm64 · armv7 · mips/mipsle · mips64/mips64le`) & macOS — 1-command installer + SHA-256" }
     - { label: "Desktop & mobile", text: "macOS, Windows, Linux, Android & iOS apps — currently in development" }
     - { label: "Integrity", text: "SHA-256 checksums via /api/v1/agent/checksum/<os>/<arch>; cosign signatures & SBOMs on GitHub Releases" }
 
@@ -72,16 +72,20 @@ cli:
     - { os: "linux", arch: "amd64", osLabel: "Linux", archLabel: "amd64 (x86_64)", file: "atoloa-cli-linux-amd64" }
     - { os: "linux", arch: "arm64", osLabel: "Linux", archLabel: "arm64 (ARM64)", file: "atoloa-cli-linux-arm64" }
     - { os: "linux", arch: "armv7", osLabel: "Linux", archLabel: "armv7 (32-bit ARM)", file: "atoloa-cli-linux-armv7" }
+    - { os: "linux", arch: "mipsle", osLabel: "Linux", archLabel: "mipsle (MIPS32 LE, softfloat)", file: "atoloa-cli-linux-mipsle" }
+    - { os: "linux", arch: "mips", osLabel: "Linux", archLabel: "mips (MIPS32 BE, softfloat)", file: "atoloa-cli-linux-mips" }
+    - { os: "linux", arch: "mips64le", osLabel: "Linux", archLabel: "mips64le (MIPS64 LE, softfloat)", file: "atoloa-cli-linux-mips64le" }
+    - { os: "linux", arch: "mips64", osLabel: "Linux", archLabel: "mips64 (MIPS64 BE, softfloat)", file: "atoloa-cli-linux-mips64" }
   quickTag: "QUICK INSTALL (MACOS / LINUX)"
   quickTitle: "Download and make executable"
-  quickText: "Adjust darwin/linux and arm64/amd64/armv7 to match your workstation (use ~/.local/bin if you prefer no sudo), then authenticate with your workspace token or API key."
+  quickText: "Downloads directly from dl.atoloa.com (use ~/.local/bin if you prefer no sudo; verify SHA-256 against dl.atoloa.com/latest/checksums.txt), then authenticate with your workspace account or API key."
   cmdLabel: "SHELL // INSTALL ATOLOA-CLI"
   copy: "Copy"
   copied: "Copied ✓"
-  copyText: "curl -fsSL -o /tmp/atoloa-cli https://console.atoloa.com/api/v1/cli/download/$(uname -s | tr '[:upper:]' '[:lower:]')/$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/;s/armv7l/armv7/') && chmod +x /tmp/atoloa-cli && sudo mv /tmp/atoloa-cli /usr/local/bin/atoloa-cli"
+  copyText: "OS=$(uname -s | tr '[:upper:]' '[:lower:]'); ARCH=$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/;s/armv7l/armv7/;s/armhf/armv7/;s/mipsel/mipsle/;s/mips64el/mips64le/'); if [ \"$ARCH\" = mips ] || [ \"$ARCH\" = mips64 ]; then [ \"$(dd if=/bin/sh bs=1 skip=5 count=1 2>/dev/null | LC_ALL=C tr '\\001\\002' 'LB')\" = L ] && ARCH=\"${ARCH}le\"; fi; curl -fsSL -o /tmp/atoloa-cli \"https://dl.atoloa.com/latest/atoloa-cli-${OS}-${ARCH}\" && chmod +x /tmp/atoloa-cli && sudo mv /tmp/atoloa-cli /usr/local/bin/atoloa-cli"
   cmdHtml: |
     <span class="p">$</span> curl -fsSL -o /tmp/atoloa-cli \
-      https://console.atoloa.com/api/v1/cli/download/darwin/arm64 \
+      https://dl.atoloa.com/latest/atoloa-cli-darwin-arm64 \
       &amp;&amp; chmod +x /tmp/atoloa-cli \
       &amp;&amp; sudo mv /tmp/atoloa-cli /usr/local/bin/atoloa-cli
   sshLabel: "MESH SSH // NO PORT 22 REQUIRED"
@@ -104,6 +108,10 @@ agent:
     - { os: "linux", arch: "amd64", osLabel: "Linux", archLabel: "amd64", targets: "Cloud VMs, bare-metal servers, x86 industrial PCs, GPU boxes" }
     - { os: "linux", arch: "arm64", osLabel: "Linux", archLabel: "arm64", targets: "Raspberry Pi 4/5, NVIDIA Jetson, AWS Graviton, ARM64 routers" }
     - { os: "linux", arch: "armv7", osLabel: "Linux", archLabel: "armv7", targets: "Raspberry Pi 2/3, 32-bit ARM edge gateways, OpenWrt routers" }
+    - { os: "linux", arch: "mipsle", osLabel: "Linux", archLabel: "mipsle (softfloat)", targets: "MediaTek MT7620/MT7621/MT7628 OpenWrt routers, Ubiquiti EdgeRouter X" }
+    - { os: "linux", arch: "mips", osLabel: "Linux", archLabel: "mips (softfloat)", targets: "Qualcomm Atheros AR71xx/AR93xx/QCA95xx OpenWrt routers" }
+    - { os: "linux", arch: "mips64le", osLabel: "Linux", archLabel: "mips64le (softfloat)", targets: "Loongson 3A/3B & 64-bit little-endian MIPS Linux boards" }
+    - { os: "linux", arch: "mips64", osLabel: "Linux", archLabel: "mips64 (softfloat)", targets: "Cavium Octeon & EdgeRouter Pro/Lite 64-bit MIPS gateways" }
     - { os: "darwin", arch: "arm64", osLabel: "macOS", archLabel: "arm64", targets: "Apple Silicon Mac mini / Mac Studio AI agent hosts" }
     - { os: "darwin", arch: "amd64", osLabel: "macOS", archLabel: "amd64", targets: "Intel Mac hosts and CI runners" }
   verifyNote: 'Every agent binary has a matching SHA-256 digest at <code>/api/v1/agent/checksum/&lt;os&gt;/&lt;arch&gt;</code>. GitHub Releases also ship with cosign signatures and SBOMs — see <a href="/security/">Security architecture</a>.'
