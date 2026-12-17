@@ -3,8 +3,17 @@
   {{- with site.Params.pvuvSiteID }}
 <meta name="pvuv-site-id" content="{{ . }}">
   {{- end }}
-  {{- with site.Params.gaID }}
+  {{- with site.Params.gtmID }}
+<script async src="https://www.googletagmanager.com/gtm.js?id={{ . }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  {{- else }}
+    {{- with site.Params.gaID }}
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ . }}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ . }}');</script>
+    {{- end }}
   {{- end }}
 {{- end }}
