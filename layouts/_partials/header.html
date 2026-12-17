@@ -7,9 +7,6 @@
   (dict "key" "nav_download" "path" "/download")
   (dict "key" "nav_blog" "path" "/blog")
 -}}
-{{- $other := "" -}}
-{{- range .Translations }}{{ $other = . }}{{ end -}}
-{{- if not $other }}{{ range site.Home.Translations }}{{ $other = . }}{{ end }}{{ end -}}
 <div class="telemetry-rail" role="region" aria-label="{{ T "rail_aria" | default "System telemetry" }}">
   <div class="rail-inner">
     <div class="rail-items">
@@ -38,9 +35,6 @@
         <a class="nav-link" href="{{ $docs }}">{{ T "nav_docs" }}</a>
       </nav>
       <div class="nav-actions">
-        {{- with $other }}
-        <a class="lang-switch" href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}" aria-label="{{ T "nav_switch_lang" }}">{{ if eq $.Language.Lang "en" }}中文{{ else }}EN{{ end }}</a>
-        {{- end }}
         <a class="btn btn-wire btn-sm" href="{{ site.Params.loginURL }}">{{ T "nav_signin" }}</a>
         <a class="btn btn-bone btn-sm" href="{{ site.Params.loginURL }}">{{ T "nav_start_free" }}</a>
       </div>

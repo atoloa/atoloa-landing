@@ -197,4 +197,14 @@
       update(Number(slider.value));
     }
   }
+
+  // 5. Footer language selector
+  document.querySelectorAll('[data-lang-select]').forEach((select) => {
+    select.addEventListener('change', (e) => {
+      const next = e.target.value;
+      if (next && next.startsWith('/') && !next.startsWith('//')) {
+        window.location.assign(next);
+      }
+    });
+  });
 })();

@@ -58,18 +58,22 @@
           {{- with site.GetPage "/privacy" }}<a href="{{ .RelPermalink }}">{{ T "footer_privacy" }}</a>{{ end }}
           {{- with site.GetPage "/terms" }}<a href="{{ .RelPermalink }}">{{ T "footer_terms" }}</a>{{ end }}
         </nav>
-        {{- $other := "" }}
-        {{- range .Translations }}{{ $other = . }}{{ end }}
-        {{- if not $other }}{{ range site.Home.Translations }}{{ $other = . }}{{ end }}{{ end }}
-        {{- with $other }}
-        <div class="footer-lang" role="group" aria-label="{{ T "footer_language" | default "Language" }}">
-          {{- if eq $.Language.Lang "en" }}
-          <span class="active" aria-current="true">English</span>
-          <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}">中文</a>
-          {{- else }}
-          <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}">English</a>
-          <span class="active" aria-current="true">中文</span>
-          {{- end }}
+        {{- if gt (len hugo.Sites) 1 }}
+        {{- $langLabel := T "footer_language" | default "Language" }}
+        <div class="footer-lang">
+          <svg class="footer-lang-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          <select class="footer-lang-select" data-lang-select aria-label="{{ $langLabel }}">
+            {{- range $s := hugo.Sites }}
+              {{- $target := $s.Home.RelPermalink }}
+              {{- if ne $.Kind "404" }}
+                {{- range $.AllTranslations }}
+                  {{- if eq .Language.Lang $s.Language.Lang }}{{ $target = .RelPermalink }}{{ end }}
+                {{- end }}
+              {{- end }}
+            <option value="{{ $target }}" lang="{{ $s.Language.Locale }}"{{ if eq $s.Language.Lang $.Language.Lang }} selected{{ end }}>{{ $s.Language.Label | default $s.Language.Lang }}</option>
+            {{- end }}
+          </select>
+          <svg class="footer-lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </div>
         {{- end }}
       </div>
