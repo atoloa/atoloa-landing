@@ -1,8 +1,8 @@
 ---
 title: "Secure remote access for AI agents"
 linkTitle: "AI agents"
-seoTitle: "OpenClaw, Hermes Agent & Ollama Remote Access Without Exposing Ports | Atoloa"
-description: "Run OpenClaw, Hermes Agent, Ollama or ComfyUI on hardware you own and operate it from any browser — terminal, logs, monitoring and updates, with no public IP and no open port. Free for 5 devices."
+seoTitle: "Self-Hosted AI Agent Remote Access & Security: OpenClaw, Hermes Agent VPS & Ollama | Atoloa"
+description: "Run self-hosted AI agents (OpenClaw, Hermes Agent on a VPS or home Mac mini, Ollama, ComfyUI) with zero open ports. Browser terminal, live logs, container rollouts, revocable HTTPS proxy and 33 MCP AI Ops tools — free for 5 devices."
 icon: "ai"
 weight: 1
 eyebrow: "AI agents"
@@ -73,7 +73,7 @@ how:
       text: "On the Linux box, Mac mini or VPS that runs your agent or models, run the install command from the console. It enrolls with its own certificate and connects out — nothing to open on the router."
       codeTitle: "ai host · root"
       code:
-        - '<span class="p">$</span> curl -fsSL {console}<wbr>/api/v1/<wbr>agent/install.sh | <span class="nowrap">CLAIM_TOKEN=<span class="s">&lt;token&gt;</span> sh</span>'
+        - '<span class="p">$</span> curl -fsSL https://api.atoloa.com/api/v1/agent/install.sh | <span class="nowrap">CLAIM_TOKEN=<span class="s">&lt;token&gt;</span> sh</span>'
     - title: "Keep the agent's ports private"
       text: "Leave OpenClaw's gateway, Ollama (port 11434) and ComfyUI (port 8188) bound to the machine itself. You no longer need to forward or tunnel them."
     - title: "Operate from any browser"

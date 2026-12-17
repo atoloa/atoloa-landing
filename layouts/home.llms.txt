@@ -25,9 +25,11 @@
   {{- end }}
 {{- end }}
 
-{{ if $isZh }}## 文档{{ else }}## Documentation{{ end }}
+{{ if $isZh }}## 文档与分发{{ else }}## Documentation & Distribution{{ end }}
 
 - [{{ if $isZh }}产品文档{{ else }}Product documentation{{ end }}]({{ $docs }})
+- [{{ if $isZh }}文档站 llms.txt{{ else }}Documentation llms.txt{{ end }}](https://docs.atoloa.com/llms.txt)
+- [{{ if $isZh }}官方二进制与 SHA-256 清单（dl.atoloa.com）{{ else }}Official binaries & SHA-256 manifest (dl.atoloa.com){{ end }}](https://dl.atoloa.com/latest/checksums.txt)
 - [{{ if $isZh }}控制台{{ else }}Console{{ end }}]({{ site.Params.consoleURL }})
 
 ## Optional

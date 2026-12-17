@@ -34,10 +34,10 @@ footer_terms = "服务条款"
 footer_tagline = "设备、服务器、AI Agent，一张安全网络全连通：随处可达，默认私有。"
 
 # 结构化数据
-org_description = "Atoloa 提供面向设备、服务器和自建 AI Agent 的安全私有网络：只需出站连接的 Agent 把每台机器接入加密 WireGuard 网络，并在同一个多租户控制台中提供远程终端、健康门控的应用灰度发布、遥测监控与告警。"
-schema_subcategory = "零信任组网、远程访问与设备集群运维"
-schema_os = "Linux（amd64、arm64、armv7）、macOS"
-schema_features = "零信任 WireGuard 网络，支持 NAT 穿透与加密中继回退；无需端口映射的远程终端与 SSH；不暴露端口即可远程运维自建 AI Agent 与本地大模型；设备集群、注册令牌与设备影子；容器应用部署，支持基于设备健康检查门控的滚动与金丝雀发布；遥测、仪表盘、告警与日志；设备证书、PostgreSQL 行级租户隔离、RBAC、MFA 与只可追加的审计日志"
+org_description = "Atoloa 提供只出不进的后量子 WireGuard 异地组网与设备集群控制平面，面向服务器、OpenWrt 边缘网关与自建 AI Agent：单进程集成 NAT 穿透私网、浏览器终端、健康门控容器灰度发布、遥测日志告警、可撤销公网 HTTPS 反代与 33 工具 MCP AI 运维。"
+schema_subcategory = "零信任 WireGuard 异地组网、无公网 IP 远程访问、设备集群运维与 MCP AI 运维"
+schema_os = "Linux（amd64、arm64、armv7、mipsle、mips、mips64le、mips64 软浮点；systemd、OpenWrt procd、SysV）、macOS（arm64、amd64）"
+schema_features = "用户态后量子 WireGuard 私网（X25519+ML-KEM-768），支持 NAT 打洞与 Atoloa 自营 TCP 443 DERP 密文中继；0 入站端口浏览器终端与免 22 端口 Mesh SSH；自建 AI Agent 与本地大模型零暴露远程运维；可撤销公网 HTTPS 反向代理；内置 33 工具 MCP AI 运维服务；集群注册令牌与设备影子；TCP/HTTP 健康门控容器灰度发布与 180 秒防变砖看门狗；遥测、PromQL 仪表盘、告警与 32 MiB 断网缓冲；ML-DSA-65（NIST FIPS 204）设备密钥、mTLS 1.3（X25519MLKEM768）、PostgreSQL RLS 租户隔离、RBAC、MFA 与只可追加审计日志"
 
 # 常见问题 / 行动号召
 rail_aria = "系统遥测指标栏"
