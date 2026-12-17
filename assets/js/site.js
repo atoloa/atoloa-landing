@@ -198,12 +198,32 @@
     }
   }
 
-  // 5. Footer language selector
-  document.querySelectorAll('[data-lang-select]').forEach((select) => {
-    select.addEventListener('change', (e) => {
-      const next = e.target.value;
-      if (next && next.startsWith('/') && !next.startsWith('//')) {
-        window.location.assign(next);
+  // 5. Footer language dropdown (outside-click, Escape & arrow-key support)
+  document.querySelectorAll('details[data-lang-menu]').forEach((menu) => {
+    const summary = menu.querySelector('summary');
+    const items = Array.from(menu.querySelectorAll('.footer-lang-option'));
+    const close = (restoreFocus) => {
+      if (!menu.open) return;
+      menu.open = false;
+      if (restoreFocus && summary) summary.focus();
+    };
+    document.addEventListener('click', (e) => {
+      if (menu.open && !menu.contains(e.target)) close(false);
+    });
+    menu.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        close(true);
+        return;
+      }
+      if (!menu.open || !items.length) return;
+      const idx = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        items[(idx + 1 + items.length) % items.length].focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        items[(idx <= 0 ? items.length : idx) - 1].focus();
       }
     });
   });
