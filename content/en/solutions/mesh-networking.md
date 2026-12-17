@@ -1,8 +1,8 @@
 ---
 title: "A WireGuard mesh with operations built in"
 linkTitle: "Mesh networking"
-seoTitle: "A Tailscale Alternative With Device Operations Built In — WireGuard Mesh VPN | Atoloa"
-description: "A WireGuard mesh VPN that connects devices, servers and laptops through NAT, wherever they are, with relays operated by Atoloa — plus a browser terminal, rollouts, telemetry and alerts in one console."
+seoTitle: "Tailscale Alternative & Post-Quantum WireGuard Mesh With Fleet Operations | Atoloa"
+description: "Post-quantum userspace WireGuard mesh VPN (X25519+ML-KEM-768) for Linux (x86_64, ARM, MIPS/OpenWrt) and macOS with managed TCP 443 DERP relays, browser terminal, health-gated rollouts, telemetry and 33 MCP tools. Free for 5 devices."
 icon: "mesh"
 weight: 3
 eyebrow: "Mesh networking"
@@ -75,10 +75,12 @@ compare:
 faq:
   - q: "Is Atoloa a Tailscale alternative?"
     a: "For connecting machines through NAT over WireGuard, yes. The difference is what comes with it: Atoloa is built to operate the machines on the network — terminal, rollouts, telemetry, logs and alerts under one set of roles, with control-plane changes in one audit log. Today you operate machines from the browser console and reach mesh services from Linux and macOS with `atoloa-cli`; desktop and mobile apps are in development. If you need a VPN on people's laptops and phones right now, a networking product will suit you better. For a point-by-point comparison, see [Atoloa vs Tailscale](/compare/tailscale/)."
-  - q: "Do I need to self-host a control server, as with Headscale?"
-    a: "No. Atoloa is a managed service: the control plane and the relays are operated by Atoloa. On-premises deployment is available to Enterprise customers under a separate agreement."
+  - q: "Do I need to self-host a control server, as with Headscale or NetBird?"
+    a: "No. Atoloa is a managed service: the control plane and TCP 443 DERP relays are operated by Atoloa (enterprise on-premises Docker Compose deployment is available under an annual contract). For a full 4-way breakdown, see [NetBird vs Tailscale vs Headscale vs Atoloa](/compare/netbird-headscale/)."
+  - q: "Does Atoloa support OpenWrt routers and MIPS devices without a kernel WireGuard module?"
+    a: "Yes. MeshCore runs WireGuard entirely in userspace (no kernel module or TUN device required) and ships official softfloat binaries for Linux `mipsle`, `mips`, `mips64le`, `mips64`, `armv7`, `arm64` and `amd64` with automatic OpenWrt `procd` setup. See the [OpenWrt & MIPS guide](https://docs.atoloa.com/guide/openwrt-mips)."
   - q: "Does Atoloa use WireGuard?"
-    a: "Yes. MeshCore runs WireGuard in userspace (wireguard-go with a userspace network stack), connects peers directly through NAT hole punching and falls back to encrypted relays over TLS on TCP 443."
+    a: "Yes. MeshCore runs post-quantum hybrid WireGuard (`X25519+ML-KEM-768`) in userspace (`wireguard-go` with a userspace network stack), connects peers directly through NAT hole punching and falls back to encrypted relays over TLS on TCP 443."
   - q: "How do I reach services on my devices over the mesh?"
     a: "Today from Linux and macOS with `atoloa-cli`: a local SOCKS5 proxy or a port forward carries your connection over the encrypted mesh. Each device opts in per port with an agent setting, so nothing is reachable until you choose. There is no automatic name resolution yet, and desktop and mobile apps are in development."
   - q: "Can Atoloa's relays read my traffic?"

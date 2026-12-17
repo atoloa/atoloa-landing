@@ -1,8 +1,8 @@
 ---
 title: "无公网 IP 远程访问"
 linkTitle: "远程访问"
-seoTitle: "无公网IP远程访问NAS、树莓派和服务器：不用端口映射，不靠内网穿透 | Atoloa"
-description: "运营商 CGNAT、4G、星链下也能远程访问树莓派、NAS、工控机和服务器：无需公网 IP、端口映射或动态域名，浏览器终端与 SSH 走端到端加密的 WireGuard 网络。"
+seoTitle: "穿透 CGNAT 无公网 IP 远程访问：免端口映射、免公网跳板机 | Atoloa"
+description: "在运营商 CGNAT、4G/5G 或星链下远程访问 Linux 服务器、OpenWrt 路由器、NAS 与树莓派：0 开放端口、无需动态域名，内置浏览器终端、Mesh SSH 与可撤销公网 HTTPS 反代，5 台设备永久免费。"
 icon: "terminal"
 weight: 2
 eyebrow: "远程访问"

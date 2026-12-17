@@ -7,7 +7,7 @@ aliases:
 
 llmsFacts:
   - "Atoloa is a zero-trust private network and fleet control plane for devices, servers and self-hosted AI agents wherever they run, operated as a managed cloud service at atoloa.com (USD)."
-  - "One outbound-only agent per machine (Linux amd64, arm64, armv7; macOS) makes only outbound mTLS connections — zero inbound ports, no public IP and no router port forwarding."
+  - "One outbound-only agent per machine (Linux amd64, arm64, armv7, mipsle, mips, mips64le, mips64 softfloat; macOS arm64, amd64) makes only outbound mTLS connections — zero inbound ports, no public IP and no router port forwarding. Official binaries and SHA-256 manifests are served directly from dl.atoloa.com/latest/."
   - "MeshCore runs WireGuard fully in userspace (wireguard-go + userspace network stack): no kernel module, no TUN device and no root for the data plane. Peers connect directly via NAT hole punching and fall back to Atoloa-operated DERP relays over TLS on TCP 443."
   - "Relays are operated by Atoloa (no third-party coordination server), forward WireGuard ciphertext only, admit only enrolled keys, and meter egress per organization. One Linux gateway can route an entire site LAN (cameras, PLCs, ESP32s) onto the mesh."
   - "Self-hosted AI agents and local models (OpenClaw, Hermes Agent, Ollama, ComfyUI) stay bound to localhost with zero open ports; operate them from any browser with terminal, live logs, telemetry and container rollouts."
@@ -127,7 +127,7 @@ agent:
       text: "Publishes a local HTTP/WebSocket port at a random HTTPS link — temporary, custom (up to 365d) or permanent, revocable anytime, included on Free."
   deployTag: "DEPLOY IN 1 COMMAND"
   deployTitle: "Runs on the hardware you already own"
-  deployText: "Linux (amd64 · arm64 · armv7 — systemd, OpenWrt procd, SysV) and macOS: Raspberry Pi, NVIDIA Jetson, industrial ARM PCs, Mac mini and cloud servers."
+  deployText: "Linux (amd64 · arm64 · armv7 · mips/mipsle · mips64/mips64le softfloat — systemd, OpenWrt procd, SysV) and macOS: Raspberry Pi, NVIDIA Jetson, OpenWrt MIPS/ARM routers, industrial PCs, Mac mini and cloud servers."
   install:
     label: "INSTALL // CLAIM OR FLEET ENROLLMENT TOKEN"
     copy: "Copy"
@@ -298,13 +298,13 @@ pricing:
 
 faq:
   - q: "How is Atoloa different from Tailscale, ZeroTier or NetBird?"
-    a: "Those are networking tools built mainly for people's laptops and phones. Atoloa includes the userspace WireGuard mesh — with Atoloa-operated encrypted relays — and builds full machine operations right on top: browser terminal, health-gated container rollouts, 180-second anti-brick watchdog, 32 MiB offline spool, telemetry, logs, alerts and audited MCP ops under one RBAC model. See [Atoloa vs Tailscale](/compare/tailscale/) and [Atoloa vs ZeroTier](/compare/zerotier/)."
+    a: "Those are networking tools built mainly for people's laptops and phones. Atoloa includes the post-quantum userspace WireGuard mesh — with Atoloa-operated encrypted relays — and builds full machine operations right on top: browser terminal, health-gated container rollouts, 180-second anti-brick watchdog, 32 MiB offline spool, telemetry, logs, alerts and audited MCP ops under one RBAC model. See [Atoloa vs Tailscale](/compare/tailscale/), [NetBird vs Tailscale vs Headscale vs Atoloa](/compare/netbird-headscale/) and [Atoloa vs ZeroTier](/compare/zerotier/)."
   - q: "How is it safer than frp, ngrok or port forwarding for OpenClaw and Ollama?"
-    a: "Tunnels keep a local service exposed at a public URL where scanners can probe it. Atoloa keeps AI agent gateways and model APIs bound to localhost with zero open ports, giving you a browser terminal and live logs over an authenticated outbound channel. When you do want to publish a web UI or webhook endpoint, public reverse-proxy access issues a random HTTPS link — temporary, custom (up to 365 days) or permanent — that you can revoke in one click on any plan including Free. See [Atoloa vs frp and ngrok](/compare/frp-ngrok/)."
+    a: "Tunnels keep a local service exposed at a public URL where scanners can probe it. Atoloa keeps AI agent gateways and model APIs bound to localhost with zero open ports, giving you a browser terminal and live logs over an authenticated outbound channel. When you do want to publish a web UI or webhook endpoint, public reverse-proxy access issues a random HTTPS link — temporary, custom (up to 365 days) or permanent — that you can revoke in one click on any plan including Free. See [Atoloa vs ngrok & frp](/compare/frp-ngrok/)."
   - q: "Do I have to flash a custom OS like balenaOS?"
-    a: "No. One command installs the agent on the Linux you already run (amd64, arm64, armv7 — systemd, OpenWrt procd or SysV) or macOS. MeshCore runs WireGuard in userspace, so you don't even need a WireGuard kernel module. See [Atoloa vs balena](/compare/balena/)."
+    a: "No. One command installs the agent on the Linux you already run (amd64, arm64, armv7, mipsle, mips, mips64le, mips64 softfloat — systemd, OpenWrt procd or SysV) or macOS. MeshCore runs WireGuard in userspace, so you don't even need a WireGuard kernel module. See [Atoloa vs balena](/compare/balena/)."
   - q: "Which hardware and networks are supported?"
-    a: "Linux (amd64, arm64, armv7 — servers, Raspberry Pi, NVIDIA Jetson, industrial ARM PCs, OpenWrt) and macOS. Microcontrollers like ESP32, PLCs and IP cameras join via a Linux subnet-router gateway. Because agents only dial out and fall back to encrypted TCP 443 relays, machines work behind CGNAT, Starlink, 4G/5G and locked-down corporate firewalls."
+    a: "Linux (amd64, arm64, armv7, mipsle, mips, mips64le, mips64 softfloat — servers, Raspberry Pi, NVIDIA Jetson, OpenWrt routers, industrial gateways) and macOS (arm64, amd64). Microcontrollers like ESP32, PLCs and IP cameras join via a Linux subnet-router gateway. Because agents only dial out and fall back to encrypted TCP 443 relays, machines work behind CGNAT, Starlink, 4G/5G and locked-down corporate firewalls."
   - q: "How does MCP AI Ops work?"
     a: "Atoloa's built-in MCP server (/api/v1/mcp) gives Claude Code, Cursor and any MCP-capable AI assistant 33 scoped tools — 20 read-only on Free and all 33 read & write tools on every paid plan from Plus upward. PromQL queries are automatically rewritten to your organization's boundary, and every tool invocation is recorded in the append-only audit log."
   - q: "Is there a free plan, and can we deploy on-premises?"

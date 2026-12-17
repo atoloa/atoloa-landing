@@ -1,8 +1,8 @@
 ---
 title: "Remote access without port forwarding"
 linkTitle: "Remote access"
-seoTitle: "Remote Access Behind CGNAT — No Port Forwarding, No Public IP | Atoloa"
-description: "Reach a Raspberry Pi, NAS, server or industrial PC behind CGNAT, Starlink or 4G — no port forwarding, no dynamic DNS, no public tunnel. Browser terminal and SSH over an encrypted WireGuard mesh."
+seoTitle: "Bypass CGNAT & Remote Access Without Port Forwarding — Zero Open Ports | Atoloa"
+description: "Bypass CGNAT, Starlink and 4G without port forwarding, dynamic DNS or a jump host. Reach Linux servers, OpenWrt routers, NAS and Raspberry Pi via browser terminal, Mesh SSH and revocable HTTPS links. Free for 5 devices."
 icon: "terminal"
 weight: 2
 eyebrow: "Remote access"
@@ -72,7 +72,7 @@ how:
       text: "Run the install command from the console on the Pi, server or industrial PC. It enrolls with its own certificate and connects out — nothing to change on the router."
       codeTitle: "raspberry pi · root"
       code:
-        - '<span class="p">$</span> curl -fsSL {console}<wbr>/api/v1/<wbr>agent/install.sh | <span class="nowrap">CLAIM_TOKEN=<span class="s">&lt;token&gt;</span> sh</span>'
+        - '<span class="p">$</span> curl -fsSL https://api.atoloa.com/api/v1/agent/install.sh | <span class="nowrap">CLAIM_TOKEN=<span class="s">&lt;token&gt;</span> sh</span>'
     - title: "Open a terminal"
       text: "The device appears online in the console. Click Terminal and you have a shell — from your desk, your phone or a hotel Wi-Fi."
     - title: "Or use your own SSH client"

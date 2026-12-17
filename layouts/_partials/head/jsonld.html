@@ -10,6 +10,7 @@
 {{- $orgID := printf "%s/#organization" $global -}}
 {{- $graph := slice -}}
 
+{{- $docsURL := partial "func/docs-url.html" (dict) -}}
 {{- $org := dict
   "@type" "Organization"
   "@id" $orgID
@@ -18,6 +19,8 @@
   "logo" (dict "@type" "ImageObject" "url" (printf "%s/images/atoloa-icon-512.png" $global) "width" 512 "height" 512)
   "email" site.Params.contactEmail
   "description" (T "org_description")
+  "sameAs" (slice "https://github.com/atoloa" "https://docs.atoloa.com/")
+  "contactPoint" (dict "@type" "ContactPoint" "email" site.Params.contactEmail "contactType" "customer support" "availableLanguage" (slice "English" "Chinese"))
 -}}
 {{- $graph = $graph | append $org -}}
 
@@ -30,7 +33,7 @@
   "publisher" (dict "@id" $orgID)
 ) -}}
 
-{{- if or .IsHome (eq .Section "pricing") (eq .Section "features") -}}
+{{- if or .IsHome (eq .Section "pricing") (eq .Section "features") (eq .Section "download") -}}
   {{- $offers := slice -}}
   {{- range hugo.Data.pricing.plans -}}
     {{- $plan := . -}}
@@ -54,9 +57,13 @@
     "@type" "SoftwareApplication"
     "@id" (printf "%s/#software" $global)
     "name" "Atoloa"
-    "applicationCategory" "BusinessApplication"
+    "applicationCategory" "DeveloperApplication"
     "applicationSubCategory" (T "schema_subcategory")
     "operatingSystem" (T "schema_os")
+    "softwareVersion" "0.1.1"
+    "downloadUrl" "https://dl.atoloa.com/latest/"
+    "releaseNotes" "https://dl.atoloa.com/latest/checksums.txt"
+    "softwareHelp" (dict "@type" "CreativeWork" "url" $docsURL)
     "url" (printf "%s/" $global)
     "description" site.Language.Params.description
     "featureList" (T "schema_features")
@@ -85,6 +92,26 @@
     {{- $qs = $qs | append (dict "@type" "Question" "name" (partial "func/fill.html" .q) "acceptedAnswer" (dict "@type" "Answer" "text" $a)) -}}
   {{- end -}}
   {{- with $qs }}{{ $graph = $graph | append (dict "@type" "FAQPage" "mainEntity" .) }}{{ end -}}
+{{- end -}}
+
+{{- if and .IsPage (or (eq .Section "compare") (eq .Section "solutions")) -}}
+  {{- $pageTitle := partial "func/fill.html" (.Params.seoTitle | default .Title) -}}
+  {{- $pageDesc := partial "func/fill.html" (.Description | default site.Language.Params.description | plainify) -}}
+  {{- $art := dict
+    "@type" "Article"
+    "headline" $pageTitle
+    "description" $pageDesc
+    "inLanguage" site.Language.Locale
+    "mainEntityOfPage" .Permalink
+    "author" (dict "@id" $orgID)
+    "publisher" (dict "@id" $orgID)
+    "about" (dict "@id" (printf "%s/#software" $global))
+    "image" ((printf "images/og/atoloa-og-%s.png" .Language.Lang) | absURL)
+  -}}
+  {{- with .Params.checked -}}
+    {{- $art = merge $art (dict "dateModified" (time.Format "2006-01-02" .)) -}}
+  {{- end -}}
+  {{- $graph = $graph | append $art -}}
 {{- end -}}
 
 {{- if and .IsPage (eq .Section "blog") -}}

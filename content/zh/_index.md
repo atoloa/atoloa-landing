@@ -7,7 +7,7 @@ aliases:
 
 llmsFacts:
   - "Atoloa 是面向设备、服务器和自建 AI Agent 的零信任私有网络与集群控制平面，以托管云服务形式在 atoloa.com 提供（美元计价）。"
-  - "每台机器只需一个 Agent（Linux amd64、arm64、armv7，以及 macOS），只建立出站 mTLS 连接，0 入站端口、无需公网 IP 或路由器端口映射。"
+  - "每台机器只需一个 Agent（Linux amd64、arm64、armv7、mipsle、mips、mips64le、mips64 软浮点，以及 macOS arm64、amd64），只建立出站 mTLS 连接，0 入站端口、无需公网 IP 或路由器端口映射；官方二进制与 SHA-256 清单由 dl.atoloa.com/latest/ 直链分发。"
   - "组网核心 MeshCore 是完全运行在用户态的 WireGuard（wireguard-go + 用户态网络栈）：数据面无需内核模块、TUN 设备或 root 权限。节点优先通过 NAT 打洞直连，打洞失败时回退到由 Atoloa 自营、经 TLS（TCP 443）的 DERP 密文中继。"
   - "中继由 Atoloa 自营，只转发 WireGuard 密文、只放行已登记密钥；一台 Linux 网关即可通过子网路由把整个现场局域网（摄像头、PLC、ESP32）接入网络。"
   - "自建 AI Agent 与本地大模型（OpenClaw、Hermes Agent、Ollama、ComfyUI）继续绑定本机 127.0.0.1，0 开放端口，用任意浏览器即可开终端、看日志、监控和灰度更新容器。"
@@ -127,7 +127,7 @@ agent:
       text: "为本地 HTTP/WebSocket 端口生成随机 HTTPS 链接——支持预设、自定义（最长 365 天）与永久有效，含免费版全套餐开放，0 开放端口。"
   deployTag: "DEPLOY IN 1 COMMAND"
   deployTitle: "适配你手头已有的全部硬件"
-  deployText: "Linux（amd64 · arm64 · armv7，支持 systemd / OpenWrt procd / SysV）与 macOS——树莓派、Jetson、ARM 工控机、Mac mini、云服务器通吃。"
+  deployText: "Linux（amd64 · arm64 · armv7 · mips/mipsle · mips64/mips64le 软浮点，支持 systemd / OpenWrt procd / SysV）与 macOS——树莓派、Jetson、OpenWrt MIPS/ARM 路由器、工控机、Mac mini、云服务器通吃。"
   install:
     label: "INSTALL // 单机认领或集群批量注册令牌"
     copy: "复制命令"
@@ -298,13 +298,13 @@ pricing:
 
 faq:
   - q: "和 Tailscale、ZeroTier、NetBird 有什么本质区别？"
-    a: "它们主要是给个人笔记本和手机用的组网工具。Atoloa 在同样提供用户态 WireGuard 组网与自营加密中继的基础上，把面向“被运维机器”的全套能力做进了同一个控制平面：浏览器终端、健康探针门控的容器灰度发布、180 秒防变砖看门狗、32 MiB 断网缓存、实时遥测告警与受审计 MCP 运维。详见 [Atoloa 对比 Tailscale](/compare/tailscale/) 和 [Atoloa 对比 ZeroTier](/compare/zerotier/)。"
+    a: "它们主要是给个人笔记本和手机用的组网工具。Atoloa 在同样提供用户态后量子 WireGuard 组网与自营加密中继的基础上，把面向“被运维机器”的全套能力做进了同一个控制平面：浏览器终端、健康探针门控的容器灰度发布、180 秒防变砖看门狗、32 MiB 断网缓存、实时遥测告警与受审计 MCP 运维。详见 [Atoloa 对比 Tailscale](/compare/tailscale/)、[NetBird / Headscale 对比](/compare/netbird-headscale/) 和 [Atoloa 对比 ZeroTier](/compare/zerotier/)。"
   - q: "跑 OpenClaw、Ollama 时，为什么比 frp、ngrok 更安全？"
-    a: "内网穿透把本地端口长期映射到公网 URL，任何扫描器都能探测。Atoloa 让 AI Agent 网关和模型 API 始终绑定在 localhost、0 开放端口，通过已认证的出站通道在浏览器里运维；确实需要外部访问 WebUI 或接收 Webhook 时，用公网反向代理签发随机 HTTPS 链接（支持预设、最长 365 天自定义或永久有效），含免费版全套餐可用且随时一键撤销。详见 [Atoloa 对比 frp、ngrok](/compare/frp-ngrok/)。"
+    a: "内网穿透把本地端口长期映射到公网 URL，任何扫描器都能探测。Atoloa 让 AI Agent 网关和模型 API 始终绑定在 localhost、0 开放端口，通过已认证的出站通道在浏览器里运维；确实需要外部访问 WebUI 或接收 Webhook 时，用公网反向代理签发随机 HTTPS 链接（支持预设、最长 365 天自定义或永久有效），含免费版全套餐可用且随时一键撤销。详见 [Atoloa 对比 ngrok / frp](/compare/frp-ngrok/)。"
   - q: "需要像 balena 一样重刷专用操作系统吗？"
-    a: "不需要。一条命令直接装在你现有的 Linux（amd64、arm64、armv7，支持 systemd、OpenWrt procd 或 SysV）或 macOS 上；MeshCore 在用户态运行 WireGuard，连内核模块都不依赖。详见 [Atoloa 对比 balena](/compare/balena/)。"
+    a: "不需要。一条命令直接装在你现有的 Linux（amd64、arm64、armv7、mipsle、mips、mips64le、mips64 软浮点，支持 systemd、OpenWrt procd 或 SysV）或 macOS 上；MeshCore 在用户态运行 WireGuard，连内核模块都不依赖。详见 [Atoloa 对比 balena](/compare/balena/)。"
   - q: "支持哪些硬件与网络环境？"
-    a: "支持 Linux（服务器、树莓派、NVIDIA Jetson、ARM 工控机、OpenWrt）和 macOS；ESP32、PLC 与摄像头等可通过一台 Linux 网关子网路由接入。Agent 只建立出站连接并支持 TCP 443 密文中继回退，CGNAT、星链、4G/5G 与严苛企业防火墙后均可用。"
+    a: "支持 Linux（amd64、arm64、armv7、mipsle、mips、mips64le、mips64 软浮点，覆盖服务器、树莓派、NVIDIA Jetson、OpenWrt 路由器与工业网关）和 macOS（arm64、amd64）；ESP32、PLC 与摄像头等可通过一台 Linux 网关子网路由接入。Agent 只建立出站连接并支持 TCP 443 密文中继回退，CGNAT、星链、4G/5G 与严苛企业防火墙后均可用。"
   - q: "MCP AI 运维是怎么保证安全的？"
     a: "Atoloa 内置 MCP 服务（/api/v1/mcp）默认开启，为 Claude Code、Cursor 等支持 MCP 的 AI 助手提供 33 个工具——免费版含 20 个只读工具，Plus 及以上全部付费套餐解锁全部 33 个读写工具。所有 PromQL 查询强制改写限定在你所属组织内，每次工具调用都会写入只可追加审计日志。"
   - q: "有永久免费版吗？支持私有化部署吗？"

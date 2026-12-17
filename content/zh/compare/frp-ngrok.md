@@ -1,14 +1,14 @@
 ---
-title: "Atoloa 与 frp、ngrok 对比"
-linkTitle: "Atoloa 对比 frp、ngrok"
-seoTitle: "frp、ngrok 和 Atoloa 对比：内网穿透发布到公网，还是私有网络"
-description: "frp 和 ngrok 是内网穿透工具，把本地服务发布到别人能访问的地址；Atoloa 把服务留在私有加密网络里，并提供设备运维。部署方式、安全性和费用的区别，以及什么时候内网穿透更合适，附资料来源。"
+title: "Atoloa 与 ngrok、frp 对比"
+linkTitle: "Atoloa 对比 ngrok / frp"
+seoTitle: "ngrok 与 frp 替代方案：默认私有 WireGuard 组网 + 按需可撤销 HTTPS 反代 | Atoloa"
+description: "寻找免自建 VPS 的 ngrok 或 frp 替代方案？逐项对比 ngrok、frp 与 Atoloa：设备默认留在后量子 WireGuard 私网，按需一键签发临时/自定义/永久可撤销 HTTPS 链接，并内置浏览器终端、灰度发布与监控。5 台设备永久免费。"
 icon: "link"
 weight: 3
-eyebrow: "Atoloa 对比 frp、ngrok"
-heading: 'Atoloa 与 frp、ngrok：<span class="gradient-text">发布到公网，还是留在私有网络</span>'
-lead: "frp 和 ngrok 是内网穿透工具：把 NAT 后面的服务映射到一个公网地址。Atoloa 默认把服务留在私有加密网络里；需要对外提供 Web 服务或接收 Webhook 时，内置反向代理可为本地 HTTP/WebSocket 端口签发随机 HTTPS 链接——支持预设、最长 365 天自定义或永久有效，随时一键撤销，设备上不开放端口，也不用自建服务器。"
-checked: 2026-12-10
+eyebrow: "ngrok 与 frp 替代方案"
+heading: 'ngrok 与 frp 替代方案：<span class="gradient-text">默认私有，按需公网</span>'
+lead: "frp 和 ngrok 是内网穿透工具：把 NAT 后面的服务映射到一个公网地址。Atoloa 默认把服务留在后量子 WireGuard 私有加密网络里；需要对外提供 Web 服务或接收 Webhook 时，内置反向代理可为本地 HTTP/WebSocket 端口签发随机 HTTPS 链接——支持预设、最长 365 天自定义或永久有效，随时一键撤销，设备上不开放端口，也不用自建服务器。"
+checked: 2026-12-17
 
 glance:
   title: "一眼看懂"
@@ -94,6 +94,8 @@ faq:
     a: "frp 需要：frps 必须能从公网访问。ngrok 是托管服务，不需要。Atoloa 也不需要：Agent 只建立出站连接。"
   - q: "能用 Atoloa 接收 Webhook 或分享演示吗？"
     a: "可以。公网反向代理可为设备上的 HTTP/WebSocket 服务生成随机 HTTPS 链接，浏览器和 Webhook 发送方均可直接访问——支持 5m–30d 预设、最长 365 天自定义时长或永久有效，随时一键撤销，含免费版全套餐开放。如需绑定自有域名或原始 TCP/UDP 端口，请继续用内网穿透。"
+  - q: "Atoloa 和 Cloudflare Tunnel 有什么区别？"
+    a: "Cloudflare Tunnel 擅长把公网 Web 应用挂在你的自有域名和 Cloudflare CDN/Access 后面；Atoloa 面向私有设备组网与集群运维：提供浏览器终端、健康门控容器发布、遥测告警、33 个 MCP AI 运维工具，以及无需配 DNS 即可按需签发的随机 HTTPS 反代链接。"
   - q: "价格怎么比？"
     a: "frp 免费开源（Apache-2.0），但 frps 所在服务器的费用、运维和补丁都由你负责。ngrok 有带用量限制的免费版，付费套餐中部分按用量计费。Atoloa 按设备计费：免费版包含 5 台设备和 2 个成员（含公网代理链接），Plus 个人档 {price:plus:month}/月起（15 台设备、2 席位），Starter 团队档 {price:starter:month}/月（25 台设备、5 席位）。"
 ---
