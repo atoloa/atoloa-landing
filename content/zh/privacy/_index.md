@@ -84,7 +84,7 @@ layout: "single"
 ## 7. Cookie 与统计分析
 
 - **控制台（`console.atoloa.com`）**：仅使用维持登录会话、CSRF 防护及记住界面偏好（语言、时区、主题）所必需的 Cookie 与本地存储，不加载任何第三方跟踪或广告 Cookie。
-- **官网站点（`atoloa.com`）**：使用 Google Analytics 4（GA4）统计整体页面访问情况与站点性能，可能设置分析类 Cookie（如 `_ga`）。我们不使用广告 Cookie 或跨站广告重定向，您可随时通过浏览器设置或内容拦截工具禁用统计 Cookie。
+- **官网（`atoloa.com`）与文档站（`docs.atoloa.com`）**：使用 **pvuv.ai**（`analytics.auto7lab.com/f.js` 上报至 `in-analytics.auto7lab.com`，已关闭移动端传感器与广告脚本）通过第一方 `_pv_*` Cookie 与本地存储统计整体访问、文档交互与产品转化漏斗（`atoloa.com` 同时加载 Google Analytics 4）。`pvuv.ai` 会自动尊重浏览器的 **Global Privacy Control（GPC）** 信号；我们不使用广告 Cookie 或跨站广告重定向，您也可随时通过浏览器设置或内容拦截工具禁用统计 Cookie。
 
 ## 8. 未成年人保护
 

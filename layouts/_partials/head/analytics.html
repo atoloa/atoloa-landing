@@ -1,5 +1,8 @@
 {{- /* Analytics load only in production builds (never during hugo server). */ -}}
 {{- if and (not hugo.IsDevelopment) (not hugo.IsServer) }}
+  {{- with site.Params.pvuvSiteID }}
+<meta name="pvuv-site-id" content="{{ . }}">
+  {{- end }}
   {{- with site.Params.gaID }}
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ . }}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ . }}');</script>
