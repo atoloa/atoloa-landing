@@ -5,6 +5,8 @@ globalOrigin = 'https://atoloa.com'
 
 # Product endpoints.
 consoleURL = 'https://console.atoloa.com/'
+apiURL = 'https://api.atoloa.com'
+downloadsURL = 'https://dl.atoloa.com/latest'
 loginURL = 'https://console.atoloa.com/login'
 # Product documentation is hosted independently on Cloudflare Workers (English at /, Chinese at /zh/).
 docsBase = 'https://docs.atoloa.com/'
