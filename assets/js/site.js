@@ -105,6 +105,9 @@
         }
       }
       pv('event', eventName, out);
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, out);
+      }
     } catch (_) {
       // Non-blocking analytics
     }
