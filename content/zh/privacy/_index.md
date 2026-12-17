@@ -83,8 +83,8 @@ layout: "single"
 
 ## 7. Cookie 与统计分析
 
-- **控制台（`console.atoloa.com`）**：仅使用维持登录会话、CSRF 防护及记住界面偏好（语言、时区、主题）所必需的 Cookie 与本地存储，不加载任何第三方跟踪或广告 Cookie。
-- **官网（`atoloa.com`）与文档站（`docs.atoloa.com`）**：使用 **pvuv.ai**（`analytics.auto7lab.com/f.js` 上报至 `in-analytics.auto7lab.com`，已关闭移动端传感器与广告脚本）以及 **Google Analytics 4**（通过 Google Tag `GTM-KK7WVSX6` 加载），借助第一方统计 Cookie（如 `_pv_*` 与 `_ga`）统计整体访问、文档交互与产品转化漏斗。`pvuv.ai` 会自动尊重浏览器的 **Global Privacy Control（GPC）** 信号；我们不使用广告 Cookie 或跨站广告重定向，您也可随时通过浏览器设置或内容拦截工具禁用统计 Cookie。
+- **控制台必需 Cookie（`console.atoloa.com`）**：使用维持登录会话、CSRF 防护及记住界面偏好（语言、时区、主题）所必需的 Cookie 与本地存储。
+- **站点与产品统计（`atoloa.com`、`docs.atoloa.com`、`console.atoloa.com`）**：使用 **pvuv.ai**（`analytics.auto7lab.com/f.js` 上报至 `in-analytics.auto7lab.com`，已关闭移动端传感器与广告脚本）以及 **Google Analytics 4**（通过 Google Tag `GTM-KK7WVSX6` 加载），借助第一方统计 Cookie（如 `_pv_*` 与 `_ga`）统计整体访问、上手转化与功能使用情况。在 `console.atoloa.com` 上，携带令牌的认证路由（OAuth 回调、重置密码、邀请、邮箱验证）与个人身份信息均不进入统计上报，且企业私有化部署默认不加载任何云端统计脚本。`pvuv.ai` 自动尊重浏览器的 **Global Privacy Control（GPC）** 信号；我们不使用广告 Cookie 或跨站广告重定向，您也可随时通过浏览器设置或内容拦截工具禁用统计 Cookie。
 
 ## 8. 未成年人保护
 
