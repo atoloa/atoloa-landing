@@ -82,7 +82,7 @@ To exercise these rights, contact us at: contact@atoloa.com
 ## 7. Cookies & Analytics
 
 - **Console (`console.atoloa.com`)**: Uses strictly essential cookies and local storage to maintain authenticated sessions, protect against CSRF, and remember UI preferences (language, timezone, theme). The authenticated console does not load third-party tracking or advertising cookies.
-- **Marketing website (`atoloa.com`)**: Uses Google Analytics 4 (GA4) to measure aggregate page traffic and site performance, which may set analytics cookies (such as `_ga`). We do not use advertising cookies or cross-site ad retargeting, and you can block analytics cookies at any time using your browser settings or content blockers.
+- **Marketing website (`atoloa.com`) & Documentation (`docs.atoloa.com`)**: Use **pvuv.ai** (`analytics.auto7lab.com/f.js` reporting to `in-analytics.auto7lab.com`, with mobile motion sensors and ad scripts disabled) to measure aggregate page traffic, documentation usability, and interaction events using first-party `_pv_*` cookies and local storage (`atoloa.com` also loads Google Analytics 4). We honor browser **Global Privacy Control (GPC)** signals for `pvuv.ai`, do not use advertising cookies or cross-site ad retargeting, and you can block analytics cookies at any time using your browser settings or content blockers.
 
 ## 8. Children's Privacy
 
