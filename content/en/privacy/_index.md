@@ -84,6 +84,7 @@ To operate the managed Service, we rely on the following sub-processors under da
 | **Google Cloud Platform (GCP)** | United States, EU (Frankfurt), Japan (Tokyo) | Multi-region edge device connectors, zero-decrypt DERP relays, and `*.atoloa.dev` proxy nodes |
 | **Cloudflare** | Global edge network | DNS, WAF/DDoS protection, R2 client binary distribution (`dl.atoloa.com`), and static docs hosting (`docs.atoloa.com`) |
 | **Stripe** | United States / Global | Subscription billing, payment card processing, invoicing, Checkout, and Billing Portal |
+| **Resend** | United States (`us-east-1`) | Transactional email delivery (`noreply@atoloa.com`) for invitations, password resets, email verification, quota warnings, and alert notifications |
 | **Google & GitHub** *(optional)* | United States / Global | OAuth single sign-on only if you choose to sign in with Google or GitHub |
 | **pvuv.ai & Google Analytics / Tag Manager (`GTM-KK7WVSX6`)** | Global | Aggregate first-party web and product analytics (see Section 9; never loaded on Enterprise on-premises) |
 
