@@ -84,6 +84,7 @@ layout: "single"
 | **Google Cloud Platform (GCP)** | 美国、欧盟（法兰克福）、日本（东京） | 多区域边缘接入节点（Connector）、零解密 DERP 中继与 `*.atoloa.dev` 代理边缘节点 |
 | **Cloudflare** | 全球边缘网络 | DNS 解析、WAF/DDoS 防护、R2 客户端二进制分发（`dl.atoloa.com`）与静态文档托管（`docs.atoloa.com`） |
 | **Stripe** | 美国 / 全球 | 订阅计费、银行卡支付处理、发票、Stripe Checkout 与 Billing Portal |
+| **Resend** | 美国（`us-east-1`） | 事务性邮件发送（`noreply@atoloa.com`），涵盖成员邀请、密码重置、邮箱验证、配额预警与监控告警通知 |
 | **Google 与 GitHub** *（可选）* | 美国 / 全球 | 仅在您主动选择通过 Google 或 GitHub OAuth 登录时提供单点登录认证 |
 | **pvuv.ai 与 Google Analytics / Tag Manager（`GTM-KK7WVSX6`）** | 全球 | 聚合级第一方站点与产品使用统计（见第 9 条；Enterprise 私有化部署默认不加载） |
 
