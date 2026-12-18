@@ -1,0 +1,56 @@
+{{ define "main" }}
+  {{ partial "components/page-hero.html" . }}
+
+  {{- with .Params.channels }}
+  <section class="section" style="padding-top:3.5rem">
+    <div class="container">
+      {{- with $.Params.channelsIntro }}
+      <div class="section-head">
+        {{- with .eyebrow }}<span class="eyebrow">{{ . }}</span>{{ end }}
+        {{- with .title }}<h2 class="h-section">{{ . }}</h2>{{ end }}
+        {{- with .lead }}<p class="lead">{{ . }}</p>{{ end }}
+      </div>
+      {{- end }}
+      <div class="contact-grid">
+        {{- range . }}
+        {{- $email := .email | default site.Params.contactEmail -}}
+        {{- $href := printf "mailto:%s" $email -}}
+        {{- if .subject }}
+          {{- $href = printf "mailto:%s?subject=%s" $email (replace (urlquery .subject) "+" "%20") -}}
+        {{- end }}
+        <article class="card contact-card">
+          {{- with .icon }}<span class="icon-box">{{ partial "components/icon.html" . }}</span>{{ end }}
+          {{- with .kicker }}<span class="card-kicker">{{ . }}</span>{{ end }}
+          <h3 class="h-card">{{ .title }}</h3>
+          <p>{{ .text }}</p>
+          {{- with .meta }}<p class="contact-card-meta">{{ . }}</p>{{ end }}
+          <div class="contact-card-actions">
+            <a class="btn btn-wire btn-sm" href="{{ $href }}" data-track="contact_email_click" data-channel="{{ .id | default .title }}">{{ .cta | default $email }}{{ partial "components/icon.html" "arrow" }}</a>
+            {{- with .link }}
+              {{- $target := .url -}}
+              {{- if eq .type "docs" }}
+                {{- $target = partial "func/docs-url.html" (dict "path" (.path | default "")) -}}
+              {{- else if and (hasPrefix .url "/") (not (hasPrefix .url "//")) }}
+                {{- $target = strings.TrimPrefix "/" .url | relLangURL -}}
+              {{- end }}
+            <a class="link-arrow contact-card-link" href="{{ $target }}">{{ .label }}{{ partial "components/icon.html" "arrow" }}</a>
+            {{- end }}
+          </div>
+        </article>
+        {{- end }}
+      </div>
+    </div>
+  </section>
+  {{- end }}
+
+  {{- with .Content }}
+  <section class="section section-alt">
+    <div class="container">
+      <div class="prose">{{ . }}</div>
+    </div>
+  </section>
+  {{- end }}
+
+  {{ partial "components/faq.html" (dict "page" .) }}
+  {{ if not .Params.noCTA }}{{ partial "components/cta.html" . }}{{ end }}
+{{ end }}
