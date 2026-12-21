@@ -117,7 +117,7 @@ faq:
   - q: "摄像头、PLC、打印机这类装不了 Agent 的设备怎么访问？"
     a: "在现场放一台 Linux 网关，让它把现场局域网路由进网络（子网路由），网关后面的设备就能经网关访问——目前在 Linux 或 macOS 上用 `atoloa-cli`，属于高级用法；桌面客户端正在开发中。"
   - q: "支持 Windows 电脑吗？"
-    a: "设备 Agent 支持 Linux 和 macOS。现场局域网里的 Windows 电脑可以通过 Linux 网关的子网路由和 `atoloa-cli` 访问（高级）；Windows 桌面客户端正在开发中。"
+    a: "支持。设备 Agent 原生支持 Linux（x86_64 / ARM / MIPS）、OpenWrt（`.ipk`）、macOS 以及 Windows（通过 `install.ps1` 一键安装并注册 `AtoloaAgent` 原生 Windows 服务与 Wintun 驱动）。此外也可以通过 Linux/OpenWrt 网关的子网路由访问现场局域网内的其他 Windows 主机。"
   - q: "免费吗？"
     a: "免费版包含 5 台设备和 5 台个人机器（含公网反向代理链接），无需绑卡；个人设备较多可选 Plus（{price:plus:month}/月，15 台设备、2 席位）。详见[价格](/pricing/)。"
 ---

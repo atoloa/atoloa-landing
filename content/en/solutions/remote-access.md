@@ -115,7 +115,7 @@ faq:
   - q: "How do I reach cameras, PLCs or printers that can't run the agent?"
     a: "Put one Linux gateway on that site and let it route the site LAN onto the mesh (subnet routing). Everything behind it is then reachable through the gateway — today from Linux or macOS with `atoloa-cli`, as an advanced setup; desktop apps are in development."
   - q: "Can I access a Windows PC?"
-    a: "The device agent runs on Linux and macOS. A Windows machine on a site LAN can be reached through a Linux gateway with subnet routing and `atoloa-cli` (advanced); a Windows desktop app is in development."
+    a: "Yes. The device agent runs natively on Linux (x86_64, ARM, MIPS), OpenWrt (`.ipk`), macOS, and Windows (native `AtoloaAgent` Windows Service installed via `install.ps1` with automatic Wintun setup). You can also reach non-agent Windows hosts on a site LAN through a Linux or OpenWrt subnet router."
   - q: "Is it free?"
     a: "Free covers 5 devices and 5 personal machines (plus public reverse-proxy links) with no credit card; Plus covers 15 devices and 2 seats for {price:plus:month}/month. See [pricing](/pricing/)."
 ---
