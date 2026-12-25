@@ -34,21 +34,30 @@
         <p>{{ T "footer_tagline" }}</p>
       </div>
       {{- range $cols }}
+      {{- /* A page left out of this build has no link; a column without links is left out too. */}}
+      {{- $items := slice }}
+      {{- range .links }}
+        {{- if .url }}
+          {{- $items = $items | append (dict "href" .url "text" (T .key)) }}
+        {{- else }}
+          {{- $key := .key }}
+          {{- with site.GetPage .path }}
+            {{- $text := .LinkTitle }}
+            {{- if $key }}{{ $text = T $key }}{{ end }}
+            {{- $items = $items | append (dict "href" .RelPermalink "text" $text) }}
+          {{- end }}
+        {{- end }}
+      {{- end }}
+      {{- if $items }}
       <div class="footer-col">
         <h4>{{ T .title }}</h4>
         <ul>
-          {{- range .links }}
-            {{- if .url }}
-          <li><a href="{{ .url }}">{{ T .key }}</a></li>
-            {{- else }}
-              {{- $key := .key }}
-              {{- with site.GetPage .path }}
-          <li><a href="{{ .RelPermalink }}">{{ if $key }}{{ T $key }}{{ else }}{{ .LinkTitle }}{{ end }}</a></li>
-              {{- end }}
-            {{- end }}
+          {{- range $items }}
+          <li><a href="{{ .href }}">{{ .text }}</a></li>
           {{- end }}
         </ul>
       </div>
+      {{- end }}
       {{- end }}
     </div>
     <div class="footer-bottom">

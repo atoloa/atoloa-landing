@@ -2,7 +2,7 @@
 title: "Remote access behind CGNAT & Starlink"
 linkTitle: "CGNAT & Starlink"
 seoTitle: "Starlink CGNAT & 4G/5G Remote Access Without Port Forwarding | Atoloa"
-description: "Bypass Starlink CGNAT, 4G/5G cellular NAT, and ISP double-NAT without port forwarding, static IP fees, or self-hosted VPS relays. Reach Linux, Windows, macOS, and OpenWrt routers via WireGuard hole punching, encrypted TCP-443 relays, browser terminal, and HTTPS Share Links."
+description: "Bypass Starlink CGNAT, 4G/5G cellular NAT, and ISP double-NAT without port forwarding, static IP fees, or self-hosted VPS relays. Reach Linux and macOS machines with a browser terminal, or forward a port from your laptop over WireGuard with NAT hole punching and encrypted TCP-443 relays."
 icon: "globe"
 weight: 4
 eyebrow: "CGNAT & Starlink"
@@ -19,8 +19,8 @@ glance:
     - { label: "Static IP / Business plan", text: "Not needed — works on standard Starlink & 4G/5G CGNAT" }
     - { label: "Router port forwarding", text: "Zero inbound ports opened" }
     - { label: "NAT traversal", text: "STUN/DISCO WireGuard hole punching + global encrypted TCP-443 DERP relays" }
-    - { label: "Supported hosts", text: "Linux (x86_64/ARM/MIPS), OpenWrt .ipk, Windows Service, macOS" }
-    - { label: "Web UI access", text: "One-click HTTPS Share Links with optional SSO or email allowlist" }
+    - { label: "Supported hosts", text: "Linux (x86_64/ARM/MIPS) and macOS. An OpenWrt .ipk package is available; it has had less testing, and on OpenWrt the port list can't be set yet." }
+    - { label: "Web UI access", text: "Forward the port to your laptop with `atoloa-cli`. Public HTTPS links are not ready for use yet." }
     - { label: "Free plan", text: "5 devices, no credit card" }
 
 problem:
@@ -36,7 +36,7 @@ problem:
     - kicker: "Unstable links"
       title: "Cellular handoffs break reverse SSH tunnels"
       text: "When a 4G/5G modem or Starlink dish switches PoPs, static reverse-SSH tunnels hang silently until someone power-cycles the site."
-  answer: "Atoloa agents dial out over mTLS + WireGuard, recover seamlessly when IPs roam, and let you reach terminals, SSH, and web UIs without a single inbound port."
+  answer: "Atoloa agents dial out over mTLS + WireGuard, reconnect on their own when IPs change, and let you reach a terminal from the browser, and SSH and web UIs through a port forward, without a single inbound port."
 
 pillars:
   eyebrow: "Built for hostile networks"
@@ -45,33 +45,33 @@ pillars:
     - icon: "globe"
       size: "wide"
       title: "Automatic NAT hole punching + global relays"
-      text: "MeshCore probes STUN, UPnP, NAT-PMP, and PCP to establish a direct peer-to-peer WireGuard path even across CGNAT. When both sides sit behind strict symmetric NAT, traffic fails over seamlessly to Atoloa's global relays in North America, Europe, and Asia-Pacific over HTTPS port 443 — where relays only see encrypted WireGuard packets."
+      text: "MeshCore probes STUN, UPnP, NAT-PMP, and PCP to establish a direct peer-to-peer WireGuard path even across CGNAT. When both sides sit behind strict symmetric NAT, traffic falls back to Atoloa's global relays in North America, Europe, and Asia-Pacific over HTTPS port 443 — where relays only see encrypted WireGuard packets."
       points:
-        - "Seamless roaming when Starlink or LTE IPs change"
+        - "Reconnects on its own when Starlink or LTE IPs change"
         - "Zero-decrypt DERP relays over TCP 443 when UDP is blocked"
         - "Multi-region connectors and relays in US, EU, and APAC"
     - icon: "terminal"
       size: "wide"
-      title: "Browser terminal & HTTPS Share Links out of the box"
-      text: "Open a recorded shell directly from your browser even over high-latency satellite links, or publish a local router, NVR, or Home Assistant web UI with a revocable HTTPS Share Link protected by workspace SSO or an email allowlist."
+      title: "Browser terminal and port forwarding"
+      text: "Open a recorded shell directly from your browser even over high-latency satellite links. For a web UI on the device, such as Home Assistant, forward its port to your laptop. If your account has a password, atoloa-cli can forward a local port from your laptop to the device over the private network, for your own SSH client. Accounts created by signing up with Google or GitHub can't use atoloa-cli yet; use the browser terminal."
       points:
-        - "Works on Linux, OpenWrt/MIPS `.ipk`, Windows Service (`install.ps1`), and macOS"
-        - "Expose an entire remote site LAN behind one OpenWrt or Linux gateway via subnet routing"
+        - "The installer sets up a systemd, SysV, OpenWrt procd or launchd service; systemd installs have had the most testing."
+        - "Reach an entire remote site LAN behind one Linux gateway via subnet routing"
         - "Built-in offline alerts and buffered telemetry survive link dropouts"
 
 how:
   eyebrow: "How it works"
-  title: "Bring a Starlink or 4G site online in 60 seconds"
+  title: "Bring a Starlink or 4G site online"
   steps:
-    - title: "Install on your router, server, or Windows PC"
-      text: "Copy the one-line installer from the Atoloa console. On Linux/macOS run `install.sh`; on Windows run `install.ps1` (registers native Windows Service); on OpenWrt install the `.ipk` package."
-      codeTitle: "linux / raspberry pi"
+    - title: "Install on your server or gateway"
+      text: "Copy the one-line installer from the Atoloa console and run it as root on Linux or macOS. On OpenWrt, an `.ipk` package is available, with less testing."
+      codeTitle: "linux / raspberry pi · root"
       code:
         - '<span class="p">$</span> curl -fsSL https://api.atoloa.com/api/v1/agent/install.sh | <span class="nowrap">CLAIM_TOKEN=<span class="s">&lt;token&gt;</span> sh</span>'
-    - title: "Verify direct or relayed path"
-      text: "The device appears online in your console with live CPU, memory, and latency telemetry — zero router rules touched."
-    - title: "Open a shell, SSH, or HTTPS Share Link"
-      text: "Launch the browser terminal directly, connect via `atoloa-cli ssh`, or create an email-allowlisted HTTPS Share Link for a local web UI."
+    - title: "Check that the device is online"
+      text: "The device appears online in your console — zero router rules touched. If the device page has no Terminal button, open Plugins and turn on Terminal, Containers, WireGuard and Telemetry."
+    - title: "Open a shell, or SSH from your laptop"
+      text: "Launch the browser terminal directly. For your own SSH client, create a mesh network (a new organization has none), then forward the device's SSH port with `atoloa-cli` (it needs an account with a password; accounts created with Google or GitHub can't use it yet)."
 
 faq:
   - q: "Does Atoloa work on Starlink Residential (CGNAT) without a Priority plan?"
@@ -79,9 +79,9 @@ faq:
   - q: "What if a corporate or hotel firewall blocks all UDP traffic?"
     a: "When UDP is blocked or both peers are behind hard symmetric NAT, Atoloa falls back automatically to encrypted DERP relays over standard HTTPS (TCP port 443). WireGuard encryption remains end-to-end between your peers."
   - q: "Can I install Atoloa directly on my OpenWrt 4G/5G travel or site router?"
-    a: "Yes. Atoloa publishes zero-dependency OpenWrt `.ipk` packages for `x86_64`, `aarch64`, `armv7`, and softfloat `mips`/`mipsel`/`mips64` routers with `procd` service management and UCI configuration."
+    a: "An OpenWrt .ipk package is available; it has had less testing, and on OpenWrt the port list can't be set yet."
   - q: "Can I install the agent on a remote Windows PC behind CGNAT?"
-    a: "Yes. Run the PowerShell one-liner (`install.ps1`) as Administrator to verify SHA-256 checksums, install Wintun, and register the native `AtoloaAgent` Windows Service."
+    a: "A Windows build is available; it has had less testing than the Linux builds."
 ---
 
 ## Built for Starlink, cellular, and double-NAT reality

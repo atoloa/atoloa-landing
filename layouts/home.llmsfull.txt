@@ -69,7 +69,7 @@ A: {{ partial "func/fill.html" .a | markdownify | plainify | htmlUnescape }}
 {{ end }}
 {{- with .Params.incidents }}
 ## {{ .title | plainify }}
-{{ .lead }}
+{{ with .lead }}{{ . }}{{ end }}
 {{ range .items }}
 ### {{ .title }}
 - {{ .failLabel }}: {{ .failText }}
@@ -78,7 +78,7 @@ A: {{ partial "func/fill.html" .a | markdownify | plainify | htmlUnescape }}
 {{ end }}
 {{- with .Params.workbench }}
 ## {{ .title | plainify }}
-{{ .lead }}
+{{ with .lead }}{{ . }}{{ end }}
 {{ range .tabs }}
 ### {{ .title }}
 {{ .text | plainify }}
@@ -89,7 +89,7 @@ A: {{ partial "func/fill.html" .a | markdownify | plainify | htmlUnescape }}
 {{ end }}
 {{- with .Params.architecture }}
 ## {{ .title | plainify }}
-{{ .lead }}
+{{ with .lead }}{{ . }}{{ end }}
 {{ range .columns }}
 ### {{ .title }}
 {{ range .items }}
@@ -105,7 +105,7 @@ A: {{ partial "func/fill.html" .a | markdownify | plainify | htmlUnescape }}
 {{ end }}
 {{- with .Params.problem }}
 ## {{ .title }}
-{{ .lead }}
+{{ with .lead }}{{ . }}{{ end }}
 {{ range .items }}
 - {{ .title }}: {{ .text }}
 {{ end }}
@@ -113,7 +113,7 @@ A: {{ partial "func/fill.html" .a | markdownify | plainify | htmlUnescape }}
 {{ end }}
 {{- with .Params.pillars }}
 ## {{ .title }}
-{{ .lead }}
+{{ with .lead }}{{ . }}{{ end }}
 {{ range .items }}
 ### {{ .title }}
 {{ .text }}
@@ -136,7 +136,7 @@ A: {{ partial "func/fill.html" .a | markdownify | plainify | htmlUnescape }}
 {{ end }}
 {{- with .Params.checklist }}
 ## {{ .title }}
-{{ .lead }}
+{{ with .lead }}{{ . }}{{ end }}
 {{ range .items }}
 - {{ .title }}: {{ .text | markdownify | plainify | htmlUnescape }}
 {{ end }}
@@ -144,7 +144,7 @@ A: {{ partial "func/fill.html" .a | markdownify | plainify | htmlUnescape }}
 {{- with .Params.compare }}
 {{- $cols := .columns }}
 ## {{ .title }}
-{{ .lead }}
+{{ with .lead }}{{ . }}{{ end }}
 {{ range .rows }}
 - {{ .label }}: {{ range $i, $v := .cells }}{{ if $i }}; {{ end }}{{ index $cols (add $i 1) }}: {{ if eq $v "yes" }}{{ T "mark_yes" }}{{ else if eq $v "no" }}{{ T "mark_no" }}{{ else if eq $v "part" }}{{ T "mark_part" }}{{ else }}{{ partial "func/fill.html" $v | markdownify | plainify | htmlUnescape }}{{ end }}{{ end }}
 {{ end }}

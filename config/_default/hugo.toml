@@ -48,7 +48,7 @@ disableKinds = ['taxonomy', 'term']
     label = 'English'
     weight = 1
     [languages.en.params]
-      description = 'Atoloa is one secure private network for your devices, servers and self-hosted AI agents: reach them behind NAT without a public IP or port forwarding, open a terminal from the browser, ship apps with health-gated rollouts, and monitor everything from one console.'
+      description = 'Atoloa is one secure private network for your devices, servers and self-hosted AI agents: reach them behind NAT without a public IP or port forwarding, open a recorded terminal from the browser, deploy containers, and monitor everything from one console.'
       ogLocale = 'en_US'
 
   [languages.zh]
@@ -57,5 +57,5 @@ disableKinds = ['taxonomy', 'term']
     label = '中文'
     weight = 2
     [languages.zh.params]
-      description = 'Atoloa 是面向设备、服务器和自建 AI Agent 的安全私有网络：无需公网 IP、无需端口映射，即可异地组网、远程终端运维、灰度发布应用，并在一个控制台中完成监控告警。'
+      description = 'Atoloa 是面向设备、服务器和自建 AI Agent 的安全私有网络：无需公网 IP、无需端口映射，即可异地组网、远程终端运维、部署容器，并在一个控制台中完成监控告警。'
       ogLocale = 'zh_CN'

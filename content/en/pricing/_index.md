@@ -4,14 +4,14 @@ seoTitle: "Atoloa Pricing — Free for 5 Devices, Plans from {price:plus:month}/
 description: "Atoloa pricing: a permanent Free plan for 5 devices, Plus for developers and homelabs (15 devices, 2 seats), then Starter, Pro and Business plans with clear device, retention and egress limits, plus per-device add-ons. Enterprise on annual contract."
 eyebrow: "Plans and pricing"
 heading: 'Finite plans with <span class="gradient-text">clear limits</span>'
-lead: "Every plan states its price, capacity and retention. There are no hidden unlimited quotas and no surprise overage bills — start free, then pay for the devices you actually run."
+lead: "Every plan states its price, capacity and retention. There are no hidden unlimited quotas and no surprise overage bills — start free, then pay for the devices you actually run. Plans include the seats shown. Adding teammates from the console doesn't work yet: write to us and we add them."
 faq:
   - q: "Is the Free plan really free forever?"
-    a: "Yes. Free has no time limit and needs no credit card: 5 devices, 2 seats, 5 personal machines, 7-day retention, 2 GB of relay & proxy egress a month, public reverse-proxy HTTPS links and one terminal session at a time."
+    a: "Yes. Free has no time limit and needs no credit card: 5 devices, 2 seats, 5 personal machines, 7-day retention, 2 GB of relay & proxy egress a month and one terminal session at a time."
   - q: "What counts as a device, and what is a personal machine?"
     a: "A device is anything running the Atoloa agent — a gateway, server, industrial PC or single-board computer. A personal machine is a member's laptop or desktop that joins your organization's mesh networks, counted across all networks."
   - q: "What happens when I reach a limit?"
-    a: "Nothing is billed automatically. Device and seat limits stop new enrollments or invitations until you upgrade or add capacity. Logs roll over in a ring buffer, so the newest entries keep flowing, and telemetry falls back to 5-minute core health metrics for the rest of the month."
+    a: "Nothing is billed automatically. Device limits stop new enrollments until you upgrade or add capacity, and seat limits cap how many teammates your organization can have. Logs roll over in a ring buffer, so the newest entries keep flowing, and telemetry falls back to 5-minute core health metrics for the rest of the month."
   - q: "Can I add devices without changing plans?"
     a: "Yes. On Starter, Pro and Business you can buy extra device capacity one device at a time: {addon:starter}, {addon:scale} and {addon:business} per device per month respectively."
   - q: "Do you offer annual billing?"
@@ -19,7 +19,7 @@ faq:
   - q: "Which payment methods do you accept?"
     a: "Plans are priced in USD and paid by card through Stripe. Enterprise contracts are invoiced annually."
   - q: "Is MCP AI Ops included?"
-    a: "Yes — Atoloa's built-in MCP server (/api/v1/mcp) is enabled by default. Its 20 read-only tools are part of every plan including Free; all 13 write tools (managing devices, setting desired state, deploying rollouts, sending commands) are unlocked on every paid plan from Plus upward. Every call is written to your audit log."
+    a: "Yes. An MCP server lets AI assistants inspect and operate devices. By default, changes requested by an assistant signed in through OAuth wait for a person's approval; clients using an API key are not held for approval by default. Read tools are on every plan, write tools from Plus up. Tool calls go to the audit log."
   - q: "Can we run Atoloa on our own infrastructure?"
     a: "Atoloa is a managed cloud service. On-premises deployment is available to Enterprise customers under a separate agreement — [talk to us](/contact/)."
 ---

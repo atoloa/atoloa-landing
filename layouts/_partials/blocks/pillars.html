@@ -25,7 +25,7 @@
   {{- $i := .item }}
         <span class="icon-box">{{ partial "components/icon.html" $i.icon }}</span>
         <h3 class="h-card">{{ $i.title }}</h3>
-        <p>{{ $i.text }}</p>
+        <p>{{ $.page.RenderString $i.text }}</p>
         {{- with $i.points }}
         <ul class="ticks">{{ range . }}<li>{{ $.page.RenderString . }}</li>{{ end }}</ul>
         {{- end }}

@@ -102,11 +102,13 @@
         <div class="cmd-strip">
           <div class="cmd-strip-bar">
             <span>{{ .sshLabel }}</span>
-            <button type="button" class="cmd-copy" data-copy-text='ssh -o ProxyCommand="atoloa-cli ssh %h" root@<device>' data-copied-label="{{ .copied }}">{{ .copy }}</button>
+            <button type="button" class="cmd-copy" data-copy-text="{{ .sshCopyText }}" data-copied-label="{{ .copied }}">{{ .copy }}</button>
           </div>
-          <pre><span class="c">{{ .sshComment }}</span>
-<span class="p">$</span> ssh -o ProxyCommand=<span class="s">"atoloa-cli ssh %h"</span> root@&lt;device&gt;</pre>
+          <pre>{{ .sshHtml | safeHTML }}</pre>
         </div>
+        {{- with .sshNote }}
+        <p class="addon-note">{{ . }}</p>
+        {{- end }}
       </div>
     </div>
   </div>
