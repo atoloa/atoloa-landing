@@ -2,7 +2,7 @@
 title: "无公网 IP 远程访问"
 linkTitle: "远程访问"
 seoTitle: "穿透 CGNAT 无公网 IP 远程访问：免端口映射、免公网跳板机 | Atoloa"
-description: "在运营商 CGNAT、4G/5G 或星链下远程访问 Linux 服务器、OpenWrt 路由器、NAS 与树莓派：0 开放端口、无需动态域名，内置浏览器终端、Mesh SSH 与可撤销公网 HTTPS 反代，5 台设备永久免费。"
+description: "在运营商 CGNAT、4G/5G 或星链下远程访问 Linux 服务器、NAS 与树莓派：0 开放端口、无需动态域名，用浏览器终端，或把端口转发到笔记本用自己的 SSH 客户端，5 台设备永久免费。"
 icon: "terminal"
 weight: 2
 eyebrow: "远程访问"
@@ -20,7 +20,7 @@ glance:
     - { label: "端口映射", text: "不需要：Agent 只建立出站连接" }
     - { label: "可用的网络", text: "NAT、CGNAT、4G、星链，以及只放行 TCP 443 的防火墙" }
     - { label: "从哪里连", text: "任意浏览器；Linux 和 macOS 上还可用 `atoloa-cli`" }
-    - { label: "公网链接", text: "公网反向代理：为设备网页生成随机 HTTPS 链接（预设、最长 365 天自定义或永久），随时撤销" }
+    - { label: "公网链接", text: "公网 HTTPS 链接暂未可用。" }
     - { label: "免费版", text: "5 台设备，无需绑卡" }
 
 problem:
@@ -49,11 +49,11 @@ pillars:
       points:
         - "所有套餐都有，包括免费版"
         - "按角色授权"
-        - "通过公网反向代理，在任何地方打开路由器、NAS 或 Home Assistant 的页面：随机生成的公网 HTTPS 链接支持预设、最长 365 天自定义或永久有效，随时一键撤销，含免费版全套餐可用，端口始终只绑定在设备本机"
+        - "把端口转发到笔记本，就能打开设备上的网页，例如 Home Assistant（需要有密码的账号；用 Google 或 GitHub 注册的账号目前无法使用）"
     - icon: "key"
       size: "wide"
-      title: "原生 OpenSSH 走加密网络"
-      text: "保留你习惯的 SSH：`atoloa-cli` 可作为 ProxyCommand，设备向网络开放 sshd 后（Agent 配置项），`ssh`、`scp` 和 VS Code Remote-SSH 都经加密网络直达设备。"
+      title: "用自己的 SSH 客户端"
+      text: "有密码的账号可以在笔记本上用 atoloa-cli 把本地端口经私有网络转发到设备，再用自己的 SSH 客户端连接。用 Google 或 GitHub 注册的账号目前无法使用 atoloa-cli，请用浏览器终端。`ssh`、`scp` 和 VS Code Remote-SSH 连接转发出来的本地端口即可。"
     - icon: "globe"
       title: "穿透 CGNAT、4G 和星链"
       text: "节点通过打洞（STUN、UPnP、NAT-PMP、PCP）建立直连；做不到时自动回退到加密中继，网络只放行 443 端口也能连通。"
@@ -62,7 +62,7 @@ pillars:
       text: "摄像头、PLC、打印机这类装不了 Agent 的设备，可以通过一台 Linux 网关把现场局域网路由进网络，再在 Linux 或 macOS 上用 `atoloa-cli` 访问（高级）。"
     - icon: "chart"
       title: "连之前先知道它在不在线"
-      text: "持续遥测采集（默认 30 秒，免费版最低 60 秒，Pro+ 可低至 10 秒）与内置设备离线告警，机器一掉线就能收到通知。"
+      text: "持续遥测采集（最短采集间隔：免费版 60 秒，Plus 和 Starter 30 秒，Pro 起 10 秒）与内置设备离线告警，机器一掉线就能收到通知。"
 
 how:
   eyebrow: "使用流程"
@@ -74,12 +74,17 @@ how:
       code:
         - '<span class="p">$</span> curl -fsSL {console}<wbr>/api/v1/<wbr>agent/install.sh | <span class="nowrap">CLAIM_TOKEN=<span class="s">&lt;token&gt;</span> sh</span>'
     - title: "打开终端"
-      text: "设备会在控制台里显示为在线，点“终端”就有一个 Shell——无论你在工位、手机上还是酒店 Wi-Fi 下。"
+      text: "设备会在控制台里显示为在线，点“终端”就有一个 Shell——无论你在工位、手机上还是酒店 Wi-Fi 下。如果设备页面没有“终端”按钮，请打开“插件”，启用终端、容器、WireGuard 和遥测。"
     - title: "或者用自己的 SSH 客户端"
-      text: "设备向网络开放 sshd 后，通过 `atoloa-cli` 让 OpenSSH 连过去。"
+      text: "先在控制台的“组网”里新建一个网络（新组织默认没有），再用 `atoloa-cli` 转发设备的 SSH 端口，让 OpenSSH 连本地端口。如果你是组织所有者并用密码登录，需要先在控制台设置两步验证。"
       codeTitle: "你的笔记本"
       code:
-        - '<span class="p">$</span> ssh -o ProxyCommand=<span class="s">''atoloa-cli ssh %h''</span> pi@rpi-home-12'
+        - '<span class="p">$</span> atoloa-cli login --server https://api.atoloa.com --email you@example.com'
+        - '<span class="p">$</span> atoloa-cli config set-tenant &lt;organization-id&gt;'
+        - '<span class="p">$</span> atoloa-cli network list'
+        - '<span class="p">$</span> atoloa-cli network peers &lt;network-id&gt;'
+        - '<span class="p">$</span> atoloa-cli network connect &lt;network-id&gt; --forward 127.0.0.1:2222=&lt;mesh-ip&gt;:22'
+        - '<span class="p">$</span> ssh -p 2222 pi@127.0.0.1'
 
 compare:
   eyebrow: "方案对比"
@@ -89,7 +94,7 @@ compare:
   rows:
     - label: "CGNAT、4G、星链下可用"
       cells: ["yes", "no", "yes", "yes"]
-    - label: "不开放端口；你发布了才公开"
+    - label: "公网上不开放任何端口"
       cells: ["yes", "no", "part", "no"]
     - label: "不需要自己维护服务器"
       cells: ["yes", "yes", "no", "part"]
@@ -104,20 +109,22 @@ compare:
 faq:
   - q: "没有公网 IP，怎么远程访问家里或公司的设备？"
     a: "在设备上安装 Atoloa Agent。它只建立出站连接，任何路由器和运营商 NAT 后面都能用；设备会出现在你的控制台里，用任意浏览器就能打开终端。路由器上不做任何映射，设备也不会获得公网地址。"
+  - q: "怎么绕过 CGNAT 做远程访问？"
+    a: "完全不需要入站端口。Atoloa Agent 从 CGNAT 后面主动外连；网络允许时，你的笔记本和设备通过 NAT 打洞直连，不允许时经加密中继转发。星链、4G/5G 路由器和小区宽带下用法相同。"
   - q: "内网穿透工具哪个好？Atoloa 和内网穿透有什么区别？"
-    a: "frp、ngrok 这类内网穿透工具，做法是把设备上的端口映射到一个公网地址，适合需要对外提供访问的场景。如果只是自己或团队要访问设备，Atoloa 更合适：设备不开放任何端口，成员登录后按角色访问，并且自带终端、监控、告警和发布。逐项对比见 [Atoloa 对比 frp、ngrok](/compare/frp-ngrok/)。"
+    a: "frp、ngrok 这类内网穿透工具，做法是把设备上的端口映射到一个公网地址，适合需要对外提供访问的场景。如果只是自己或团队要访问设备，Atoloa 更合适：设备不开放任何入站端口，成员登录后使用，浏览器终端按角色授权，并且自带监控、告警和容器部署。需要对公众开放的服务，请继续使用现有的穿透工具（frp、ngrok、Cloudflare Tunnel）。"
   - q: "内网穿透安全吗？"
     a: "内网穿透会让服务出现在公网地址上，SSH 和管理后台会被持续扫描。可以通过强口令、访问控制来加固，但最安全的端口是从来不开的那个——Atoloa 一个都不需要。"
   - q: "能远程 SSH 到 NAT 后面的设备吗？"
-    a: "可以。浏览器终端无需任何配置就能用。想用自己的 SSH 客户端时，在设备上向网络开放 sshd（Agent 配置项），再用 `atoloa-cli` 作为 ProxyCommand，`ssh`、`scp` 和 VS Code Remote-SSH 都能经加密网络连接。"
+    a: "可以。浏览器终端无需在设备上做任何配置。如果设备页面没有“终端”按钮，请打开“插件”，启用终端、容器、WireGuard 和遥测。想用自己的 SSH 客户端时，先在控制台的“组网”里新建一个网络，用 `atoloa-cli` 转发设备的 SSH 端口（需要有密码的账号；用 Google 或 GitHub 注册的账号目前无法使用），再让 `ssh`、`scp` 或 VS Code Remote-SSH 连本地端口。"
   - q: "需要固定 IP 或动态域名吗？"
-    a: "不需要。在控制台和 `atoloa-cli` 里直接用设备名称访问，无论设备在哪、公网地址怎么变。"
+    a: "不需要。在控制台里直接按设备名称访问，无论设备在哪、公网地址怎么变。"
   - q: "远程访问 NAS 的速度怎么样？"
-    a: "用浏览器终端管理 NAS 时，带宽基本不是问题。若要直接访问 NAS 上的文件服务，属于高级用法：在 NAS 的 Agent 上开放对应端口，再在 Linux 或 macOS 上用 `atoloa-cli` 转发到本地。网络允许时两端点对点直连，速度主要取决于两端的上行带宽；无法直连时经加密中继转发，速度受中继和流量额度影响。"
+    a: "用浏览器终端管理 NAS 时，带宽基本不是问题。若要直接访问 NAS 上的文件服务，属于高级用法：用 `atoloa-cli` 把对应端口转发到笔记本（需要有密码的账号；用 Google 或 GitHub 注册的账号目前无法使用）。网络允许时两端点对点直连，速度主要取决于两端的上行带宽；无法直连时经加密中继转发，速度受中继和流量额度影响。"
   - q: "摄像头、PLC、打印机这类装不了 Agent 的设备怎么访问？"
     a: "在现场放一台 Linux 网关，让它把现场局域网路由进网络（子网路由），网关后面的设备就能经网关访问——目前在 Linux 或 macOS 上用 `atoloa-cli`，属于高级用法；桌面客户端正在开发中。"
   - q: "支持 Windows 电脑吗？"
-    a: "支持。设备 Agent 原生支持 Linux（x86_64 / ARM / MIPS）、OpenWrt（`.ipk`）、macOS 以及 Windows（通过 `install.ps1` 一键安装并注册 `AtoloaAgent` 原生 Windows 服务与 Wintun 驱动）。此外也可以通过 Linux/OpenWrt 网关的子网路由访问现场局域网内的其他 Windows 主机。"
+    a: "提供 Windows 版本，测试不如 Linux 版本充分。现场局域网里没装 Agent 的 Windows 主机，也可以经 Linux 网关的子网路由访问。"
   - q: "免费吗？"
-    a: "免费版包含 5 台设备和 5 台个人机器（含公网反向代理链接），无需绑卡；个人设备较多可选 Plus（{price:plus:month}/月，15 台设备、2 席位）。详见[价格](/pricing/)。"
+    a: "免费版包含 5 台设备和 5 台个人机器，无需绑卡；个人设备较多可选 Plus（{price:plus:month}/月，15 台设备、2 席位）。套餐包含所列席位。目前还不能在控制台里邀请成员，请联系我们代为添加。详见[价格](/pricing/)。"
 ---

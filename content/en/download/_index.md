@@ -1,10 +1,10 @@
 ---
 title: "Download"
-seoTitle: "Download Atoloa — Desktop & Mobile Clients, CLI and Outbound Agent"
-description: "Download Atoloa CLI and outbound-only Atoloa Agent binaries for Linux and macOS with SHA-256 verification, and track upcoming desktop and mobile apps."
-eyebrow: "DOWNLOAD CENTER // CLIENTS · CLI · AGENT"
+seoTitle: "Download Atoloa — CLI and Outbound Agent for Linux and macOS"
+description: "Download the Atoloa CLI and the outbound-only Atoloa Agent for Linux and macOS, with SHA-256 checksums."
+eyebrow: "DOWNLOAD CENTER // CLI · AGENT"
 heading: 'Get Atoloa on <span class="gradient-text">every machine</span>.'
-lead: "Install the outbound-only agent on servers, edge gateways and AI hosts in one command, download atoloa-cli for your laptop, or join early access for the 5-OS desktop and mobile apps."
+lead: "Install the outbound-only agent on servers, edge gateways and AI hosts in one command, and download atoloa-cli for your laptop. Desktop and mobile apps are in development."
 heroCTA:
   secondary:
     text: "Jump to CLI & Agent ↓"
@@ -12,11 +12,11 @@ heroCTA:
 glance:
   title: "Release overview"
   rows:
-    - { label: "Browser console", text: "Works today with zero client install — terminal, logs, rollouts & alerts" }
-    - { label: "atoloa-cli", text: "macOS (`arm64 · amd64`) & Linux (`amd64 · arm64 · armv7 · mips/mipsle · mips64/mips64le`) — direct downloads below" }
+    - { label: "Browser console", text: "Works today with zero client install — terminal, logs, container deployment & alerts" }
+    - { label: "atoloa-cli", text: "macOS (`arm64 · amd64`) & Linux (`amd64 · arm64 · armv7`) — direct downloads below" }
     - { label: "atoloa-agent", text: "Linux (`amd64 · arm64 · armv7 · mips/mipsle · mips64/mips64le`) & macOS — 1-command installer + SHA-256" }
     - { label: "Desktop & mobile", text: "macOS, Windows, Linux, Android & iOS apps — currently in development" }
-    - { label: "Integrity", text: "SHA-256 checksums via /api/v1/agent/checksum/<os>/<arch>; cosign signatures & SBOMs on GitHub Releases" }
+    - { label: "Integrity", text: "SHA-256 checksums at `dl.atoloa.com/latest/checksums.txt` and `/api/v1/agent/checksum/<os>/<arch>`" }
 
 clients:
   eyebrow: "DESKTOP & MOBILE APPS · PERSONAL MACHINES"
@@ -57,12 +57,12 @@ clients:
       cta: "Join iOS waitlist"
   note:
     title: "Need remote access from a laptop or phone today?"
-    text: 'Every plan already includes the <a href="https://console.atoloa.com/login">web console</a> (browser terminal, live logs, rollouts, telemetry and on-demand public HTTPS proxy links) with zero client install — and <code>atoloa-cli</code> below connects your terminal directly over the mesh.'
+    text: 'Every plan already includes the <a href="https://console.atoloa.com/login">web console</a> (browser terminal, live logs, container deployment and telemetry) with zero client install. On a laptop, <code>atoloa-cli</code> below forwards a local port to a device over the private network (it needs an account with a password; accounts created with Google or GitHub can''t use it yet).'
 
 cli:
-  eyebrow: "ATOLOA-CLI · WORKSTATION & AUTOMATION"
-  title: "Command-line client for Mesh SSH, SOCKS5 and CI automation."
-  lead: "Drop a single static binary into your PATH to script fleets, open OpenSSH sessions over MeshCore without port 22, or expose local port forwards (advanced)."
+  eyebrow: "ATOLOA-CLI · FOR YOUR LAPTOP"
+  title: "Command-line client for port forwards and SOCKS5 from your laptop."
+  lead: "Drop a single static binary into your PATH. If your account has a password, atoloa-cli can forward a local port from your laptop to the device over the private network, for your own SSH client. Accounts created by signing up with Google or GitHub can't use atoloa-cli yet; use the browser terminal."
   colPlatform: "Operating system"
   colArch: "Architecture"
   colDownload: "Direct binary"
@@ -72,24 +72,32 @@ cli:
     - { os: "linux", arch: "amd64", osLabel: "Linux", archLabel: "amd64 (x86_64)", file: "atoloa-cli-linux-amd64" }
     - { os: "linux", arch: "arm64", osLabel: "Linux", archLabel: "arm64 (ARM64)", file: "atoloa-cli-linux-arm64" }
     - { os: "linux", arch: "armv7", osLabel: "Linux", archLabel: "armv7 (32-bit ARM)", file: "atoloa-cli-linux-armv7" }
-    - { os: "linux", arch: "mipsle", osLabel: "Linux", archLabel: "mipsle (MIPS32 LE, softfloat)", file: "atoloa-cli-linux-mipsle" }
-    - { os: "linux", arch: "mips", osLabel: "Linux", archLabel: "mips (MIPS32 BE, softfloat)", file: "atoloa-cli-linux-mips" }
-    - { os: "linux", arch: "mips64le", osLabel: "Linux", archLabel: "mips64le (MIPS64 LE, softfloat)", file: "atoloa-cli-linux-mips64le" }
-    - { os: "linux", arch: "mips64", osLabel: "Linux", archLabel: "mips64 (MIPS64 BE, softfloat)", file: "atoloa-cli-linux-mips64" }
   quickTag: "QUICK INSTALL (MACOS / LINUX)"
   quickTitle: "Download and make executable"
-  quickText: "Downloads directly from dl.atoloa.com (use ~/.local/bin if you prefer no sudo; verify SHA-256 against dl.atoloa.com/latest/checksums.txt), then authenticate with your workspace account or API key."
+  quickText: "The command shown is for Macs with Apple Silicon; the one the Copy button gives you detects your system. It downloads directly from dl.atoloa.com (use ~/.local/bin if you prefer no sudo; verify SHA-256 against dl.atoloa.com/latest/checksums.txt), then sign in with your email address and password."
   cmdLabel: "SHELL // INSTALL ATOLOA-CLI"
   copy: "Copy"
   copied: "Copied ✓"
-  copyText: "OS=$(uname -s | tr '[:upper:]' '[:lower:]'); ARCH=$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/;s/armv7l/armv7/;s/armhf/armv7/;s/mipsel/mipsle/;s/mips64el/mips64le/'); if [ \"$ARCH\" = mips ] || [ \"$ARCH\" = mips64 ]; then [ \"$(dd if=/bin/sh bs=1 skip=5 count=1 2>/dev/null | LC_ALL=C tr '\\001\\002' 'LB')\" = L ] && ARCH=\"${ARCH}le\"; fi; curl -fsSL -o /tmp/atoloa-cli \"https://dl.atoloa.com/latest/atoloa-cli-${OS}-${ARCH}\" && chmod +x /tmp/atoloa-cli && sudo mv /tmp/atoloa-cli /usr/local/bin/atoloa-cli"
+  copyText: "OS=$(uname -s | tr '[:upper:]' '[:lower:]'); ARCH=$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/;s/armv7l/armv7/;s/armhf/armv7/'); curl -fsSL -o /tmp/atoloa-cli \"https://dl.atoloa.com/latest/atoloa-cli-${OS}-${ARCH}\" && chmod +x /tmp/atoloa-cli && sudo mv /tmp/atoloa-cli /usr/local/bin/atoloa-cli"
   cmdHtml: |
     <span class="p">$</span> curl -fsSL -o /tmp/atoloa-cli \
       https://dl.atoloa.com/latest/atoloa-cli-darwin-arm64 \
       &amp;&amp; chmod +x /tmp/atoloa-cli \
       &amp;&amp; sudo mv /tmp/atoloa-cli /usr/local/bin/atoloa-cli
-  sshLabel: "MESH SSH // NO PORT 22 REQUIRED"
-  sshComment: "# Plain OpenSSH over encrypted userspace WireGuard:"
+  sshLabel: "SSH THROUGH A FORWARD // NO PORT 22 OPEN TO THE INTERNET"
+  sshCopyText: "atoloa-cli login --server https://api.atoloa.com --email you@example.com\natoloa-cli config set-tenant <organization-id>\natoloa-cli network list\natoloa-cli network peers <network-id>\natoloa-cli network connect <network-id> --forward 127.0.0.1:2222=<mesh-ip>:22\nssh -p 2222 user@127.0.0.1"
+  sshHtml: |
+    <span class="c"># Sign in, then find the network and the device's address:</span>
+    <span class="p">$</span> atoloa-cli login --server https://api.atoloa.com \
+        --email you@example.com
+    <span class="p">$</span> atoloa-cli config set-tenant &lt;organization-id&gt;
+    <span class="p">$</span> atoloa-cli network list
+    <span class="p">$</span> atoloa-cli network peers &lt;network-id&gt;
+    <span class="c"># Keep this running; use your SSH client in a second window:</span>
+    <span class="p">$</span> atoloa-cli network connect &lt;network-id&gt; \
+        --forward 127.0.0.1:2222=&lt;mesh-ip&gt;:22
+    <span class="p">$</span> ssh -p 2222 user@127.0.0.1
+  sshNote: "Needs an account with a password; accounts created by signing up with Google or GitHub can't use atoloa-cli yet. Owners set up two-factor sign-in in the console first. Turn on the WireGuard plugin and create a mesh network. Your organization ID is in the console under Settings. By default every member of your organization can reach the device's ports on that network."
 
 agent:
   eyebrow: "ATOLOA-AGENT · SERVERS, EDGE & AI HOSTS"
@@ -98,7 +106,7 @@ agent:
   installLabel: "RECOMMENDED // AUTO-DETECT OS & ARCH · VERIFIES SHA-256"
   copy: "Copy"
   copied: "Copied ✓"
-  installComment: "# Installs systemd / OpenWrt procd / SysV / launchd service · generates local ML-DSA-65 key · 0 open ports"
+  installComment: "# Run as root · installs systemd / OpenWrt procd / SysV / launchd service · generates local ML-DSA-65 key · 0 open ports"
   colPlatform: "OS"
   colArch: "Architecture"
   colTargets: "Typical hardware"
@@ -106,27 +114,27 @@ agent:
   colChecksum: "Integrity"
   binaries:
     - { os: "linux", arch: "amd64", osLabel: "Linux", archLabel: "amd64", targets: "Cloud VMs, bare-metal servers, x86 industrial PCs, GPU boxes" }
-    - { os: "linux", arch: "arm64", osLabel: "Linux", archLabel: "arm64", targets: "Raspberry Pi 4/5, NVIDIA Jetson, AWS Graviton, ARM64 routers" }
-    - { os: "linux", arch: "armv7", osLabel: "Linux", archLabel: "armv7", targets: "Raspberry Pi 2/3, 32-bit ARM edge gateways, OpenWrt routers" }
-    - { os: "linux", arch: "mipsle", osLabel: "Linux", archLabel: "mipsle (softfloat)", targets: "MediaTek MT7620/MT7621/MT7628 OpenWrt routers, Ubiquiti EdgeRouter X" }
-    - { os: "linux", arch: "mips", osLabel: "Linux", archLabel: "mips (softfloat)", targets: "Qualcomm Atheros AR71xx/AR93xx/QCA95xx OpenWrt routers" }
-    - { os: "linux", arch: "mips64le", osLabel: "Linux", archLabel: "mips64le (softfloat)", targets: "Loongson 3A/3B & 64-bit little-endian MIPS Linux boards" }
-    - { os: "linux", arch: "mips64", osLabel: "Linux", archLabel: "mips64 (softfloat)", targets: "Cavium Octeon & EdgeRouter Pro/Lite 64-bit MIPS gateways" }
+    - { os: "linux", arch: "arm64", osLabel: "Linux", archLabel: "arm64", targets: "Raspberry Pi 4/5, NVIDIA Jetson, AWS Graviton, ARM64 gateways" }
+    - { os: "linux", arch: "armv7", osLabel: "Linux", archLabel: "armv7", targets: "Raspberry Pi 2/3, 32-bit ARM edge gateways" }
+    - { os: "linux", arch: "mipsle", osLabel: "Linux", archLabel: "mipsle (softfloat)", targets: "Boards with MediaTek MT7620/MT7621/MT7628 chips" }
+    - { os: "linux", arch: "mips", osLabel: "Linux", archLabel: "mips (softfloat)", targets: "Boards with Qualcomm Atheros AR71xx/AR93xx/QCA95xx chips" }
+    - { os: "linux", arch: "mips64le", osLabel: "Linux", archLabel: "mips64le (softfloat)", targets: "Loongson 3A4000 and earlier, other 64-bit little-endian MIPS boards" }
+    - { os: "linux", arch: "mips64", osLabel: "Linux", archLabel: "mips64 (softfloat)", targets: "Boards with 64-bit big-endian MIPS chips such as Cavium Octeon" }
     - { os: "darwin", arch: "arm64", osLabel: "macOS", archLabel: "arm64", targets: "Apple Silicon Mac mini / Mac Studio AI agent hosts" }
     - { os: "darwin", arch: "amd64", osLabel: "macOS", archLabel: "amd64", targets: "Intel Mac hosts and CI runners" }
-  verifyNote: 'Every agent binary has a matching SHA-256 digest at <code>/api/v1/agent/checksum/&lt;os&gt;/&lt;arch&gt;</code>. GitHub Releases also ship with cosign signatures and SBOMs — see <a href="/security/">Security architecture</a>.'
+  verifyNote: 'Every agent binary has a matching SHA-256 digest at <code>/api/v1/agent/checksum/&lt;os&gt;/&lt;arch&gt;</code> and in <a href="https://dl.atoloa.com/latest/checksums.txt">checksums.txt</a>. The installer sets up a systemd, SysV, OpenWrt procd or launchd service; systemd installs have had the most testing. An OpenWrt .ipk package is available; it has had less testing, and on OpenWrt the port list can''t be set yet. See <a href="/security/">Security architecture</a>.'
 
 faq:
-  - q: "What is the difference between Atoloa Agent, atoloa-cli and the desktop/mobile apps?"
-    a: "Install **Atoloa Agent** (`atoloa-agent`) on the machines you operate — servers, edge gateways, Raspberry Pi or Mac mini AI hosts. Use the **browser console** or **atoloa-cli** on your laptop to connect, run Mesh SSH and automate fleets. The **desktop and mobile apps** (currently in development) add a native system VPN client and tray UI for everyday laptops and phones."
+  - q: "What is the difference between Atoloa Agent, atoloa-cli and the desktop and mobile apps?"
+    a: "Install **Atoloa Agent** (`atoloa-agent`) on the machines you operate — servers, edge gateways, Raspberry Pi or Mac mini AI hosts. Use the **browser console**, or **atoloa-cli** on your laptop to forward ports to a device (it needs an account with a password; accounts created with Google or GitHub can't use it yet). The **desktop and mobile apps** are in development."
   - q: "Do I need to install anything on my phone or borrowed laptop to access my machines?"
-    a: "No. Sign in to `console.atoloa.com` from any modern browser to open a role-gated terminal, tail live logs, check telemetry or push rollouts — zero local client required."
+    a: "No. Sign in to `console.atoloa.com` from any modern browser to open a role-gated terminal, tail live logs, check telemetry or deploy containers — zero local client required."
   - q: "How do I connect ESP32 microcontrollers, IP cameras or PLCs?"
     a: "You do not install an agent on them. Install `atoloa-agent` on one Linux box on the same site LAN and enable subnet routing to reach the entire local network over the encrypted mesh."
   - q: "How do I verify the integrity of downloaded agent binaries?"
-    a: "The one-line installer automatically fetches `/api/v1/agent/checksum/<os>/<arch>` and checks the SHA-256 digest before installing. Manual downloads can compare against that same checksum URL or verify the cosign signatures and SBOMs published on GitHub Releases."
+    a: "The one-line installer automatically fetches `/api/v1/agent/checksum/<os>/<arch>` and checks the SHA-256 digest before installing. Manual downloads can compare against that same checksum URL or against `dl.atoloa.com/latest/checksums.txt`."
 
 cta:
   title: "Ready to enroll your first machine?"
-  lead: "Create a free workspace for 5 devices, grab a claim token and connect in under a minute — no credit card required."
+  lead: "Create a free workspace for 5 devices, grab a claim token and install the agent — no credit card required. If the device page has no Terminal button, open Plugins and turn on Terminal, Containers, WireGuard and Telemetry."
 ---

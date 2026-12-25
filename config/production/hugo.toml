@@ -1,0 +1,4 @@
+# Production builds (`hugo`, `hugo --minify`) leave the comparison section out.
+# `hugo server` runs in the development environment and still shows it.
+# To publish the section, delete the line below.
+ignoreFiles = ['/content/(en|zh)/compare/']

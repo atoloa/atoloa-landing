@@ -2,7 +2,7 @@
 title: "使用 WireGuard Mesh 构建安全的 IoT 网络"
 date: 2026-03-25
 tags: ["网络", "wireguard", "安全"]
-description: "Atoloa 如何利用 WireGuard 在 IoT 设备间创建零信任 Mesh 网络。"
+description: "Atoloa 如何利用 WireGuard 把你的笔记本连到 NAT 后的 IoT 设备。"
 image: "/images/blog/wireguard-mesh.svg"
 ---
 
@@ -10,13 +10,13 @@ image: "/images/blog/wireguard-mesh.svg"
 
 ## 为什么选择 Mesh 网络
 
-在星型 VPN 拓扑中，所有流量都经过中心服务器。这导致单点故障、增加延迟并限制带宽。Mesh 拓扑让设备之间直接通信，降低延迟并消除中心瓶颈。WireGuard 凭借其极低的开销、强大的加密算法和简洁的配置模型，是实现 Mesh 网络的理想选择。
+在星型 VPN 拓扑中，所有流量都经过中心服务器。这导致单点故障、增加延迟并限制带宽。Mesh 拓扑让你的笔记本在网络允许时直接连到设备，降低延迟，避开中心瓶颈。WireGuard 凭借其极低的开销、强大的加密算法和简洁的配置模型，是实现 Mesh 网络的理想选择。
 
 ## 在 Atoloa 中的工作原理
 
-当您在设备集群（Fleet）上启用网络功能时，Atoloa 会通过用户态 MeshCore（`wireguard-go` + 用户态网络栈，无需 WireGuard 内核模块或 TUN 设备）自动管理完整生命周期：
+新组织默认没有私有网络，需要先为一个设备集群（Fleet）创建网络。之后 Atoloa 会通过用户态 MeshCore（`wireguard-go` + 用户态网络栈，无需 WireGuard 内核模块或 TUN 设备）自动管理完整生命周期：
 
-1. **密钥生成** -- 每台设备在本地生成唯一的 WireGuard 密钥对，私钥永远不会离开设备，并默认采用混合后量子握手（`X25519 + ML-KEM-768`）。
+1. **密钥生成** -- 每台设备在本地生成唯一的 WireGuard 密钥对，私钥永远不会离开设备。
 2. **IP 分配** -- Atoloa 从集群对应 WireGuard 网络的子网中为每台设备分配唯一 IP，确保跨网络无冲突。
 3. **对等节点分发** -- 控制平面将对等节点配置（公钥、允许的 IP 和端点）分发给同一集群网络中的所有已登记成员。
 4. **用户态隧道维护** -- Agent 在用户态运行 MeshCore，自动应用对等节点更新并维持加密隧道。
@@ -27,6 +27,8 @@ image: "/images/blog/wireguard-mesh.svg"
 
 ## 应用场景
 
-WireGuard Mesh 网络实现了传统 VPN 难以支持的场景：分布式计算中的安全设备间通信、无需暴露端口即可远程访问设备，以及无需自建中继基础设施的多站点互联。结合 Atoloa 集群级 WireGuard 网络与子网路由，您可以按应用、站点或安全边界灵活隔离不同环境。
+WireGuard Mesh 网络实现了传统 VPN 难以支持的场景：无需向公网暴露端口即可从笔记本远程访问设备，以及通过一台 Linux 网关访问整个现场局域网，无需自建中继基础设施。设备上的程序不能经这张网络访问另一台设备。
+
+有密码的账号可以在笔记本上用 atoloa-cli 把本地端口经私有网络转发到设备，再用自己的 SSH 客户端连接。用 Google 或 GitHub 注册的账号目前无法使用 atoloa-cli，请用浏览器终端。Agent 只向外连接，你无需为它开放任何入站端口。在私有网络内，组织的任何成员都能访问设备上的端口（包括只监听 127.0.0.1 的服务），除非你用 Agent 的 ATOLOA_WG_MESHCORE_EXPORTS 设置加以限制。目前还不能按人或按端口设置规则。
 
 访问 [Mesh 网络解决方案页面](/solutions/mesh-networking/)了解更多信息，或阅读[文档](https://docs.atoloa.com/zh/guide/network)获取分步设置指南。

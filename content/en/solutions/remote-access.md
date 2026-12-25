@@ -2,7 +2,7 @@
 title: "Remote access without port forwarding"
 linkTitle: "Remote access"
 seoTitle: "Bypass CGNAT & Remote Access Without Port Forwarding — Zero Open Ports | Atoloa"
-description: "Bypass CGNAT, Starlink and 4G without port forwarding, dynamic DNS or a jump host. Reach Linux servers, OpenWrt routers, NAS and Raspberry Pi via browser terminal, Mesh SSH and revocable HTTPS links. Free for 5 devices."
+description: "Bypass CGNAT, Starlink and 4G without port forwarding, dynamic DNS or a jump host. Reach Linux servers, NAS and Raspberry Pi with a browser terminal, or forward a port from your laptop to use your own SSH client. Free for 5 devices."
 icon: "terminal"
 weight: 2
 eyebrow: "Remote access"
@@ -20,7 +20,7 @@ glance:
     - { label: "Port forwarding", text: "None: the agent only dials out" }
     - { label: "Works behind", text: "NAT, CGNAT, 4G, Starlink and TCP-443-only firewalls" }
     - { label: "You connect from", text: "Any browser; `atoloa-cli` on Linux and macOS" }
-    - { label: "Public link", text: "Public reverse proxy: random HTTPS link to a device's web port (preset, custom up to 365d, or permanent), revocable anytime" }
+    - { label: "Public link", text: "Public HTTPS links are not ready for use yet." }
     - { label: "Free plan", text: "5 devices, no credit card" }
 
 problem:
@@ -49,11 +49,11 @@ pillars:
       points:
         - "On every plan, including Free"
         - "Granted by role"
-        - "Open a router, NAS or Home Assistant page from anywhere through public reverse-proxy access: a random HTTPS link (preset, custom up to 365d, or permanent) revocable at any time, included on every plan including Free, while the port stays bound to the device"
+        - "Open a web page on the device, such as Home Assistant, by forwarding its port to your laptop (it needs an account with a password; accounts created with Google or GitHub can't use it yet)"
     - icon: "key"
       size: "wide"
-      title: "Plain OpenSSH over the mesh"
-      text: "Keep your SSH workflow: `atoloa-cli` works as the ProxyCommand, so `ssh`, `scp` and VS Code Remote-SSH reach the device over the encrypted mesh once the device exposes sshd to it (an agent setting)."
+      title: "Your own SSH client"
+      text: "If your account has a password, atoloa-cli can forward a local port from your laptop to the device over the private network, for your own SSH client. Accounts created by signing up with Google or GitHub can't use atoloa-cli yet; use the browser terminal. `ssh`, `scp` and VS Code Remote-SSH connect to the forwarded port."
     - icon: "globe"
       title: "Through CGNAT, Starlink and 4G"
       text: "Peers punch through NAT for a direct path (STUN, UPnP, NAT-PMP, PCP) and fall back to encrypted relays — over TCP 443 if that's all the network allows."
@@ -62,7 +62,7 @@ pillars:
       text: "Devices that can't run the agent — cameras, PLCs, printers — join through a Linux gateway that routes its site LAN onto the mesh; you reach them from Linux or macOS with `atoloa-cli` (advanced)."
     - icon: "chart"
       title: "Know it's up before you connect"
-      text: "Configurable telemetry (30s default; 60s minimum on Free, down to 10s on Pro+) and a built-in device-offline alert tell you a machine went down before you need it."
+      text: "Configurable telemetry (shortest interval: 60s on Free, 30s on Plus and Starter, 10s from Pro) and a built-in device-offline alert tell you a machine went down before you need it."
 
 how:
   eyebrow: "How it works"
@@ -74,12 +74,17 @@ how:
       code:
         - '<span class="p">$</span> curl -fsSL https://api.atoloa.com/api/v1/agent/install.sh | <span class="nowrap">CLAIM_TOKEN=<span class="s">&lt;token&gt;</span> sh</span>'
     - title: "Open a terminal"
-      text: "The device appears online in the console. Click Terminal and you have a shell — from your desk, your phone or a hotel Wi-Fi."
+      text: "The device appears online in the console. Click Terminal and you have a shell — from your desk, your phone or a hotel Wi-Fi. If the device page has no Terminal button, open Plugins and turn on Terminal, Containers, WireGuard and Telemetry."
     - title: "Or use your own SSH client"
-      text: "With sshd exposed to the mesh on the device, point OpenSSH at it through `atoloa-cli`."
+      text: "Create a mesh network (a new organization has none), then forward the device's SSH port with `atoloa-cli` and point OpenSSH at the local port. If you own the organization and sign in with a password, set up two-factor sign-in in the console first."
       codeTitle: "your laptop"
       code:
-        - '<span class="p">$</span> ssh -o ProxyCommand=<span class="s">''atoloa-cli ssh %h''</span> pi@rpi-home-12'
+        - '<span class="p">$</span> atoloa-cli login --server https://api.atoloa.com --email you@example.com'
+        - '<span class="p">$</span> atoloa-cli config set-tenant &lt;organization-id&gt;'
+        - '<span class="p">$</span> atoloa-cli network list'
+        - '<span class="p">$</span> atoloa-cli network peers &lt;network-id&gt;'
+        - '<span class="p">$</span> atoloa-cli network connect &lt;network-id&gt; --forward 127.0.0.1:2222=&lt;mesh-ip&gt;:22'
+        - '<span class="p">$</span> ssh -p 2222 pi@127.0.0.1'
 
 compare:
   eyebrow: "Options compared"
@@ -89,7 +94,7 @@ compare:
   rows:
     - label: "Works behind CGNAT, Starlink or 4G"
       cells: ["yes", "no", "yes", "yes"]
-    - label: "No open ports; nothing public until you publish it"
+    - label: "No open ports on the public internet"
       cells: ["yes", "no", "part", "no"]
     - label: "No server of your own to run"
       cells: ["yes", "yes", "no", "part"]
@@ -105,17 +110,21 @@ faq:
   - q: "How do I access a Raspberry Pi from outside my network without port forwarding?"
     a: "Install the Atoloa agent on the Pi. It makes an outbound connection, so it works behind any router or carrier NAT, and the Pi shows up in your console where you can open a terminal from any browser. Nothing is forwarded on the router and the Pi gets no public address."
   - q: "How can I get around CGNAT for remote access?"
-    a: "You don't need an inbound port at all. Atoloa's agent dials out from behind CGNAT; peers then connect directly through NAT hole punching where the network allows, and through encrypted relays where it doesn't. It works the same on Starlink, 4G/5G routers and apartment networks."
-  - q: "Can I SSH into a device behind NAT?"
-    a: "Yes. The browser terminal works on every device with no setup. For your own SSH client, expose sshd to the mesh on the device (an agent setting) and use `atoloa-cli` as the ProxyCommand; `ssh`, `scp` and VS Code Remote-SSH then work over the encrypted mesh."
+    a: "You don't need an inbound port at all. Atoloa's agent dials out from behind CGNAT; your laptop and the device then connect directly through NAT hole punching where the network allows, and through encrypted relays where it doesn't. It works the same on Starlink, 4G/5G routers and apartment networks."
+  - q: "Which NAT traversal tool is best, and how is Atoloa different?"
+    a: "Tools such as frp and ngrok map a port on your device to a public address, which suits services that outsiders need to reach. If only you or your team need to get to a device, Atoloa fits better: the device opens no inbound port, members sign in, the browser terminal is granted by role, and metrics, alerts and container deployment come with it. For anything the public must reach, keep the tunnel you already have (frp, ngrok, Cloudflare Tunnel)."
   - q: "Is port forwarding safe?"
     a: "It exposes the service to the whole internet, where SSH and admin pages are scanned constantly. It can be hardened, but the safest open port is the one you never open — Atoloa needs none."
+  - q: "Can I SSH into a device behind NAT?"
+    a: "Yes. The browser terminal needs no setup on the device. If the device page has no Terminal button, open Plugins and turn on Terminal, Containers, WireGuard and Telemetry. For your own SSH client, create a mesh network, forward the device's SSH port with `atoloa-cli` (it needs an account with a password; accounts created with Google or GitHub can't use it yet), and point `ssh`, `scp` or VS Code Remote-SSH at the local port."
   - q: "Do I need a static IP or dynamic DNS?"
-    a: "No. You reach devices by name in the console and in `atoloa-cli`, wherever they are and however often their public address changes."
+    a: "No. You reach devices by name in the console, wherever they are and however often their public address changes."
+  - q: "How fast is remote access to a NAS?"
+    a: "Managing a NAS from the browser terminal rarely runs into bandwidth limits. Reaching a file service on the NAS directly is advanced use: forward its port to your laptop with `atoloa-cli` (it needs an account with a password; accounts created with Google or GitHub can't use it yet). When the network allows, the two ends connect directly and speed depends mostly on their upload bandwidth; when they can't, traffic goes through an encrypted relay and is limited by the relay and your traffic allowance."
   - q: "How do I reach cameras, PLCs or printers that can't run the agent?"
     a: "Put one Linux gateway on that site and let it route the site LAN onto the mesh (subnet routing). Everything behind it is then reachable through the gateway — today from Linux or macOS with `atoloa-cli`, as an advanced setup; desktop apps are in development."
   - q: "Can I access a Windows PC?"
-    a: "Yes. The device agent runs natively on Linux (x86_64, ARM, MIPS), OpenWrt (`.ipk`), macOS, and Windows (native `AtoloaAgent` Windows Service installed via `install.ps1` with automatic Wintun setup). You can also reach non-agent Windows hosts on a site LAN through a Linux or OpenWrt subnet router."
+    a: "A Windows build is available; it has had less testing than the Linux builds. You can also reach Windows hosts that don't run the agent on a site LAN through a Linux subnet router."
   - q: "Is it free?"
-    a: "Free covers 5 devices and 5 personal machines (plus public reverse-proxy links) with no credit card; Plus covers 15 devices and 2 seats for {price:plus:month}/month. See [pricing](/pricing/)."
+    a: "Free covers 5 devices and 5 personal machines with no credit card; Plus covers 15 devices and 2 seats for {price:plus:month}/month. Plans include the seats shown. Adding teammates from the console doesn't work yet: write to us and we add them. See [pricing](/pricing/)."
 ---
