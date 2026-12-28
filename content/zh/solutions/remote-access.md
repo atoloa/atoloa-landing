@@ -74,7 +74,7 @@ how:
       code:
         - '<span class="p">$</span> curl -fsSL {console}<wbr>/api/v1/<wbr>agent/install.sh | <span class="nowrap">CLAIM_TOKEN=<span class="s">&lt;token&gt;</span> sh</span>'
     - title: "打开终端"
-      text: "设备会在控制台里显示为在线，点“终端”就有一个 Shell——无论你在工位、手机上还是酒店 Wi-Fi 下。如果设备页面没有“终端”按钮，请打开“插件”，启用终端、容器、WireGuard 和遥测。"
+      text: "设备会在控制台里显示为在线，点“终端”就有一个 Shell——无论你在工位、手机上还是酒店 Wi-Fi 下。如果设备页面没有“终端”按钮，请打开“插件”，启用终端、容器、WireGuard、遥测和日志。"
     - title: "或者用自己的 SSH 客户端"
       text: "先在控制台的“组网”里新建一个网络（新组织默认没有），再用 `atoloa-cli` 转发设备的 SSH 端口，让 OpenSSH 连本地端口。如果你是组织所有者并用密码登录，需要先在控制台设置两步验证。"
       codeTitle: "你的笔记本"
@@ -116,7 +116,7 @@ faq:
   - q: "内网穿透安全吗？"
     a: "内网穿透会让服务出现在公网地址上，SSH 和管理后台会被持续扫描。可以通过强口令、访问控制来加固，但最安全的端口是从来不开的那个——Atoloa 一个都不需要。"
   - q: "能远程 SSH 到 NAT 后面的设备吗？"
-    a: "可以。浏览器终端无需在设备上做任何配置。如果设备页面没有“终端”按钮，请打开“插件”，启用终端、容器、WireGuard 和遥测。想用自己的 SSH 客户端时，先在控制台的“组网”里新建一个网络，用 `atoloa-cli` 转发设备的 SSH 端口（需要有密码的账号；用 Google 或 GitHub 注册的账号目前无法使用），再让 `ssh`、`scp` 或 VS Code Remote-SSH 连本地端口。"
+    a: "可以。浏览器终端无需在设备上做任何配置。如果设备页面没有“终端”按钮，请打开“插件”，启用终端、容器、WireGuard、遥测和日志。想用自己的 SSH 客户端时，先在控制台的“组网”里新建一个网络，用 `atoloa-cli` 转发设备的 SSH 端口（需要有密码的账号；用 Google 或 GitHub 注册的账号目前无法使用），再让 `ssh`、`scp` 或 VS Code Remote-SSH 连本地端口。"
   - q: "需要固定 IP 或动态域名吗？"
     a: "不需要。在控制台里直接按设备名称访问，无论设备在哪、公网地址怎么变。"
   - q: "远程访问 NAS 的速度怎么样？"

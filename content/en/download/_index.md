@@ -136,5 +136,5 @@ faq:
 
 cta:
   title: "Ready to enroll your first machine?"
-  lead: "Create a free workspace for 5 devices, grab a claim token and install the agent — no credit card required. If the device page has no Terminal button, open Plugins and turn on Terminal, Containers, WireGuard and Telemetry."
+  lead: "Create a free workspace for 5 devices, grab a claim token and install the agent — no credit card required. If the device page has no Terminal button, open Plugins and turn on Terminal, Containers, WireGuard, Telemetry and Logs."
 ---

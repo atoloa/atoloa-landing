@@ -70,7 +70,7 @@ how:
   title: "Three steps to a private, reachable AI host"
   steps:
     - title: "Install the agent on the AI host"
-      text: "On the Linux box, Mac mini or VPS that runs your agent or models, run the install command from the console. It enrolls with its own certificate and connects out — nothing to open on the router. If the device page has no Terminal button, open Plugins and turn on Terminal, Containers, WireGuard and Telemetry."
+      text: "On the Linux box, Mac mini or VPS that runs your agent or models, run the install command from the console. It enrolls with its own certificate and connects out — nothing to open on the router. If the device page has no Terminal button, open Plugins and turn on Terminal, Containers, WireGuard, Telemetry and Logs."
       codeTitle: "ai host · root"
       code:
         - '<span class="p">$</span> curl -fsSL https://api.atoloa.com/api/v1/agent/install.sh | <span class="nowrap">CLAIM_TOKEN=<span class="s">&lt;token&gt;</span> sh</span>'

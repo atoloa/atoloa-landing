@@ -70,7 +70,7 @@ how:
   title: "三步，让 AI 主机私有又可达"
   steps:
     - title: "在 AI 主机上安装 Agent"
-      text: "在运行 Agent 或模型的 Linux 主机、Mac mini 或云服务器上，执行控制台给出的安装命令。它用本机生成的证书完成注册并主动外连——路由器上什么都不用开。如果设备页面没有“终端”按钮，请打开“插件”，启用终端、容器、WireGuard 和遥测。"
+      text: "在运行 Agent 或模型的 Linux 主机、Mac mini 或云服务器上，执行控制台给出的安装命令。它用本机生成的证书完成注册并主动外连——路由器上什么都不用开。如果设备页面没有“终端”按钮，请打开“插件”，启用终端、容器、WireGuard、遥测和日志。"
       codeTitle: "ai 主机 · root"
       code:
         - '<span class="p">$</span> curl -fsSL {console}<wbr>/api/v1/<wbr>agent/install.sh | <span class="nowrap">CLAIM_TOKEN=<span class="s">&lt;token&gt;</span> sh</span>'

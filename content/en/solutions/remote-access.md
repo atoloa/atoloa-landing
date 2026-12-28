@@ -74,7 +74,7 @@ how:
       code:
         - '<span class="p">$</span> curl -fsSL https://api.atoloa.com/api/v1/agent/install.sh | <span class="nowrap">CLAIM_TOKEN=<span class="s">&lt;token&gt;</span> sh</span>'
     - title: "Open a terminal"
-      text: "The device appears online in the console. Click Terminal and you have a shell — from your desk, your phone or a hotel Wi-Fi. If the device page has no Terminal button, open Plugins and turn on Terminal, Containers, WireGuard and Telemetry."
+      text: "The device appears online in the console. Click Terminal and you have a shell — from your desk, your phone or a hotel Wi-Fi. If the device page has no Terminal button, open Plugins and turn on Terminal, Containers, WireGuard, Telemetry and Logs."
     - title: "Or use your own SSH client"
       text: "Create a mesh network (a new organization has none), then forward the device's SSH port with `atoloa-cli` and point OpenSSH at the local port. If you own the organization and sign in with a password, set up two-factor sign-in in the console first."
       codeTitle: "your laptop"
@@ -116,7 +116,7 @@ faq:
   - q: "Is port forwarding safe?"
     a: "It exposes the service to the whole internet, where SSH and admin pages are scanned constantly. It can be hardened, but the safest open port is the one you never open — Atoloa needs none."
   - q: "Can I SSH into a device behind NAT?"
-    a: "Yes. The browser terminal needs no setup on the device. If the device page has no Terminal button, open Plugins and turn on Terminal, Containers, WireGuard and Telemetry. For your own SSH client, create a mesh network, forward the device's SSH port with `atoloa-cli` (it needs an account with a password; accounts created with Google or GitHub can't use it yet), and point `ssh`, `scp` or VS Code Remote-SSH at the local port."
+    a: "Yes. The browser terminal needs no setup on the device. If the device page has no Terminal button, open Plugins and turn on Terminal, Containers, WireGuard, Telemetry and Logs. For your own SSH client, create a mesh network, forward the device's SSH port with `atoloa-cli` (it needs an account with a password; accounts created with Google or GitHub can't use it yet), and point `ssh`, `scp` or VS Code Remote-SSH at the local port."
   - q: "Do I need a static IP or dynamic DNS?"
     a: "No. You reach devices by name in the console, wherever they are and however often their public address changes."
   - q: "How fast is remote access to a NAS?"
