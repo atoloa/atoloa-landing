@@ -30,7 +30,7 @@ The installer verifies the checksum, generates a local ML-DSA-65 key, receives a
 
 ## What's Next
 
-With your first device online, you can open a browser terminal, organize fleets, deploy containers to every device with a given tag, and set up telemetry dashboards and alerts. If the device page has no Terminal button, open Plugins and turn on Terminal, Containers, WireGuard and Telemetry. Check the [full documentation](https://docs.atoloa.com/) for detailed walkthroughs.
+With your first device online, you can open a browser terminal, organize fleets, deploy containers to every device with a given tag, and set up telemetry dashboards and alerts. If the device page has no Terminal button, open Plugins and turn on Terminal, Containers, WireGuard, Telemetry and Logs. Check the [full documentation](https://docs.atoloa.com/) for detailed walkthroughs.
 
 To reach a device from your laptop with the command-line tool, create a mesh network first: a new organization has none. If your account has a password, atoloa-cli can forward a local port from your laptop to the device over the private network, for your own SSH client. Accounts created by signing up with Google or GitHub can't use atoloa-cli yet; use the browser terminal.
 

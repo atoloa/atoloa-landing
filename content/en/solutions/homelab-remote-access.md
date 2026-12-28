@@ -67,7 +67,7 @@ how:
   title: "Deploy an app and reach it from your laptop"
   steps:
     - title: "Enroll your homelab host"
-      text: "Run the one-line installer as root on your Ubuntu server, Raspberry Pi, or Proxmox VM. If the device page has no Terminal button, open Plugins and turn on Terminal, Containers, WireGuard and Telemetry."
+      text: "Run the one-line installer as root on your Ubuntu server, Raspberry Pi, or Proxmox VM. If the device page has no Terminal button, open Plugins and turn on Terminal, Containers, WireGuard, Telemetry and Logs."
       codeTitle: "homelab server · root"
       code:
         - '<span class="p">$</span> curl -fsSL https://api.atoloa.com/api/v1/agent/install.sh | <span class="nowrap">CLAIM_TOKEN=<span class="s">&lt;token&gt;</span> sh</span>'

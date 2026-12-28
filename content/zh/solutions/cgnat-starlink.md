@@ -69,7 +69,7 @@ how:
       code:
         - '<span class="p">$</span> curl -fsSL https://api.atoloa.com/api/v1/agent/install.sh | <span class="nowrap">CLAIM_TOKEN=<span class="s">&lt;token&gt;</span> sh</span>'
     - title: "确认设备已经上线"
-      text: "设备自动出现在控制台——路由器无需改动任何防火墙规则。如果设备页面没有“终端”按钮，请打开“插件”，启用终端、容器、WireGuard 和遥测。"
+      text: "设备自动出现在控制台——路由器无需改动任何防火墙规则。如果设备页面没有“终端”按钮，请打开“插件”，启用终端、容器、WireGuard、遥测和日志。"
     - title: "打开终端，或从笔记本 SSH"
       text: "直接点开浏览器终端。想用自己的 SSH 客户端，先在控制台的“组网”里新建一个网络（新组织默认没有），再用 `atoloa-cli` 转发设备的 SSH 端口（需要有密码的账号；用 Google 或 GitHub 注册的账号目前无法使用）。"
 

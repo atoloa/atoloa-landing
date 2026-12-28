@@ -67,7 +67,7 @@ how:
   title: "部署一个应用，再从笔记本访问"
   steps:
     - title: "一行命令接入家庭主机"
-      text: "在 Ubuntu、树莓派或 Proxmox 虚拟机上以 root 运行认领脚本。如果设备页面没有“终端”按钮，请打开“插件”，启用终端、容器、WireGuard 和遥测。"
+      text: "在 Ubuntu、树莓派或 Proxmox 虚拟机上以 root 运行认领脚本。如果设备页面没有“终端”按钮，请打开“插件”，启用终端、容器、WireGuard、遥测和日志。"
       codeTitle: "家庭服务器 · root"
       code:
         - '<span class="p">$</span> curl -fsSL https://api.atoloa.com/api/v1/agent/install.sh | <span class="nowrap">CLAIM_TOKEN=<span class="s">&lt;token&gt;</span> sh</span>'

@@ -313,5 +313,5 @@ faq:
 
 cta:
   title: "Reach your hardest-to-reach machine from a browser."
-  lead: "Install the agent and reach your first device from the browser. If the device page has no Terminal button, open Plugins and turn on Terminal, Containers, WireGuard and Telemetry. 5 devices free forever, no credit card, no OS reflashing."
+  lead: "Install the agent and reach your first device from the browser. If the device page has no Terminal button, open Plugins and turn on Terminal, Containers, WireGuard, Telemetry and Logs. 5 devices free forever, no credit card, no OS reflashing."
 ---

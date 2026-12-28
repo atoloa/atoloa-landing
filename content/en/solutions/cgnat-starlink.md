@@ -69,7 +69,7 @@ how:
       code:
         - '<span class="p">$</span> curl -fsSL https://api.atoloa.com/api/v1/agent/install.sh | <span class="nowrap">CLAIM_TOKEN=<span class="s">&lt;token&gt;</span> sh</span>'
     - title: "Check that the device is online"
-      text: "The device appears online in your console — zero router rules touched. If the device page has no Terminal button, open Plugins and turn on Terminal, Containers, WireGuard and Telemetry."
+      text: "The device appears online in your console — zero router rules touched. If the device page has no Terminal button, open Plugins and turn on Terminal, Containers, WireGuard, Telemetry and Logs."
     - title: "Open a shell, or SSH from your laptop"
       text: "Launch the browser terminal directly. For your own SSH client, create a mesh network (a new organization has none), then forward the device's SSH port with `atoloa-cli` (it needs an account with a password; accounts created with Google or GitHub can't use it yet)."
 
