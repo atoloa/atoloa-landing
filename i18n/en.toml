@@ -36,7 +36,7 @@ footer_tagline = "Beyond remote access — one control plane to run remote Linux
 # Structured data
 org_description = "Atoloa is a zero-inbound-port edge control plane for Linux fleets, AI ops, and B2B2X hardware delivery — combining userspace WireGuard networking, recorded browser terminals, SSO-gated Proxy-Edge with custom domains, container rollouts with host security policies, 38 guardrailed MCP tools, OIDC/SAML SSO, fleet-scoped customer portals, and real-time SIEM streaming."
 schema_subcategory = "Edge fleet control plane, MCP AI Ops, B2B2X customer portals, and zero-trust WireGuard networking"
-schema_os = "Linux (amd64, arm64, armv7, mipsle, mips, mips64le, mips64 softfloat), macOS (arm64, amd64), Windows (cli/agent), Docker"
+schema_os = "Linux (amd64, arm64, armv7, mipsle, mips, mips64le, mips64 softfloat), macOS (arm64, amd64), Windows (amd64, arm64), Docker"
 schema_features = "Userspace WireGuard mesh (P2P direct traffic free) with Atoloa-operated TCP 443 DERP relay fallback; zero-inbound browser terminal with session recording; Proxy-Edge HTTPS URLs with SSO/email gates and custom domains (ACME/BYO TLS); 38 MCP AI Ops tools with OAuth 2.1 human approval queue; container rollouts with dual-enforced host security policy and 180-second agent upgrade watchdog; telemetry, PromQL dashboards, alerts and 32 MiB offline spool; ML-DSA-65 (NIST FIPS 204) device identity, mTLS 1.3, PostgreSQL 16 RLS tenant and B2B2X fleet-scope isolation, OIDC & SAML 2.0 SSO, custom RBAC, and real-time SIEM streaming"
 
 # Telemetry rail

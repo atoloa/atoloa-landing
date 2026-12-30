@@ -7,7 +7,7 @@ aliases:
 
 llmsFacts:
   - "Atoloa is a zero-inbound-port edge control plane for Linux fleets, AI ops, and B2B2X hardware delivery — operated as a managed cloud service at atoloa.com (USD) with optional self-hosted on-premises commercial licensing on Enterprise."
-  - "One outbound-only agent per machine (Linux amd64, arm64, armv7, mipsle, mips, mips64le, mips64 softfloat; macOS arm64, amd64; Windows cli/agent) makes only outbound mTLS connections — zero inbound ports, no public IP and no OS reflashing. Official binaries and SHA-256 manifests are served from dl.atoloa.com/latest/."
+  - "One outbound-only agent per machine (Linux amd64, arm64, armv7, mipsle, mips, mips64le, mips64 softfloat; macOS arm64, amd64; Windows amd64, arm64 via native Windows Service (AtoloaAgent) & install.ps1; Linux has full 6-plugin parity while macOS (launchd) and Windows support core management, MeshCore, Proxy-Edge, telemetry, file logs, and remote shell) makes only outbound mTLS connections — zero inbound ports, no public IP and no OS reflashing. Official binaries and SHA-256 manifests are served from dl.atoloa.com/latest/."
   - "New workspaces auto-provision a Default Mesh bound to the Default Fleet. MeshCore runs WireGuard fully in userspace (wireguard-go + userspace netstack) with NAT hole punching and Atoloa-operated TCP 443 DERP relay fallback. Direct P2P mesh traffic is 100% free and unmetered."
   - "Proxy-Edge publishes revocable HTTPS links to device-local web UIs with three access gates (public, workspace members, or email allowlist): temporary URLs (≤24h, max 2 binds) on Free, permanent unlimited URLs from Starter up, and custom Proxy-Edge domains (ACME On-Demand TLS or BYO certs) on Business (10) and Enterprise (100)."
   - "MCP AI Ops ships all 38 built-in tools on every plan including Free via OAuth 2.1 (RFC 9728). On Free, all mutating actions require human approval in the console queue; Starter and above unlock configurable autonomous write policies. PromQL queries are scoped to the caller's tenant and every tool call is logged."
@@ -20,7 +20,7 @@ llmsFacts:
 hero:
   eyebrow: "EDGE & LINUX FLEET CONTROL PLANE // MCP AI OPS & B2B2X PORTALS"
   title: 'Beyond remote access.<br>Actually <span class="gradient-text">run your Linux fleets</span>.'
-  lead: "<strong>One lightweight binary, zero inbound ports, zero OS reflashing.</strong> Run fleets with 10 free active nodes, browser terminals, and 38 approval-gated MCP tools — or deliver isolated <strong>B2B2X customer portals</strong> with custom Proxy-Edge domains, OIDC/SAML SSO, and real-time SIEM."
+  lead: "<strong>One lightweight binary, zero inbound ports, zero OS reflashing.</strong> Built Linux-first with native macOS and Windows agents — run 10 free active nodes, browser terminals, and 38 approval-gated MCP tools, or deliver isolated <strong>B2B2X customer portals</strong> with custom Proxy-Edge domains, OIDC/SAML SSO, and real-time SIEM."
   primary: "Start free · 10 active nodes"
   secondary:
     text: "Book 15-min Fleet Pilot"
@@ -198,7 +198,7 @@ agent:
       text: "Instant HTTPS URLs gated by public, member SSO, or email allowlist; ACME/BYO custom domains on Business+."
   deployTag: "DEPLOY IN 1 COMMAND"
   deployTitle: "Runs on the hardware you already own"
-  deployText: "Static Go binaries for Linux (amd64 · arm64 · armv7 · mips/mipsle · mips64/mips64le softfloat), macOS, Docker, and Windows. Installer sets up systemd, SysV, OpenWrt procd, or launchd; systemd has the widest production testing."
+  deployText: "Static Go binaries for Linux (amd64 · arm64 · armv7 · mips/mipsle · mips64/mips64le softfloat), macOS (arm64 · amd64), Windows (amd64 · arm64), and Docker. Installers configure systemd, SysV, OpenWrt procd, macOS launchd, or native Windows Service (AtoloaAgent). Linux has full 6-plugin parity; Windows Docker named-pipe and ConPTY support are on the roadmap."
   install:
     label: "INSTALL // CLAIM OR FLEET ENROLLMENT TOKEN"
     copy: "Copy"
@@ -220,8 +220,8 @@ agent:
     - { icon: "chip", name: "Raspberry Pi", arch: "armv7 · arm64" }
     - { icon: "globe", name: "OpenWrt", arch: ".ipk · mips" }
     - { icon: "box", name: "Docker", arch: "multi-arch" }
-    - { icon: "apple", name: "macOS", arch: "arm64 · amd64" }
-    - { icon: "windows", name: "Windows", arch: "cli / agent" }
+    - { icon: "apple", name: "macOS", arch: "arm64 · amd64 · launchd" }
+    - { icon: "windows", name: "Windows", arch: "amd64 · arm64 · svc" }
   replaces:
     - name: "Tailscale / ZeroTier"
       tag: "NO OPS"

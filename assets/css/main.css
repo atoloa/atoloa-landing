@@ -914,6 +914,7 @@ table.table { width: 100%; border-collapse: collapse; font-size: .88rem; min-wid
 }
 .dl-bin-link svg { width: 14px; height: 14px; flex: none; }
 .dl-bin-link:hover { color: var(--cyan-hover); }
+.dl-agent-install { display: grid; gap: 1rem; }
 .dl-agent-install .cmd-strip pre { font-size: 12px; padding: 13px 16px; }
 
 /* ---- Footer ---------------------------------------------------------------- */

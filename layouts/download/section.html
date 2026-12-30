@@ -136,6 +136,16 @@
         <pre><span class="p">$</span> curl -fsSL {{ $api }}/api/v1/agent/install.sh | CLAIM_TOKEN=<span class="s">&lt;token&gt;</span> sh
 <span class="c">{{ .installComment }}</span></pre>
       </div>
+      {{- with .ps1Label }}
+      <div class="cmd-strip">
+        <div class="cmd-strip-bar">
+          <span>{{ . }}</span>
+          <button type="button" class="cmd-copy" data-copy-text="$env:CLAIM_TOKEN='<token>'; irm {{ $api }}/api/v1/agent/install.ps1 | iex" data-copied-label="{{ $.Params.agent.copied }}">{{ $.Params.agent.copy }}</button>
+        </div>
+        <pre><span class="p">PS&gt;</span> $env:CLAIM_TOKEN=<span class="s">'&lt;token&gt;'</span>; irm {{ $api }}/api/v1/agent/install.ps1 | iex
+<span class="c">{{ $.Params.agent.ps1Comment }}</span></pre>
+      </div>
+      {{- end }}
     </div>
 
     <div class="table-wrap" style="margin-top:1.35rem">
@@ -156,8 +166,8 @@
             <td class="mono">{{ .archLabel }}</td>
             <td>{{ .targets }}</td>
             <td>
-              <a class="dl-bin-link" href="{{ $dl }}/atoloa-agent-{{ .os }}-{{ .arch }}">
-                {{ partial "components/icon.html" "download" }}<span>atoloa-agent-{{ .os }}-{{ .arch }}</span>
+              <a class="dl-bin-link" href="{{ $dl }}/atoloa-agent-{{ .os }}-{{ .arch }}{{ .ext }}">
+                {{ partial "components/icon.html" "download" }}<span>atoloa-agent-{{ .os }}-{{ .arch }}{{ .ext }}</span>
               </a>
             </td>
             <td class="mono">

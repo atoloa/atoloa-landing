@@ -7,7 +7,7 @@ aliases:
 
 llmsFacts:
   - "Atoloa 是面向 Linux 设备集群、AI 运维与 B2B2X 硬件交付的零入站端口边缘控制平面，在 atoloa.com 以全球托管云服务提供（美元计价），Enterprise 年度合同支持私有化商业授权。"
-  - "每台机器仅需一个只建立出站 mTLS 连接的轻量二进制（Linux amd64/arm64/armv7/mips*/mips64* 软浮点、macOS arm64/amd64、Windows cli/agent），0 入站端口、无需公网 IP、无需重刷系统镜像；官方二进制与 SHA-256 清单位于 dl.atoloa.com/latest/。"
+  - "每台机器仅需一个只建立出站 mTLS 连接的轻量二进制（Linux amd64/arm64/armv7/mips*/mips64* 软浮点、macOS arm64/amd64、Windows amd64/arm64（原生 Windows Service AtoloaAgent 与 install.ps1）；Linux 具备 6 大插件完整能力，macOS（launchd）与 Windows 支持核心管控、MeshCore、Proxy-Edge、遥测、文件日志与远程终端），0 入站端口、无需公网 IP、无需重刷系统镜像；官方二进制与 SHA-256 清单位于 dl.atoloa.com/latest/。"
   - "新组织自动创建绑定 Default 集群的 Default Mesh。MeshCore 为纯用户态 WireGuard（wireguard-go + 用户态网络栈），优先 NAT 打洞直连，失败经 Atoloa 自营 TCP 443 DERP 密文中继回退。P2P 直连流量 100% 免费不限量。"
   - "Proxy-Edge 为设备本地 Web 界面签发可撤销 HTTPS 链接，支持公开、组织成员 SSO 或邮箱白名单三种鉴权：免费版含临时链接（≤24h、最多 2 端口），Starter 起含永久不限端口链接，Business（10 个）与 Enterprise（100 个）支持 ACME / 自有证书自定义域名。"
   - "MCP AI 运维全套餐（含免费版）通过 OAuth 2.1（RFC 9728）开放全部 38 个内置工具。免费版所有写操作强制进入控制台人工审批队列；Starter 起支持可配置自动写入策略。PromQL 强制改写限定在调用者组织，每次调用记入只可追加审计日志。"
@@ -20,7 +20,7 @@ llmsFacts:
 hero:
   eyebrow: "EDGE & LINUX FLEET CONTROL PLANE // MCP AI 运维与 B2B2X 交付门户"
   title: '不止于远程连上机器。<br>把边缘机群<span class="gradient-text">真正管起来</span>。'
-  lead: "<strong>一个轻量二进制，0 入站端口，不重刷系统。</strong>用 10 台永久免费活跃设备、录制浏览器终端与 38 个受控 MCP 工具快速上手；或直接向客户交付独立隔离的 <strong>B2B2X 运维门户</strong>，自带自定义域名 Proxy-Edge、OIDC/SAML SSO 与实时 SIEM 审计。"
+  lead: "<strong>一个轻量二进制，0 入站端口，不重刷系统。</strong>以 Linux 为一等支持，同时提供原生 macOS 与 Windows Agent——用 10 台永久免费活跃设备、录制浏览器终端与 38 个受控 MCP 工具快速上手；或直接向客户交付独立隔离的 <strong>B2B2X 运维门户</strong>，自带自定义域名 Proxy-Edge、OIDC/SAML SSO 与实时 SIEM 审计。"
   primary: "10 台活跃永久免费"
   secondary:
     text: "预约 15 分钟交付试点"
@@ -198,7 +198,7 @@ agent:
       text: "一键生成公开、成员 SSO 或邮箱白名单链接；Business+ 解锁 ACME/自有证书自定义域名。"
   deployTag: "DEPLOY IN 1 COMMAND"
   deployTitle: "适配你手头已有的全部硬件"
-  deployText: "提供 Linux（amd64 · arm64 · armv7 · mips/mipsle · mips64/mips64le 软浮点）、macOS、Docker 与 Windows 静态 Go 二进制。安装脚本自动配置 systemd、SysV、OpenWrt procd 或 launchd；其中 systemd 生产验证最充分。"
+  deployText: "提供 Linux（amd64 · arm64 · armv7 · mips/mipsle · mips64/mips64le 软浮点）、macOS（arm64 · amd64）、Windows（amd64 · arm64）与 Docker 静态 Go 二进制。安装脚本自动配置 systemd、SysV、OpenWrt procd、macOS launchd 或原生 Windows Service（AtoloaAgent）。Linux 具备 6 大插件完整能力；Windows 容器与 ConPTY 终端持续完善中。"
   install:
     label: "INSTALL // 单机认领或集群批量注册令牌"
     copy: "复制命令"
@@ -220,8 +220,8 @@ agent:
     - { icon: "chip", name: "Raspberry Pi", arch: "armv7 · arm64" }
     - { icon: "globe", name: "OpenWrt", arch: ".ipk · mips" }
     - { icon: "box", name: "Docker", arch: "multi-arch" }
-    - { icon: "apple", name: "macOS", arch: "arm64 · amd64" }
-    - { icon: "windows", name: "Windows", arch: "cli / agent" }
+    - { icon: "apple", name: "macOS", arch: "arm64 · amd64 · launchd" }
+    - { icon: "windows", name: "Windows", arch: "amd64 · arm64 · 服务" }
   replaces:
     - name: "Tailscale / ZeroTier"
       tag: "只管连"

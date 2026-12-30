@@ -1,7 +1,7 @@
 ---
 title: "Download"
-seoTitle: "Download Atoloa — CLI and Outbound Agent for Linux and macOS"
-description: "Download the Atoloa CLI and the outbound-only Atoloa Agent for Linux and macOS, with SHA-256 checksums."
+seoTitle: "Download Atoloa — CLI and Outbound Agent for Linux, macOS & Windows"
+description: "Download the Atoloa CLI and outbound-only Atoloa Agent for Linux, macOS, and Windows (native Windows Service), with SHA-256 checksums."
 eyebrow: "DOWNLOAD CENTER // CLI · AGENT"
 heading: 'Get Atoloa on <span class="gradient-text">every machine</span>.'
 lead: "Install the outbound-only agent on servers, edge gateways and AI hosts in one command, and download atoloa-cli for your laptop. Desktop and mobile apps are in development."
@@ -13,8 +13,8 @@ glance:
   title: "Release overview"
   rows:
     - { label: "Browser console", text: "Works today with zero client install — terminal, logs, container deployment & alerts" }
-    - { label: "atoloa-cli", text: "macOS (`arm64 · amd64`) & Linux (`amd64 · arm64 · armv7`) — direct downloads below" }
-    - { label: "atoloa-agent", text: "Linux (`amd64 · arm64 · armv7 · mips/mipsle · mips64/mips64le`) & macOS — 1-command installer + SHA-256" }
+    - { label: "atoloa-cli", text: "macOS (`arm64 · amd64`), Linux (`amd64 · arm64 · armv7`) & Windows (`amd64 · arm64`) — direct downloads below" }
+    - { label: "atoloa-agent", text: "Linux (`amd64 · arm64 · armv7 · mips/mipsle · mips64/mips64le`), macOS (`launchd`) & Windows (`AtoloaAgent` service via `install.ps1`) — 1-command installer + SHA-256" }
     - { label: "Desktop & mobile", text: "macOS, Windows, Linux, Android & iOS apps — currently in development" }
     - { label: "Integrity", text: "SHA-256 checksums at `dl.atoloa.com/latest/checksums.txt` and `/api/v1/agent/checksum/<os>/<arch>`" }
 
@@ -72,6 +72,8 @@ cli:
     - { os: "linux", arch: "amd64", osLabel: "Linux", archLabel: "amd64 (x86_64)", file: "atoloa-cli-linux-amd64" }
     - { os: "linux", arch: "arm64", osLabel: "Linux", archLabel: "arm64 (ARM64)", file: "atoloa-cli-linux-arm64" }
     - { os: "linux", arch: "armv7", osLabel: "Linux", archLabel: "armv7 (32-bit ARM)", file: "atoloa-cli-linux-armv7" }
+    - { os: "windows", arch: "amd64", osLabel: "Windows", archLabel: "amd64 (x64)", file: "atoloa-cli-windows-amd64.exe" }
+    - { os: "windows", arch: "arm64", osLabel: "Windows", archLabel: "arm64", file: "atoloa-cli-windows-arm64.exe" }
   quickTag: "QUICK INSTALL (MACOS / LINUX)"
   quickTitle: "Download and make executable"
   quickText: "The command shown is for Macs with Apple Silicon; the one the Copy button gives you detects your system. It downloads directly from dl.atoloa.com (use ~/.local/bin if you prefer no sudo; verify SHA-256 against dl.atoloa.com/latest/checksums.txt), then sign in with your email address and password."
@@ -103,10 +105,12 @@ agent:
   eyebrow: "ATOLOA-AGENT · SERVERS, EDGE & AI HOSTS"
   title: "One outbound-only agent for every machine you operate."
   lead: "Generate a one-shot claim token or reusable fleet enrollment token in the console, then run one command. No WireGuard kernel module, no TUN device and no OS reflashing required."
-  installLabel: "RECOMMENDED // AUTO-DETECT OS & ARCH · VERIFIES SHA-256"
+  installLabel: "LINUX & MACOS // AUTO-DETECT OS & ARCH · VERIFIES SHA-256"
   copy: "Copy"
   copied: "Copied ✓"
   installComment: "# Run as root · installs systemd / OpenWrt procd / SysV / launchd service · generates local ML-DSA-65 key · 0 open ports"
+  ps1Label: "WINDOWS (ADMIN POWERSHELL) // NATIVE WINDOWS SERVICE (ATOLOAAGENT) · VERIFIES SHA-256"
+  ps1Comment: "# Run as Administrator · verifies SHA-256 · installs Wintun & native Windows Service AtoloaAgent · 0 open ports"
   colPlatform: "OS"
   colArch: "Architecture"
   colTargets: "Typical hardware"
@@ -122,11 +126,13 @@ agent:
     - { os: "linux", arch: "mips64", osLabel: "Linux", archLabel: "mips64 (softfloat)", targets: "Boards with 64-bit big-endian MIPS chips such as Cavium Octeon" }
     - { os: "darwin", arch: "arm64", osLabel: "macOS", archLabel: "arm64", targets: "Apple Silicon Mac mini / Mac Studio AI agent hosts" }
     - { os: "darwin", arch: "amd64", osLabel: "macOS", archLabel: "amd64", targets: "Intel Mac hosts and CI runners" }
-  verifyNote: 'Every agent binary has a matching SHA-256 digest at <code>/api/v1/agent/checksum/&lt;os&gt;/&lt;arch&gt;</code> and in <a href="https://dl.atoloa.com/latest/checksums.txt">checksums.txt</a>. The installer sets up a systemd, SysV, OpenWrt procd or launchd service; systemd installs have had the most testing. An OpenWrt .ipk package is available; it has had less testing, and on OpenWrt the port list can''t be set yet. See <a href="/security/">Security architecture</a>.'
+    - { os: "windows", arch: "amd64", ext: ".exe", osLabel: "Windows", archLabel: "amd64 (x64)", targets: "Industrial PCs, retail kiosks, Windows servers (native Windows Service)" }
+    - { os: "windows", arch: "arm64", ext: ".exe", osLabel: "Windows", archLabel: "arm64", targets: "ARM64 Windows edge & desktop hosts (native Windows Service)" }
+  verifyNote: 'Every agent binary has a matching SHA-256 digest at <code>/api/v1/agent/checksum/&lt;os&gt;/&lt;arch&gt;</code> and in <a href="https://dl.atoloa.com/latest/checksums.txt">checksums.txt</a>. <code>install.sh</code> configures systemd, SysV, OpenWrt procd, or macOS launchd; <code>install.ps1</code> registers the native Windows Service <code>AtoloaAgent</code>. Linux (systemd) has the widest production testing and full 6-plugin parity (including Docker/Podman containers, journald, full PTY, and 180s rollback watchdog). macOS supports core management, MeshCore, Proxy-Edge, native PTY terminal, telemetry, and file logs (set <code>DOCKER_HOST</code> for Docker Desktop). Windows supports core management, MeshCore, Proxy-Edge, telemetry, file logs, and a pipe-backed PowerShell/CMD terminal (Windows Docker named-pipe and ConPTY resize are on the roadmap). An OpenWrt .ipk package is available; it has had less testing, and on OpenWrt the port list can''t be set yet. See <a href="/security/">Security architecture</a>.'
 
 faq:
   - q: "What is the difference between Atoloa Agent, atoloa-cli and the desktop and mobile apps?"
-    a: "Install **Atoloa Agent** (`atoloa-agent`) on the machines you operate — servers, edge gateways, Raspberry Pi or Mac mini AI hosts. Use the **browser console**, or **atoloa-cli** on your laptop to forward ports to a device (it needs an account with a password; accounts created with Google or GitHub can't use it yet). The **desktop and mobile apps** are in development."
+    a: "Install **Atoloa Agent** (`atoloa-agent`) on the machines you operate — Linux servers, edge gateways, Raspberry Pi, Mac mini AI hosts, or Windows PCs and kiosks. Use the **browser console**, or **atoloa-cli** on your laptop to forward ports to a device (it needs an account with a password; accounts created with Google or GitHub can't use it yet). The **desktop and mobile apps** are in development."
   - q: "Do I need to install anything on my phone or borrowed laptop to access my machines?"
     a: "No. Sign in to `console.atoloa.com` from any modern browser to open a role-gated terminal, tail live logs, check telemetry or deploy containers — zero local client required."
   - q: "How do I connect ESP32 microcontrollers, IP cameras or PLCs?"
