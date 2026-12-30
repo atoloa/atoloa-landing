@@ -31,7 +31,7 @@ footer_legal = "法律信息"
 footer_language = "语言切换"
 footer_privacy = "隐私政策"
 footer_terms = "服务条款"
-footer_tagline = "Tailscale 帮你连上机器；Atoloa 帮你把机器管起来、安全交给 AI，并交付给独立隔离的客户门户。"
+footer_tagline = "不止于远程连上机器——一套控制面管好分布式 Linux 与边缘机群，安全接入 AI 运维并交付独立客户门户。"
 
 # 结构化数据
 org_description = "Atoloa 是面向 Linux 设备集群、AI 运维与 B2B2X 硬件交付的零入站端口边缘控制平面：集成用户态 WireGuard 组网、带录制的浏览器终端、带自定义域名的 SSO Proxy-Edge、支持宿主安全策略的容器发布、38 个受护栏约束的 MCP 工具、OIDC/SAML SSO、集群级客户门户与实时 SIEM 流式审计。"

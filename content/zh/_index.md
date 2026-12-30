@@ -1,7 +1,7 @@
 ---
 title: "Atoloa"
 seoTitle: "Atoloa — 边缘设备集群控制平面、MCP AI 运维与 B2B2X 客户门户"
-description: "Tailscale 帮你连上机器；Atoloa 帮你把机器管起来、安全交给 AI、并交付给独立隔离的客户门户。10 台活跃设备永久免费，内置 38 个受控 MCP 工具、自定义域名 SSO 代理与 PG 16 RLS 多客户隔离。"
+description: "不止于远程连上机器，把边缘机群真正管起来。一个单向出站 Agent，提供 10 台永久免费活跃设备、录制浏览器终端、自定义域名 SSO 代理、38 个受控 MCP 工具与 PG 16 RLS 独立客户门户。"
 aliases:
   - "/features/"
 
@@ -19,7 +19,7 @@ llmsFacts:
 
 hero:
   eyebrow: "EDGE & LINUX FLEET CONTROL PLANE // MCP AI 运维与 B2B2X 交付门户"
-  title: 'Tailscale 帮你连上机器。<br>Atoloa <span class="gradient-text">帮你真正管起来</span>。'
+  title: '不止于远程连上机器。<br>把边缘机群<span class="gradient-text">真正管起来</span>。'
   lead: "<strong>一个轻量二进制，0 入站端口，不重刷系统。</strong>用 10 台永久免费活跃设备、录制浏览器终端与 38 个受控 MCP 工具快速上手；或直接向客户交付独立隔离的 <strong>B2B2X 运维门户</strong>，自带自定义域名 Proxy-Edge、OIDC/SAML SSO 与实时 SIEM 审计。"
   primary: "10 台活跃永久免费"
   secondary:
@@ -405,7 +405,7 @@ pricing:
 
 faq:
   - q: "和 Tailscale、ZeroTier、NetBird 有什么本质区别？"
-    a: "Tailscale 帮你连上机器；Atoloa 帮你把机器管起来。除纯用户态 WireGuard 组网（P2P 直连免费、TCP 443 DERP 兜底）外，Atoloa 将录制浏览器终端、带自定义域名的 SSO Proxy-Edge、支持宿主安全策略的容器发布、32 MiB 断网缓冲、38 个受控 MCP 工具与 B2B2X 客户门户集成进同一个控制平面。桌面与手机客户端仍在开发中，笔记本和手机继续用原有 VPN，Linux 集群交给 Atoloa。"
+    a: "Tailscale 解决网络连通层，Atoloa 提供完整的机群控制平面。除纯用户态 WireGuard 组网（P2P 直连免费、TCP 443 DERP 兜底）外，Atoloa 将录制浏览器终端、带自定义域名的 SSO Proxy-Edge、支持宿主安全策略的容器发布、32 MiB 断网缓冲、38 个受控 MCP 工具与 B2B2X 客户门户集成进同一个控制平面。桌面与手机客户端仍在开发中，笔记本和手机继续用原有 VPN，Linux 集群交给 Atoloa。"
   - q: "能直接用来给多个付费客户交付独立隔离的门户（B2B2X）吗？"
     a: "可以。Business 和 Enterprise 支持最多 25 个自定义 RBAC 角色，并由 PostgreSQL 16 强制行级安全（RLS）把客户成员严格限制在指定集群内；叠加 CNAME 校验的自定义 Proxy-Edge 域名（ACME 或自有证书）与 OIDC/SAML 2.0 SSO，每个买家只能看到并操作自己的设备。"
   - q: "需要像 balena 一样重刷 OS 吗？容器能访问 /dev 吗？"

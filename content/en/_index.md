@@ -1,7 +1,7 @@
 ---
 title: "Atoloa"
 seoTitle: "Atoloa — Edge Fleet Control Plane, MCP AI Ops & B2B2X Portals"
-description: "Tailscale connects your machines. Atoloa actually runs them. One outbound-only agent gives you 10 free active nodes, a recorded browser terminal, SSO Proxy-Edge with custom domains, 38 guardrailed MCP tools, and isolated B2B2X customer portals."
+description: "Beyond remote access — actually run your Linux fleets. One outbound-only agent gives you 10 free active nodes, a recorded browser terminal, SSO Proxy-Edge with custom domains, 38 guardrailed MCP tools, and isolated B2B2X customer portals."
 aliases:
   - "/features/"
 
@@ -19,7 +19,7 @@ llmsFacts:
 
 hero:
   eyebrow: "EDGE & LINUX FLEET CONTROL PLANE // MCP AI OPS & B2B2X PORTALS"
-  title: 'Tailscale connects your machines.<br>Atoloa <span class="gradient-text">actually runs them</span>.'
+  title: 'Beyond remote access.<br>Actually <span class="gradient-text">run your Linux fleets</span>.'
   lead: "<strong>One lightweight binary, zero inbound ports, zero OS reflashing.</strong> Run fleets with 10 free active nodes, browser terminals, and 38 approval-gated MCP tools — or deliver isolated <strong>B2B2X customer portals</strong> with custom Proxy-Edge domains, OIDC/SAML SSO, and real-time SIEM."
   primary: "Start free · 10 active nodes"
   secondary:
@@ -405,7 +405,7 @@ pricing:
 
 faq:
   - q: "Why choose Atoloa over Tailscale, ZeroTier, or NetBird?"
-    a: "Tailscale connects your machines; Atoloa actually runs them. Alongside userspace WireGuard networking (with free P2P direct traffic and TCP 443 DERP fallback), Atoloa puts recorded browser terminals, SSO Proxy-Edge with custom domains, container rollouts with host security policies, 32 MiB offline telemetry spool, 38 guardrailed MCP tools, and B2B2X customer portals in one control plane. Desktop and mobile client apps are still in development — keep Tailscale for employee laptops/phones and run your Linux fleets here."
+    a: "Tailscale is a connectivity layer; Atoloa is a full fleet control plane. Alongside userspace WireGuard networking (with free P2P direct traffic and TCP 443 DERP fallback), Atoloa puts recorded browser terminals, SSO Proxy-Edge with custom domains, container rollouts with host security policies, 32 MiB offline telemetry spool, 38 guardrailed MCP tools, and B2B2X customer portals in one control plane. Desktop and mobile client apps are still in development — keep Tailscale for employee laptops/phones and run your Linux fleets here."
   - q: "Can we deliver isolated dashboards to multiple paying customers (B2B2X)?"
     a: "Yes. On Business and Enterprise, you can create custom RBAC roles (up to 25) and restrict customer users to specific fleets via fail-closed PostgreSQL 16 Row-Level Security. Pair that with CNAME-verified custom Proxy-Edge domains (ACME or BYO TLS) and OIDC/SAML 2.0 SSO so each buyer sees only their own hardware."
   - q: "Do I have to reflash my OS like balenaOS, and can containers access /dev?"

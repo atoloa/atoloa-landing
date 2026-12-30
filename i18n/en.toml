@@ -31,7 +31,7 @@ footer_legal = "Legal"
 footer_language = "Language"
 footer_privacy = "Privacy"
 footer_terms = "Terms"
-footer_tagline = "Tailscale connects your machines. Atoloa actually runs them — and lets you safely hand them to AI agents or isolated customer portals."
+footer_tagline = "Beyond remote access — one control plane to run remote Linux fleets, guard AI agents, and deliver isolated customer portals."
 
 # Structured data
 org_description = "Atoloa is a zero-inbound-port edge control plane for Linux fleets, AI ops, and B2B2X hardware delivery — combining userspace WireGuard networking, recorded browser terminals, SSO-gated Proxy-Edge with custom domains, container rollouts with host security policies, 38 guardrailed MCP tools, OIDC/SAML SSO, fleet-scoped customer portals, and real-time SIEM streaming."
