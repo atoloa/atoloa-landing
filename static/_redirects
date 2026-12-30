@@ -1,0 +1,72 @@
+# Permanent 301 redirects for all 27 legacy Hugo aliases on atoloa.com
+
+# Default language prefix alias (1)
+/en / 301
+/en/ / 301
+
+# Legacy /features aliases (2)
+/features / 301
+/features/ / 301
+/zh/features /zh/ 301
+/zh/features/ /zh/ 301
+
+# Legacy /vs hub aliases (2)
+/vs /compare/ 301
+/vs/ /compare/ 301
+/zh/vs /zh/compare/ 301
+/zh/vs/ /zh/compare/ 301
+
+# Legacy /vs/<competitor> aliases — English (8)
+/vs/tailscale /compare/tailscale/ 301
+/vs/tailscale/ /compare/tailscale/ 301
+/vs/balena /compare/balena/ 301
+/vs/balena/ /compare/balena/ 301
+/vs/teleport /compare/teleport/ 301
+/vs/teleport/ /compare/teleport/ 301
+/vs/cloudflare-tunnel /compare/cloudflare-tunnel/ 301
+/vs/cloudflare-tunnel/ /compare/cloudflare-tunnel/ 301
+/vs/ewon-teltonika /compare/ewon-teltonika/ 301
+/vs/ewon-teltonika/ /compare/ewon-teltonika/ 301
+/vs/frp-ngrok /compare/frp-ngrok/ 301
+/vs/frp-ngrok/ /compare/frp-ngrok/ 301
+/vs/netbird-headscale /compare/netbird-headscale/ 301
+/vs/netbird-headscale/ /compare/netbird-headscale/ 301
+/vs/zerotier /compare/zerotier/ 301
+/vs/zerotier/ /compare/zerotier/ 301
+
+# Legacy /zh/vs/<competitor> aliases — Chinese (8)
+/zh/vs/tailscale /zh/compare/tailscale/ 301
+/zh/vs/tailscale/ /zh/compare/tailscale/ 301
+/zh/vs/balena /zh/compare/balena/ 301
+/zh/vs/balena/ /zh/compare/balena/ 301
+/zh/vs/teleport /zh/compare/teleport/ 301
+/zh/vs/teleport/ /zh/compare/teleport/ 301
+/zh/vs/cloudflare-tunnel /zh/compare/cloudflare-tunnel/ 301
+/zh/vs/cloudflare-tunnel/ /zh/compare/cloudflare-tunnel/ 301
+/zh/vs/ewon-teltonika /zh/compare/ewon-teltonika/ 301
+/zh/vs/ewon-teltonika/ /zh/compare/ewon-teltonika/ 301
+/zh/vs/frp-ngrok /zh/compare/frp-ngrok/ 301
+/zh/vs/frp-ngrok/ /zh/compare/frp-ngrok/ 301
+/zh/vs/netbird-headscale /zh/compare/netbird-headscale/ 301
+/zh/vs/netbird-headscale/ /zh/compare/netbird-headscale/ 301
+/zh/vs/zerotier /zh/compare/zerotier/ 301
+/zh/vs/zerotier/ /zh/compare/zerotier/ 301
+
+# Legacy /solutions aliases — English & Chinese (4)
+/solutions/edge-computing /solutions/ 301
+/solutions/edge-computing/ /solutions/ 301
+/solutions/iot-management /solutions/ 301
+/solutions/iot-management/ /solutions/ 301
+/zh/solutions/edge-computing /zh/solutions/ 301
+/zh/solutions/edge-computing/ /zh/solutions/ 301
+/zh/solutions/iot-management /zh/solutions/ 301
+/zh/solutions/iot-management/ /zh/solutions/ 301
+
+# Legacy /blog/getting-started-with-weave aliases — English & Chinese (2)
+/blog/getting-started-with-weave /blog/getting-started-with-atoloa/ 301
+/blog/getting-started-with-weave/ /blog/getting-started-with-atoloa/ 301
+/zh/blog/getting-started-with-weave /zh/blog/getting-started-with-atoloa/ 301
+/zh/blog/getting-started-with-weave/ /zh/blog/getting-started-with-atoloa/ 301
+
+# Catch-all for any deep /en/* links
+/en/* /:splat 301

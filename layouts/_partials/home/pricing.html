@@ -1,5 +1,5 @@
 {{- /* 07 // Homepage pricing: 3 commitments strip + interactive Fleet Cost Estimator
-       (driven strictly by data/pricing.json Catalog v6) + 4-tier cards + Enterprise row. */ -}}
+       (driven strictly by data/pricing.json) with scenario chips + 4-tier cards + Enterprise row. */ -}}
 {{- with .Params.pricing }}
 {{- $plans := where hugo.Data.pricing.plans "slug" "ne" "plus" -}}
 {{- $free := index (where $plans "slug" "trial") 0 -}}
@@ -10,15 +10,20 @@
 {{- $proM := partial "func/plan-price.html" (dict "plan" $pro "period" "month") -}}
 {{- $bizM := partial "func/plan-price.html" (dict "plan" $biz "period" "month") -}}
 {{- $catalog := dict
-  "freeMax" $free.max_devices
-  "starterMax" $starter.max_devices
+  "freeMax" (int $free.max_devices)
+  "freeName" $free.display_name
+  "starterMax" (int $starter.max_devices)
+  "starterName" $starter.display_name
   "starterPrice" (div (float $starterM.amount_minor) 100)
   "starterAddon" (div (float $starter.overage_device_price_minor) 100)
-  "proMax" $pro.max_devices
+  "proMax" (int $pro.max_devices)
+  "proName" $pro.display_name
   "proPrice" (div (float $proM.amount_minor) 100)
   "proAddon" (div (float $pro.overage_device_price_minor) 100)
-  "bizMax" $biz.max_devices
+  "bizMax" (int $biz.max_devices)
+  "bizName" $biz.display_name
   "bizPrice" (div (float $bizM.amount_minor) 100)
+  "loginURL" site.Params.loginURL
 -}}
 <section class="section section-alt" id="pricing">
   <div class="container">
@@ -49,6 +54,10 @@
       "bizDetail" (partial "func/fill.html" .bizDetail)
       "foreverUnit" .foreverUnit
       "monthUnit" .monthUnit
+      "ctaFree" (T "calc_cta_free")
+      "ctaPlan" (T "calc_cta_plan")
+      "b2bNote" (T "calc_b2b_note")
+      "ssoNote" (T "calc_sso_note")
     -}}
     <div class="calc-box" data-fleet-calc data-catalog='{{ $catalog | jsonify }}' data-i18n='{{ $i18n | jsonify }}'>
       <div class="calc-top">
@@ -58,12 +67,20 @@
         </div>
         <div class="calc-count"><span data-calc-num>{{ $starter.max_devices }}</span><span class="unit">{{ .unit }}</span></div>
       </div>
-      <input type="range" class="calc-slider" min="1" max="{{ $biz.max_devices }}" value="{{ $starter.max_devices }}" aria-label="{{ .ariaLabel }}">
+      <input type="range" class="calc-slider" min="1" max="{{ int $biz.max_devices }}" value="{{ int $starter.max_devices }}" aria-label="{{ .ariaLabel }}">
+      <div class="calc-needs" role="group" aria-label="{{ T "calc_needs_label" }}">
+        <span class="calc-needs-label">{{ T "calc_needs_label" }}:</span>
+        <button type="button" class="calc-chip" data-calc-need="b2b" aria-pressed="false">{{ T "calc_chip_b2b" }}</button>
+        <button type="button" class="calc-chip" data-calc-need="sso" aria-pressed="false">{{ T "calc_chip_sso" }}</button>
+      </div>
       <div class="calc-result">
         <div>
           <div class="calc-plan-name" data-calc-plan>{{ .defaultPlan }}</div>
           <div class="calc-price" data-calc-price>{{ partial "func/fill.html" .defaultPrice | safeHTML }}</div>
           <p class="calc-detail" data-calc-detail>{{ replace (partial "func/fill.html" .defaultDetail) "{per}" $starterPer }}</p>
+          <div class="calc-cta-row">
+            <a class="btn btn-bone btn-sm" data-calc-cta href="{{ site.Params.loginURL }}?plan=starter&billing=monthly">{{ replace (T "calc_cta_plan") "{plan}" $starter.display_name }}</a>
+          </div>
         </div>
         <div class="calc-includes">
           {{- range .includes }}<span>{{ . }}</span>{{ end }}

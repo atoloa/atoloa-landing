@@ -1,27 +1,63 @@
 {{- $docs := partial "func/docs-url.html" (dict) -}}
 {{- $isZh := eq .Language.Lang "zh" -}}
+{{- $homeURL := site.Home.Permalink -}}
 # Atoloa
 
-> {{ site.Language.Params.description }}
+> {{ site.Language.Params.description | plainify | htmlUnescape }}
 
 {{ T "org_description" }}
 {{ with .Params.llmsFacts }}
 {{ if $isZh }}## 关键事实{{ else }}## Key facts{{ end }}
 {{ range . }}
-- {{ partial "func/fill.html" . }}
+- {{ partial "func/fill.html" . | plainify | htmlUnescape }}
 {{- end }}
 {{ end }}
-{{ if $isZh }}## 价格（{{ site.Params.currency }}，{{ site.BaseURL }}）{{ else }}## Pricing ({{ site.Params.currency }}, {{ site.BaseURL }}){{ end }}
+{{ if $isZh }}## 价格（{{ site.Params.currency }}，{{ $homeURL }}）{{ else }}## Pricing ({{ site.Params.currency }}, {{ $homeURL }}){{ end }}
 {{ range where hugo.Data.pricing.plans "slug" "ne" "plus" }}
   {{- $m := partial "func/plan-price.html" (dict "plan" . "period" "month") -}}
-  {{- $y := partial "func/plan-price.html" (dict "plan" . "period" "year") }}
-- {{ .display_name }}: {{ with $m }}{{ partial "func/money.html" (dict "minor" .amount_minor) }}{{ if $isZh }}/月{{ else }}/month{{ end }}{{ end }}{{ with $y }}{{ if $m }}, {{ end }}{{ partial "func/money.html" (dict "minor" .amount_minor) }}{{ if $isZh }}/年{{ else }}/year{{ end }}{{ end }} — {{ if $isZh }}{{ .max_devices }} 台活跃设备（归档免费），{{ .max_members }} 个席位，{{ .max_client_peers }} 台个人机器，遥测与日志保留 {{ .telemetry_retention_days }} 天，审计保留 {{ .audit_retention_days }} 天，每月中继与代理流量 {{ partial "func/bytes.html" .max_relay_egress_bytes_month }}（P2P 直连免费）。{{ else }}{{ .max_devices }} active devices (archived free), {{ .max_members }} seats, {{ .max_client_peers }} personal machines, {{ .telemetry_retention_days }}-day telemetry and log retention, {{ .audit_retention_days }}-day audit retention, {{ partial "func/bytes.html" .max_relay_egress_bytes_month }} relay & proxy egress per month (P2P free).{{ end }}
+  {{- $y := partial "func/plan-price.html" (dict "plan" . "period" "year") -}}
+  {{- $roles := .soft_limits.max_custom_roles | default 0 -}}
+  {{- $domains := .soft_limits.max_custom_proxy_domains | default 0 -}}
+  {{- $siem := .soft_limits.max_siem_sinks | default 0 }}
+- {{ .display_name }}: {{ with $m }}{{ partial "func/money.html" (dict "minor" .amount_minor) }}{{ if $isZh }}/月{{ else }}/month{{ end }}{{ end }}{{ with $y }}{{ if $m }}, {{ end }}{{ partial "func/money.html" (dict "minor" .amount_minor) }}{{ if $isZh }}/年{{ else }}/year{{ end }}{{ end }} — {{ if $isZh }}{{ int .max_devices }} 台活跃设备（归档免费），{{ int .max_members }} 个席位，{{ int .max_client_peers }} 台个人机器，遥测与日志保留 {{ int .telemetry_retention_days }} 天，审计保留 {{ int .audit_retention_days }} 天，每月中继与代理流量 {{ partial "func/bytes.html" .max_relay_egress_bytes_month }}（P2P 直连免费）{{ if gt $roles 0 }}，{{ int $roles }} 个自定义 RBAC 角色与 B2B2X 门户{{ end }}{{ if gt $domains 0 }}，{{ int $domains }} 个自定义域名{{ end }}{{ if .features.oidc_sso }}，OIDC/SAML SSO{{ end }}{{ if gt $siem 0 }}，{{ int $siem }} 个 SIEM 目标{{ end }}。{{ else }}{{ int .max_devices }} active devices (archived free), {{ int .max_members }} seats, {{ int .max_client_peers }} personal machines, {{ int .telemetry_retention_days }}-day telemetry & log retention, {{ int .audit_retention_days }}-day audit retention, {{ partial "func/bytes.html" .max_relay_egress_bytes_month }} relay & proxy egress/month (P2P free){{ if gt $roles 0 }}, {{ int $roles }} custom RBAC roles & B2B2X portals{{ end }}{{ if gt $domains 0 }}, {{ int $domains }} custom Proxy-Edge domains{{ end }}{{ if .features.oidc_sso }}, OIDC/SAML SSO{{ end }}{{ if gt $siem 0 }}, {{ int $siem }} SIEM sinks{{ end }}.{{ end }}
 {{- end }}
 
-{{ if $isZh }}## 页面{{ else }}## Pages{{ end }}
-{{ range where site.Pages "Kind" "in" (slice "section" "page") }}
-  {{- if not .Params.noindex }}
-- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ partial "func/fill.html" . }}{{ end }}
+{{ if $isZh }}## 核心页面{{ else }}## Core{{ end }}
+{{- range slice "/pricing" "/security" "/download" "/contact" }}
+  {{- with site.GetPage . }}
+    {{- if not .Params.noindex }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ partial "func/fill.html" . | plainify | htmlUnescape }}{{ end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+
+{{ if $isZh }}## 解决方案{{ else }}## Solutions{{ end }}
+{{- with site.GetPage "/solutions" }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ partial "func/fill.html" . | plainify | htmlUnescape }}{{ end }}
+  {{- range .RegularPages.ByWeight }}
+    {{- if not .Params.noindex }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ partial "func/fill.html" . | plainify | htmlUnescape }}{{ end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+
+{{ if $isZh }}## 产品对比{{ else }}## Comparisons{{ end }}
+{{- with site.GetPage "/compare" }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ partial "func/fill.html" . | plainify | htmlUnescape }}{{ end }}
+  {{- range .RegularPages.ByWeight }}
+    {{- if not .Params.noindex }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ partial "func/fill.html" . | plainify | htmlUnescape }}{{ end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+
+{{ if $isZh }}## 技术博客{{ else }}## Engineering Blog{{ end }}
+{{- with site.GetPage "/blog" }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ partial "func/fill.html" . | plainify | htmlUnescape }}{{ end }}
+  {{- range .RegularPages.ByDate.Reverse }}
+    {{- if not .Params.noindex }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ partial "func/fill.html" . | plainify | htmlUnescape }}{{ end }}
+    {{- end }}
   {{- end }}
 {{- end }}
 
@@ -35,6 +71,11 @@
 ## Optional
 
 - [{{ if $isZh }}本站全文{{ else }}Full text of this site{{ end }}]({{ "llms-full.txt" | absLangURL }})
+{{- range slice "/privacy" "/terms" }}
+  {{- with site.GetPage . }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ partial "func/fill.html" . | plainify | htmlUnescape }}{{ end }}
+  {{- end }}
+{{- end }}
 {{- range .Translations }}
 - [{{ .Language.Label }}]({{ .Permalink }}llms.txt)
 {{- end }}

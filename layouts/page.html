@@ -1,10 +1,23 @@
 {{ define "main" }}
-  {{ partial "components/page-hero.html" . }}
-  <section class="section" style="padding-top:4rem">
-    <div class="container">
-      <div class="prose">{{ .Content }}</div>
-    </div>
-  </section>
+  <article>
+    {{ partial "components/page-hero.html" . }}
+    <section class="section" style="padding-top:3.5rem">
+      <div class="container">
+        {{- with .Params.image }}
+        <figure class="post-cover">
+          <img src="{{ . | relURL }}" alt="{{ $.Title }}" loading="eager" decoding="async">
+        </figure>
+        {{- end }}
+        <div class="prose">{{ partial "func/fill.html" (string .Content) | safeHTML }}</div>
+        {{- if and (eq .Section "blog") .Parent }}
+        <p class="post-back"><a class="link-arrow" href="{{ .Parent.RelPermalink }}">{{ T "back_to_blog" }}{{ partial "components/icon.html" "arrow" }}</a></p>
+        {{- end }}
+      </div>
+    </section>
+  </article>
+  {{- if eq .Section "blog" }}
+  {{ partial "components/related.html" . }}
+  {{- end }}
   {{ partial "components/faq.html" (dict "page" .) }}
   {{ if not .Params.noCTA }}{{ partial "components/cta.html" . }}{{ end }}
 {{ end }}

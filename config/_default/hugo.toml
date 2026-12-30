@@ -14,10 +14,6 @@ disableKinds = ['taxonomy', 'term']
 [markup.goldmark.renderer]
   unsafe = true
 
-[sitemap]
-  changeFreq = 'weekly'
-  priority = 0.5
-
 # llms.txt / llms-full.txt: plain-text descriptions of the product for answer
 # engines (https://llmstxt.org/). Generated from the same content as the HTML
 # pages, so they cannot drift from what the site says.
@@ -37,7 +33,7 @@ disableKinds = ['taxonomy', 'term']
   notAlternative = true
 
 [outputs]
-  home = ['html', 'rss', 'llms', 'llmsfull']
+  home = ['html', 'llms', 'llmsfull']
   section = ['html']
   page = ['html']
 

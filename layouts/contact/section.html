@@ -1,6 +1,10 @@
 {{ define "main" }}
   {{ partial "components/page-hero.html" . }}
 
+  {{- $pf := .Params.pilotForm | default dict -}}
+  {{- $devicesOptions := $pf.devicesOptions | default (slice "1–10" "11–50" "51–300" "300+") -}}
+  {{- $goalOptions := $pf.goalOptions | default (slice (T "pilot_goal_1") (T "pilot_goal_2") (T "pilot_goal_3") (T "pilot_goal_4")) -}}
+
   {{- with .Params.channels }}
   <section class="section" style="padding-top:3.5rem">
     <div class="container">
@@ -14,9 +18,10 @@
       <div class="contact-grid">
         {{- range . }}
         {{- $email := .email | default site.Params.contactEmail -}}
+        {{- $subject := .subject | default ($pf.subjectPrefix | default "Atoloa 15-min Fleet Delivery Pilot") -}}
         {{- $href := printf "mailto:%s" $email -}}
-        {{- if .subject }}
-          {{- $href = printf "mailto:%s?subject=%s" $email (replace (urlquery .subject) "+" "%20") -}}
+        {{- if $subject }}
+          {{- $href = printf "mailto:%s?subject=%s" $email (replace (urlquery $subject) "+" "%20") -}}
         {{- end }}
         <article class="card contact-card{{ if .featured }} is-featured{{ end }}"{{ with .id }} id="{{ . }}"{{ end }}>
           {{- with .icon }}<span class="icon-box">{{ partial "components/icon.html" . }}</span>{{ end }}
@@ -24,6 +29,63 @@
           <h3 class="h-card">{{ .title }}</h3>
           <p>{{ .text }}</p>
           {{- with .meta }}<p class="contact-card-meta">{{ . }}</p>{{ end }}
+
+          {{- if eq .id "pilot" }}
+          <form class="pilot-form"
+            data-pilot-form
+            data-email="{{ $email }}"
+            data-subject="{{ $pf.subjectPrefix | default $subject }}"
+            data-invalid-email="{{ $pf.invalidEmail | default (T "pilot_invalid_email") }}"
+            novalidate>
+            <div class="pilot-form-grid">
+              <label class="pilot-field">
+                <span>{{ $pf.emailLabel | default (T "pilot_email_label") }}</span>
+                <input class="pilot-input" type="email" name="email" autocomplete="email" required placeholder="{{ $pf.emailPlaceholder | default (T "pilot_email_placeholder") }}">
+              </label>
+              <label class="pilot-field">
+                <span>{{ $pf.devicesLabel | default (T "pilot_devices_label") }}</span>
+                <select class="pilot-select" name="devices">
+                  {{- range $devicesOptions }}
+                  <option value="{{ . }}">{{ . }}</option>
+                  {{- end }}
+                </select>
+              </label>
+              <label class="pilot-field pilot-field-full">
+                <span>{{ $pf.goalLabel | default (T "pilot_goal_label") }}</span>
+                <select class="pilot-select" name="goal">
+                  {{- range $goalOptions }}
+                  <option value="{{ . }}">{{ . }}</option>
+                  {{- end }}
+                </select>
+              </label>
+              <label class="pilot-field pilot-field-full">
+                <span>{{ $pf.notesLabel | default (T "pilot_notes_label") }}</span>
+                <textarea class="pilot-textarea" name="notes" rows="2" placeholder="{{ $pf.notesPlaceholder | default (T "pilot_notes_placeholder") }}"></textarea>
+              </label>
+            </div>
+            <p class="pilot-form-error" data-pilot-error role="alert" hidden></p>
+            <div class="contact-card-actions">
+              <button type="submit" class="btn btn-bone btn-sm">{{ $pf.submitLabel | default (T "pilot_submit_label") }}{{ partial "components/icon.html" "arrow" }}</button>
+              <button type="button" class="btn btn-wire btn-sm" data-pilot-copy data-copied-label="{{ $pf.copiedLabel | default (T "pilot_copied_label") }}">{{ $pf.copyLabel | default (T "pilot_copy_label") }}</button>
+              {{- with site.Params.bookingURL }}
+              <a class="btn btn-wire btn-sm" href="{{ . }}" target="_blank" rel="noopener">{{ $pf.bookingLabel | default (T "pilot_booking_label") }}{{ partial "components/icon.html" "arrow" }}</a>
+              {{- end }}
+              {{- with .link }}
+                {{- $target := .url -}}
+                {{- if eq .type "docs" }}
+                  {{- $target = partial "func/docs-url.html" (dict "path" (.path | default "")) -}}
+                {{- else if and (hasPrefix .url "/") (not (hasPrefix .url "//")) }}
+                  {{- $target = strings.TrimPrefix "/" .url | relLangURL -}}
+                {{- end }}
+              <a class="link-arrow contact-card-link" href="{{ $target }}">{{ .label }}{{ partial "components/icon.html" "arrow" }}</a>
+              {{- end }}
+            </div>
+            <p class="pilot-form-note">{{ T "pilot_form_note" }}</p>
+            <noscript>
+              <p class="pilot-form-note"><a href="{{ $href }}">{{ .cta | default $email }}</a></p>
+            </noscript>
+          </form>
+          {{- else }}
           <div class="contact-card-actions">
             <a class="btn {{ if .featured }}btn-bone{{ else }}btn-wire{{ end }} btn-sm" href="{{ $href }}" data-track="contact_email_click" data-channel="{{ .id | default .title }}">{{ .cta | default $email }}{{ partial "components/icon.html" "arrow" }}</a>
             {{- with .link }}
@@ -36,6 +98,7 @@
             <a class="link-arrow contact-card-link" href="{{ $target }}">{{ .label }}{{ partial "components/icon.html" "arrow" }}</a>
             {{- end }}
           </div>
+          {{- end }}
         </article>
         {{- end }}
       </div>

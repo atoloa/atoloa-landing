@@ -1,26 +1,28 @@
 ---
 title: "Atoloa 与 ZeroTier 对比"
 linkTitle: "Atoloa 对比 ZeroTier"
-seoTitle: "Atoloa 和 ZeroTier 对比：WireGuard 组网 + 集群运维，还是二层虚拟网络"
-description: "ZeroTier 用自有协议构建二层虚拟网络；Atoloa 用 P2P 免费 WireGuard 组网，并提供录制浏览器终端、带宿主安全策略的容器部署、38 个 MCP 工具、OIDC/SAML SSO 与 B2B2X 客户门户。含 ZeroTier 2025 年控制器许可证变更说明。"
+seoTitle: "Atoloa vs ZeroTier：三层组网运维对比二层"
+description: "对比 Atoloa 与 ZeroTier：二层网络 vs 10 台商用免费 WireGuard 运维面，含最新定价、38 MCP 与 1.16.0 许可。"
+date: 2026-09-15
+lastmod: 2026-12-30
 icon: "globe"
 weight: 7
 aliases:
   - "/vs/zerotier/"
 eyebrow: "Atoloa 对比 ZeroTier"
 heading: 'Atoloa 与 ZeroTier：<span class="gradient-text">只要网络，还是要能运维的网络</span>'
-lead: "两者都能穿透 NAT 点对点组网，直连失败时经中继转发。ZeroTier 用自有协议模拟二层以太网，几乎所有平台都有客户端。Atoloa 采用用户态 WireGuard（P2P 直连流量免费），并补齐运维和客户交付所需的能力：录制浏览器终端、带宿主安全策略的容器部署、32 MiB 断网遥测缓冲、38 个 MCP 工具、OIDC/SAML 2.0 SSO 与 B2B2X 客户门户。"
+lead: "两者都能穿透 NAT 点对点组网，直连失败时经中继转发。ZeroTier 用自有协议模拟二层以太网，但其免费版已收紧至 10 台非商业设备。Atoloa 采用用户态 WireGuard（10 台活跃永久免费且可商用、P2P 直连免费），并补齐录制浏览器终端、容器宿主安全策略、32 MiB 断网缓冲、38 个 MCP 工具，以及 Pro 起即可启用的 B2B2X 客户门户。"
 checked: 2026-12-30
 
 glance:
   title: "一眼看懂"
   rows:
-    - { label: "组网方式", verdict: "不同", side: "even", text: "Atoloa：用户态 WireGuard（三层，P2P 免费）；ZeroTier：自有协议（二层）" }
-    - { label: "客户端", verdict: "ZeroTier", side: "them", text: "覆盖电脑、手机与路由器；Atoloa 桌面与移动客户端仍在开发中" }
+    - { label: "组网方式", verdict: "不同", side: "even", text: "Atoloa：用户态 WireGuard（三层，P2P 免费）；ZeroTier：自有协议（二层以太网）" }
+    - { label: "客户端", verdict: "ZeroTier", side: "them", text: "覆盖电脑、手机与 MikroTik/OpenWrt 等路由器；Atoloa 桌面/移动客户端开发中" }
     - { label: "包级网络规则", verdict: "ZeroTier", side: "them", text: "flow rules 在每台设备上执行" }
-    - { label: "集群运维与 MCP AI", verdict: "Atoloa", side: "us", text: "录制终端、容器与宿主策略、32 MiB 缓冲、遥测日志告警与 38 个 MCP 工具" }
-    - { label: "SSO 与 B2B2X 门户", verdict: "Atoloa", side: "us", text: "Business+ 含 OIDC/SAML 2.0 SSO、PG 16 RLS 客户门户、自定义 Proxy-Edge 域名与 SIEM" }
-    - { label: "计费方式", verdict: "方式相同", side: "even", text: "均按设备；ZeroTier 免费版限非商业；Atoloa 10 台活跃免费（归档免费），Starter {price:starter:month}/月" }
+    - { label: "集群运维与 38 MCP", verdict: "Atoloa", side: "us", text: "录制终端、容器与宿主策略、升级过程 180s 抗变砖回滚看门狗、32 MiB 缓冲、遥测日志告警与 38 个 MCP 工具" }
+    - { label: "B2B2X 与企业级", verdict: "Atoloa", side: "us", text: "Pro（{price:scale:month}/月）含入门 B2B2X（3 角色、2 自定义域名）；Business（{price:business:month}/月）升至 25 角色、10 域名、OIDC/SAML SSO、3 SIEM 与 99.9% SLA" }
+    - { label: "定价与免费版", verdict: "Atoloa（商用免费）", side: "us", text: "Atoloa 免费版 10 台永久免费且可商用（Starter {price:starter:month}/月、Pro {price:scale:month}/月）；ZeroTier 免费版收紧至 10 台非商业，Essential $18/月，Scale $179/月" }
 
 pillars:
   eyebrow: "怎么选"
@@ -35,15 +37,15 @@ pillars:
         - "需要二层网络：以太网桥接、组播或非 IP 协议"
         - "现在就要在电脑、手机和 MikroTik 等路由器上装原生客户端"
         - "希望包级规则在每台设备上执行（flow rules）"
-        - "个人非商业用途，正好适合 ZeroTier 的免费版"
+        - "纯个人非商业用途，正好落在 ZeroTier 10 台免费额度内"
     - icon: "server"
       size: "wide"
       title: "这些情况，Atoloa 更合适"
       text: "网络是给你要运维的机器用的：服务器、网关、AI 主机、机器人与现场 Linux 设备。"
       points:
-        - "希望网络旁边自带录制浏览器终端、带宿主安全策略的容器部署、32 MiB 断网缓冲、日志告警与 38 个 MCP 工具"
-        - "纯用户态 WireGuard（P2P 直连流量免费、TCP 443 DERP 回退）和三层路由就够用，一台网关即可子网路由整个现场局域网"
-        - "需要受 SSO 保护的 Proxy-Edge HTTPS 入口，以及 Business+ 的 OIDC/SAML 2.0 SSO、B2B2X 客户门户（PG 16 RLS）、自定义域名与 SIEM 审计流"
+        - "希望 10 台活跃永久免费且允许商业使用（归档与 P2P 免费），同时自带录制浏览器终端、容器与宿主策略、32 MiB 断网缓冲、告警与 38 个 MCP 工具"
+        - "纯用户态 WireGuard（全栈后量子、TCP 443 DERP 回退）和三层路由就够用，一台 Linux/OpenWrt 网关即可子网路由整个现场局域网"
+        - "需要受 SSO 保护的 Proxy-Edge HTTPS 入口，以及 Pro（{price:scale:month}/月，3 角色 + 2 域名）起步、Business（{price:business:month}/月，25 角色、10 域名、OIDC/SAML SSO、3 SIEM、专属中继、99.9% SLA）满配的 B2B2X 客户门户"
 
 compare:
   eyebrow: "逐项对比"
@@ -53,90 +55,91 @@ compare:
   columns: ["", "Atoloa", "ZeroTier"]
   rows:
     - label: "穿透 NAT 的加密点对点网络"
-      cells: ["yes（P2P 直连流量免费不限量）", "yes"]
+      cells: ["支持（P2P 直连流量免费不限量）", "yes"]
     - label: "协议"
-      cells: ["纯用户态 WireGuard，三层 IP 路由", "ZeroTier 自有协议，模拟二层以太网"]
+      cells: ["纯用户态 WireGuard（全栈后量子：`ML-DSA-65` + TLS 1.3 `X25519MLKEM768` + `ML-KEM-768`），三层 IP 路由", "ZeroTier 自有协议，模拟二层以太网"]
     - label: "直连失败时"
       cells: ["经 Atoloa 自营 TCP 443 DERP 中继转发（仅透传密文）", "由 ZeroTier 根服务器中继；UDP 受阻时改用 TCP 中继"]
     - label: "笔记本和手机客户端"
       cells: ["开发中；目前可用浏览器控制台与 `atoloa-cli`（Linux、macOS、Windows）", "Windows、macOS、Linux、iOS、Android，以及 MikroTik、OpenWrt 等路由器"]
-    - label: "访问策略与客户隔离"
-      cells: ["Business+ 支持自定义 RBAC（最多 25 个角色）与 B2B2X 集群级门户（PG 16 RLS）；设备侧支持 `ATOLOA_WG_MESHCORE_EXPORTS` 端口过滤", "flow rules 在每台设备上执行；自定义规则需更高档套餐"]
-    - label: "企业单点登录（SSO）"
-      cells: ["自助套餐支持 Google、GitHub 与邮箱密码（密码管理员须启两步验证）；Business 与 Enterprise 内置 OIDC & SAML 2.0 SSO（JIT 与强制 SSO）", "付费套餐支持 OIDC 单点登录"]
+    - label: "访问策略与 B2B2X 隔离"
+      cells: ["Pro 起支持 3 自定义 RBAC 角色 + PG 16 RLS 集群门户，Business+ 升至 25 角色；设备侧支持 `ATOLOA_WG_MESHCORE_EXPORTS` 端口过滤", "flow rules 在每台设备上执行；自定义规则需更高档套餐"]
+    - label: "登录与企业单点登录（SSO）"
+      cells: ["自助注册使用 Google 或 GitHub OAuth（受邀或已设密码账号支持邮箱密码登录，密码管理员须启两步验证）；Business 与 Enterprise 内置 OIDC & SAML 2.0 SSO（JIT 与强制 SSO）", "付费套餐支持 OIDC 单点登录"]
     - label: "Proxy-Edge HTTPS 入口与自定义域名"
-      cells: ["yes（SSO/邮箱白名单 HTTPS 链接：免费版临时 ≤24h / 2 端口，Starter+ 永久；Business 10 / Enterprise 100 个 ACME/自有证书自定义域名）", "no"]
+      cells: ["支持（SSO/邮箱白名单 HTTPS 链接：免费版临时 ≤24h / 2 端口，Starter+ 永久；自定义 ACME/自有证书域名：Pro 2 / Business 10 / Enterprise 100）", "no"]
     - label: "终端、容器与宿主策略、遥测、32 MiB 缓冲与 38 MCP 工具"
-      cells: ["yes（全部内置于单个出站 Agent + 180s 看门狗 + Business+ 实时 SIEM 审计流）", "ZeroTier 文档说明其不提供监控仪表盘；网络通过 UI、CLI、API 与 Webhook 管理"]
-    - label: "自建部署"
-      cells: ["Enterprise 私有化商业授权", "控制器源码可见，仅限非商业用途免费；自建与离线部署属于企业版"]
+      cells: ["支持（内置于单个出站 Agent + 升级过程 180s 抗变砖回滚看门狗 + Business+ 实时 SIEM 审计流）", "ZeroTier 文档说明其不提供监控仪表盘；网络通过 UI、CLI、API 与 Webhook 管理"]
+    - label: "自建部署与控制器许可"
+      cells: ["Enterprise 私有化商业授权", "1.16.0 起控制器改为商业源码可见许可（仅限非商业免费；商业自建与离线部署需 Enterprise）；终端 Agent 保持 MPL-2.0"]
     - label: "计费方式"
-      cells: ["按活跃设备计费：免费版 10 台（归档免费、P2P 免费）；Starter {price:starter:month}/月（30 台、5 席位）；Pro {price:scale:month}/月（100 台、15 席位）；Business {price:business:month}/月（300 台、40 席位）；Enterprise {price:enterprise:year}/年（1,000 台）", "按设备计费；免费版仅限个人非商业用途"]
+      cells: ["按活跃设备（免费版可商用、归档与 P2P 免费）：免费版 10 台；Starter {price:starter:month}/月（30 台、5 席位）；Pro {price:scale:month}/月（100 台、15 席位、3 角色、2 域名）；Business {price:business:month}/月（300 台、40 席位、25 角色、10 域名、SSO、3 SIEM、99.9% SLA）；Enterprise {price:enterprise:year}/年（1,000 台）", "按设备计费：Free 收紧至 10 台（仅限个人非商业）；Essential $18/月；Scale $179/月；Enterprise 定制"]
   link:
     path: "/solutions/mesh-networking"
     text: "详细了解 Atoloa 异地组网"
 
 sources:
-  - { title: "ZeroTier 价格", url: "https://www.zerotier.com/pricing/" }
+  - { title: "ZeroTier 价格（Free / Essential / Scale / Enterprise）", url: "https://www.zerotier.com/pricing/" }
   - { title: "ZeroTier：协议", url: "https://docs.zerotier.com/protocol/" }
   - { title: "ZeroTier：中继", url: "https://docs.zerotier.com/relay/" }
   - { title: "ZeroTier：什么是控制器", url: "https://docs.zerotier.com/what-is-a-controller/" }
-  - { title: "ZeroTier One 发布说明（1.16.0 许可证变化）", url: "https://github.com/zerotier/ZeroTierOne/blob/main/RELEASE-NOTES.md" }
+  - { title: "ZeroTier One 发布说明（1.16.0 控制器商业源码可见许可变更）", url: "https://github.com/zerotier/ZeroTierOne/blob/main/RELEASE-NOTES.md" }
   - { title: "ZeroTier：平台兼容性", url: "https://docs.zerotier.com/compatibility/" }
   - { title: "ZeroTier：flow rules", url: "https://docs.zerotier.com/rules/" }
   - { title: "ZeroTier：指标与监控", url: "https://docs.zerotier.com/metrics-monitoring/" }
 
+how:
+  id: "evaluate"
+  eyebrow: "如何评估与切换"
+  title: "在一台 Linux 主机上与 ZeroTier 并行实测 Atoloa"
+  lead: "Atoloa MeshCore 完全运行在用户态，不触碰 ZeroTier 虚拟以太网卡和路由，可零冲突并行验证运维能力。"
+  steps:
+    - title: "接入一台 Linux 设备（免费版可商用）"
+      text: "使用 Google 或 GitHub OAuth 注册免费工作区（10 台活跃永久免费且可商用、免绑卡），运行单行认领命令安装静态二进制。"
+      codeTitle: "设备 · root"
+      code:
+        - '<span class="p">$</span> curl -fsSL https://api.atoloa.com/api/v1/agent/install.sh | <span class="nowrap">CLAIM_TOKEN=<span class="s">&lt;token&gt;</span> sh</span>'
+    - title: "体验 ZeroTier 不具备的运维能力"
+      text: "打开 `asciicast v2` 录制浏览器终端、按 `/dev` 宿主安全白名单发布容器、查看带 32 MiB 断网缓冲的 PromQL 遥测并接入 38 个 MCP 工具。"
+    - title: "发布 SSO Proxy-Edge 或 B2B2X 门户"
+      text: "立即为设备 Web 管理页开启受工作区 SSO 保护的 HTTPS 链接，或在 Pro（{price:scale:month}/月，3 角色、PG 16 RLS 门户、2 域名）启动客户交付。"
+
 faq:
   - q: "要不要从 ZeroTier 换到 Atoloa？"
-    a: "如果网络里主要是你要运维的机器，而且你本来还得拼凑终端访问、容器部署、遥测告警、客户门户和 AI 运维工具，换过来更省事。如果你需要二层以太网桥接，或者现在就要在每台笔记本、手机和路由器上装原生客户端，继续用 ZeroTier 更合适：Atoloa 的桌面和移动客户端仍在开发中。详见 [Atoloa 异地组网](/solutions/mesh-networking/)。"
+    a: "如果网络里主要是你要运维的机器，希望 10 台免费额度支持商业使用，且不想继续拼凑终端访问、容器部署、遥测告警、客户门户和 AI 运维工具，换过来更省事。如果你需要二层以太网桥接，或者现在就要在每台笔记本、手机和 MikroTik 路由器上装原生客户端，继续用 ZeroTier 更合适：Atoloa 的桌面和移动客户端仍在开发中。详见 [Atoloa 异地组网](/solutions/mesh-networking/)。"
   - q: "ZeroTier 用的是 WireGuard 吗？"
-    a: "不是。ZeroTier 使用自有协议，模拟二层以太网；Atoloa 使用纯用户态 WireGuard（混合 `X25519 + ML-KEM-768` 密钥交换）并做三层 IP 路由。"
+    a: "不是。ZeroTier 使用自有协议，模拟二层以太网；Atoloa 使用纯用户态 WireGuard（全栈后量子：`ML-DSA-65` 设备身份 + TLS 1.3 `X25519MLKEM768` 控制面 + 混合 `X25519 + ML-KEM-768` 数据面）并做三层 IP 路由。"
   - q: "Atoloa 支持二层网络或以太网桥接吗？"
     a: "不支持。Atoloa 通过 WireGuard 路由 IP 流量；一台 Linux 或 OpenWrt 网关可以把整个现场局域网子网路由进网络，但不做以太网桥接，也不转发组播。需要二层网络时，ZeroTier 更合适。"
   - q: "ZeroTier 的网络控制器还开源吗？"
-    a: "从 ZeroTier One 1.16.0（2025 年 8 月）起，网络控制器改为源码可见许可证，仅限非商业用途免费使用，商业用途需要另行授权；ZeroTier 把自建和离线部署列在企业版里。运行在设备上的 ZeroTier One Agent 仍采用 MPL-2.0 开源许可证。"
+    a: "从 ZeroTier One 1.16.0（2025 年 8 月）起，网络控制器改为商业源码可见许可证，仅限非商业用途免费使用；商业用途、自建和离线部署需采购商业/Enterprise 授权。运行在设备端的 ZeroTier One Agent 仍采用 MPL-2.0 开源许可证。"
   - q: "Atoloa 可以自建吗？"
     a: "Atoloa 以托管云服务提供；Enterprise 年度合同支持私有化商业授权部署。"
   - q: "价格怎么比？"
-    a: "两者都按设备计费。ZeroTier 免费版仅限个人非商业用途，商业用途从付费套餐起步。Atoloa 免费版永久包含 10 台活跃设备（归档免费、P2P 直连流量免费）和 2 个席位，无需绑卡；Starter {price:starter:month}/月（30 台、5 席位），Pro {price:scale:month}/月（100 台、15 席位），Business {price:business:month}/月（300 台、40 席位，含 OIDC/SAML SSO、B2B2X 门户、10 个自定义 Proxy-Edge 域名与 3 个 SIEM 目标），Enterprise {price:enterprise:year}/年（1,000 台）——包含录制终端、容器、遥测告警与全部 38 个 MCP 工具。"
+    a: "ZeroTier 免费版已收紧至 10 台且仅限个人非商业使用，付费纯组网套餐为 Essential（$18/月）与 Scale（$179/月）。Atoloa 免费版永久包含 10 台活跃设备且**允许商业使用**（归档与 P2P 免费），自带 2 席位、6 大运维插件与 38 个 MCP 工具；Starter {price:starter:month}/月（30 台、5 席位），Pro {price:scale:month}/月（100 台、15 席位，含入门 B2B2X：3 角色与 2 自定义域名），Business {price:business:month}/月（300 台、40 席位，25 角色、10 域名、OIDC/SAML SSO、3 SIEM、专属中继与 99.9% SLA），Enterprise {price:enterprise:year}/年（1,000 台）。"
 ---
 
 ## 一句话总结
 
-ZeroTier 和 Atoloa 都能把你的机器放进同一张穿透 NAT 的加密网络，两个节点无法直连时
-经中继转发。
+ZeroTier 和 Atoloa 都能把你的机器放进同一张穿透 NAT 的加密网络，两个节点无法直连时经中继转发。
 
-ZeroTier 是一张通用的虚拟网络：使用自有协议，模拟二层以太网，能跑在电脑、手机和
-路由器上。
+ZeroTier 是一张通用的虚拟网络：使用自有协议，模拟二层以太网，能跑在电脑、手机和路由器上；目前其 Free 档已收紧至 10 台非商业设备，付费档为 Essential（$18/月）与 Scale（$179/月）。
 
-Atoloa 是为你要运维的机器而做的纯用户态 WireGuard 控制平面。组网之外（P2P 直连
-流量免费），还提供录制浏览器终端、带双层强制宿主安全策略的容器部署、32 MiB 断网
-遥测缓冲、告警、SSO Proxy-Edge、全部 38 个 MCP AI 运维工具，以及 Business+ 的
-OIDC/SAML 2.0 SSO、B2B2X 客户门户与实时 SIEM 审计流。
+Atoloa 是为你要运维的机器而做的纯用户态 WireGuard 控制平面。即使在免费版（10 台活跃永久免费且**可商用**、归档与 P2P 流量免费），也内置录制浏览器终端、双层强制容器宿主安全策略、32 MiB 断网遥测缓冲、告警、SSO Proxy-Edge 与全部 38 个 MCP 工具；进阶可直接在 Pro（{price:scale:month}/月，3 角色、2 域名）开启入门 B2B2X，在 Business（{price:business:month}/月）升至 25 角色、10 域名、OIDC/SAML 2.0 SSO、3 SIEM、专属中继与 99.9% SLA。
 
 ## ZeroTier 领先的地方
 
 - **二层网络。** 以太网桥接、组播和非 IP 协议都能在 ZeroTier 网络上跑。Atoloa 只做三层 IP 路由。
-- **客户端覆盖面广。** Windows、macOS、Linux、iOS、Android、Docker 以及 MikroTik、
-  OpenWrt 等路由器均有原生客户端。Atoloa 桌面和移动客户端仍在开发中。
-- **包级 flow rules。** 规则在收发两端每台设备上执行。Atoloa 侧重工作区 RBAC、B2B2X
-  集群级客户门户（PostgreSQL 16 RLS），以及设备侧 `ATOLOA_WG_MESHCORE_EXPORTS` 端口过滤。
+- **客户端覆盖面广。** Windows、macOS、Linux、iOS、Android、Docker 以及 MikroTik、OpenWrt 等路由器均有原生客户端。Atoloa 桌面和移动客户端仍在开发中。
+- **包级 flow rules。** 规则在收发两端每台设备上执行。Atoloa 侧重工作区 RBAC、B2B2X 集群级客户门户（PostgreSQL 16 RLS），以及设备侧 `ATOLOA_WG_MESHCORE_EXPORTS` 端口过滤。
 
 ## Atoloa 多出来的部分
 
-- **录制浏览器终端。** 走 Agent 出站 mTLS 连接，按角色授予浏览器终端权限并自动以
-  `asciicast v2` 格式录制。
-- **容器部署与宿主安全策略。** 按标签部署容器镜像（先拉新镜像再停旧容器、启动失败
-  重启旧容器），并由租户与应用双层白名单精细控制 host 网络、绑定挂载与 `/dev` 路径。
-- **遥测、日志、32 MiB 缓冲与 180 秒看门狗。** 可配采集间隔的 CPU、内存、磁盘与网络
-  遥测（最短间隔：免费版 60s、Starter 30s、Pro+ 10s）、PromQL 仪表盘、journald/文件日志、
-  邮件/Slack/Webhook 告警、32 MiB 断网缓冲与 180 秒 Agent 升级回滚看门狗。
-- **MCP AI 运维、SSO Proxy-Edge 与 B2B2X 门户。** 免费版经 OAuth 2.1 开放全部 38 个
-  受人工审批的 MCP 工具；内置 SSO Proxy-Edge 链接；Business+ 解锁 OIDC/SAML 2.0 SSO、
-  自定义 Proxy-Edge 域名（ACME/自有证书）、PostgreSQL 16 RLS 客户门户与实时 SIEM 审计流。
+- **录制浏览器终端。** 走 Agent 出站 mTLS 连接，按角色授予浏览器终端权限并自动以 `asciicast v2` 格式录制。
+- **容器部署与宿主安全策略。** 按标签部署容器镜像（先拉新镜像再停旧容器、启动失败重启旧容器），并由租户与应用双层白名单精细控制 host 网络、绑定挂载与 `/dev` 路径。
+- **遥测、日志、32 MiB 缓冲与 180 秒看门狗。** 可配采集间隔的 CPU、内存、磁盘与网络遥测（60s / 30s / 10s）、PromQL 仪表盘、journald/文件日志、邮件/Slack/Webhook 告警、32 MiB 断网缓冲，且升级过程配备 180 秒抗变砖自动回滚看门狗。
+- **MCP AI 运维、SSO Proxy-Edge 与 B2B2X 门户。** 免费版经 OAuth 2.1 开放全部 38 个受人工审批的 MCP 工具；内置 SSO Proxy-Edge 链接；Pro（{price:scale:month}/月）开放入门 B2B2X（3 自定义角色、PG 16 RLS 门户与 2 自定义域名），Business（{price:business:month}/月）升级至 25 角色、10 域名、OIDC/SAML 2.0 SSO、3 个 SIEM 目标、专属中继与 99.9% SLA。
 
-## 关于 ZeroTier 的许可证
+## 关于 ZeroTier 1.16.0 控制器许可证
 
-2025 年 8 月发布的 ZeroTier One 1.16.0 把网络控制器改为源码可见、仅限非商业用途的
-许可证，默认发布的二进制文件也不再包含控制器。运行在每台设备上的 Agent 仍以 MPL-2.0
-开源。如果你打算为公司自建控制器，请先确认 ZeroTier 的授权条款。
+2025 年 8 月发布的 ZeroTier One 1.16.0 将网络控制器调整为商业源码可见许可证，仅允许非商业用途免费使用，默认发布的二进制不再内置控制器，商业自建与离线部署需采购 Enterprise 授权。运行在每台设备上的终端 Agent 仍以 MPL-2.0 开源。如果你打算为企业自建控制器，请先核实 ZeroTier 授权条款。

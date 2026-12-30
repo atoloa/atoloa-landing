@@ -5,9 +5,10 @@
   both describe the same entity.
 */ -}}
 {{- $global := site.Params.globalOrigin -}}
-{{- $siteURL := site.BaseURL -}}
-{{- $isZh := eq .Language.Lang "zh" -}}
+{{- $homeURL := site.Home.Permalink -}}
+{{- $is404 := eq .Kind "404" -}}
 {{- $orgID := printf "%s/#organization" $global -}}
+{{- $softwareID := printf "%s#software" $homeURL -}}
 {{- $graph := slice -}}
 
 {{- $docsURL := partial "func/docs-url.html" (dict) -}}
@@ -19,21 +20,22 @@
   "logo" (dict "@type" "ImageObject" "url" (printf "%s/images/atoloa-icon-512.png" $global) "width" 512 "height" 512)
   "email" site.Params.contactEmail
   "description" (T "org_description")
-  "sameAs" (slice "https://github.com/atoloa" "https://docs.atoloa.com/")
+  "sameAs" (slice "https://github.com/atoloa")
   "contactPoint" (dict "@type" "ContactPoint" "email" site.Params.contactEmail "contactType" "customer support" "availableLanguage" (slice "English" "Chinese"))
 -}}
 {{- $graph = $graph | append $org -}}
 
 {{- $graph = $graph | append (dict
   "@type" "WebSite"
-  "@id" (printf "%s#website" $siteURL)
-  "url" $siteURL
+  "@id" (printf "%s#website" $homeURL)
+  "url" $homeURL
   "name" "Atoloa"
   "inLanguage" site.Language.Locale
   "publisher" (dict "@id" $orgID)
 ) -}}
 
-{{- if or .IsHome (eq .Section "pricing") (eq .Section "features") (eq .Section "download") -}}
+{{- $hasFullSoftware := or .IsHome (eq .Section "pricing") (eq .Section "download") -}}
+{{- if $hasFullSoftware -}}
   {{- $offers := slice -}}
   {{- range where hugo.Data.pricing.plans "slug" "ne" "plus" -}}
     {{- $plan := . -}}
@@ -42,28 +44,33 @@
     {{- if not $row }}{{ $row = partial "func/plan-price.html" (dict "plan" $plan "period" "year") }}{{ $dur = "P1Y" }}{{ end -}}
     {{- with $row -}}
       {{- $price := div (float .amount_minor) 100 -}}
+      {{- $spec := dict "@type" "UnitPriceSpecification" "price" (string $price) "priceCurrency" .currency -}}
+      {{- if and (ne $plan.slug "trial") (gt .amount_minor 0) -}}
+        {{- $spec = merge $spec (dict "billingDuration" $dur) -}}
+      {{- end -}}
       {{- $offers = $offers | append (dict
         "@type" "Offer"
         "name" (printf "Atoloa %s" $plan.display_name)
         "price" (string $price)
         "priceCurrency" .currency
+        "availability" "https://schema.org/InStock"
         "url" (printf "%s#plan-%s" ("pricing/" | absLangURL) $plan.slug)
-        "priceSpecification" (dict "@type" "UnitPriceSpecification" "price" (string $price) "priceCurrency" .currency "billingDuration" $dur)
-        "eligibleQuantity" (dict "@type" "QuantitativeValue" "maxValue" $plan.max_devices "unitText" "devices")
+        "priceSpecification" $spec
+        "eligibleQuantity" (dict "@type" "QuantitativeValue" "maxValue" (int $plan.max_devices) "unitText" "devices")
       ) -}}
     {{- end -}}
   {{- end -}}
   {{- $graph = $graph | append (dict
     "@type" "SoftwareApplication"
-    "@id" (printf "%s/#software" $global)
+    "@id" $softwareID
     "name" "Atoloa"
+    "inLanguage" site.Language.Locale
     "applicationCategory" "DeveloperApplication"
     "applicationSubCategory" (T "schema_subcategory")
     "operatingSystem" (T "schema_os")
     "downloadUrl" "https://dl.atoloa.com/latest/"
-    "releaseNotes" "https://dl.atoloa.com/latest/checksums.txt"
     "softwareHelp" (dict "@type" "CreativeWork" "url" $docsURL)
-    "url" (printf "%s/" $global)
+    "url" $homeURL
     "description" (partial "func/fill.html" site.Language.Params.description)
     "featureList" (T "schema_features")
     "publisher" (dict "@id" $orgID)
@@ -71,7 +78,7 @@
   ) -}}
 {{- end -}}
 
-{{- if not .IsHome -}}
+{{- if and (not .IsHome) (not $is404) -}}
   {{- $items := slice (dict "@type" "ListItem" "position" 1 "name" (T "nav_home") "item" site.Home.Permalink) -}}
   {{- $pos := 2 -}}
   {{- range .Ancestors.Reverse -}}
@@ -93,9 +100,20 @@
   {{- with $qs }}{{ $graph = $graph | append (dict "@type" "FAQPage" "mainEntity" .) }}{{ end -}}
 {{- end -}}
 
-{{- if and .IsPage (or (eq .Section "compare") (eq .Section "solutions")) -}}
+{{- if and (not $is404) .IsPage (or (eq .Section "compare") (eq .Section "solutions")) -}}
+  {{- if not $hasFullSoftware -}}
+    {{- $graph = $graph | append (dict
+      "@type" "SoftwareApplication"
+      "@id" $softwareID
+      "name" "Atoloa"
+      "inLanguage" site.Language.Locale
+      "applicationCategory" "DeveloperApplication"
+      "url" $homeURL
+      "publisher" (dict "@id" $orgID)
+    ) -}}
+  {{- end -}}
   {{- $pageTitle := partial "func/fill.html" (.Params.seoTitle | default .Title) -}}
-  {{- $pageDesc := partial "func/fill.html" (.Description | default site.Language.Params.description | plainify) -}}
+  {{- $pageDesc := partial "func/fill.html" (.Description | default site.Language.Params.description | plainify | htmlUnescape) -}}
   {{- $art := dict
     "@type" "Article"
     "headline" $pageTitle
@@ -104,28 +122,44 @@
     "mainEntityOfPage" .Permalink
     "author" (dict "@id" $orgID)
     "publisher" (dict "@id" $orgID)
-    "about" (dict "@id" (printf "%s/#software" $global))
+    "about" (dict "@id" $softwareID)
     "image" ((printf "images/og/atoloa-og-%s.png" .Language.Lang) | absURL)
   -}}
-  {{- with .Params.checked -}}
-    {{- $art = merge $art (dict "dateModified" (time.Format "2006-01-02" .)) -}}
+  {{- if not .Date.IsZero -}}
+    {{- $art = merge $art (dict "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")) -}}
+  {{- else if .Params.checked -}}
+    {{- $art = merge $art (dict "datePublished" (time.Format "2006-01-02T15:04:05Z07:00" .Params.checked)) -}}
+  {{- end -}}
+  {{- if not .Lastmod.IsZero -}}
+    {{- $art = merge $art (dict "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")) -}}
+  {{- else if .Params.checked -}}
+    {{- $art = merge $art (dict "dateModified" (time.Format "2006-01-02T15:04:05Z07:00" .Params.checked)) -}}
+  {{- else if not .Date.IsZero -}}
+    {{- $art = merge $art (dict "dateModified" (.Date.Format "2006-01-02T15:04:05Z07:00")) -}}
   {{- end -}}
   {{- $graph = $graph | append $art -}}
 {{- end -}}
 
-{{- if and .IsPage (eq .Section "blog") -}}
-  {{- $graph = $graph | append (dict
+{{- if and (not $is404) .IsPage (eq .Section "blog") -}}
+  {{- $post := dict
     "@type" "BlogPosting"
     "headline" .Title
-    "description" (partial "func/fill.html" (.Description | default .Summary | plainify))
-    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
-    "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+    "description" (partial "func/fill.html" (.Description | default .Summary | plainify | htmlUnescape))
     "inLanguage" site.Language.Locale
     "mainEntityOfPage" .Permalink
     "author" (dict "@id" $orgID)
     "publisher" (dict "@id" $orgID)
     "image" ((printf "images/og/atoloa-og-%s.png" .Language.Lang) | absURL)
-  ) -}}
+  -}}
+  {{- if not .Date.IsZero -}}
+    {{- $post = merge $post (dict "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")) -}}
+  {{- end -}}
+  {{- if not .Lastmod.IsZero -}}
+    {{- $post = merge $post (dict "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")) -}}
+  {{- else if not .Date.IsZero -}}
+    {{- $post = merge $post (dict "dateModified" (.Date.Format "2006-01-02T15:04:05Z07:00")) -}}
+  {{- end -}}
+  {{- $graph = $graph | append $post -}}
 {{- end -}}
 
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

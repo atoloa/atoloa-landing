@@ -1,20 +1,22 @@
 /* Atoloa progressive-enhancement scripts (Scheme B Tactical Sonar):
-   - Live-host & GPC-gated pvuv.ai analytics loader + funnel telemetry
+   - Live-host & GPC-gated pvuv.ai + GTM analytics loaders + funnel telemetry
    - Mobile menu toggle
    - Copy install command button
    - Accessible tablists (hidden="until-found" + beforematch + Arrow keys)
      with Bathymetric Atoll Sonar SVG node sync
-   - Pricing Fleet Cost Estimator driven strictly by data/pricing.json
+   - Pricing Fleet Cost Estimator (with B2B2X & SSO/SIEM chips + dynamic ?plan= CTA)
+   - Pricing billing toggle synced with ?plan=<slug>&billing=monthly|annual CTAs
+   - /contact/#pilot 4-field progressive-enhancement form (mailto + copy summary)
    - Footer language dropdown
 */
 (() => {
-  // 0. Live-host & GPC-gated pvuv.ai loader + privacy-safe funnel event tracking
+  // 0. Live-host & GPC-gated analytics loaders + privacy-safe funnel telemetry
   const LIVE_HOSTS = new Set(['atoloa.com', 'www.atoloa.com']);
   const PVUV_SCRIPT_URL = 'https://analytics.auto7lab.com/f.js';
   const PVUV_API_URL = 'https://in-analytics.auto7lab.com';
   const INTERNAL_KEY = 'atoloa_landing_internal';
   const RESERVED_EVENTS = new Set(['pageview', 'page_leave', 'outbound_click', 'identify']);
-  const FORBIDDEN_KEYS = new Set(['email', 'token', 'password', 'secret', 'key', 'cookie']);
+  const FORBIDDEN_KEYS = new Set(['email', 'token', 'password', 'secret', 'key', 'cookie', 'notes']);
 
   function isGpcActive() {
     try {
@@ -37,7 +39,7 @@
     }
   }
 
-  function isPvuvEligible() {
+  function isAnalyticsEligible() {
     if (!LIVE_HOSTS.has(window.location.hostname)) return false;
     if (isGpcActive()) return false;
     if (isInternalSession()) return false;
@@ -55,7 +57,7 @@
   }
 
   function initPvuv() {
-    if (!isPvuvEligible()) return false;
+    if (!isAnalyticsEligible()) return false;
     const meta = document.querySelector('meta[name="pvuv-site-id"]');
     const siteId = meta && meta.content ? meta.content.trim() : '';
     if (!siteId) return false;
@@ -75,6 +77,29 @@
     return true;
   }
 
+  function initGtm() {
+    if (!isAnalyticsEligible()) return false;
+    const meta = document.querySelector('meta[name="gtm-id"]');
+    const gtmId = meta && meta.content ? meta.content.trim() : '';
+    if (!gtmId) return false;
+    if (document.querySelector('script[data-gtm-loader="atoloa-landing"]')) return true;
+
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    if (typeof window.gtag !== 'function') {
+      window.gtag = function gtag() {
+        window.dataLayer.push(arguments);
+      };
+    }
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`;
+    script.setAttribute('data-gtm-loader', 'atoloa-landing');
+    document.head.append(script);
+    return true;
+  }
+
   function getLocale() {
     const p = window.location.pathname;
     return p === '/zh' || p.startsWith('/zh/') ? 'zh' : 'en';
@@ -85,7 +110,7 @@
   }
 
   function track(eventName, props = {}) {
-    if (!eventName || RESERVED_EVENTS.has(eventName) || !isPvuvEligible()) return;
+    if (!eventName || RESERVED_EVENTS.has(eventName) || !isAnalyticsEligible()) return;
     try {
       const pv = ensurePvuvQueue();
       const out = {
@@ -114,6 +139,7 @@
   }
 
   initPvuv();
+  initGtm();
 
   // 1. Mobile navigation toggle (with Escape, outside-click & link-click close)
   const header = document.getElementById('site-header');
@@ -149,9 +175,9 @@
       try {
         await navigator.clipboard.writeText(cmd);
       } catch (_) {}
-      const group = /\/api\/v1\/agent\/install\.sh|CLAIM_TOKEN=/i.test(cmd)
+      const group = /\/api\/v1\/agent\/install\.(sh|ps1)|CLAIM_TOKEN=/i.test(cmd)
         ? 'install_agent'
-        : /\/api\/v1\/cli\//i.test(cmd)
+        : /dl\.atoloa\.com\/latest\/atoloa-cli-|\/api\/v1\/cli\//i.test(cmd)
           ? 'install_cli'
           : /\bProxyCommand\b|^\s*ssh\s+/i.test(cmd)
             ? 'ssh'
@@ -258,7 +284,7 @@
     });
   });
 
-  // 4. Interactive Fleet Cost Estimator (reads exact numbers from data/pricing.json via data-* attrs)
+  // 4. Interactive Fleet Cost Estimator (reads exact numbers from data/pricing.json + scenario chips)
   const calc = document.querySelector('[data-fleet-calc]');
   if (calc) {
     const slider = calc.querySelector('input[type="range"]');
@@ -266,6 +292,8 @@
     const planEl = calc.querySelector('[data-calc-plan]');
     const priceEl = calc.querySelector('[data-calc-price]');
     const detailEl = calc.querySelector('[data-calc-detail]');
+    const ctaEl = calc.querySelector('[data-calc-cta]');
+    const chips = Array.from(calc.querySelectorAll('[data-calc-need]'));
 
     const cfg = JSON.parse(calc.getAttribute('data-catalog') || '{}');
     const txt = JSON.parse(calc.getAttribute('data-i18n') || '{}');
@@ -281,19 +309,75 @@
         .replace(/add-on devices\b/g, 'add-on device');
     }
 
+    function isNeedOn(name) {
+      const btn = chips.find((c) => c.getAttribute('data-calc-need') === name);
+      return Boolean(btn && btn.getAttribute('aria-pressed') === 'true');
+    }
+
     function update(n) {
       if (numEl) numEl.textContent = String(n);
-      const { freeMax, starterMax, starterPrice, starterAddon, proMax, proPrice, proAddon, bizPrice } = cfg;
+      const {
+        freeMax, freeName,
+        starterMax, starterName, starterPrice, starterAddon,
+        proMax, proName, proPrice, proAddon,
+        bizName, bizPrice,
+        loginURL,
+      } = cfg;
 
+      const needB2B = isNeedOn('b2b');
+      const needSSO = isNeedOn('sso');
+
+      let slug = 'trial';
+      let displayName = freeName || 'Free';
       let planName = '';
       let price = 0;
       let detail = '';
 
-      if (n <= freeMax) {
+      if (needSSO) {
+        slug = 'business';
+        displayName = bizName || 'Business';
+        planName = txt.bizPlan;
+        price = bizPrice;
+        detail = txt.bizDetail.replace('{per}', fmtUsd(price / n));
+      } else if (needB2B) {
+        if (n <= proMax) {
+          slug = 'scale';
+          displayName = proName || 'Pro';
+          planName = txt.proPlan;
+          price = proPrice;
+          detail = txt.proDetail.replace('{per}', fmtUsd(price / n));
+          if (txt.b2bNote && !/B2B2X/i.test(detail)) {
+            detail = `${txt.b2bNote} ${detail}`;
+          }
+        } else {
+          const proTotal = proPrice + (n - proMax) * proAddon;
+          if (proTotal < bizPrice) {
+            const add = n - proMax;
+            slug = 'scale';
+            displayName = proName || 'Pro';
+            planName = pluralizeAddon(txt.proAddonPlan.replace('{add}', add).replace('{rate}', fmtUsd(proAddon)), add);
+            price = proTotal;
+            detail = pluralizeAddon(txt.proAddonDetail.replace('{add}', add).replace('{per}', fmtUsd(price / n)), add);
+            if (txt.b2bNote && !/B2B2X/i.test(detail)) {
+              detail = `${txt.b2bNote} ${detail}`;
+            }
+          } else {
+            slug = 'business';
+            displayName = bizName || 'Business';
+            planName = txt.bizPlan;
+            price = bizPrice;
+            detail = txt.bizDetail.replace('{per}', fmtUsd(price / n));
+          }
+        }
+      } else if (n <= freeMax) {
+        slug = 'trial';
+        displayName = freeName || 'Free';
         planName = txt.freePlan;
         price = 0;
         detail = txt.freeDetail;
       } else if (n <= starterMax) {
+        slug = 'starter';
+        displayName = starterName || 'Starter';
         planName = txt.starterPlan;
         price = starterPrice;
         detail = txt.starterDetail.replace('{per}', fmtUsd(price / n));
@@ -301,10 +385,14 @@
         const starterTotal = starterPrice + (n - starterMax) * starterAddon;
         if (n <= proMax && starterTotal < proPrice) {
           const add = n - starterMax;
+          slug = 'starter';
+          displayName = starterName || 'Starter';
           planName = pluralizeAddon(txt.starterAddonPlan.replace('{add}', add).replace('{rate}', fmtUsd(starterAddon)), add);
           price = starterTotal;
           detail = pluralizeAddon(txt.starterAddonDetail.replace('{add}', add).replace('{per}', fmtUsd(price / n)), add);
         } else if (n <= proMax) {
+          slug = 'scale';
+          displayName = proName || 'Pro';
           planName = txt.proPlan;
           price = proPrice;
           detail = txt.proDetail.replace('{per}', fmtUsd(price / n));
@@ -312,10 +400,14 @@
           const proTotal = proPrice + (n - proMax) * proAddon;
           if (proTotal < bizPrice) {
             const add = n - proMax;
+            slug = 'scale';
+            displayName = proName || 'Pro';
             planName = pluralizeAddon(txt.proAddonPlan.replace('{add}', add).replace('{rate}', fmtUsd(proAddon)), add);
             price = proTotal;
             detail = pluralizeAddon(txt.proAddonDetail.replace('{add}', add).replace('{per}', fmtUsd(price / n)), add);
           } else {
+            slug = 'business';
+            displayName = bizName || 'Business';
             planName = txt.bizPlan;
             price = bizPrice;
             detail = txt.bizDetail.replace('{per}', fmtUsd(price / n));
@@ -329,24 +421,48 @@
         priceEl.innerHTML = `${fmtUsd(price)} <small>${unit}</small>`;
       }
       if (detailEl) detailEl.textContent = detail;
-      return { planName, price };
+      if (ctaEl && loginURL) {
+        ctaEl.href = `${loginURL}?plan=${encodeURIComponent(slug)}&billing=monthly`;
+        ctaEl.textContent = slug === 'trial'
+          ? (txt.ctaFree || 'Start free')
+          : (txt.ctaPlan || 'Continue with {plan}').replace('{plan}', displayName);
+      }
+      return { slug, planName, price, needB2B, needSSO };
     }
 
     if (slider) {
       let calcDebounce = null;
+      const emitTrack = (devices, res) => {
+        track('fleet_calc_change', {
+          devices,
+          plan_slug: res.slug,
+          recommended_plan: cleanText(res.planName, 60),
+          estimated_usd: res.price,
+          need_b2b: res.needB2B,
+          need_sso: res.needSSO,
+        });
+      };
+
       slider.addEventListener('input', (e) => {
         const devices = Number(e.target.value);
         const res = update(devices);
         if (calcDebounce) clearTimeout(calcDebounce);
         calcDebounce = setTimeout(() => {
           calcDebounce = null;
-          track('fleet_calc_change', {
-            devices,
-            recommended_plan: cleanText(res.planName, 60),
-            estimated_usd: res.price,
-          });
+          emitTrack(devices, res);
         }, 700);
       });
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const next = chip.getAttribute('aria-pressed') !== 'true';
+          chip.setAttribute('aria-pressed', String(next));
+          const devices = Number(slider.value);
+          const res = update(devices);
+          emitTrack(devices, res);
+        });
+      });
+
       update(Number(slider.value));
     }
   }
@@ -391,17 +507,115 @@
     });
   });
 
-  // 6. Pricing billing toggle (monthly vs annual)
+  // 6. Pricing billing toggle (monthly vs annual + sync CTA ?plan=&billing= URLs)
+  function syncPlanCtaBilling(billing) {
+    document.querySelectorAll('a[data-plan-cta][data-has-annual="true"]').forEach((link) => {
+      try {
+        const u = new URL(link.href, window.location.href);
+        u.searchParams.set('billing', billing);
+        link.href = u.toString();
+      } catch (_) {}
+    });
+  }
+
   document.querySelectorAll('input[name="billing"]').forEach((input) => {
     input.addEventListener('change', () => {
       if (!input.checked) return;
-      track('pricing_billing_toggle', {
-        billing: input.id === 'bill-year' ? 'annual' : 'monthly',
-      });
+      const billing = input.id === 'bill-year' ? 'annual' : 'monthly';
+      syncPlanCtaBilling(billing);
+      track('pricing_billing_toggle', { billing });
     });
   });
 
-  // 7. FAQ expansion tracking (once per question per page view)
+  // 7. /contact/#pilot 4-field Pilot form (email validation -> mailto + copy summary)
+  const pilotForm = document.querySelector('form[data-pilot-form]');
+  if (pilotForm) {
+    const emailInput = pilotForm.querySelector('input[name="email"]');
+    const devicesSelect = pilotForm.querySelector('select[name="devices"]');
+    const goalSelect = pilotForm.querySelector('select[name="goal"]');
+    const notesInput = pilotForm.querySelector('textarea[name="notes"]');
+    const errorEl = pilotForm.querySelector('[data-pilot-error]');
+    const copyBtn = pilotForm.querySelector('[data-pilot-copy]');
+    const toEmail = pilotForm.getAttribute('data-email') || 'contact@atoloa.com';
+    const subjectPrefix = pilotForm.getAttribute('data-subject') || 'Atoloa 15-min Fleet Delivery Pilot';
+    const invalidMsg = pilotForm.getAttribute('data-invalid-email') || 'Please enter a valid work email address.';
+
+    const isValidEmail = (val) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val.trim());
+
+    function clearError() {
+      if (!errorEl) return;
+      errorEl.hidden = true;
+      errorEl.textContent = '';
+      if (emailInput) emailInput.removeAttribute('aria-invalid');
+    }
+
+    function showError(msg) {
+      if (!errorEl) return;
+      errorEl.textContent = msg;
+      errorEl.hidden = false;
+      if (emailInput) {
+        emailInput.setAttribute('aria-invalid', 'true');
+        emailInput.focus();
+      }
+    }
+
+    function buildPayload() {
+      const workEmail = emailInput ? emailInput.value.trim() : '';
+      const devices = devicesSelect ? devicesSelect.value : '';
+      const goal = goalSelect ? goalSelect.value : '';
+      const notes = notesInput ? notesInput.value.trim() : '';
+      const subject = `${subjectPrefix} (${devices} · ${goal})`;
+      const lines = [
+        `Work email: ${workEmail || '(not provided)'}`,
+        `Active devices: ${devices}`,
+        `Primary goal: ${goal}`,
+        `Notes: ${notes || '(none)'}`,
+        `Locale: ${getLocale()}`,
+      ];
+      return { workEmail, devices, goal, subject, body: lines.join('\n') };
+    }
+
+    if (emailInput) {
+      emailInput.addEventListener('input', clearError);
+    }
+
+    pilotForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      clearError();
+      const payload = buildPayload();
+      if (!isValidEmail(payload.workEmail)) {
+        showError(invalidMsg);
+        return;
+      }
+      track('pilot_form_submit', {
+        devices_tier: payload.devices,
+        goal: cleanText(payload.goal, 80),
+      });
+      const mailto = `mailto:${toEmail}?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(payload.body)}`;
+      window.location.href = mailto;
+    });
+
+    if (copyBtn) {
+      const defaultLabel = copyBtn.textContent;
+      const copiedLabel = copyBtn.getAttribute('data-copied-label') || 'Copied ✓';
+      copyBtn.addEventListener('click', async () => {
+        clearError();
+        const payload = buildPayload();
+        const summary = `To: ${toEmail}\nSubject: ${payload.subject}\n\n${payload.body}`;
+        try {
+          await navigator.clipboard.writeText(summary);
+        } catch (_) {}
+        track('pilot_form_copy', {
+          devices_tier: payload.devices,
+          goal: cleanText(payload.goal, 80),
+        });
+        copyBtn.textContent = copiedLabel;
+        setTimeout(() => { copyBtn.textContent = defaultLabel; }, 1800);
+      });
+    }
+  }
+
+  // 8. FAQ expansion tracking (once per question per page view)
   document.querySelectorAll('.faq details').forEach((details, idx) => {
     let seen = details.open;
     details.addEventListener('toggle', () => {
@@ -415,13 +629,14 @@
     });
   });
 
-  // 8. Conversion CTAs & direct binary downloads (delegated capture click)
+  // 9. Conversion CTAs & direct binary downloads (delegated capture click)
   document.addEventListener('click', (e) => {
     const link = e.target instanceof Element ? e.target.closest('a[href]') : null;
     if (!link) return;
 
     const href = link.href || '';
-    const dlMatch = href.match(/\/api\/v1\/(cli|agent)\/download\/([a-z0-9_-]+)\/([a-z0-9_-]+)/i);
+    const dlMatch = href.match(/dl\.atoloa\.com\/latest\/atoloa-(cli|agent)-([a-z0-9]+)-([a-z0-9_]+)(?:\.[a-z0-9]+)?/i)
+      || href.match(/\/api\/v1\/(cli|agent)\/download\/([a-z0-9_-]+)\/([a-z0-9_-]+)/i);
     if (dlMatch) {
       track('binary_download', {
         artifact: dlMatch[1].toLowerCase(),
@@ -457,13 +672,15 @@
           ? 'hero'
           : link.closest('.page-hero')
             ? 'page_hero'
-            : planCard
-              ? (planCard.classList.contains('enterprise-row') ? 'enterprise_row' : 'pricing_card')
-              : link.closest('.cta-band')
-                ? 'closing_cta'
-                : link.closest('.site-footer')
-                  ? 'footer'
-                  : 'body';
+            : link.closest('[data-fleet-calc]')
+              ? 'fleet_calc'
+              : planCard
+                ? (planCard.classList.contains('enterprise-row') ? 'enterprise_row' : 'pricing_card')
+                : link.closest('.cta-band')
+                  ? 'closing_cta'
+                  : link.closest('.site-footer')
+                    ? 'footer'
+                    : 'body';
 
     const target = isConsole
       ? (link.classList.contains('btn-wire') ? 'signin' : 'signup')
@@ -480,12 +697,12 @@
     const billYear = document.getElementById('bill-year');
     const billing = planCard
       ? (planCard.id === 'plan-enterprise' ? 'annual' : billYear && billYear.checked ? 'annual' : 'monthly')
-      : undefined;
+      : url.searchParams.get('billing') || undefined;
 
     track('cta_click', {
       placement,
       target,
-      plan: planCard ? planCard.id.replace(/^plan-/, '') : undefined,
+      plan: planCard ? planCard.id.replace(/^plan-/, '') : url.searchParams.get('plan') || undefined,
       billing,
       label: cleanText(link.textContent, 60),
     });

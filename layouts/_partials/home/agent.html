@@ -1,4 +1,5 @@
 {{- /* 03 // One Agent · Six Built-In Plugins + Copyable Install + OS Strip + 4-Tools-Replaced Strip */ -}}
+{{- $api := strings.TrimRight "/" (site.Params.apiURL | default "https://api.atoloa.com") -}}
 {{- with .Params.agent }}
 <section class="section section-alt" id="agent">
   <div class="container">
@@ -18,7 +19,7 @@
             <span class="plug-name">{{ .code }}</span>
             <span class="plug-stat{{ with .statTone }} is-{{ . }}{{ end }}">{{ .stat }}</span>
           </div>
-          <h4>{{ .title }}</h4>
+          <h3>{{ .title }}</h3>
           <p>{{ .text }}</p>
         </div>
         {{- end }}
@@ -35,9 +36,9 @@
         <div class="cmd-strip">
           <div class="cmd-strip-bar">
             <span>{{ .label }}</span>
-            <button type="button" class="cmd-copy" data-copy-text="curl -fsSL https://console.atoloa.com/api/v1/agent/install.sh | CLAIM_TOKEN=<token> sh" data-copied-label="{{ .copied }}">{{ .copy }}</button>
+            <button type="button" class="cmd-copy" data-copy-text="curl -fsSL {{ $api }}/api/v1/agent/install.sh | CLAIM_TOKEN=<token> sh" data-copied-label="{{ .copied }}">{{ .copy }}</button>
           </div>
-          <pre><span class="p">$</span> curl -fsSL https://console.atoloa.com/api/v1/agent/install.sh \
+          <pre><span class="p">$</span> curl -fsSL {{ $api }}/api/v1/agent/install.sh \
   | CLAIM_TOKEN=<span class="s">&lt;token&gt;</span> sh
 <span class="c">{{ .comment }}</span></pre>
         </div>

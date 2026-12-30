@@ -1,32 +1,37 @@
 {{- /* A comparison page: Atoloa against one tool, or one kind of tool. Order:
        the hero gives the short answer; "which one fits" (pillars) says when
-       to choose each, the other tool included; the comparison table; the
-       written guide, ending with dated sources; FAQ; closing call to action.
-       Every fact about another product comes from its own official pages
-       and is listed with the date it was checked (DESIGN.md §6). */ -}}
+       to choose each, the other tool included; the comparison table; optional
+       parallel evaluation / switching steps (`how`); the written guide ending
+       with dated sources; related comparisons; FAQ; closing call to action. */ -}}
 {{ define "main" }}
-  {{ partial "components/page-hero.html" . }}
-  {{ partial "blocks/pillars.html" . }}
-  {{ partial "blocks/compare.html" . }}
-  {{- $sources := .Params.sources }}
-  {{- if or .Content $sources }}
-  <section class="section">
-    <div class="container">
-      <div class="prose">
-        {{- .Content }}
-        {{- with $sources }}
-        <h2 id="sources">{{ T "compare_sources" }}</h2>
-        <p>{{ T "compare_checked" (dict "date" (time.Format ":date_long" $.Params.checked)) }}</p>
-        <ul class="sources">
-          {{- range . }}
-          <li><a href="{{ .url }}" rel="noopener">{{ .title }}</a></li>
+  <article>
+    {{ partial "components/page-hero.html" . }}
+    {{ partial "blocks/pillars.html" . }}
+    {{ partial "blocks/compare.html" . }}
+    {{ partial "blocks/how.html" . }}
+    {{- $sources := .Params.sources }}
+    {{- if or .Content $sources }}
+    <section class="section">
+      <div class="container">
+        <div class="prose">
+          {{- partial "func/fill.html" (string .Content) | safeHTML }}
+          {{- with $sources }}
+          <h2 id="sources">{{ T "compare_sources" }}</h2>
+          {{- with $.Params.checked }}
+          <p>{{ T "compare_checked" (dict "date" (time.Format ":date_long" .)) }}</p>
           {{- end }}
-        </ul>
-        {{- end }}
+          <ul class="sources">
+            {{- range . }}
+            <li><a href="{{ .url }}" rel="noopener">{{ .title }}</a></li>
+            {{- end }}
+          </ul>
+          {{- end }}
+        </div>
       </div>
-    </div>
-  </section>
-  {{- end }}
+    </section>
+    {{- end }}
+  </article>
+  {{ partial "components/related.html" . }}
   {{ partial "components/faq.html" (dict "page" .) }}
   {{ if not .Params.noCTA }}{{ partial "components/cta.html" . }}{{ end }}
 {{ end }}

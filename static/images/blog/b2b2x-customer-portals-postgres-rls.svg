@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="B2B2X customer portals isolated by PostgreSQL 16 RLS with app.tenant_id and app.allowed_fleet_ids">
+  <rect width="800" height="450" fill="#07090d"/>
+  <g stroke="#1f2735" stroke-width="1" opacity="0.55">
+    <line x1="0" y1="75" x2="800" y2="75"/><line x1="0" y1="150" x2="800" y2="150"/>
+    <line x1="0" y1="225" x2="800" y2="225"/><line x1="0" y1="300" x2="800" y2="300"/>
+    <line x1="0" y1="375" x2="800" y2="375"/>
+    <line x1="160" y1="0" x2="160" y2="450"/><line x1="320" y1="0" x2="320" y2="450"/>
+    <line x1="480" y1="0" x2="480" y2="450"/><line x1="640" y1="0" x2="640" y2="450"/>
+  </g>
+  <!-- Top header -->
+  <rect x="40" y="28" width="720" height="32" rx="3" fill="#0d1016" stroke="#2e3a4e" stroke-width="1"/>
+  <circle cx="58" cy="44" r="4" fill="#34d399"/>
+  <text x="72" y="48" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#22d3ee">[ B2B2X ISOLATION // POSTGRESQL 16 RLS · NON-OWNER atoloa_app ]</text>
+  <text x="744" y="48" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#34d399">FAIL-CLOSED</text>
+
+  <!-- Left column: Portal Users -->
+  <rect x="44" y="92" width="180" height="84" rx="4" fill="#0d1016" stroke="#22d3ee" stroke-width="1.3"/>
+  <text x="60" y="114" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" fill="#22d3ee">OEM OPERATOR</text>
+  <text x="60" y="134" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#f4f6f9">fleet_scope: all</text>
+  <text x="60" y="156" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5" fill="#9aa7ba">console.atoloa.com</text>
+
+  <rect x="44" y="194" width="180" height="84" rx="4" fill="#0d1016" stroke="#34d399" stroke-width="1.3"/>
+  <text x="60" y="216" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" fill="#34d399">CUSTOMER A PORTAL</text>
+  <text x="60" y="236" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#f4f6f9">selected: [flt_acme]</text>
+  <text x="60" y="258" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5" fill="#9aa7ba">OIDC / SAML 2.0 JIT</text>
+
+  <rect x="44" y="296" width="180" height="84" rx="4" fill="#0d1016" stroke="#f59e0b" stroke-width="1.3"/>
+  <text x="60" y="318" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" fill="#f59e0b">DEVICE CUSTOM URL</text>
+  <text x="60" y="338" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" fill="#f4f6f9">bot07.acme-ops.com</text>
+  <text x="60" y="360" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5" fill="#9aa7ba">device_port · ACME/BYO</text>
+
+  <!-- Connectors -->
+  <line x1="224" y1="134" x2="274" y2="195" stroke="#22d3ee" stroke-width="1.5"/>
+  <line x1="224" y1="236" x2="274" y2="236" stroke="#34d399" stroke-width="1.8"/>
+  <line x1="224" y1="338" x2="274" y2="285" stroke="#f59e0b" stroke-width="1.5"/>
+
+  <!-- Center: PostgreSQL 16 Transaction Gate -->
+  <rect x="276" y="102" width="236" height="268" rx="4" fill="#121720" stroke="#22d3ee" stroke-width="1.5"/>
+  <text x="294" y="128" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" fill="#22d3ee">PG 16 TX GUC GATE</text>
+  <text x="294" y="150" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#f4f6f9">SET LOCAL app.tenant_id</text>
+  <text x="294" y="170" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#34d399">SET LOCAL app.fleet_scoped</text>
+  <text x="294" y="190" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#f59e0b">SET LOCAL app.allowed_fleet_ids</text>
+  <line x1="294" y1="208" x2="494" y2="208" stroke="#1f2735" stroke-width="1"/>
+  <text x="294" y="230" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" fill="#9aa7ba">DB GOVERNANCE TRIGGERS:</text>
+  <text x="294" y="250" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5" fill="#f4f6f9">· role cap: 3 (Pro) / 25 (Biz)</text>
+  <text x="294" y="268" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5" fill="#f4f6f9">· ceiling ≤ tenant_admin</text>
+  <text x="294" y="286" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5" fill="#f4f6f9">· empty allowlist → {} deny</text>
+  <line x1="294" y1="302" x2="494" y2="302" stroke="#1f2735" stroke-width="1"/>
+  <text x="294" y="324" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5" fill="#8292aa">fleets · devices · shadows</text>
+  <text x="294" y="342" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5" fill="#8292aa">recordings · app_health · events</text>
+
+  <!-- Right column: Isolated Fleets + SIEM -->
+  <line x1="512" y1="168" x2="556" y2="146" stroke="#34d399" stroke-width="1.6"/>
+  <line x1="512" y1="236" x2="556" y2="236" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="512" y1="312" x2="556" y2="334" stroke="#22d3ee" stroke-width="1.5"/>
+
+  <rect x="558" y="96" width="198" height="88" rx="4" fill="#0d1016" stroke="#34d399" stroke-width="1.3"/>
+  <text x="574" y="120" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" fill="#34d399">FLEET: flt_acme ✓</text>
+  <text x="574" y="142" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" fill="#f4f6f9">Visible to Customer A</text>
+  <text x="574" y="162" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5" fill="#9aa7ba">Devices · Shadows · Logs</text>
+
+  <rect x="558" y="198" width="198" height="78" rx="4" fill="#0d1016" stroke="#f43f5e" stroke-width="1.2"/>
+  <text x="574" y="222" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" fill="#f43f5e">FLEET: flt_beta ✕</text>
+  <text x="574" y="244" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" fill="#9aa7ba">0 rows returned at DB</text>
+  <text x="574" y="262" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5" fill="#8292aa">Even if API omits WHERE</text>
+
+  <rect x="558" y="290" width="198" height="88" rx="4" fill="#0d1016" stroke="#22d3ee" stroke-width="1.2"/>
+  <text x="574" y="314" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" fill="#22d3ee">SIEM AUDIT STREAM</text>
+  <text x="574" y="336" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" fill="#f4f6f9">Splunk · Datadog</text>
+  <text x="574" y="356" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" fill="#9aa7ba">Elastic NDJSON · Webhook</text>
+
+  <!-- Footer -->
+  <text x="400" y="418" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" fill="#8292aa">PRO $119/mo (3 ROLES · 2 DOMAINS) → BUSINESS $349/mo (25 ROLES · 10 DOMAINS · SSO · 3 SIEM)</text>
+</svg>

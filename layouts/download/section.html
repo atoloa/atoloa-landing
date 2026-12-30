@@ -6,9 +6,9 @@
 
 {{ partial "components/page-hero.html" . }}
 
-{{- /* 01 // Desktop & Mobile Clients (Atoloa Client — macOS, Windows, Linux, Android, iOS) */ -}}
-{{- with .Params.clients }}
-<section class="section section-alt" id="clients">
+{{- /* 01 // Atoloa Agent (atoloa-agent — servers, edge boxes, Raspberry Pi, Jetson, AI hosts) */ -}}
+{{- with .Params.agent }}
+<section class="section section-alt" id="agent">
   <div class="container">
     <div class="section-head-split">
       <div>
@@ -18,32 +18,58 @@
       <p class="lead">{{ .lead }}</p>
     </div>
 
-    <div class="dl-grid">
-      {{- range .platforms }}
-      <article class="dl-card">
-        <div class="dl-card-head">
-          <div class="icon-box">{{ partial "components/icon.html" .icon }}</div>
-          <span class="dl-status{{ with .tone }} {{ . }}{{ end }}">{{ .status }}</span>
+    <div class="dl-agent-install">
+      <div class="cmd-strip">
+        <div class="cmd-strip-bar">
+          <span>{{ .installLabel }}</span>
+          <button type="button" class="cmd-copy" data-copy-text="curl -fsSL {{ $api }}/api/v1/agent/install.sh | CLAIM_TOKEN=<token> sh" data-copied-label="{{ .copied }}">{{ .copy }}</button>
         </div>
-        <h3>{{ .name }}</h3>
-        <div class="dl-meta">{{ .arch }}</div>
-        <p>{{ .desc }}</p>
-        <div class="dl-actions">
-          {{- if $releases }}
-          <a class="btn btn-bone btn-sm btn-block" href="{{ $releases }}">{{ partial "components/icon.html" "download" }}{{ $.Params.clients.downloadBtn }}</a>
-          {{- else }}
-          <a class="btn btn-wire btn-sm btn-block" href="{{ $contact }}">{{ .cta | default $.Params.clients.previewBtn }}</a>
-          {{- end }}
+        <pre><span class="p">$</span> curl -fsSL {{ $api }}/api/v1/agent/install.sh | CLAIM_TOKEN=<span class="s">&lt;token&gt;</span> sh
+<span class="c">{{ .installComment }}</span></pre>
+      </div>
+      {{- with .ps1Label }}
+      <div class="cmd-strip">
+        <div class="cmd-strip-bar">
+          <span>{{ . }}</span>
+          <button type="button" class="cmd-copy" data-copy-text="$env:CLAIM_TOKEN='<token>'; irm {{ $api }}/api/v1/agent/install.ps1 | iex" data-copied-label="{{ $.Params.agent.copied }}">{{ $.Params.agent.copy }}</button>
         </div>
-      </article>
+        <pre><span class="p">PS&gt;</span> $env:CLAIM_TOKEN=<span class="s">'&lt;token&gt;'</span>; irm {{ $api }}/api/v1/agent/install.ps1 | iex
+<span class="c">{{ $.Params.agent.ps1Comment }}</span></pre>
+      </div>
       {{- end }}
     </div>
 
-    {{- with .note }}
-    <div class="notice info" style="margin-top:1.25rem">
-      <div><strong>{{ .title }}</strong> {{ .text | safeHTML }}</div>
+    <div class="table-wrap" style="margin-top:1.35rem">
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">{{ .colPlatform }}</th>
+            <th scope="col">{{ .colArch }}</th>
+            <th scope="col">{{ .colTargets }}</th>
+            <th scope="col">{{ .colBinary }}</th>
+            <th scope="col">{{ .colChecksum }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{- range .binaries }}
+          <tr>
+            <th scope="row">{{ .osLabel }}</th>
+            <td class="mono">{{ .archLabel }}</td>
+            <td>{{ .targets }}</td>
+            <td>
+              <a class="dl-bin-link" href="{{ $dl }}/atoloa-agent-{{ .os }}-{{ .arch }}{{ .ext }}">
+                {{ partial "components/icon.html" "download" }}<span>atoloa-agent-{{ .os }}-{{ .arch }}{{ .ext }}</span>
+              </a>
+            </td>
+            <td class="mono">
+              <a href="{{ $api }}/api/v1/agent/checksum/{{ .os }}/{{ .arch }}">SHA-256</a>
+            </td>
+          </tr>
+          {{- end }}
+        </tbody>
+      </table>
     </div>
-    {{- end }}
+    <p class="addon-note">{{ .verifyNote | safeHTML }}</p>
   </div>
 </section>
 {{- end }}
@@ -115,9 +141,9 @@
 </section>
 {{- end }}
 
-{{- /* 03 // Atoloa Agent (atoloa-agent — servers, edge boxes, Raspberry Pi, Jetson, AI hosts) */ -}}
-{{- with .Params.agent }}
-<section class="section section-alt" id="agent">
+{{- /* 03 // Desktop & Mobile Apps (compact horizontal preview strip) */ -}}
+{{- with .Params.clients }}
+<section class="section section-alt" id="clients">
   <div class="container">
     <div class="section-head-split">
       <div>
@@ -127,58 +153,33 @@
       <p class="lead">{{ .lead }}</p>
     </div>
 
-    <div class="dl-agent-install">
-      <div class="cmd-strip">
-        <div class="cmd-strip-bar">
-          <span>{{ .installLabel }}</span>
-          <button type="button" class="cmd-copy" data-copy-text="curl -fsSL {{ $api }}/api/v1/agent/install.sh | CLAIM_TOKEN=<token> sh" data-copied-label="{{ .copied }}">{{ .copy }}</button>
+    <div class="dl-preview-bar">
+      <div class="dl-preview-chips">
+        {{- range .platforms }}
+        <div class="dl-preview-chip">
+          <span class="dl-preview-icon">{{ partial "components/icon.html" .icon }}</span>
+          <div class="dl-preview-meta">
+            <strong>{{ .name }}</strong>
+            <span>{{ .arch }}</span>
+          </div>
+          <span class="dl-status{{ with .tone }} {{ . }}{{ end }}">{{ .status }}</span>
         </div>
-        <pre><span class="p">$</span> curl -fsSL {{ $api }}/api/v1/agent/install.sh | CLAIM_TOKEN=<span class="s">&lt;token&gt;</span> sh
-<span class="c">{{ .installComment }}</span></pre>
+        {{- end }}
       </div>
-      {{- with .ps1Label }}
-      <div class="cmd-strip">
-        <div class="cmd-strip-bar">
-          <span>{{ . }}</span>
-          <button type="button" class="cmd-copy" data-copy-text="$env:CLAIM_TOKEN='<token>'; irm {{ $api }}/api/v1/agent/install.ps1 | iex" data-copied-label="{{ $.Params.agent.copied }}">{{ $.Params.agent.copy }}</button>
-        </div>
-        <pre><span class="p">PS&gt;</span> $env:CLAIM_TOKEN=<span class="s">'&lt;token&gt;'</span>; irm {{ $api }}/api/v1/agent/install.ps1 | iex
-<span class="c">{{ $.Params.agent.ps1Comment }}</span></pre>
+      <div class="dl-preview-action">
+        {{- if $releases }}
+        <a class="btn btn-bone btn-sm" href="{{ $releases }}">{{ partial "components/icon.html" "download" }}{{ .downloadBtn }}</a>
+        {{- else }}
+        <a class="btn btn-wire btn-sm" href="{{ $contact }}#pilot">{{ .previewBtn }}{{ partial "components/icon.html" "arrow" }}</a>
+        {{- end }}
       </div>
-      {{- end }}
     </div>
 
-    <div class="table-wrap" style="margin-top:1.35rem">
-      <table class="table">
-        <thead>
-          <tr>
-            <th scope="col">{{ .colPlatform }}</th>
-            <th scope="col">{{ .colArch }}</th>
-            <th scope="col">{{ .colTargets }}</th>
-            <th scope="col">{{ .colBinary }}</th>
-            <th scope="col">{{ .colChecksum }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {{- range .binaries }}
-          <tr>
-            <th scope="row">{{ .osLabel }}</th>
-            <td class="mono">{{ .archLabel }}</td>
-            <td>{{ .targets }}</td>
-            <td>
-              <a class="dl-bin-link" href="{{ $dl }}/atoloa-agent-{{ .os }}-{{ .arch }}{{ .ext }}">
-                {{ partial "components/icon.html" "download" }}<span>atoloa-agent-{{ .os }}-{{ .arch }}{{ .ext }}</span>
-              </a>
-            </td>
-            <td class="mono">
-              <a href="{{ $api }}/api/v1/agent/checksum/{{ .os }}/{{ .arch }}">SHA-256</a>
-            </td>
-          </tr>
-          {{- end }}
-        </tbody>
-      </table>
+    {{- with .note }}
+    <div class="notice info" style="margin-top:1.15rem">
+      <div><strong>{{ .title }}</strong> {{ .text | safeHTML }}</div>
     </div>
-    <p class="addon-note">{{ .verifyNote | safeHTML }}</p>
+    {{- end }}
   </div>
 </section>
 {{- end }}

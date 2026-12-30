@@ -1,22 +1,23 @@
 ---
 title: "Download"
-seoTitle: "Download Atoloa — CLI and Outbound Agent for Linux, macOS & Windows"
-description: "Download the Atoloa CLI and outbound-only Atoloa Agent for Linux, macOS, and Windows (native Windows Service), with SHA-256 checksums."
-eyebrow: "DOWNLOAD CENTER // CLI · AGENT"
+seoTitle: "Download Atoloa Agent & CLI — Linux, macOS & Windows"
+description: "Download the outbound-only Atoloa Agent and atoloa-cli for Linux (amd64, arm64, armv7, MIPS), macOS, and Windows with SHA-256 verification and 0 open ports."
+lastmod: 2026-12-30
+eyebrow: "DOWNLOAD CENTER // AGENT · CLI"
 heading: 'Get Atoloa on <span class="gradient-text">every machine</span>.'
-lead: "Install the outbound-only agent on servers, edge gateways and AI hosts in one command, and download atoloa-cli for your laptop. Desktop and mobile apps are in development."
+lead: "Install the outbound-only agent on servers, edge gateways and AI hosts in one command, and download atoloa-cli for your laptop with browser OAuth sign-in. Desktop and mobile apps are in development."
 heroCTA:
   secondary:
-    text: "Jump to CLI & Agent ↓"
-    url: "#cli"
+    text: "Jump to Agent & CLI ↓"
+    url: "#agent"
 glance:
   title: "Release overview"
   rows:
-    - { label: "Browser console", text: "Works today with zero client install — terminal, logs, container deployment & alerts" }
-    - { label: "atoloa-cli", text: "macOS (`arm64 · amd64`), Linux (`amd64 · arm64 · armv7`) & Windows (`amd64 · arm64`) — direct downloads below" }
+    - { label: "Browser console", text: "Works today with zero client install — recorded terminal, live logs, container deployment & alerts" }
     - { label: "atoloa-agent", text: "Linux (`amd64 · arm64 · armv7 · mips/mipsle · mips64/mips64le`), macOS (`launchd`) & Windows (`AtoloaAgent` service via `install.ps1`) — 1-command installer + SHA-256" }
+    - { label: "atoloa-cli", text: "macOS (`arm64 · amd64`), Linux (`amd64 · arm64 · armv7`) & Windows (`amd64 · arm64`) — browser OAuth (Google/GitHub), `--email`, and `--api-key`" }
     - { label: "Desktop & mobile", text: "macOS, Windows, Linux, Android & iOS apps — currently in development" }
-    - { label: "Integrity", text: "SHA-256 checksums at `dl.atoloa.com/latest/checksums.txt` and `/api/v1/agent/checksum/<os>/<arch>`" }
+    - { label: "Integrity", text: "SHA-256 checksums at `dl.atoloa.com/latest/checksums.txt` and `/api/v1/agent/checksum/{os}/{arch}`" }
 
 clients:
   eyebrow: "DESKTOP & MOBILE APPS · PERSONAL MACHINES"
@@ -57,12 +58,12 @@ clients:
       cta: "Join iOS waitlist"
   note:
     title: "Need remote access from a laptop or phone today?"
-    text: 'Every plan already includes the <a href="https://console.atoloa.com/login">web console</a> (browser terminal, live logs, container deployment and telemetry) with zero client install. On a laptop, <code>atoloa-cli</code> below forwards a local port to a device over the private network (it needs an account with a password; accounts created with Google or GitHub can''t use it yet).'
+    text: 'Every plan already includes the <a href="https://console.atoloa.com/login">web console</a> (recorded browser terminal, live logs, container deployment and telemetry) with zero client install. On macOS, Linux, or Windows laptops, <code>atoloa-cli</code> connects over your Default Mesh for OpenSSH, port forwarding, and SOCKS5 using browser OAuth (Google/GitHub), email/password, or API keys.'
 
 cli:
   eyebrow: "ATOLOA-CLI · FOR YOUR LAPTOP"
-  title: "Command-line client for port forwards and SOCKS5 from your laptop."
-  lead: "Drop a single static binary into your PATH. If your account has a password, atoloa-cli can forward a local port from your laptop to the device over the private network, for your own SSH client. Accounts created by signing up with Google or GitHub can't use atoloa-cli yet; use the browser terminal."
+  title: "Command-line client for SSH, port forwards, and SOCKS5."
+  lead: "Drop a single static binary into your PATH on macOS, Linux, or Windows. Run atoloa-cli login --server https://api.atoloa.com to sign in through your browser with Google or GitHub (or pass --email for password accounts and --api-key for CI/automation)."
   colPlatform: "Operating system"
   colArch: "Architecture"
   colDownload: "Direct binary"
@@ -76,7 +77,7 @@ cli:
     - { os: "windows", arch: "arm64", osLabel: "Windows", archLabel: "arm64", file: "atoloa-cli-windows-arm64.exe" }
   quickTag: "QUICK INSTALL (MACOS / LINUX)"
   quickTitle: "Download and make executable"
-  quickText: "The command shown is for Macs with Apple Silicon; the one the Copy button gives you detects your system. It downloads directly from dl.atoloa.com (use ~/.local/bin if you prefer no sudo; verify SHA-256 against dl.atoloa.com/latest/checksums.txt), then sign in with your email address and password."
+  quickText: "The command shown is for Macs with Apple Silicon; the Copy button detects your OS and architecture automatically. Verify SHA-256 against dl.atoloa.com/latest/checksums.txt (use ~/.local/bin if you prefer no sudo), then sign in via browser OAuth."
   cmdLabel: "SHELL // INSTALL ATOLOA-CLI"
   copy: "Copy"
   copied: "Copied ✓"
@@ -86,20 +87,19 @@ cli:
       https://dl.atoloa.com/latest/atoloa-cli-darwin-arm64 \
       &amp;&amp; chmod +x /tmp/atoloa-cli \
       &amp;&amp; sudo mv /tmp/atoloa-cli /usr/local/bin/atoloa-cli
-  sshLabel: "SSH THROUGH A FORWARD // NO PORT 22 OPEN TO THE INTERNET"
-  sshCopyText: "atoloa-cli login --server https://api.atoloa.com --email you@example.com\natoloa-cli config set-tenant <organization-id>\natoloa-cli network list\natoloa-cli network peers <network-id>\natoloa-cli network connect <network-id> --forward 127.0.0.1:2222=<mesh-ip>:22\nssh -p 2222 user@127.0.0.1"
+  sshLabel: "LOGIN & SSH // BROWSER OAUTH · NO PORT 22 OPEN"
+  sshCopyText: "atoloa-cli login --server https://api.atoloa.com\nssh -o ProxyCommand='atoloa-cli ssh %h' user@<device-name>\n# Or forward any TCP port / SOCKS5 over your Default Mesh:\natoloa-cli network list\natoloa-cli network peers <network-id>\natoloa-cli network connect <network-id> --forward 127.0.0.1:8080=<mesh-ip>:8080"
   sshHtml: |
-    <span class="c"># Sign in, then find the network and the device's address:</span>
-    <span class="p">$</span> atoloa-cli login --server https://api.atoloa.com \
-        --email you@example.com
-    <span class="p">$</span> atoloa-cli config set-tenant &lt;organization-id&gt;
+    <span class="c"># Browser OAuth login (Google / GitHub; use --email for password or --api-key for CI):</span>
+    <span class="p">$</span> atoloa-cli login --server https://api.atoloa.com
+    <span class="c"># Connect with your local OpenSSH client directly by device name:</span>
+    <span class="p">$</span> ssh -o ProxyCommand='atoloa-cli ssh %h' user@&lt;device-name&gt;
+    <span class="c"># Or forward any TCP port / SOCKS5 over your auto-provisioned Default Mesh:</span>
     <span class="p">$</span> atoloa-cli network list
     <span class="p">$</span> atoloa-cli network peers &lt;network-id&gt;
-    <span class="c"># Keep this running; use your SSH client in a second window:</span>
     <span class="p">$</span> atoloa-cli network connect &lt;network-id&gt; \
-        --forward 127.0.0.1:2222=&lt;mesh-ip&gt;:22
-    <span class="p">$</span> ssh -p 2222 user@127.0.0.1
-  sshNote: "Needs an account with a password; accounts created by signing up with Google or GitHub can't use atoloa-cli yet. Owners set up two-factor sign-in in the console first. Turn on the WireGuard plugin and create a mesh network. Your organization ID is in the console under Settings. By default every member of your organization can reach the device's ports on that network."
+        --forward 127.0.0.1:8080=&lt;mesh-ip&gt;:8080
+  sshNote: "Default atoloa-cli login --server https://api.atoloa.com opens browser OAuth for Google and GitHub accounts (add --no-browser on headless hosts, --email for password accounts, or --api-key for CI/automation; workspaces enforcing Enterprise OIDC/SAML SSO should use the browser terminal or an API key for now). New workspaces auto-provision a Default Mesh and enable all 6 built-in plugins — single-organization accounts select their workspace automatically (run atoloa-cli config set-tenant <org-id> only if you belong to multiple organizations). By default every workspace member can reach a device's ports on the mesh unless limited via ATOLOA_WG_MESHCORE_EXPORTS."
 
 agent:
   eyebrow: "ATOLOA-AGENT · SERVERS, EDGE & AI HOSTS"
@@ -110,7 +110,7 @@ agent:
   copied: "Copied ✓"
   installComment: "# Run as root · installs systemd / OpenWrt procd / SysV / launchd service · generates local ML-DSA-65 key · 0 open ports"
   ps1Label: "WINDOWS (ADMIN POWERSHELL) // NATIVE WINDOWS SERVICE (ATOLOAAGENT) · VERIFIES SHA-256"
-  ps1Comment: "# Run as Administrator · verifies SHA-256 · installs Wintun & native Windows Service AtoloaAgent · 0 open ports"
+  ps1Comment: "# Run as Administrator · verifies SHA-256 · installs native Windows Service AtoloaAgent · userspace WireGuard (no TUN) · 0 open ports"
   colPlatform: "OS"
   colArch: "Architecture"
   colTargets: "Typical hardware"
@@ -128,17 +128,17 @@ agent:
     - { os: "darwin", arch: "amd64", osLabel: "macOS", archLabel: "amd64", targets: "Intel Mac hosts and CI runners" }
     - { os: "windows", arch: "amd64", ext: ".exe", osLabel: "Windows", archLabel: "amd64 (x64)", targets: "Industrial PCs, retail kiosks, Windows servers (native Windows Service)" }
     - { os: "windows", arch: "arm64", ext: ".exe", osLabel: "Windows", archLabel: "arm64", targets: "ARM64 Windows edge & desktop hosts (native Windows Service)" }
-  verifyNote: 'Every agent binary has a matching SHA-256 digest at <code>/api/v1/agent/checksum/&lt;os&gt;/&lt;arch&gt;</code> and in <a href="https://dl.atoloa.com/latest/checksums.txt">checksums.txt</a>. <code>install.sh</code> configures systemd, SysV, OpenWrt procd, or macOS launchd; <code>install.ps1</code> registers the native Windows Service <code>AtoloaAgent</code>. Linux (systemd) has the widest production testing and full 6-plugin parity (including Docker/Podman containers, journald, full PTY, and 180s rollback watchdog). macOS supports core management, MeshCore, Proxy-Edge, native PTY terminal, telemetry, and file logs (set <code>DOCKER_HOST</code> for Docker Desktop). Windows supports core management, MeshCore, Proxy-Edge, telemetry, file logs, and a pipe-backed PowerShell/CMD terminal (Windows Docker named-pipe and ConPTY resize are on the roadmap). An OpenWrt .ipk package is available; it has had less testing, and on OpenWrt the port list can''t be set yet. See <a href="/security/">Security architecture</a>.'
+  verifyNote: 'Every agent binary has a matching SHA-256 digest at <code>/api/v1/agent/checksum/{os}/{arch}</code> and in <a href="https://dl.atoloa.com/latest/checksums.txt">checksums.txt</a>, plus keyless Cosign OIDC signatures and SBOMs on GitHub Releases. <code>install.sh</code> configures systemd, SysV, OpenWrt procd, or macOS launchd; <code>install.ps1</code> registers the native Windows Service <code>AtoloaAgent</code>. Linux (systemd) has the widest production testing and full 6-plugin parity (including Docker/Podman containers, journald, full PTY, and 180s rollback watchdog). macOS supports core management, MeshCore, Proxy-Edge, native PTY terminal, telemetry, and file logs (set <code>DOCKER_HOST</code> for Docker Desktop). Windows supports core management, MeshCore, Proxy-Edge, telemetry, file logs, and a pipe-backed PowerShell/CMD terminal (Windows Docker named-pipe and ConPTY resize are on the roadmap). An OpenWrt .ipk package is available; it has had less testing, and on OpenWrt the port list can''t be set yet. See <a href="/security/">Security architecture</a>.'
 
 faq:
   - q: "What is the difference between Atoloa Agent, atoloa-cli and the desktop and mobile apps?"
-    a: "Install **Atoloa Agent** (`atoloa-agent`) on the machines you operate — Linux servers, edge gateways, Raspberry Pi, Mac mini AI hosts, or Windows PCs and kiosks. Use the **browser console**, or **atoloa-cli** on your laptop to forward ports to a device (it needs an account with a password; accounts created with Google or GitHub can't use it yet). The **desktop and mobile apps** are in development."
+    a: "Install **Atoloa Agent** (`atoloa-agent`) on the machines you operate — Linux servers, edge gateways, Raspberry Pi, Mac mini AI hosts running OpenClaw/Ollama, or Windows PCs and kiosks. Use the **browser console**, or **atoloa-cli** on your macOS, Linux, or Windows laptop for direct OpenSSH, port forwarding, and SOCKS5 (supports browser OAuth with Google/GitHub, `--email`, and `--api-key`). The **desktop and mobile apps** are in development."
   - q: "Do I need to install anything on my phone or borrowed laptop to access my machines?"
-    a: "No. Sign in to `console.atoloa.com` from any modern browser to open a role-gated terminal, tail live logs, check telemetry or deploy containers — zero local client required."
+    a: "No. Sign in to `console.atoloa.com` from any modern browser to open a role-gated recorded terminal, tail live logs, check telemetry or deploy containers — zero local client required."
   - q: "How do I connect ESP32 microcontrollers, IP cameras or PLCs?"
-    a: "You do not install an agent on them. Install `atoloa-agent` on one Linux box on the same site LAN and enable subnet routing to reach the entire local network over the encrypted mesh."
+    a: "You do not install an agent on them. Install `atoloa-agent` on one host on the same site LAN (Linux gateway recommended) and enable userspace subnet routing to reach the entire local network over the encrypted mesh."
   - q: "How do I verify the integrity of downloaded agent binaries?"
-    a: "The one-line installer automatically fetches `/api/v1/agent/checksum/<os>/<arch>` and checks the SHA-256 digest before installing. Manual downloads can compare against that same checksum URL or against `dl.atoloa.com/latest/checksums.txt`."
+    a: "The one-line installers (`install.sh` and `install.ps1`) automatically fetch `/api/v1/agent/checksum/{os}/{arch}` and verify the SHA-256 digest before installing. Manual downloads can compare against that same checksum URL, `dl.atoloa.com/latest/checksums.txt`, or the keyless Cosign OIDC signatures on GitHub Releases."
 
 cta:
   title: "Ready to enroll your first machine?"

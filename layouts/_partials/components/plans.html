@@ -1,5 +1,5 @@
 {{- /*
-  4+1 Plan cards rendered from data/pricing.json (Catalog v6 + Phase 2, USD).
+  4+1 Plan cards rendered from data/pricing.json (USD).
   Legacy `plus` is excluded even if an upstream snapshot still includes it.
   .page            the page (for links)
   .full            true on /pricing/: monthly/annual toggle + full limits
@@ -40,6 +40,7 @@
       {{- $over := .overage_device_price_minor -}}
       {{- $maxProxyTtl := .soft_limits.max_proxy_grant_ttl_seconds | default 0 -}}
       {{- $maxProxyBinds := .soft_limits.max_proxy_active_binds | default 0 -}}
+      {{- $maxRoles := .soft_limits.max_custom_roles | default 0 -}}
       {{- $maxDomains := .soft_limits.max_custom_proxy_domains | default 0 -}}
       {{- $maxSiem := .soft_limits.max_siem_sinks | default 0 -}}
     <div class="plan{{ if $featured }} featured{{ end }}" id="plan-{{ .slug }}">
@@ -68,13 +69,12 @@
         {{- end }}
       </div>
       {{- end }}
-      <a class="btn {{ if $featured }}btn-bone{{ else }}btn-wire{{ end }} btn-block" href="{{ site.Params.loginURL }}">{{ if $isFree }}{{ T "price_cta_free" }}{{ else }}{{ T "price_cta_plan" (dict "plan" .display_name) }}{{ end }}</a>
+      <a class="btn {{ if $featured }}btn-bone{{ else }}btn-wire{{ end }} btn-block" href="{{ site.Params.loginURL }}?plan={{ .slug }}&billing=monthly" data-plan-cta="{{ .slug }}"{{ if $y }} data-has-annual="true"{{ end }}>{{ if $isFree }}{{ T "price_cta_free" }}{{ else }}{{ T "price_cta_plan" (dict "plan" .display_name) }}{{ end }}</a>
       <ul class="plan-limits">
         <li><span>{{ T "limit_devices" }}</span><span>{{ .max_devices }}</span></li>
         <li><span>{{ T "limit_members" }}</span><span>{{ .max_members }}</span></li>
-        <li><span>{{ T "limit_client_peers" }}</span><span>{{ .max_client_peers }}</span></li>
-        {{- if $full }}
         <li><span>{{ T "limit_relay" }}</span><span>{{ partial "func/bytes.html" .max_relay_egress_bytes_month }}</span></li>
+        {{- if $full }}
         <li><span>{{ T "limit_terminals" }}</span><span>{{ .max_terminal_sessions }}</span></li>
         <li><span>{{ T "limit_retention" }}</span><span>{{ T "days_n" (dict "n" .telemetry_retention_days) }}</span></li>
         <li><span>{{ T "limit_audit" }}</span><span>{{ T "days_n" (dict "n" .audit_retention_days) }}</span></li>
@@ -82,17 +82,18 @@
       </ul>
       <ul class="ticks">
         {{- if eq .slug "business" }}
-        {{- if .features.custom_roles }}<li><strong>{{ T "feat_custom_roles" }}</strong></li>{{ end }}
-        {{- if .features.custom_proxy_domains }}<li><strong>{{ T "feat_custom_domains" (dict "n" $maxDomains) }}</strong></li>{{ end }}
+        {{- if .features.custom_roles }}<li><strong>{{ T "feat_custom_roles" (dict "n" (int $maxRoles)) }}</strong></li>{{ end }}
+        {{- if .features.custom_proxy_domains }}<li><strong>{{ T "feat_custom_domains" (dict "n" (int $maxDomains)) }}</strong></li>{{ end }}
         {{- if .features.oidc_sso }}<li><strong>{{ T "feat_oidc_sso" }}</strong></li>{{ end }}
-        {{- if .features.siem_export }}<li><strong>{{ T "feat_siem_export" (dict "n" $maxSiem) }}</strong></li>{{ end }}
+        {{- if .features.siem_export }}<li><strong>{{ T "feat_siem_export" (dict "n" (int $maxSiem)) }}</strong></li>{{ end }}
         {{- if .features.dedicated_relay }}<li>{{ T "feat_dedicated_relay" }}</li>{{ end }}
         {{- else if eq .slug "scale" }}
-        <li><strong>{{ T "feat_proxy_perm" }}</strong></li>
-        <li><strong>{{ T "feat_mcp_auto" }}</strong></li>
+        {{- if .features.custom_roles }}<li><strong>{{ T "feat_custom_roles" (dict "n" (int $maxRoles)) }}</strong></li>{{ end }}
+        {{- if .features.custom_proxy_domains }}<li><strong>{{ T "feat_custom_domains" (dict "n" (int $maxDomains)) }}</strong></li>{{ end }}
+        <li>{{ T "feat_proxy_perm" }}</li>
+        <li>{{ T "feat_mcp_auto" }}</li>
         {{- if .features.audit_export }}<li>{{ T "feat_audit_export" }}</li>{{ end }}
         {{- if .features.log_export }}<li>{{ T "feat_log_export" }}</li>{{ end }}
-        <li>{{ T "feat_archived_free" }}</li>
         {{- else if eq .slug "starter" }}
         <li><strong>{{ T "feat_proxy_perm" }}</strong></li>
         <li><strong>{{ T "feat_mcp_auto" }}</strong></li>
@@ -101,7 +102,7 @@
         {{- else }}
         <li><strong>{{ T "feat_archived_free" }}</strong></li>
         <li><strong>{{ T "feat_mcp_hitl" }}</strong></li>
-        <li>{{ T "feat_proxy_temp" (dict "hours" (div $maxProxyTtl 3600) "ports" $maxProxyBinds) }}</li>
+        <li>{{ T "feat_proxy_temp" (dict "hours" (div (int $maxProxyTtl) 3600) "ports" (int $maxProxyBinds)) }}</li>
         <li>{{ T "feat_all_plugins" }}</li>
         {{- end }}
         {{- if $full }}
@@ -125,9 +126,9 @@
       </div>
       <p class="plan-desc" style="min-height:0">{{ T "plan_desc_enterprise" }}</p>
       <ul class="ticks enterprise-ticks">
-        <li>{{ T "ent_limits" (dict "devices" .max_devices "members" .max_members "peers" .max_client_peers) }}</li>
-        <li>{{ T "ent_phase2" (dict "domains" (.soft_limits.max_custom_proxy_domains | default 100) "sinks" (.soft_limits.max_siem_sinks | default 20)) }}</li>
-        <li>{{ T "ent_retention" (dict "days" .telemetry_retention_days "audit" .audit_retention_days) }}</li>
+        <li>{{ T "ent_limits" (dict "devices" (int .max_devices) "members" (int .max_members) "peers" (int .max_client_peers)) }}</li>
+        <li>{{ T "ent_governance" (dict "roles" (int (.soft_limits.max_custom_roles | default 25)) "domains" (int (.soft_limits.max_custom_proxy_domains | default 100)) "sinks" (int (.soft_limits.max_siem_sinks | default 20))) }}</li>
+        <li>{{ T "ent_retention" (dict "days" (int .telemetry_retention_days) "audit" (int .audit_retention_days)) }}</li>
         <li>{{ T "ent_mfa_sla" }}</li>
       </ul>
     </div>
