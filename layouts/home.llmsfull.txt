@@ -50,6 +50,17 @@ A: {{ partial "func/fill.html" .a | markdownify | plainify | htmlUnescape }}
 {{- end }}
 
 {{- define "blocktext" }}
+{{- with .Params.audiences }}
+## {{ .title | plainify }}
+{{ with .lead }}{{ . }}{{ end }}
+{{ range .tracks }}
+### {{ .tab }} — {{ .title }}
+{{ .text | plainify }}
+{{- range .points }}
+- {{ .title }}: {{ .text }}
+{{- end }}
+{{ end }}
+{{- end }}
 {{- with .Params.specs }}
 ## {{ .ariaLabel | default "Specifications" }}
 {{ range .items }}
@@ -76,6 +87,16 @@ A: {{ partial "func/fill.html" .a | markdownify | plainify | htmlUnescape }}
 - {{ .winLabel }}: {{ .winText }}
 {{- end }}
 {{ end }}
+{{- with .Params.agent }}
+## {{ .title | plainify }}
+{{ with .lead }}{{ . }}{{ end }}
+{{ range .plugins }}
+- {{ .code }} ({{ .stat }}) — {{ .title }}: {{ .text }}
+{{- end }}
+{{ range .replaces }}
+- {{ .name }} ({{ .tag }}): {{ .text }}
+{{- end }}
+{{ end }}
 {{- with .Params.workbench }}
 ## {{ .title | plainify }}
 {{ with .lead }}{{ . }}{{ end }}
@@ -86,6 +107,21 @@ A: {{ partial "func/fill.html" .a | markdownify | plainify | htmlUnescape }}
 - {{ . | plainify }}
 {{- end }}
 {{ end }}
+{{ end }}
+{{- with .Params.compareMatrix }}
+{{- $cols := .columns }}
+## {{ .title | plainify }}
+{{ with .lead }}{{ . }}{{ end }}
+{{ range .rows }}
+- {{ .label }}: {{ range $i, $v := .cells }}{{ if $i }}; {{ end }}{{ index $cols (add $i 1) }}: {{ if eq $v "yes" }}{{ T "mark_yes" }}{{ else if eq $v "no" }}{{ T "mark_no" }}{{ else if eq $v "part" }}{{ T "mark_part" }}{{ else }}{{ partial "func/fill.html" $v | markdownify | plainify | htmlUnescape }}{{ end }}{{ end }}
+{{ end }}
+{{ end }}
+{{- with .Params.security }}
+## {{ .title | plainify }}
+{{ with .lead }}{{ . }}{{ end }}
+{{ range .items }}
+- {{ .code }} — {{ .title }}: {{ .text }}
+{{- end }}
 {{ end }}
 {{- with .Params.architecture }}
 ## {{ .title | plainify }}
@@ -126,7 +162,7 @@ A: {{ partial "func/fill.html" .a | markdownify | plainify | htmlUnescape }}
 ## {{ .title }}
 {{ range .items }}
 - {{ .title }}: {{ .text }}
-{{ end }}
+{{- end }}
 {{ end }}
 {{- with .Params.how }}
 ## {{ .title }}
@@ -139,7 +175,7 @@ A: {{ partial "func/fill.html" .a | markdownify | plainify | htmlUnescape }}
 {{ with .lead }}{{ . }}{{ end }}
 {{ range .items }}
 - {{ .title }}: {{ .text | markdownify | plainify | htmlUnescape }}
-{{ end }}
+{{- end }}
 {{ end }}
 {{- with .Params.compare }}
 {{- $cols := .columns }}

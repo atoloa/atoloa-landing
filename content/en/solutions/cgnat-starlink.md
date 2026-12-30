@@ -20,8 +20,8 @@ glance:
     - { label: "Router port forwarding", text: "Zero inbound ports opened" }
     - { label: "NAT traversal", text: "STUN/DISCO WireGuard hole punching + global encrypted TCP-443 DERP relays" }
     - { label: "Supported hosts", text: "Linux (x86_64/ARM/MIPS) and macOS. An OpenWrt .ipk package is available; it has had less testing, and on OpenWrt the port list can't be set yet." }
-    - { label: "Web UI access", text: "Forward the port to your laptop with `atoloa-cli`. Public HTTPS links are not ready for use yet." }
-    - { label: "Free plan", text: "5 devices, no credit card" }
+    - { label: "Web UI access", text: "Publish SSO- or email-allowlist-gated Proxy-Edge HTTPS links (temp ≤24h on Free, permanent from Starter; custom domains on Business+), or forward the port with `atoloa-cli`." }
+    - { label: "Free plan", text: "10 active devices (archived free, P2P direct free), no credit card" }
 
 problem:
   eyebrow: "Why standard remote access fails on Starlink & 4G"
@@ -36,7 +36,7 @@ problem:
     - kicker: "Unstable links"
       title: "Cellular handoffs break reverse SSH tunnels"
       text: "When a 4G/5G modem or Starlink dish switches PoPs, static reverse-SSH tunnels hang silently until someone power-cycles the site."
-  answer: "Atoloa agents dial out over mTLS + WireGuard, reconnect on their own when IPs change, and let you reach a terminal from the browser, and SSH and web UIs through a port forward, without a single inbound port."
+  answer: "Atoloa agents dial out over mTLS + WireGuard, reconnect on their own when IPs change, and let you reach a terminal from the browser, web UIs over SSO-gated Proxy-Edge HTTPS links, and SSH through a port forward, without a single inbound port."
 
 pillars:
   eyebrow: "Built for hostile networks"
@@ -53,7 +53,7 @@ pillars:
     - icon: "terminal"
       size: "wide"
       title: "Browser terminal and port forwarding"
-      text: "Open a recorded shell directly from your browser even over high-latency satellite links. For a web UI on the device, such as Home Assistant, forward its port to your laptop. If your account has a password, atoloa-cli can forward a local port from your laptop to the device over the private network, for your own SSH client. Accounts created by signing up with Google or GitHub can't use atoloa-cli yet; use the browser terminal."
+      text: "Open a recorded shell directly from your browser even over high-latency satellite links. For a web UI on the device, such as Home Assistant, publish an SSO-gated Proxy-Edge HTTPS link or forward its port to your laptop. If your account has a password, atoloa-cli can forward a local port from your laptop to the device over the private network, for your own SSH client. Accounts created by signing up with Google or GitHub can't use atoloa-cli yet; use the browser terminal."
       points:
         - "The installer sets up a systemd, SysV, OpenWrt procd or launchd service; systemd installs have had the most testing."
         - "Reach an entire remote site LAN behind one Linux gateway via subnet routing"
@@ -71,7 +71,7 @@ how:
     - title: "Check that the device is online"
       text: "The device appears online in your console — zero router rules touched. If the device page has no Terminal button, open Plugins and turn on Terminal, Containers, WireGuard, Telemetry and Logs."
     - title: "Open a shell, or SSH from your laptop"
-      text: "Launch the browser terminal directly. For your own SSH client, create a mesh network (a new organization has none), then forward the device's SSH port with `atoloa-cli` (it needs an account with a password; accounts created with Google or GitHub can't use it yet)."
+      text: "Launch the browser terminal directly. For your own SSH client, connect to your auto-provisioned Default Mesh and forward the device's SSH port with `atoloa-cli` (it needs an account with a password; accounts created with Google or GitHub can't use it yet)."
 
 faq:
   - q: "Does Atoloa work on Starlink Residential (CGNAT) without a Priority plan?"

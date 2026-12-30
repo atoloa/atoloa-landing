@@ -1,4 +1,4 @@
-{{- /* Closing call to action: Scheme B chamfered carbon tactical panel with continuous 1px beveled border. */ -}}
+{{- /* Closing call to action: Dual-track chamfered carbon tactical panel. */ -}}
 {{- $c := .Params.cta | default dict -}}
 <section class="section section-alt">
   <div class="container">
@@ -16,9 +16,15 @@
         </div>
         <div class="hero-actions">
           <a class="btn btn-bone btn-lg" href="{{ site.Params.loginURL }}">{{ T "cta_primary" }}{{ partial "components/icon.html" "arrow" }}</a>
-          {{- with site.GetPage "/pricing" }}{{ if ne .RelPermalink $.RelPermalink }}
-          <a class="btn btn-wire btn-lg" href="{{ .RelPermalink }}">{{ T "cta_secondary" }}</a>
-          {{- end }}{{ end }}
+          {{- with site.GetPage "/contact" }}
+            {{- if ne .RelPermalink $.RelPermalink }}
+          <a class="btn btn-wire btn-lg" href="{{ .RelPermalink }}#pilot">{{ T "cta_secondary" }}</a>
+            {{- else }}
+              {{- with site.GetPage "/pricing" }}
+          <a class="btn btn-wire btn-lg" href="{{ .RelPermalink }}">{{ T "nav_pricing" }}</a>
+              {{- end }}
+            {{- end }}
+          {{- end }}
         </div>
       </div>
     </div>

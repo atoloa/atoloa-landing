@@ -20,8 +20,8 @@ glance:
     - { label: "路由器端口映射", text: "零入站端口开放" }
     - { label: "NAT 穿透机制", text: "STUN/DISCO WireGuard 打洞直连 + 全球 TCP-443 零解密 DERP 中继" }
     - { label: "支持平台", text: "Linux（x86_64/ARM/MIPS）与 macOS。另提供 OpenWrt 的 .ipk 安装包，测试不如其他 Linux 版本充分，且 OpenWrt 上暂时不能设置端口清单。" }
-    - { label: "Web 管理页访问", text: "用 `atoloa-cli` 把端口转发到笔记本。公网 HTTPS 链接暂未可用。" }
-    - { label: "免费额度", text: "免费版 5 台设备，无需绑卡" }
+    - { label: "Web 管理页访问", text: "签发受 SSO 或邮箱白名单保护的 Proxy-Edge HTTPS 链接（免费版临时 ≤24h，Starter 起永久，Business+ 支持自定义域名），或用 `atoloa-cli` 把端口转发到笔记本。" }
+    - { label: "免费额度", text: "免费版 10 台活跃设备（归档免费、P2P 直连免费），无需绑卡" }
 
 problem:
   eyebrow: "为什么传统远程方案在 CGNAT 下纷纷失效"
@@ -36,7 +36,7 @@ problem:
     - kicker: "链路切换"
       title: "4G/5G 换 IP 或星链切换节点导致隧道假死"
       text: "移动网络和卫星链路出口 IP 频繁漫游，手工拼凑的 autossh / 反向隧道经常静默挂死。"
-  answer: "Atoloa Agent 仅建立出站 mTLS 与 WireGuard 隧道，出口 IP 变化后自动重连；终端在浏览器里打开，SSH 和 Web 界面走端口转发，无需任何入站端口。"
+  answer: "Atoloa Agent 仅建立出站 mTLS 与 WireGuard 隧道，出口 IP 变化后自动重连；终端在浏览器里打开，Web 界面可用受 SSO 保护的 Proxy-Edge HTTPS 链接访问，SSH 走端口转发，无需任何入站端口。"
 
 pillars:
   eyebrow: "专为复杂网络环境设计"
@@ -53,7 +53,7 @@ pillars:
     - icon: "terminal"
       size: "wide"
       title: "浏览器终端与端口转发"
-      text: "高延迟卫星或弱网环境下也能在浏览器里打开带录制的交互式终端。要打开设备上的网页界面（如 Home Assistant），把端口转发到笔记本即可。有密码的账号可以在笔记本上用 atoloa-cli 把本地端口经私有网络转发到设备，再用自己的 SSH 客户端连接。用 Google 或 GitHub 注册的账号目前无法使用 atoloa-cli，请用浏览器终端。"
+      text: "高延迟卫星或弱网环境下也能在浏览器里打开带录制的交互式终端。要打开设备上的网页界面（如 Home Assistant），可签发受 SSO 保护的 Proxy-Edge HTTPS 链接或把端口转发到笔记本。有密码的账号可以在笔记本上用 atoloa-cli 把本地端口经私有网络转发到设备，再用自己的 SSH 客户端连接。用 Google 或 GitHub 注册的账号目前无法使用 atoloa-cli，请用浏览器终端。"
       points:
         - "安装脚本会配置 systemd、SysV、OpenWrt procd 或 launchd 服务，其中 systemd 的测试最充分。"
         - "一台 Linux 网关即可通过子网路由带出整个站点局域网"
@@ -71,7 +71,7 @@ how:
     - title: "确认设备已经上线"
       text: "设备自动出现在控制台——路由器无需改动任何防火墙规则。如果设备页面没有“终端”按钮，请打开“插件”，启用终端、容器、WireGuard、遥测和日志。"
     - title: "打开终端，或从笔记本 SSH"
-      text: "直接点开浏览器终端。想用自己的 SSH 客户端，先在控制台的“组网”里新建一个网络（新组织默认没有），再用 `atoloa-cli` 转发设备的 SSH 端口（需要有密码的账号；用 Google 或 GitHub 注册的账号目前无法使用）。"
+      text: "直接点开浏览器终端。想用自己的 SSH 客户端，直接使用系统自动创建的 Default Mesh，并用 `atoloa-cli` 转发设备的 SSH 端口（需要有密码的账号；用 Google 或 GitHub 注册的账号目前无法使用）。"
 
 faq:
   - q: "星链住宅版（CGNAT）不用升级商业固定 IP 也能用吗？"

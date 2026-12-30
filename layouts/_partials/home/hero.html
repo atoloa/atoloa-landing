@@ -1,4 +1,4 @@
-{{- /* Scheme B Hero: Tactical Bathymetric Atoll Sonar + 3 Differentiator Pillars */ -}}
+{{- /* Dual-Engine Hero: Tactical Bathymetric Atoll Sonar + 3 Differentiator Pillars */ -}}
 {{- with .Params.hero }}
 <section class="hero">
   <div class="container hero-inner">
@@ -9,7 +9,11 @@
       <div class="hero-actions">
         <a class="btn btn-bone btn-lg" href="{{ site.Params.loginURL }}">{{ .primary }}{{ partial "components/icon.html" "arrow" }}</a>
         {{- with .secondary }}
-        <a class="btn btn-wire btn-lg" href="{{ .url }}">{{ .text }}</a>
+          {{- $secURL := .url -}}
+          {{- if and (hasPrefix .url "/") (not (hasPrefix .url "//")) -}}
+            {{- $secURL = strings.TrimPrefix "/" .url | relLangURL -}}
+          {{- end -}}
+        <a class="btn btn-wire btn-lg" href="{{ $secURL }}">{{ .text }}</a>
         {{- end }}
       </div>
       {{- with .pillars }}
@@ -45,7 +49,7 @@
 
         <rect width="520" height="335" fill="url(#sonarBg)"/>
 
-        <!-- Bathymetric Atoll Rings with NE Outbound Channel Opening (echoing atoloa-icon.svg) -->
+        <!-- Bathymetric Atoll Rings with NE Outbound Channel Opening -->
         <circle cx="260" cy="175" r="142" fill="none" stroke="rgba(245,158,11,0.22)" stroke-width="1" stroke-dasharray="3 5"/>
         <path d="M 380 120 A 132 132 0 1 1 305 51" fill="none" stroke="rgba(34,211,238,0.42)" stroke-width="2" stroke-linecap="round"/>
         <path d="M 340 135 A 90 90 0 1 1 296 92" fill="none" stroke="rgba(34,211,238,0.28)" stroke-width="1.5" stroke-linecap="round"/>
@@ -56,7 +60,7 @@
           <line x1="260" y1="175" x2="370" y2="85" stroke="#22d3ee" stroke-width="1.2"/>
         </g>
 
-        <!-- Mesh connector edges (drawn behind labels & nodes so lines never slice text) -->
+        <!-- Mesh connector edges -->
         <g class="sonar-edges" aria-hidden="true">
           <line class="sonar-edge is-active" data-edge-target="0" x1="260" y1="175" x2="188" y2="112" stroke="rgba(34,211,238,0.52)" stroke-width="1.3"/>
           <line class="sonar-edge" data-edge-target="1" x1="260" y1="175" x2="368" y2="186" stroke="rgba(245,158,11,0.58)" stroke-width="1.3" stroke-dasharray="3 4"/>
@@ -64,7 +68,7 @@
           <line class="sonar-edge" data-edge-target="3" x1="260" y1="175" x2="344" y2="268" stroke="rgba(34,211,238,0.48)" stroke-width="1.3"/>
         </g>
 
-        <!-- Blocked Inbound Probes hitting the outer NAT / Firewall reef -->
+        <!-- Blocked Inbound Probes -->
         <g font-family="JetBrains Mono, monospace" font-size="10">
           <line x1="36" y1="74" x2="132" y2="112" stroke="#f43f5e" stroke-width="1.2" stroke-dasharray="3 3"/>
           <circle cx="136" cy="114" r="5.5" fill="#1e090f" stroke="#f43f5e" stroke-width="1.3"/>
@@ -80,24 +84,24 @@
         <!-- NE Single Outbound Channel to Control Plane -->
         <path d="M 260 175 L 392 66" stroke="url(#neBeam)" stroke-width="2.2"/>
         <path class="out-flow" d="M 260 175 L 392 66" stroke="#f8fafc" stroke-width="1.6"/>
-        <rect x="342" y="20" width="162" height="46" fill="#0d1016" stroke="#22d3ee" stroke-width="1.2"/>
-        <text class="no-halo" x="352" y="39" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="10">{{ .channelTitle }}</text>
-        <text class="no-halo" x="352" y="55" fill="#f4f6f9" font-family="JetBrains Mono, monospace" font-size="10.5">{{ .channelSub }}</text>
+        <rect x="336" y="20" width="168" height="46" fill="#0d1016" stroke="#22d3ee" stroke-width="1.2"/>
+        <text class="no-halo" x="346" y="39" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="10">{{ .channelTitle }}</text>
+        <text class="no-halo" x="346" y="55" fill="#f4f6f9" font-family="JetBrains Mono, monospace" font-size="10">{{ .channelSub }}</text>
 
-        <!-- Core Lagoon (Private Mesh) with opaque backing plate behind text -->
+        <!-- Core Lagoon -->
         <polygon points="260,152 280,175 260,198 240,175" fill="#0d1016" stroke="#22d3ee" stroke-width="1.6"/>
         <circle cx="260" cy="175" r="4" fill="#34d399"/>
-        <rect x="190" y="204" width="140" height="31" rx="2" fill="#0a0f18" fill-opacity="0.94" stroke="rgba(34,211,238,0.22)" stroke-width="0.9"/>
+        <rect x="184" y="204" width="152" height="31" rx="2" fill="#0a0f18" fill-opacity="0.94" stroke="rgba(34,211,238,0.22)" stroke-width="0.9"/>
         <text class="no-halo" x="260" y="218" text-anchor="middle" fill="#f4f6f9" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">MESHCORE LAGOON</text>
-        <text class="no-halo" x="260" y="230" text-anchor="middle" fill="#8292aa" font-family="JetBrains Mono, monospace" font-size="9">USERSPACE WG · mTLS 90D</text>
+        <text class="no-halo" x="260" y="230" text-anchor="middle" fill="#8292aa" font-family="JetBrains Mono, monospace" font-size="9">PG RLS · mTLS · 38 MCP</text>
 
-        <!-- 4 Interactive Nodes inside the protected Atoll (each with r=24 hit target & keyboard focus) -->
-        <g class="sonar-node is-active" data-node-target="0" role="button" tabindex="0" aria-pressed="true" aria-label="openclaw-home">
+        <!-- 4 Interactive Nodes -->
+        <g class="sonar-node is-active" data-node-target="0" role="button" tabindex="0" aria-pressed="true" aria-label="ai-box-01">
           <rect class="node-hit" x="140" y="76" width="96" height="58" rx="6" fill="transparent"/>
           <circle class="node-ring" cx="188" cy="112" r="15" fill="none" stroke="#22d3ee" stroke-width="1.2" stroke-dasharray="3 3"/>
           <circle class="node-core" cx="188" cy="112" r="9" fill="#0d1016" stroke="#22d3ee" stroke-width="1.6"/>
           <circle cx="188" cy="112" r="3" fill="#34d399"/>
-          <text x="188" y="92" text-anchor="middle" fill="#f4f6f9" font-family="JetBrains Mono, monospace" font-size="10.5">openclaw-home</text>
+          <text x="188" y="92" text-anchor="middle" fill="#f4f6f9" font-family="JetBrains Mono, monospace" font-size="10.5">ai-box-01</text>
         </g>
 
         <g class="sonar-node" data-node-target="1" role="button" tabindex="0" aria-pressed="false" aria-label="gw-saopaulo">
@@ -109,20 +113,20 @@
           <text class="svg-sub" x="387" y="197" text-anchor="start" fill="#f59e0b" font-family="JetBrains Mono, monospace" font-size="9">TCP 443 DERP</text>
         </g>
 
-        <g class="sonar-node" data-node-target="2" role="button" tabindex="0" aria-pressed="false" aria-label="rpi-berlin-12">
-          <rect class="node-hit" x="130" y="222" width="96" height="56" rx="6" fill="transparent"/>
+        <g class="sonar-node" data-node-target="2" role="button" tabindex="0" aria-pressed="false" aria-label="robot-cust-07">
+          <rect class="node-hit" x="128" y="222" width="100" height="56" rx="6" fill="transparent"/>
           <circle class="node-ring" cx="178" cy="244" r="15" fill="none" stroke="#22d3ee" stroke-width="1.2" stroke-dasharray="3 3"/>
           <circle class="node-core" cx="178" cy="244" r="9" fill="#0d1016" stroke="#22d3ee" stroke-width="1.5"/>
           <circle cx="178" cy="244" r="3" fill="#34d399"/>
-          <text x="178" y="268" text-anchor="middle" fill="#f4f6f9" font-family="JetBrains Mono, monospace" font-size="10.5">rpi-berlin-12</text>
+          <text x="178" y="268" text-anchor="middle" fill="#f4f6f9" font-family="JetBrains Mono, monospace" font-size="10.5">robot-cust-07</text>
         </g>
 
-        <g class="sonar-node" data-node-target="3" role="button" tabindex="0" aria-pressed="false" aria-label="gpu-box-01">
-          <rect class="node-hit" x="302" y="246" width="84" height="56" rx="6" fill="transparent"/>
+        <g class="sonar-node" data-node-target="3" role="button" tabindex="0" aria-pressed="false" aria-label="edge-berlin-12">
+          <rect class="node-hit" x="294" y="246" width="100" height="56" rx="6" fill="transparent"/>
           <circle class="node-ring" cx="344" cy="268" r="15" fill="none" stroke="#22d3ee" stroke-width="1.2" stroke-dasharray="3 3"/>
           <circle class="node-core" cx="344" cy="268" r="9" fill="#0d1016" stroke="#22d3ee" stroke-width="1.5"/>
           <circle cx="344" cy="268" r="3" fill="#34d399"/>
-          <text x="344" y="292" text-anchor="middle" fill="#f4f6f9" font-family="JetBrains Mono, monospace" font-size="10.5">gpu-box-01</text>
+          <text x="344" y="292" text-anchor="middle" fill="#f4f6f9" font-family="JetBrains Mono, monospace" font-size="10.5">edge-berlin-12</text>
         </g>
 
         <text class="svg-sub" x="260" y="324" text-anchor="middle" fill="#8292aa" font-family="JetBrains Mono, monospace" font-size="9.5">{{ .hint }}</text>

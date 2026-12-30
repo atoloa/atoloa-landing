@@ -2,7 +2,7 @@
 title: "AI Agent 安全远程运维"
 linkTitle: "AI Agent"
 seoTitle: "自建 AI Agent 安全远程运维：OpenClaw 安全部署、Hermes Agent VPS 与 Ollama 远程访问 | Atoloa"
-description: "在自己的 Mac mini、显卡主机或 VPS 上运行自建 AI Agent（OpenClaw、Hermes Agent、Ollama、ComfyUI），不向公网开放任何端口：浏览器终端、实时日志、容器部署、告警与 MCP 服务，5 台设备永久免费。"
+description: "在自己的 Mac mini、显卡主机或 VPS 上运行自建 AI Agent（OpenClaw、Hermes Agent、Ollama、ComfyUI），不向公网开放任何端口：浏览器终端、实时日志、容器部署、SSO Proxy-Edge 与 38 个受控 MCP 工具，10 台活跃设备永久免费。"
 icon: "ai"
 weight: 1
 eyebrow: "AI Agent"
@@ -19,8 +19,8 @@ glance:
     - { label: "适用于", text: "OpenClaw（龙虾）、Hermes Agent、Ollama、ComfyUI" }
     - { label: "开放端口", text: "公网 0 开放端口" }
     - { label: "任意浏览器", text: "终端、实时日志、监控、重启容器" }
-    - { label: "Web 控制台", text: "把端口转发到自己的笔记本。公网 HTTPS 链接暂未可用。" }
-    - { label: "免费版", text: "5 台设备、5 台个人机器（Plus 个人档 {price:plus:month}/月含 15 台）" }
+    - { label: "Web 控制台", text: "签发受 SSO 或邮箱白名单保护的 Proxy-Edge HTTPS 链接（免费版临时 ≤24h，Starter 起永久，Business+ 支持自定义域名），或用 `atoloa-cli` 转发端口。" }
+    - { label: "免费版", text: "10 台活跃设备（归档免费）、6 台个人机器，含全部 38 个 MCP 工具" }
 
 problem:
   eyebrow: "痛点"
@@ -50,20 +50,20 @@ pillars:
       points:
         - "浏览器终端无需 SSH 端口、公网 IP 或 VPN 客户端"
         - "按角色授权"
-        - "要在笔记本上打开 Open WebUI 等 Web 界面，用 `atoloa-cli` 转发端口（需要有密码的账号；用 Google 或 GitHub 注册的账号目前无法使用）"
+        - "要打开 Open WebUI 等 Web 界面，可签发受 SSO 保护的 Proxy-Edge HTTPS 链接，或用 `atoloa-cli` 转发端口（需要有密码的账号；用 Google 或 GitHub 注册的账号目前无法使用）"
     - icon: "chart"
       size: "wide"
       title: "日志、监控与告警"
-      text: "实时跟踪 journald 和日志文件，持续采集 CPU、内存、磁盘和网络遥测（最短采集间隔：免费版 60 秒，Plus 和 Starter 30 秒，Pro 起 10 秒）；机器离线或磁盘快满时，告警推送到邮件、Slack 或 Webhook。"
+      text: "实时跟踪 journald 和日志文件，持续采集 CPU、内存、磁盘和网络遥测（最短采集间隔：免费版 60 秒，Starter 30 秒，Pro 起 10 秒）；机器离线或磁盘快满时，告警推送到邮件、Slack 或 Webhook。"
     - icon: "box"
       title: "容器与更新"
       text: "启动、停止、重启 AI 应用所在的容器。把容器部署到带同一标签的所有设备。设备先拉取新镜像，再停掉旧容器；新容器启动失败时，会重新启动旧容器。发布目前不会分批等待、不检查应用健康状态，也不会整批回滚，请到设备上确认结果。"
     - icon: "ai"
       title: "让 AI 助手一起运维（MCP）"
-      text: "通过 MCP 服务，AI 助手可以查看和操作设备。默认情况下，经 OAuth 登录的助手发起的变更需要人工批准；使用 API Key 的客户端默认不经批准。所有套餐含只读工具，Plus 起含写入工具，工具调用记入审计日志。Atoloa 内置这一服务，支持 Claude Code、Cursor 等 MCP 客户端。"
+      text: "通过 MCP 服务，AI 助手可经 OAuth 2.1（RFC 9728）查看和操作设备。包括免费版在内的所有套餐均开放全部 38 个内置工具：免费版所有写操作强制进入控制台人工审批队列，Starter 及以上解锁可配置自动写入策略（使用 API Key 的客户端默认不经审批）。每次工具调用均写入只可追加审计日志（Business+ 支持实时推送 SIEM）。该服务内置于 Atoloa（/api/v1/mcp），支持 Claude Code、Cursor 等 MCP 客户端。"
     - icon: "mesh"
       title: "访问模型 API（高级）"
-      text: "需要在笔记本上调用 Ollama 的 API？先在控制台的“组网”里新建一个网络（新组织默认没有），再用 `atoloa-cli` 转发 11434 端口（需要有密码的账号；用 Google 或 GitHub 注册的账号目前无法使用）。"
+      text: "需要在笔记本上调用 Ollama 的 API？新工作区已自动创建 Default Mesh（P2P 直连流量免费），直接用 `atoloa-cli` 转发 11434 端口即可（需要有密码的账号；用 Google 或 GitHub 注册的账号目前无法使用）。"
 
 how:
   eyebrow: "使用流程"
@@ -73,11 +73,11 @@ how:
       text: "在运行 Agent 或模型的 Linux 主机、Mac mini 或云服务器上，执行控制台给出的安装命令。它用本机生成的证书完成注册并主动外连——路由器上什么都不用开。如果设备页面没有“终端”按钮，请打开“插件”，启用终端、容器、WireGuard、遥测和日志。"
       codeTitle: "ai 主机 · root"
       code:
-        - '<span class="p">$</span> curl -fsSL {console}<wbr>/api/v1/<wbr>agent/install.sh | <span class="nowrap">CLAIM_TOKEN=<span class="s">&lt;token&gt;</span> sh</span>'
+        - '<span class="p">$</span> curl -fsSL https://api.atoloa.com/api/v1/agent/install.sh | <span class="nowrap">CLAIM_TOKEN=<span class="s">&lt;token&gt;</span> sh</span>'
     - title: "让 Agent 的端口只留在本机"
       text: "OpenClaw 网关、Ollama（11434 端口）、ComfyUI（8188 端口）都只绑定在本机即可，不再需要在路由器上做端口映射，也不用把它们穿透到公网。"
     - title: "用任意浏览器运维"
-      text: "在笔记本或手机上登录控制台：打开终端、查看日志、重启容器、部署容器更新。再配几条告警规则，问题出现时第一时间知道。使用 `atoloa-cli` 之前，先在控制台的“组网”里新建一个网络。"
+      text: "在笔记本或手机上登录控制台：打开终端、查看日志、签发受 SSO 保护的 Proxy-Edge HTTPS 链接、重启容器、部署容器更新。再配几条告警规则，问题出现时第一时间知道。需要本地端口转发时，用 `atoloa-cli` 连接系统自动创建的 Default Mesh 即可。"
 
 checklist:
   eyebrow: "为什么更安全"
@@ -117,17 +117,17 @@ faq:
   - q: "怎么远程访问 OpenClaw（龙虾），又不把它暴露到公网？"
     a: "让 OpenClaw 网关只绑定在它所在的机器上，并在旁边安装 Atoloa Agent。之后用任意浏览器就能打开这台机器的终端、查看日志和监控；如果它跑在容器里，还能在控制台重启容器。全程没有任何端口被映射或穿透到公网。"
   - q: "OpenClaw 有哪些安全隐患？把 Web 控制台放到公网安全吗？"
-    a: "不要裸奔暴露无鉴权端口。任何公网地址都可能被扫描，而 Agent 通常握有 API Key 还能执行命令。建议让 Agent 只在本机或私有网络里监听；需要在别处打开 Web 界面时，用 `atoloa-cli` 把端口转发到笔记本（需要有密码的账号；用 Google 或 GitHub 注册的账号目前无法使用）。公网 HTTPS 链接暂未可用。需要对公众开放的服务，请继续使用现有的穿透工具（frp、ngrok、Cloudflare Tunnel）。"
+    a: "不要裸奔暴露无鉴权端口。任何公网地址都可能被扫描，而 Agent 通常握有 API Key 还能执行命令。建议让 Agent 只在本机或私有网络里监听；需要在别处打开 Web 界面时，使用受 SSO 或邮箱白名单保护的 Proxy-Edge HTTPS 链接（免费版临时 ≤24h，Starter 起永久），或用 `atoloa-cli` 转发到笔记本。"
   - q: "能在另一台电脑上调用 Ollama 的 API 吗？"
-    a: "可以。先在控制台的“组网”里新建一个网络，再用 `atoloa-cli` 把 11434 端口转发到你的笔记本（需要有密码的账号；用 Google 或 GitHub 注册的账号目前无法使用）。公网上不会开放任何端口。在私有网络内，组织的任何成员都能访问这个端口，除非你为设备设置端口清单。"
+    a: "可以。直接使用系统自动创建的 Default Mesh，用 `atoloa-cli` 把 11434 端口转发到你的笔记本（需要有密码的账号；用 Google 或 GitHub 注册的账号目前无法使用）。公网上不会开放任何端口。在私有网络内，组织的任何成员都能访问这个端口，除非你为设备设置端口清单。"
   - q: "OpenClaw、Hermes Agent 部署在云服务器还是本地好？"
     a: "两种都可以。Atoloa Agent 只建立出站连接，所以家里路由器后面的 Mac mini 和机房里的云服务器，运维方式完全一样，也都不需要开放端口。部署到树莓派这类 ARM 设备同样支持。"
   - q: "能看到 GPU 使用率吗？"
-    a: "暂时不能。遥测覆盖 CPU、内存、磁盘和网络（最短采集间隔：免费版 60 秒，Plus 和 Starter 30 秒，Pro 起 10 秒），目前不采集 GPU 指标；你可以在浏览器终端里直接查看显卡状态。"
+    a: "暂时不能。遥测覆盖 CPU、内存、磁盘和网络（最短采集间隔：免费版 60 秒，Starter 30 秒，Pro 起 10 秒），目前不采集 GPU 指标；你可以在浏览器终端里直接查看显卡状态。"
   - q: "AI 助手能通过 Atoloa 操作我的机器吗？"
-    a: "可以。通过 MCP 服务，AI 助手可以查看和操作设备。默认情况下，经 OAuth 登录的助手发起的变更需要人工批准；使用 API Key 的客户端默认不经批准。所有套餐含只读工具，Plus 起含写入工具，工具调用记入审计日志。Atoloa 内置这一服务（/api/v1/mcp），支持 Claude Code、Cursor 等 MCP 客户端。查询限定在你的组织内。"
+    a: "可以。通过 MCP 服务，AI 助手可经 OAuth 2.1（RFC 9728）查看和操作设备。包括免费版在内的所有套餐均开放全部 38 个内置工具：免费版所有写操作强制进入控制台人工审批队列，Starter 及以上解锁可配置自动写入策略（使用 API Key 的客户端默认不经审批）。每次工具调用均写入只可追加审计日志。Atoloa 内置这一服务（/api/v1/mcp），支持 Claude Code、Cursor 等 MCP 客户端。查询限定在你的组织内。"
   - q: "有免费版吗？"
-    a: "有。免费版包含 5 台设备和 5 台个人机器，无需绑卡——足够一台 AI 主机、一台显卡主机和一块树莓派；个人设备更多可选 Plus（{price:plus:month}/月，15 台设备、2 席位）。套餐包含所列席位。目前还不能在控制台里邀请成员，请联系我们代为添加。详见[价格](/pricing/)。"
+    a: "有。免费版包含 10 台活跃设备（归档免费）、2 个席位、6 台个人机器、全部 6 大插件及 38 个 MCP 工具（人工审批），无需绑卡；更大规模可选 Starter（{price:starter:month}/月，30 台设备、5 席位，含 MCP 自动策略与永久 Proxy-Edge）。控制台已支持直接邀请成员。详见[价格](/pricing/)。"
 ---
 
 ## 更安全地运行 OpenClaw、Hermes Agent 和本地大模型

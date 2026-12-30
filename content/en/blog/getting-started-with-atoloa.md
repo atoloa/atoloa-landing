@@ -12,7 +12,7 @@ Atoloa is a zero-trust device network and fleet control plane delivered as a man
 
 ## Sign Up
 
-Head to [console.atoloa.com](https://console.atoloa.com) and sign up with Google or GitHub to create a free account. The free tier includes 5 devices and core fleet operations — no credit card required.
+Head to [console.atoloa.com](https://console.atoloa.com) and sign up with Google or GitHub to create a free account. The free tier includes 10 active devices (archived devices free, P2P direct free), all 6 built-in plugins, and all 38 MCP tools — no credit card required.
 
 ## Create Your First Organization
 

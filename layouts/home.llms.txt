@@ -12,10 +12,10 @@
 {{- end }}
 {{ end }}
 {{ if $isZh }}## 价格（{{ site.Params.currency }}，{{ site.BaseURL }}）{{ else }}## Pricing ({{ site.Params.currency }}, {{ site.BaseURL }}){{ end }}
-{{ range hugo.Data.pricing.plans }}
+{{ range where hugo.Data.pricing.plans "slug" "ne" "plus" }}
   {{- $m := partial "func/plan-price.html" (dict "plan" . "period" "month") -}}
   {{- $y := partial "func/plan-price.html" (dict "plan" . "period" "year") }}
-- {{ .display_name }}: {{ with $m }}{{ partial "func/money.html" (dict "minor" .amount_minor) }}{{ if $isZh }}/月{{ else }}/month{{ end }}{{ end }}{{ with $y }}{{ if $m }}, {{ end }}{{ partial "func/money.html" (dict "minor" .amount_minor) }}{{ if $isZh }}/年{{ else }}/year{{ end }}{{ end }} — {{ if $isZh }}{{ .max_devices }} 台设备，{{ .max_members }} 个席位，{{ .max_client_peers }} 台个人机器，遥测与日志保留 {{ .telemetry_retention_days }} 天，审计保留 {{ .audit_retention_days }} 天，每月中继流量 {{ partial "func/bytes.html" .max_relay_egress_bytes_month }}。{{ else }}{{ .max_devices }} devices, {{ .max_members }} seats, {{ .max_client_peers }} personal machines, {{ .telemetry_retention_days }}-day telemetry and log retention, {{ .audit_retention_days }}-day audit retention, {{ partial "func/bytes.html" .max_relay_egress_bytes_month }} relay egress per month.{{ end }}
+- {{ .display_name }}: {{ with $m }}{{ partial "func/money.html" (dict "minor" .amount_minor) }}{{ if $isZh }}/月{{ else }}/month{{ end }}{{ end }}{{ with $y }}{{ if $m }}, {{ end }}{{ partial "func/money.html" (dict "minor" .amount_minor) }}{{ if $isZh }}/年{{ else }}/year{{ end }}{{ end }} — {{ if $isZh }}{{ .max_devices }} 台活跃设备（归档免费），{{ .max_members }} 个席位，{{ .max_client_peers }} 台个人机器，遥测与日志保留 {{ .telemetry_retention_days }} 天，审计保留 {{ .audit_retention_days }} 天，每月中继与代理流量 {{ partial "func/bytes.html" .max_relay_egress_bytes_month }}（P2P 直连免费）。{{ else }}{{ .max_devices }} active devices (archived free), {{ .max_members }} seats, {{ .max_client_peers }} personal machines, {{ .telemetry_retention_days }}-day telemetry and log retention, {{ .audit_retention_days }}-day audit retention, {{ partial "func/bytes.html" .max_relay_egress_bytes_month }} relay & proxy egress per month (P2P free).{{ end }}
 {{- end }}
 
 {{ if $isZh }}## 页面{{ else }}## Pages{{ end }}

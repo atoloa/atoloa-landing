@@ -136,5 +136,5 @@ faq:
 
 cta:
   title: "Ready to enroll your first machine?"
-  lead: "Create a free workspace for 5 devices, grab a claim token and install the agent — no credit card required. If the device page has no Terminal button, open Plugins and turn on Terminal, Containers, WireGuard, Telemetry and Logs."
+  lead: "Create a free workspace for 10 active devices (archived free, P2P direct free), grab a claim token and install the agent — no credit card required. All 6 built-in plugins and 38 MCP tools are included."
 ---

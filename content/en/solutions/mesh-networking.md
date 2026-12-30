@@ -2,7 +2,7 @@
 title: "A WireGuard mesh with operations built in"
 linkTitle: "Mesh networking"
 seoTitle: "Tailscale Alternative & WireGuard Mesh With Fleet Operations | Atoloa"
-description: "Userspace WireGuard mesh VPN for Linux (x86_64, ARM, MIPS) and macOS with managed TCP 443 DERP relays, browser terminal, container deployment, telemetry and an MCP server. Free for 5 devices."
+description: "Userspace WireGuard mesh VPN for Linux (x86_64, ARM, MIPS) and macOS with managed TCP 443 DERP relays, free P2P traffic, browser terminal, container deployment, telemetry and 38 MCP tools. Free for 10 active devices."
 icon: "mesh"
 weight: 3
 eyebrow: "Mesh networking"
@@ -20,7 +20,7 @@ glance:
     - { label: "Paths", text: "Direct first; an encrypted relay as the fallback, over TCP 443 if needed" }
     - { label: "Relays", text: "Run by Atoloa; ciphertext only, enrolled keys only" }
     - { label: "Whole sites", text: "Subnet routing through one Linux gateway" }
-    - { label: "Free plan", text: "5 devices, no credit card" }
+    - { label: "Free plan", text: "10 active devices (archived free, P2P free), no credit card" }
 
 pillars:
   eyebrow: "The network"
@@ -39,7 +39,7 @@ pillars:
       title: "Relays you don't have to run"
       text: "Relays are operated by Atoloa: no coordination server or relay to self-host, as you would with Headscale or your own DERP. They forward only WireGuard ciphertext and admit only enrolled device and client keys."
       points:
-        - "Relay egress is metered per organization and stated in every plan"
+        - "Direct P2P traffic is 100% free; relay egress is metered per organization and stated in every plan"
         - "Business and Enterprise can have a relay dedicated to their organization"
     - icon: "globe"
       size: "full"
@@ -53,7 +53,7 @@ pillars:
       text: "Every device running the agent is also managed: browser terminal, container deployment, telemetry, logs and alerts."
     - icon: "users"
       title: "Organizations, roles, audit"
-      text: "Built-in admin, operator and viewer roles, role-bound API keys, and an append-only audit log of control-plane changes."
+      text: "Built-in admin, operator and viewer roles, role-bound API keys, and an append-only audit log of control-plane changes; Business and Enterprise add up to 25 custom RBAC roles, PostgreSQL 16 RLS fleet-scoped customer portals, OIDC/SAML 2.0 SSO, and real-time SIEM streaming."
 compare:
   eyebrow: "Compared"
   title: "Mesh VPN, or mesh VPN plus operations"
@@ -86,7 +86,7 @@ faq:
   - q: "Does Atoloa use WireGuard?"
     a: "Yes. MeshCore runs WireGuard in userspace (`wireguard-go` with a userspace network stack), connects your laptop to devices directly through NAT hole punching and falls back to encrypted relays over TLS on TCP 443."
   - q: "How do I reach services on my devices over the mesh?"
-    a: "Create a mesh network first (a new organization has none), then use `atoloa-cli` on Linux or macOS: a local SOCKS5 proxy or a port forward carries your connection over the encrypted mesh. If your account has a password, atoloa-cli can forward a local port from your laptop to the device over the private network, for your own SSH client. Accounts created by signing up with Google or GitHub can't use atoloa-cli yet; use the browser terminal. The agent only dials out; you open no inbound port for it. On the private network, any member of your organization can reach the device's ports, including services bound to 127.0.0.1, unless you limit them with the agent setting ATOLOA_WG_MESHCORE_EXPORTS. There are no per-person or per-port rules yet. There is no automatic name resolution yet, and desktop and mobile apps are in development."
+    a: "New workspaces auto-provision a Default Mesh bound to your Default Fleet (direct P2P traffic is 100% free). Use `atoloa-cli` on Linux or macOS: a local SOCKS5 proxy or a port forward carries your connection over the encrypted mesh. If your account has a password, atoloa-cli can forward a local port from your laptop to the device over the private network, for your own SSH client. Accounts created by signing up with Google or GitHub can't use atoloa-cli yet; use the browser terminal or an SSO-gated Proxy-Edge HTTPS link. The agent only dials out; you open no inbound port for it. On the private network, any member of your organization can reach the device's ports, including services bound to 127.0.0.1, unless you limit them with the agent setting ATOLOA_WG_MESHCORE_EXPORTS. There are no per-person or per-port rules yet. There is no automatic name resolution yet, and desktop and mobile apps are in development."
   - q: "Can Atoloa's relays read my traffic?"
     a: "No. Relays never hold network private keys; they forward WireGuard ciphertext between enrolled peers and refuse any key that isn't enrolled."
   - q: "How do I reach surveillance cameras and NVRs?"
@@ -94,7 +94,7 @@ faq:
   - q: "How do laptops and phones join the network?"
     a: "Today you reach devices from any browser through the console, and from Linux and macOS with `atoloa-cli` (it needs an account with a password; accounts created with Google or GitHub can't use it yet). Desktop and mobile apps for macOS, Windows, Linux, iOS and Android are in development."
   - q: "How many devices can I connect for free?"
-    a: "Free covers 5 devices, 2 members and 5 personal machines with no credit card; Plus starts at {price:plus:month} a month for 15 devices and 2 seats, and Starter is {price:starter:month} a month for 25 devices and 5 team seats. Plans include the seats shown. Adding teammates from the console doesn't work yet: write to us and we add them. See [pricing](/pricing/)."
+    a: "Free covers 10 active devices (archived free, P2P direct free), 2 members and 6 personal machines with no credit card; Starter is {price:starter:month}/month for 30 devices and 5 team seats, and Pro is {price:scale:month}/month for 100 devices and 15 seats. Inviting teammates works directly from the console. See [pricing](/pricing/)."
 ---
 
 ## Questions to ask any mesh VPN {#choosing}

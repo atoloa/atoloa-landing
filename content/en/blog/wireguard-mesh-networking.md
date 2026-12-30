@@ -14,7 +14,7 @@ In a hub-and-spoke VPN topology, all traffic flows through a central server. Thi
 
 ## How It Works in Atoloa
 
-A new organization has no mesh network, so create one for a fleet first. From then on, Atoloa manages the full lifecycle automatically using MeshCore (userspace `wireguard-go` plus a userspace network stack — no kernel WireGuard module or TUN device required):
+New workspaces auto-provision a `Default Mesh` bound to the `Default` Fleet. From then on, Atoloa manages the full lifecycle automatically using MeshCore (userspace `wireguard-go` plus a userspace network stack — no kernel WireGuard module or TUN device required; direct P2P traffic is 100% free):
 
 1. **Key Generation** -- Each device generates its own WireGuard key pair locally on the device. Private keys never leave the device.
 2. **IP Assignment** -- Atoloa assigns each device an IP address from the fleet's WireGuard network subnet, preventing address conflicts across networks.

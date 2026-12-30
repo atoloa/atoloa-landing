@@ -1,10 +1,12 @@
 {{ define "main" }}
   {{ partial "home/hero.html" . }}
+  {{ partial "home/audiences.html" . }}
   {{ partial "home/incidents.html" . }}
   {{ partial "home/agent.html" . }}
   {{ partial "home/workbench.html" . }}
+  {{ partial "home/compare-matrix.html" . }}
   {{ partial "home/security.html" . }}
   {{ partial "home/pricing.html" . }}
-  {{ partial "components/faq.html" (dict "page" . "idx" "06 //") }}
+  {{ partial "components/faq.html" (dict "page" . "idx" "08 //" "cls" "section") }}
   {{ partial "components/cta.html" . }}
 {{ end }}

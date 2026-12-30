@@ -1,317 +1,423 @@
 ---
 title: "Atoloa"
-seoTitle: "Atoloa — Outbound-Only Mesh Network & Fleet Control Plane"
-description: "Reach your Linux devices from any browser. An outbound-only agent gives you a recorded terminal, a private WireGuard network, container deployment, metrics, logs and alerts. 5 devices free."
+seoTitle: "Atoloa — Edge Fleet Control Plane, MCP AI Ops & B2B2X Portals"
+description: "Tailscale connects your machines. Atoloa actually runs them. One outbound-only agent gives you 10 free active nodes, a recorded browser terminal, SSO Proxy-Edge with custom domains, 38 guardrailed MCP tools, and isolated B2B2X customer portals."
 aliases:
   - "/features/"
 
 llmsFacts:
-  - "Atoloa is a zero-trust private network and fleet control plane for devices, servers and self-hosted AI agents wherever they run, operated as a managed cloud service at atoloa.com (USD)."
-  - "One outbound-only agent per machine (Linux amd64, arm64, armv7, mipsle, mips, mips64le, mips64 softfloat; macOS arm64, amd64) makes only outbound mTLS connections — zero inbound ports, no public IP and no router port forwarding. Official binaries and SHA-256 manifests are served directly from dl.atoloa.com/latest/."
-  - "MeshCore runs WireGuard fully in userspace (wireguard-go + userspace network stack): no kernel module and no TUN device. Peers connect directly via NAT hole punching and fall back to Atoloa-operated DERP relays over TLS on TCP 443."
-  - "Relays are operated by Atoloa (no third-party coordination server), forward WireGuard ciphertext only, admit only enrolled keys, and meter egress per organization. One Linux gateway can route an entire site LAN (cameras, PLCs, ESP32s) onto the mesh."
-  - "Self-hosted AI agents and local models (OpenClaw, Hermes Agent, Ollama, ComfyUI) stay bound to localhost with no port open to the internet; operate them from any browser with a terminal, live logs, metrics and container deployment."
-  - "Reaching a device's ports from a laptop: atoloa-cli forwards local ports over the private network and needs an account with a password (accounts created with Google or GitHub can't use it yet). By default any member of an organization can reach every local port of its devices, including services bound to 127.0.0.1, unless a port list is set on the device; there are no rules per person or per port. Public HTTPS links are not ready for use yet."
-  - "Fleet operations on the Linux you already run (no OS reflashing): one-shot claim and reusable fleet enrollment tokens, device shadow desired/reported state, and container deployment to every device with a given tag. A device pulls the new image before it stops the old container, and starts the old one again if the new one fails to start. Rollouts don't wait between batches, check app health or roll back the group."
-  - "Field resilience: a 32 MiB on-disk offline spool buffers telemetry and logs during outages. If a new agent version doesn't come up within 180 seconds, the device goes back to the previous one."
-  - "Observability: CPU, memory, disk and network telemetry (shortest interval: 60s on Free, 30s on Plus and Starter, 10s from Pro), live journald and file log tail, PromQL dashboards, and alerts by email, Slack and webhooks."
-  - "MCP: a built-in MCP server at /api/v1/mcp lets AI assistants inspect and operate devices. By default, changes requested by an assistant signed in through OAuth wait for a person's approval; clients using an API key are not held for approval by default. Read tools are on every plan, write tools from Plus up. PromQL queries are rewritten to the caller's organization and every tool call is written to the append-only audit log."
-  - "Security: outbound-only mTLS 1.3 with ML-DSA-65 (NIST FIPS 204) keys generated on the device and 90-day certificates checked against a CRL on every connection; PostgreSQL row-level security (RLS) tenant isolation; two-factor sign-in required for admins who sign in with a password; append-only audit log; AES-256-GCM secret encryption; a published SHA-256 checksum for every agent binary."
-  - "Plans: Free forever (5 devices, 2 seats, 5 personal machines, no credit card), Plus {price:plus:month}/month (15 devices, 2 seats, 15 personal machines), Starter {price:starter:month}/month (25 devices, 5 seats, 25 personal machines), Pro {price:scale:month}/month (90 devices), Business {price:business:month}/month (300 devices), Enterprise {price:enterprise:year}/year (1,000 devices). Single-device add-ons: {addon:starter} / {addon:scale} / {addon:business}. Plans include the seats shown; adding teammates from the console doesn't work yet, so write to us and we add them."
+  - "Atoloa is a zero-inbound-port edge control plane for Linux fleets, AI ops, and B2B2X hardware delivery — operated as a managed cloud service at atoloa.com (USD) with optional self-hosted on-premises commercial licensing on Enterprise."
+  - "One outbound-only agent per machine (Linux amd64, arm64, armv7, mipsle, mips, mips64le, mips64 softfloat; macOS arm64, amd64; Windows cli/agent) makes only outbound mTLS connections — zero inbound ports, no public IP and no OS reflashing. Official binaries and SHA-256 manifests are served from dl.atoloa.com/latest/."
+  - "New workspaces auto-provision a Default Mesh bound to the Default Fleet. MeshCore runs WireGuard fully in userspace (wireguard-go + userspace netstack) with NAT hole punching and Atoloa-operated TCP 443 DERP relay fallback. Direct P2P mesh traffic is 100% free and unmetered."
+  - "Proxy-Edge publishes revocable HTTPS links to device-local web UIs with three access gates (public, workspace members, or email allowlist): temporary URLs (≤24h, max 2 binds) on Free, permanent unlimited URLs from Starter up, and custom Proxy-Edge domains (ACME On-Demand TLS or BYO certs) on Business (10) and Enterprise (100)."
+  - "MCP AI Ops ships all 38 built-in tools on every plan including Free via OAuth 2.1 (RFC 9728). On Free, all mutating actions require human approval in the console queue; Starter and above unlock configurable autonomous write policies. PromQL queries are scoped to the caller's tenant and every tool call is logged."
+  - "B2B2X customer delivery & enterprise governance (Business and Enterprise): custom RBAC roles (up to 25, capped at tenant_admin ceiling), Fleet-Scoped customer portals enforced by fail-closed PostgreSQL 16 Row-Level Security (RLS), Enterprise OIDC & SAML 2.0 SSO with DNS-verified domain routing and JIT provisioning, and real-time SIEM audit streaming (Splunk HEC, Datadog, Elastic NDJSON, Webhook)."
+  - "Container deployments support dual-enforced tenant & application Host Security Policy allowlists (host networking, bind-mount paths, and device paths) with image pre-pull and automatic old-container restart on failure. Agent self-upgrades are guarded by a 180-second rollback watchdog."
+  - "Field resilience & observability: 32 MiB on-disk offline spool buffers telemetry and logs during outages; PromQL dashboards, live journald/file log tail, and email/Slack/webhook alerts."
+  - "Security: outbound-only mTLS 1.3 with ML-DSA-65 (NIST FIPS 204) keys generated on-device and 90-day CRL-checked certificates; PostgreSQL 16 RLS tenant & fleet isolation; AES-256-GCM secret encryption; append-only audit logs; published SHA-256 checksums. Desktop/mobile apps are in development (browser console and atoloa-cli ship today)."
+  - "Catalog v6 + Phase 2 plans (USD): Free forever (10 active devices, archived free, 2 seats, 6 personal machines, all 6 plugins, 38 MCP tools w/ human approval), Starter {price:starter:month}/mo (30 devices, 5 seats, permanent Proxy-Edge, autonomous MCP), Pro {price:scale:month}/mo (100 devices, 15 seats, 90d audit, log/audit export), Business {price:business:month}/mo (300 devices, 40 seats, OIDC/SAML SSO, B2B2X Fleet Portals, 10 custom domains, 3 SIEM sinks), Enterprise {price:enterprise:year}/yr (1,000 devices, 100 seats, 3y audit, 100 custom domains, 20 SIEM sinks, self-hosted option). Extra devices: {addon:starter} / {addon:scale} / {addon:business}."
 
 hero:
-  eyebrow: "ATOLL PROTOCOL // OUTBOUND-ONLY CONTROL PLANE"
-  title: 'Invisible to the internet.<br>Reachable from <span class="gradient-text">anywhere</span>.'
-  lead: "Like a coral atoll with a single outbound channel — <strong>Atoloa agents dial out only, leaving zero listening ports on the public internet.</strong> Stop juggling Tailscale, frp, balena and Prometheus to run your devices: one agent gives you a private WireGuard network that works behind CGNAT, a recorded browser terminal, container deployment, metrics, logs and alerts."
-  primary: "Start free · 5 devices"
+  eyebrow: "EDGE & LINUX FLEET CONTROL PLANE // MCP AI OPS & B2B2X PORTALS"
+  title: 'Tailscale connects your machines.<br>Atoloa <span class="gradient-text">actually runs them</span>.'
+  lead: "<strong>One lightweight binary, zero inbound ports, zero OS reflashing.</strong> Run fleets with 10 free active nodes, browser terminals, and 38 approval-gated MCP tools — or deliver isolated <strong>B2B2X customer portals</strong> with custom Proxy-Edge domains, OIDC/SAML SSO, and real-time SIEM."
+  primary: "Start free · 10 active nodes"
   secondary:
-    text: "See 4 field scenarios"
-    url: "#stress"
+    text: "Book 15-min Fleet Pilot"
+    url: "/contact/#pilot"
   pillars:
     - code: "01 // ZERO EXPOSED PORTS"
-      text: "OpenClaw & Ollama stay on 127.0.0.1; reach them from the browser terminal or a forward from your laptop"
-    - code: "02 // UPGRADE WATCHDOG"
-      text: "Agent upgrade watchdog (180 s) and 32 MiB offline spool"
-    - code: "03 // ONE BILL, NOT FOUR"
-      text: "Transparent per-device pricing covering mesh, terminal, container deployment, telemetry and MCP"
+      text: "Browser terminal, P2P WireGuard (free), and SSO-gated Proxy-Edge HTTPS URLs"
+    - code: "02 // AI OPS WITH APPROVAL"
+      text: "All 38 MCP tools free via OAuth 2.1 — mutations wait for human approval"
+    - code: "03 // B2B2X CUSTOMER PORTALS"
+      text: "Fleet-scoped PG RLS isolation, custom domains, OIDC/SAML SSO & SIEM"
   sonar:
     header: "ATOLL_SONAR // NE OUTBOUND CHANNEL"
     status: "ONLINE · 0 OPEN PORTS"
-    ariaLabel: "Inspect protected nodes inside the Atoloa mesh"
+    ariaLabel: "Inspect protected nodes inside the Atoloa control plane"
     svgAria: "Bathymetric Atoll Sonar topology: inbound scans are dropped at the outer NAT reef while enrolled devices dial out through a single encrypted Northeast outbound channel"
     scanLabel: "INBOUND SCAN · DROPPED"
     natLabel: "CGNAT / NO PUBLIC IP"
     channelTitle: "NE OUTBOUND CHANNEL"
-    channelSub: "Console · CLI · MCP"
-    hint: "Select any node below to inspect link path and fleet ops ↓"
+    channelSub: "Portals · CLI · 38 MCP"
+    hint: "Select any node below to inspect link path, AI ops, and portal isolation ↓"
     nodes:
-      - name: "openclaw-home"
-        meta: "Mac mini · AI"
-        badge: "P2P · 0 PORTS"
+      - name: "ai-box-01"
+        meta: "Ollama · MCP"
+        badge: "38 MCP · HITL"
         badgeTone: ""
-        text: "<strong>openclaw-home:</strong> Gateway and model APIs stay bound to 127.0.0.1. Open a terminal or tail logs from any phone browser; to use the web UI, forward its port to your laptop with atoloa-cli."
+        text: "<strong>ai-box-01:</strong> Local LLMs stay bound to 127.0.0.1. Claude Code or Cursor connects via OAuth 2.1 MCP — reads run instantly, writes queue for human approval, and every call is audited."
       - name: "gw-saopaulo"
         meta: "ARM64 · 4G"
         badge: "TCP 443 DERP · SUBNET"
         badgeTone: "amber"
-        text: "<strong>gw-saopaulo:</strong> Carrier CGNAT blocks UDP; MeshCore falls back to Atoloa-operated DERP over TCP 443 (ciphertext only) and subnet-routes site PLCs &amp; ESP32s onto the mesh."
-      - name: "rpi-berlin-12"
-        meta: "Fleet · Deploy"
-        badge: "DEPLOY · 180S WD"
+        text: "<strong>gw-saopaulo:</strong> Carrier CGNAT blocks UDP; MeshCore falls back to Atoloa-operated DERP over TCP 443 (ciphertext only) and subnet-routes site PLCs &amp; cameras onto the mesh."
+      - name: "robot-cust-07"
+        meta: "B2B2X · Portal"
+        badge: "RLS · CUSTOM TLS"
         badgeTone: "cyan"
-        text: "<strong>rpi-berlin-12:</strong> Runs on existing Linux (no OS reflashing) via fleet enrollment token. Containers are deployed to devices by tag; if a new agent version doesn't come up within 180 seconds, the device goes back to the previous one."
-      - name: "gpu-box-01"
-        meta: "Ollama · MCP"
-        badge: "TELEMETRY · MCP"
+        text: "<strong>robot-cust-07:</strong> Assigned to Customer Acme's fleet scope (PostgreSQL 16 RLS). Acme signs in via Okta SSO and opens <code>ops.acme-robots.com</code> with zero visibility into other buyers."
+      - name: "edge-berlin-12"
+        meta: "Fleet · Policy"
+        badge: "HOST POLICY · 180S WD"
         badgeTone: ""
-        text: "<strong>gpu-box-01:</strong> Streams metrics as often as every 10 seconds (from Pro up), with a 32 MiB disk buffer through outages; an MCP server lets AI assistants inspect and operate devices, with every tool call written to the audit log."
+        text: "<strong>edge-berlin-12:</strong> Runs existing Linux with dual-enforced container host security allowlists, 32 MiB offline spool, and a 180-second agent upgrade rollback watchdog."
+
+audiences:
+  eyebrow: "DUAL-ENGINE PLATFORM · TWO WAYS TO WIN"
+  title: "Built for builders shipping fast — and teams delivering fleets to paying customers."
+  lead: "Start free in minutes with zero credit card, or scale straight into enterprise customer delivery portals without switching platforms or writing multi-tenant glue."
+  ariaLabel: "Choose your Atoloa track"
+  tracks:
+    - code: "ENGINE 01 // PLG & AI OPS"
+      tab: "Developers & AI Ops"
+      tabSub: "10 active devices free · 38 MCP tools · zero-client terminal"
+      kicker: "ACQUISITION TRACK // ZERO TO LIVE IN 5 MINUTES"
+      title: "Stop duct-taping Tailscale, ngrok, Portainer, and SSH scripts"
+      text: "New workspaces auto-provision a <code>Default Mesh</code>. Install one binary on your existing Linux boxes, open recorded terminals from any browser, publish SSO-protected HTTPS links, and wire Claude Code or Cursor to all 38 MCP tools with a built-in human approval queue."
+      points:
+        - title: "10 active nodes free forever"
+          text: "Archived devices never burn quota and P2P direct traffic is 100% free."
+        - title: "All 38 MCP tools included"
+          text: "OAuth 2.1 integration with console approval queue for mutating actions."
+        - title: "Instant SSO Proxy-Edge URLs"
+          text: "Expose Grafana, Ollama, or robot UIs behind public, member, or email gates."
+        - title: "Zero-client browser terminal"
+          text: "Recorded shells and live journald log tail from any phone or borrowed laptop."
+      cta: "Start free · 10 active nodes"
+      ctaType: "login"
+      ctaTone: "bone"
+      secondary:
+        text: "See MCP & Proxy workflows"
+        url: "#workbench"
+      simHead: "MCP APPROVAL QUEUE // OAUTH 2.1 (RFC 9728)"
+      simBadge: "HUMAN GATE ACTIVE"
+      simBadgeClass: "tag-warn"
+      rows:
+        - { key: "Client", val: "Claude Code · Workspace Operator", color: "#9aa7ba" }
+        - { key: "Requested action", val: "deploy_app(edge-collector v2.4.1, tag=prod-edge)", color: "#22d3ee" }
+        - { key: "Tenant PromQL scope", badge: "ORG LOCKED", badgeClass: "tag-ok" }
+        - { key: "Execution state", badge: "AWAITING APPROVE / DENY", badgeClass: "tag-warn" }
+      codeBlock:
+        - '<span class="c"># Zero root SSH keys given to the LLM:</span>'
+        - '<span class="k">POST</span> /api/v1/mcp -> queued <span class="s">apr_8xk2...</span> -> audit_logs'
+    - code: "ENGINE 02 // B2B2X DELIVERY"
+      tab: "Hardware, Robotics & On-Prem"
+      tabSub: "Customer portals · Custom domains · OIDC/SAML SSO · SIEM"
+      kicker: "CASHFLOW TRACK // MULTI-CUSTOMER DELIVERY READY"
+      title: "Deliver isolated customer portals without building your own control plane"
+      text: "Shipping gateways, AI boxes, or robots to 50 enterprise buyers? Assign each customer a <strong>Fleet-Scoped Portal</strong> backed by fail-closed PostgreSQL 16 RLS, bind their custom domain with automated ACME or BYO TLS, enable Okta/Entra SSO, and stream audit events live to their SIEM."
+      points:
+        - title: "B2B2X Fleet-Scoped portals"
+          text: "Up to 25 custom RBAC roles enforced at the database layer via PG 16 RLS."
+        - title: "Custom Proxy-Edge domains"
+          text: "CNAME-verified customer URLs with On-Demand ACME TLS or encrypted BYO certs."
+        - title: "OIDC & SAML 2.0 SSO"
+          text: "DNS-verified email domains, JIT provisioning, and optional strict SSO enforcement."
+        - title: "Real-time SIEM & self-hosted"
+          text: "Splunk, Datadog, Elastic, Webhook sinks plus Enterprise on-premises licensing."
+      cta: "Book 15-min Fleet Pilot"
+      ctaType: "contact"
+      ctaHash: "#pilot"
+      ctaTone: "bone"
+      secondary:
+        text: "Compare Business & Enterprise"
+        url: "/pricing/"
+      simHead: "B2B2X PORTAL // CUSTOMER: ACME ROBOTICS"
+      simBadge: "PG 16 RLS ISOLATED"
+      simBadgeClass: "tag-ok"
+      rows:
+        - { key: "Custom domain", val: "https://ops.acme-robots.com (ACME TLS)", color: "#22d3ee" }
+        - { key: "Fleet scope", val: "fleet:acme-eu-west (42 nodes visible)", color: "#34d399" }
+        - { key: "Identity provider", badge: "SAML 2.0 · OKTA VERIFIED", badgeClass: "tag-ok" }
+        - { key: "Audit streaming", badge: "DATADOG + SPLUNK HEC", badgeClass: "tag-sky" }
+      codeBlock:
+        - '<span class="c">-- Enforced inside PostgreSQL 16 FORCE RLS:</span>'
+        - '<span class="k">app.fleet_scoped</span> = <span class="s">true</span> · allowed = [<span class="s">flt_acme_eu</span>]'
 
 incidents:
-  eyebrow: "IN THE FIELD · WHERE THINGS GO WRONG"
-  title: "Four field scenarios where single-purpose tools break — and Atoloa holds."
-  lead: "Every tool looks fine on office Wi-Fi. The difference shows up behind carrier NAT, during a midnight bad rollout, or when an AI gateway can't be exposed."
+  eyebrow: "IN THE FIELD · 5 STITCHED TOOLS VS 1 BINARY"
+  title: "Four production scenarios where stitched tools crack — and Atoloa holds."
+  lead: "Every tool looks fine on office Wi-Fi. The difference hits behind carrier NAT, when an enterprise buyer asks for SSO and isolated access, or when an LLM wants to touch production."
   items:
-    - id: "INCIDENT 01 // CGNAT + STRIPPED LINUX + 443 ONLY"
-      title: "Your edge box sits behind 4G CGNAT, UDP is blocked, and the old Linux kernel has no WireGuard module"
+    - id: "SCENARIO 01 // CGNAT + STRIPPED LINUX + 443 ONLY"
+      title: "Field boxes sit behind 4G CGNAT, UDP is blocked, and the old kernel lacks WireGuard"
       failLabel: "Where port forwarding & kernel VPNs fail"
-      failText: "CGNAT has no public IP to forward; kernel WireGuard can't run without its module; reverse-SSH jump hosts drop silently."
+      failText: "CGNAT has no public IP to forward; kernel WireGuard won't load on stripped vendor kernels; reverse-SSH jump hosts die silently."
       winLabel: "Atoloa MeshCore advantage"
-      winText: "MeshCore runs WireGuard entirely in userspace (wireguard-go + userspace netstack), punches direct paths first and falls back to Atoloa-operated DERP relays over TCP 443 — forwarding ciphertext only. One Linux gateway can subnet-route the entire site LAN."
-    - id: "INCIDENT 02 // AI AGENT EXPOSURE RISK"
-      title: "You run OpenClaw, Hermes or Ollama at home and need remote control without exposing a gateway with shell access"
-      failLabel: "Where frp, ngrok & plain VPNs fall short"
-      failText: "Public tunnels expose agent gateways and unauthenticated model APIs to scanners; plain VPNs still require installing a client on every phone or borrowed laptop and offer no terminal or crash alerts."
-      winLabel: "Atoloa zero-exposure advantage"
-      winText: "No port open to the internet — open a browser terminal, tail container logs and get disk/offline alerts from any browser. To use a web UI from your laptop, forward its port with atoloa-cli (it needs an account with a password; accounts created with Google or GitHub can't use it yet)."
-    - id: "INCIDENT 03 // AN UPDATE THAT WON'T START"
-      title: "You push a container update to 80 field gateways, and on some of them the new version won't start"
-      failLabel: "Where VPN + SSH / Ansible scripts fail"
-      failText: "A mesh VPN moves packets; it doesn't deploy anything. With hand-written scripts, a half-pulled image or a container that won't start leaves the device without its app until someone logs in."
-      winLabel: "Atoloa container deployment advantage"
-      winText: "A device pulls the new image before it stops the old container, and starts the old one again if the new one fails to start. Rollouts don't wait between batches, check app health or roll back the group, so check the result on the device."
-    - id: "INCIDENT 04 // 3-HOUR OUTAGE + SAFE AI OPS"
-      title: "A cellular gateway loses signal for three hours — and your team wants AI assistants to help triage without root SSH keys"
-      failLabel: "Where stitched monitoring stacks fail"
-      failText: "Metrics and logs vanish during the outage, leaving blind spots during postmortems. Giving an LLM raw SSH credentials across production hosts is a non-starter."
-      winLabel: "Atoloa 32 MiB spool + MCP server advantage"
-      winText: "Each agent spools up to 32 MiB of telemetry and logs on disk and flushes on reconnect. A built-in MCP server lets AI assistants inspect and operate devices: read tools on every plan, write tools from Plus up, PromQL forced to your org and every call logged. By default, changes requested by an assistant signed in through OAuth wait for a person's approval; clients using an API key are not held for approval by default."
+      winText: "Userspace wireguard-go + netstack punches P2P direct first (100% free & unmetered) and falls back to Atoloa TCP 443 DERP relays forwarding ciphertext only. One gateway subnet-routes the site LAN."
+    - id: "SCENARIO 02 // EXPOSING WEB UIS & BUYER HANDOFF"
+      title: "You need to share a device dashboard or customer portal — safely, on your own domain"
+      failLabel: "Where ngrok, frp & raw VPNs fall short"
+      failText: "Public tunnels leak unauthenticated panels to scanners; plain VPNs force non-technical buyers to install clients and juggle fragile ACL files."
+      winLabel: "Atoloa Proxy-Edge + B2B2X advantage"
+      winText: "Publish instant HTTPS links gated by workspace SSO or email allowlists (temp ≤24h free; permanent from Starter). On Business+, attach custom domains (ACME/BYO TLS) and restrict buyers to their exact fleet via PG 16 RLS."
+    - id: "SCENARIO 03 // HARDWARE APPS & RISKY UPGRADES"
+      title: "Field containers need controlled /dev access — and a bad release can't strand 80 sites"
+      failLabel: "Where all-or-nothing platforms fail"
+      failText: "DIY SSH/Ansible leaves half-pulled apps down; rigid platforms either force a full vendor OS reflash (balenaOS) or refuse hardware paths altogether."
+      winLabel: "Atoloa Host Policy + 180s Watchdog"
+      winText: "Keep your own Linux and allowlist exact host networks, bind paths, and /dev entries with dual tenant/app enforcement. Agents pull the new image before stopping the old one, and roll back agent upgrades after 180 seconds."
+    - id: "SCENARIO 04 // 3-HOUR OUTAGE + GUARDRAILED AI OPS"
+      title: "A cellular site drops for 3 hours — and you want AI assistants triaging without root SSH keys"
+      failLabel: "Where stitched observability fails"
+      failText: "Metrics vanish in outages, leaving postmortem blind spots; pasting SSH keys into an LLM agent creates un-audited blast radius across every host."
+      winLabel: "Atoloa 32 MiB Spool + 38 MCP Tools"
+      winText: "Every agent buffers up to 32 MiB on disk and flushes on reconnect. All 38 MCP tools ship free via OAuth 2.1 with human approval queues, org-scoped PromQL, and real-time SIEM audit streaming on Business+."
 
 agent:
   eyebrow: "ONE AGENT · SIX BUILT-IN PLUGINS"
-  title: "One state-machine agent per machine.<br>Mesh, terminal, containers, telemetry, logs and proxy built in."
-  lead: "No custom OS reflashing like balena, and no juggling four separate daemons. Install on the Linux or macOS machines you already operate in one command."
+  title: "One state-machine binary per machine.<br>Mesh, terminal, containers, telemetry, logs & proxy built in."
+  lead: "No custom OS reflashing like balena, and no five separate daemons to upgrade. Install in one command on the Linux, macOS, or Windows hosts you already operate."
   plugins:
     - code: "01 // plugin.wireguard"
-      stat: "USERSPACE"
+      stat: "P2P FREE"
       title: "MeshCore private network"
-      text: "Pure userspace WireGuard + NAT hole punching + Atoloa-operated TCP 443 ciphertext relays + subnet routing."
+      text: "Userspace WireGuard + auto-provisioned Default Mesh + free P2P direct traffic + TCP 443 DERP fallback."
     - code: "02 // plugin.terminal"
-      stat: "RBAC"
-      title: "Outbound browser terminal"
-      text: "Included on every plan over the agent's outbound connection — no port 22 open to the internet. Sessions are recorded."
+      stat: "RECORDED"
+      title: "Zero-port browser terminal"
+      text: "Role-gated WebSocket shell over outbound mTLS — no port 22 open, compressed asciicast v2 recordings."
     - code: "03 // plugin.container"
-      stat: "BY TAG"
-      title: "Container deployment"
-      text: "Deploy a container to every device with a given tag. A device pulls the new image before it stops the old container, and starts the old one again if the new one fails to start."
+      stat: "HOST POLICY"
+      title: "Containers & host allowlists"
+      text: "Deploy by tag with pre-pull restart protection and dual-enforced tenant/app /dev & host-path policies."
     - code: "04 // plugin.telemetry"
       stat: "32MIB SPOOL"
       title: "Metrics & multi-channel alerts"
-      text: "CPU, memory, disk and network telemetry (shortest interval: 60s on Free, 30s on Plus and Starter, 10s from Pro), PromQL dashboards, and multi-channel alerts."
+      text: "CPU/memory/disk/network metrics (down to 10s on Pro+), PromQL dashboards, and email/Slack/webhook alerts."
     - code: "05 // plugin.logs"
       stat: "LIVE TAIL"
       title: "Live log streaming"
       text: "Streams journald and file logs straight to the browser with 32 MiB on-disk buffering through outages."
     - code: "06 // plugin.proxy"
-      stat: "NOT READY"
-      title: "Public HTTPS links"
-      text: "A revocable public HTTPS link to a web port on the device. Not ready for use yet."
+      stat: "SSO + CUSTOM DOMAINS"
+      statTone: "cyan"
+      title: "Proxy-Edge HTTPS tunnels"
+      text: "Instant HTTPS URLs gated by public, member SSO, or email allowlist; ACME/BYO custom domains on Business+."
   deployTag: "DEPLOY IN 1 COMMAND"
   deployTitle: "Runs on the hardware you already own"
-  deployText: "Linux (amd64 · arm64 · armv7 · mips/mipsle · mips64/mips64le softfloat) and macOS: Raspberry Pi, NVIDIA Jetson, industrial PCs, Mac mini and cloud servers. The installer sets up a systemd, SysV, OpenWrt procd or launchd service, and an OpenWrt .ipk package is available; systemd installs have had the most testing."
+  deployText: "Static Go binaries for Linux (amd64 · arm64 · armv7 · mips/mipsle · mips64/mips64le softfloat), macOS, Docker, and Windows. Installer sets up systemd, SysV, OpenWrt procd, or launchd; systemd has the widest production testing."
   install:
     label: "INSTALL // CLAIM OR FLEET ENROLLMENT TOKEN"
     copy: "Copy"
     copied: "Copied ✓"
-    comment: "# Run as root · SHA-256 verified · local ML-DSA-65 key · 0 open ports"
+    comment: "# Run as root · SHA-256 verified · on-device ML-DSA-65 key · 0 open ports"
   interfaces:
-    - title: "REST & ConnectRPC"
-      text: "Role-scoped API keys"
+    - title: "MCP Server (38 Tools)"
+      text: "OAuth 2.1 + approval queue"
     - title: "atoloa-cli"
-      text: "Port forwards & SOCKS5 from a laptop"
-    - title: "Webhook Alerts"
-      text: "Slack, email & ops tools"
-    - title: "MCP Server"
-      text: "Audited AI ops tools"
+      text: "Mesh SSH & SOCKS5 forwards"
+    - title: "REST & ConnectRPC"
+      text: "Scoped API keys & RBAC"
+    - title: "SIEM & Webhooks"
+      text: "Splunk, Datadog, Elastic"
+  platformsLabel: "COMPATIBLE HARDWARE & OS"
+  platforms:
+    - { icon: "linux", name: "Ubuntu / Debian", arch: "amd64 · arm64" }
+    - { icon: "chip", name: "NVIDIA Jetson", arch: "arm64" }
+    - { icon: "chip", name: "Raspberry Pi", arch: "armv7 · arm64" }
+    - { icon: "globe", name: "OpenWrt", arch: ".ipk · mips" }
+    - { icon: "box", name: "Docker", arch: "multi-arch" }
+    - { icon: "apple", name: "macOS", arch: "arm64 · amd64" }
+    - { icon: "windows", name: "Windows", arch: "cli / agent" }
   replaces:
     - name: "Tailscale / ZeroTier"
       tag: "NO OPS"
-      text: "Connects machines, then leaves you building SSH, rollouts, logs & alerts yourself."
-    - name: "frp / ngrok"
-      tag: "EXPOSED"
-      text: "Puts agent gateways and APIs on public URLs; frp adds public relays to patch."
+      text: "Connects packets, then leaves you building terminals, rollouts, portals, and alerts."
+    - name: "ngrok / frp"
+      tag: "NO GOVERNANCE"
+      text: "Lacks fleet RBAC, SSO-gated device portals, custom BYO certs, and container ops."
     - name: "balena / Mender"
       tag: "CUSTOM OS"
-      text: "Forces vendor OS reflashing or stacks pricey add-ons for terminals & access."
-    - name: "DIY Prometheus + scripts"
-      tag: "BLIND SPOTS"
-      text: "Drops field data during cellular outages and splits alerts from the control plane."
+      text: "Forces vendor OS reflashing instead of installing directly on existing fleet Linux."
+    - name: "Teleport / Bastion"
+      tag: "NO FLEET OPS"
+      text: "Strong access gateway, but lacks containers, telemetry, 32 MiB spool, and P2P mesh."
   downloadLink: "Download the Atoloa agent and CLI"
 
 workbench:
-  eyebrow: "LIVE CONSOLE · REAL WORKFLOWS"
-  title: "Every reachable machine is immediately operable."
-  lead: "Switch through the four built-in workflows — no separate logins, no glued-together scripts, all running over the same outbound-only agent."
+  eyebrow: "LIVE CONSOLE · HIGH-CONVERSION WORKFLOWS"
+  title: "Every connected machine, ready to operate from one console."
+  lead: "Switch through the four flagship workflows — all running over the same outbound-only agent, unified identity, and append-only audit log."
   ariaLabel: "Atoloa console workflow previews"
   tabs:
-    - tab: "Browser terminal & laptop access"
-      title: "Open a shell from any browser — no port 22, no jump host"
-      text: "Every plan includes a role-gated, recorded browser terminal riding the agent's existing outbound mTLS stream. Prefer your own tools? If your account has a password, <code>atoloa-cli</code> can forward a local port from your laptop to the device over the private network, for your own SSH client. Accounts created by signing up with Google or GitHub can't use <code>atoloa-cli</code> yet; use the browser terminal."
+    - tab: "MCP AI Ops + Approval Queue"
+      title: "Give AI assistants 38 operational tools — never root SSH keys"
+      text: "Connect Claude Code, Cursor, or any MCP client via OAuth 2.1 (RFC 9728). Every plan including Free unlocks all 38 diagnostic and operational tools. On Free, every mutating action pauses in the <strong>console human approval queue</strong>; Starter and above unlock configurable autonomous write policies."
       facts:
-        - "Included on every plan, including the permanent Free tier"
-        - "One Linux gateway routes whole site LANs (PLCs, cameras, ESP32s) onto the mesh"
-        - "Local SOCKS5 proxy and TCP port forwarding via <code>atoloa-cli</code>; by default every member of your organization can reach a device's ports on the private network, so set each device's port list"
+        - "All 38 MCP tools included on Free forever (zero paywall on core safety)"
+        - "PromQL queries are rewritten inside the caller's tenant boundary"
+        - "Every tool call and approval decision lands in append-only audit logs & SIEM"
+      link:
+        path: "/solutions/ai-agents"
+        text: "Explore MCP AI Ops workflows"
+      simHead: "MCP SERVER // /api/v1/mcp · OAUTH 2.1"
+      simBadge: "38 TOOLS · AUDITED"
+      simBadgeClass: "tag-ok"
+      rows:
+        - { key: "Tool call", val: "restart_container(gpu-box-01, ollama)", color: "#22d3ee" }
+        - { key: "Free tier policy", badge: "HUMAN APPROVAL LOCKED", badgeClass: "tag-warn" }
+        - { key: "Starter+ policy", badge: "AUTONOMOUS RULES AVAILABLE", badgeClass: "tag-sky" }
+      code:
+        - '<span class="c"># Approved by operator alice@acme.com -> executed in 420ms</span>'
+        - '<span class="s">✓</span> audit_logs.append(actor=oauth:claude, approver=alice, result=ok)'
+    - tab: "Custom-Domain Proxy & B2B2X Portal"
+      title: "Hand buyers an SSO-gated portal on your own domain"
+      text: "Expose any device-local HTTP UI (Grafana, Node-RED, robot console, camera panel) via instant <strong>Proxy-Edge HTTPS links</strong> with public, workspace member, or email allowlist gates. On Business+, attach CNAME-verified <strong>custom domains</strong> (ACME On-Demand TLS or encrypted BYO certs) and isolate customers to exact fleets with PostgreSQL 16 RLS."
+      facts:
+        - "Free includes temporary Proxy-Edge URLs (≤24h · 2 active ports) + SSO gate"
+        - "Starter+ unlocks permanent URLs & unlimited ports; Business+ adds 10 custom domains"
+        - "Up to 25 custom RBAC roles enforce fail-closed fleet scoping in the database"
+      link:
+        path: "/pricing"
+        text: "See Business & B2B2X pricing"
+      simHead: "PROXY-EDGE // ops.acme-robots.com"
+      simBadge: "ACME TLS · VERIFIED"
+      simBadgeClass: "tag-ok"
+      rows:
+        - { key: "Target", val: "robot-cust-07 -> 127.0.0.1:8080", color: "#34d399" }
+        - { key: "Access gate", val: "OIDC / SAML 2.0 + Email Allowlist", color: "#22d3ee" }
+        - { key: "Fleet scope", badge: "PG 16 RLS · ACME ONLY", badgeClass: "tag-sky" }
+    - tab: "Container Rollouts & Host Policy"
+      title: "Ship containers on existing Linux with hardware guardrails"
+      text: "Roll out container images by device tag on Debian, Ubuntu, Jetson, or Raspberry Pi — zero OS reflashing. When edge apps need host networking, bind mounts, or <code>/dev</code> paths, <strong>dual-enforced Host Security Policies</strong> let tenant admins explicitly allowlist safe paths per tenant and per app, enforced on both backend and agent."
+      facts:
+        - "Pre-pulls new image before stopping the old container; restarts old on failure"
+        - "Tenant policy + per-app allowlist block unauthorized privileged escapes"
+        - "Agent self-upgrades carry an independent 180-second rollback watchdog"
+      link:
+        path: "/compare/balena"
+        text: "Compare Atoloa vs balena"
+      simHead: "ROLLOUT // vision-worker v3.2.0 · TAG site=berlin"
+      simBadge: "HOST POLICY ENFORCED"
+      simBadgeClass: "tag-sky"
+      rows:
+        - { key: "Allowlisted device path", val: "/dev/video0 (approved in tenant + app)", color: "#34d399" }
+        - { key: "Devices updated", val: "5 of 8", progress: 62 }
+        - { key: "Agent upgrade guard", badge: "180S WATCHDOG ARMED", badgeClass: "tag-warn" }
+    - tab: "Browser Terminal & Telemetry"
+      title: "Zero-port shell recordings plus 32 MiB outage-proof metrics"
+      text: "Open a WebSocket shell from any browser over the agent's outbound mTLS stream — recorded automatically as compressed <code>asciicast v2</code>. Pair it with CPU, memory, disk, and network telemetry (down to 10s on Pro+), live journald/file log tail, and alerts to email, Slack, or webhooks."
+      facts:
+        - "Direct P2P WireGuard traffic is 100% free and unmetered across all plans"
+        - "32 MiB on-disk offline spool preserves metrics & logs through 4G/Starlink drops"
+        - "Prefer local SSH? Forward any device port via <code>atoloa-cli</code>"
       link:
         path: "/solutions/remote-access"
-        text: "Remote access without port forwarding"
-      simHead: "CONSOLE // TERMINAL · rpi-berlin-12 (arm64)"
+        text: "Remote access without open ports"
+      simHead: "CONSOLE // TERMINAL · edge-berlin-12 (arm64)"
       simBadge: "OUTBOUND mTLS · RECORDED"
       simBadgeClass: "tag-ok"
       rows:
-        - { key: "Data path", val: "Browser: outbound mTLS · laptop: WireGuard", color: "#34d399" }
-        - { key: "Device identity", val: "ML-DSA-65 90d cert · CRL verified on handshake", color: "#9aa7ba" }
+        - { key: "Telemetry interval", val: "Down to 10s (Pro+) · 32 MiB offline spool", color: "#22d3ee" }
+        - { key: "Session recording", val: "asciicast v2 · retention 7d–3yr by plan", color: "#9aa7ba" }
       code:
-        - '<span class="c"># Shell in the browser, or your own SSH client through a forward:</span>'
+        - '<span class="c"># Or tunnel directly from your laptop over MeshCore:</span>'
         - '<span class="p">$</span> atoloa-cli network connect &lt;network-id&gt; --forward 127.0.0.1:2222=&lt;mesh-ip&gt;:22'
-        - '<span class="p">$</span> ssh -p 2222 root@127.0.0.1'
-        - '<span class="c"># No public IP · no inbound port on the device</span>'
-    - tab: "Container deployment & agent watchdog"
-      title: "Deploy containers on the Linux you already run"
-      text: "Deploy a container to every device with a given tag. A device pulls the new image before it stops the old container, and starts the old one again if the new one fails to start. Rollouts don't wait between batches, check app health or roll back the group, so check the result on the device. Agent upgrades are guarded separately: <strong>if a new agent version doesn't come up within 180 seconds, the device goes back to the previous one</strong>."
-      facts:
-        - "No OS reflashing — the installer sets up a systemd, SysV, OpenWrt procd or launchd service (systemd has had the most testing)"
-        - "Desired / reported device shadow reconciles automatically when offline nodes return"
-        - "An app is an image with its ports, environment variables and named volumes; the device needs Docker"
-      link:
-        path: "/compare/balena"
-        text: "Compare Atoloa vs balena & Mender"
-      simHead: "ROLLOUT // edge-collector v2.4.1 · TAG site=berlin"
-      simBadge: "BY TAG"
-      simBadgeClass: "tag-sky"
-      rows:
-        - { key: "Target", val: "Devices tagged site=berlin · 8", color: "#22d3ee" }
-        - { key: "Devices updated", val: "5 of 8", progress: 62 }
-        - { key: "Agent self-upgrade guard", badge: "180s WATCHDOG ARMED", badgeClass: "tag-warn" }
-    - tab: "AI hosts without open ports"
-      title: "Keep OpenClaw and Ollama off the public internet"
-      text: "Self-hosted agents hold your files, shell access and API keys. Keep them bound to <code>127.0.0.1</code> and manage the host from your browser. To use a web UI or a model API yourself, forward its port to your laptop with <code>atoloa-cli</code> (it needs an account with a password; accounts created with Google or GitHub can't use it yet). Public HTTPS links are not ready for use yet."
-      facts:
-        - "The agent only dials out; you open no inbound port for it"
-        - "By default every member of your organization can reach a device's ports on the private network, including services bound to 127.0.0.1, unless you set its port list"
-        - "Live container logs, restarts and disk-full alerts before large model runs stall"
-      link:
-        path: "/solutions/ai-agents"
-        text: "Secure remote access for AI agents"
-      simHead: "LAPTOP FORWARD // openclaw-home :18789"
-      simBadge: "PRIVATE NETWORK"
-      simBadgeClass: "tag-ok"
-      rows:
-        - { key: "Service on the device", val: "127.0.0.1:18789 (no inbound port opened)", color: "#34d399" }
-        - { key: "On your laptop", val: "http://127.0.0.1:18789 through atoloa-cli", color: "#22d3ee" }
-        - { key: "Who can connect", badge: "MEMBERS OF YOUR ORGANIZATION", badgeClass: "tag-ok" }
-    - tab: "MCP server & live telemetry"
-      title: "Live observability plus audited AI-assisted fleet ops"
-      text: "Every device streams CPU, memory, disk and network telemetry (shortest interval: 60s on Free, 30s on Plus and Starter, 10s from Pro) alongside live journald and file logs, PromQL dashboards and email/Slack/webhook alerts. Atoloa's built-in <strong>MCP server</strong> lets Claude Code, Cursor and other AI assistants inspect and operate devices. By default, changes requested by an assistant signed in through OAuth wait for a person's approval; clients using an API key are not held for approval by default."
-      facts:
-        - "Read tools on every plan; write tools from Plus up"
-        - "PromQL queries are rewritten to the caller's organization"
-        - "Every MCP tool call is recorded in the append-only audit log"
-      link:
-        path: "/security"
-        text: "Inspect Atoloa's security architecture"
-      simHead: "OBSERVABILITY + MCP SERVER"
-      simBadge: "TENANT-SCOPED"
-      simBadgeClass: "tag-ok"
-      rows:
-        - { key: "Telemetry & resilience", val: "As often as every 10s (Pro) · 32 MiB offline disk spool", color: "#22d3ee" }
-        - { key: "Alert routing", val: "Email · Slack · Webhooks", color: "#cbd5e1" }
-        - { key: "MCP scope", badge: "READ · WRITE FROM PLUS · AUDITED", badgeClass: "tag-sky" }
+
+compareMatrix:
+  eyebrow: "HEAD-TO-HEAD · WHY TEAMS SWITCH"
+  title: "One control plane instead of stitching four single-purpose tools."
+  lead: "Honest comparison against the tools engineering teams evaluate most often — with full dated breakdowns linked below."
+  us: 1
+  columns: ["Capability", "Atoloa", "Tailscale", "balena", "Teleport"]
+  rows:
+    - label: "Keep existing Linux (no OS reflash)"
+      cells: ["yes", "yes", "no", "yes"]
+    - label: "Recorded browser terminal (0 open ports)"
+      cells: ["yes", "part", "yes", "yes"]
+    - label: "38 MCP AI Ops tools + human approval queue"
+      cells: ["yes", "part", "no", "part"]
+    - label: "B2B2X Fleet-Scoped customer portals (PG RLS)"
+      cells: ["yes", "no", "part", "no"]
+    - label: "Custom-domain SSO Proxy-Edge (ACME / BYO)"
+      cells: ["yes", "no", "no", "part"]
+    - label: "Containers + Host Policy + 32 MiB spool"
+      cells: ["yes", "no", "part", "no"]
+    - label: "Entry pricing (USD)"
+      cells: ["Free 10 nodes · {price:starter:month}/mo", "Per-user seat pricing", "Free 10 · Pilot $329/mo", "Enterprise / usage tiers"]
+  links:
+    - { path: "/compare/tailscale" }
+    - { path: "/compare/balena" }
+    - { path: "/compare/teleport" }
+    - { path: "/compare" }
 
 security:
-  eyebrow: "VERIFIABLE ZERO TRUST · RUNNING IN CODE"
-  title: "No inbound ports. Verifiable down to the database."
-  lead: "No invented uptime numbers, no unshipped compliance badges. Every safeguard below is enforced in production code today."
+  eyebrow: "VERIFIABLE ZERO TRUST · RUNNING IN PRODUCTION CODE"
+  title: "No inbound ports. Isolated down to PostgreSQL row level."
+  lead: "No invented uptime claims, no unshipped compliance badges. Every safeguard below ships and is tested in production code today."
   items:
-    - code: "01 // ZERO INBOUND"
-      title: "Zero open inbound ports"
-      text: "Agents dial out only over mTLS. Machines expose no public listening address, leaving internet scanners blind."
-    - code: "02 // DEVICE IDENTITY"
-      title: "90-day certs + CRL on every handshake"
-      text: "ML-DSA-65 keys are generated on-device during enrollment and never leave it; every mTLS 1.3 connection checks the revocation list."
-    - code: "03 // E2E CIPHERTEXT"
-      title: "Relays forward WireGuard ciphertext only"
-      text: "Atoloa-operated DERP relays admit enrolled keys only and cannot inspect your private application traffic."
-    - code: "04 // POSTGRESQL RLS"
-      title: "Database-level tenant isolation"
-      text: "Organizations are separated by PostgreSQL row-level security via a non-owner role, not application filters alone."
-    - code: "05 // MFA + APPEND-ONLY"
-      title: "Two-factor sign-in & audit trail"
-      text: "Admins who sign in with a password must set up two-factor sign-in. Owners who sign in with Google or GitHub are not required to, but can turn it on. Changes to devices, members, roles, apps, rollouts, networks and alerts, and every MCP tool call, are written to an append-only audit log."
-    - code: "06 // SUPPLY CHAIN"
-      title: "SHA-256 checksums & AES-256-GCM"
-      text: "Every agent binary has a published SHA-256 checksum, which the installer checks before it installs; stored secrets are encrypted with AES-256-GCM."
+    - code: "01 // ZERO INBOUND + PQC"
+      title: "ML-DSA-65 + TLS 1.3 X25519MLKEM768"
+      text: "Agents dial out only with on-device post-quantum keys, 90-day certs, and CRL verification on every handshake."
+    - code: "02 // PG 16 FORCE RLS"
+      title: "Tenant & B2B2X fleet isolation"
+      text: "Both organization boundaries and customer fleet scopes are enforced inside PostgreSQL 16 via non-owner roles."
+    - code: "03 // OIDC & SAML 2.0 SSO"
+      title: "Enterprise identity & JIT roles"
+      text: "DNS-verified email domains, AEAD-encrypted OIDC secrets, signed SAML 2.0 assertions, and optional enforce-SSO mode."
+    - code: "04 // APPEND-ONLY + SIEM"
+      title: "Real-time audit streaming"
+      text: "Database triggers block edits/deletes on audit logs; Business+ streams live to Splunk HEC, Datadog, Elastic, and Webhooks."
+    - code: "05 // CONTAINER HOST POLICY"
+      title: "Dual-enforced hardware allowlists"
+      text: "Host networking, bind mounts, and /dev paths are denied by default and double-checked against tenant + app policies."
+    - code: "06 // E2E CIPHERTEXT + SHA-256"
+      title: "Zero-blind-spot supply chain"
+      text: "DERP relays forward WireGuard ciphertext only; installers verify SHA-256 checksums and secrets use AES-256-GCM."
   link:
     path: "/security"
     text: "Read the full security architecture"
 
 pricing:
-  eyebrow: "ONE BILL FOR NETWORK + OPS"
-  title: "Start free. Scale per device, not across four subscriptions."
-  lead: "Every plan includes the WireGuard mesh, browser terminal, container deployment, telemetry and alerts — with clear limits and single-device add-ons instead of surprise overage bills. Plans include the seats shown; adding teammates from the console doesn't work yet, so write to us and we add them."
+  eyebrow: "CATALOG V6 + PHASE 2 · TRANSPARENT USD PRICING"
+  title: "Free for 10 active nodes. Scale cleanly into B2B2X customer portals."
+  lead: "One bill covering MeshCore, recorded terminals, Proxy-Edge, containers, telemetry, and 38 MCP tools — with zero bandwidth tax on P2P direct traffic and zero charge for archived devices."
   estimator:
-    kicker: "INTERACTIVE FLEET ESTIMATOR (1 – 300 DEVICES · USD / MONTH)"
-    subtitle: "Slide to your fleet size — calculated directly from Atoloa's live catalog"
-    unit: "devices"
-    ariaLabel: "Select number of devices"
-    defaultPlan: "PLUS · PERSONAL"
-    defaultPrice: "{price:plus:month} <small>/ month</small>"
-    defaultDetail: "Personal & homelab plan — 15 devices, 2 seats, 15 personal machines, 15 GB egress/mo, 14-day retention and MCP read and write tools ({per}/device/month). Need 5 team seats? Starter is {price:starter:month}/mo."
+    kicker: "INTERACTIVE FLEET ESTIMATOR (1 – 300 ACTIVE DEVICES · USD / MONTH)"
+    subtitle: "Slide to your active fleet size — calculated directly from Catalog v6"
+    unit: "active devices"
+    ariaLabel: "Select number of active devices"
+    defaultPlan: "STARTER · SMALL FLEETS"
+    defaultPrice: "{price:starter:month} <small>/ month</small>"
+    defaultDetail: "30 active devices, 5 seats, 25 personal machines, 50 GB relay/proxy egress, permanent Proxy-Edge URLs, and 38 MCP tools with autonomous policies ({per}/device/month)."
     freePlan: "FREE · PERMANENT FREE TIER"
-    freeDetail: "Free forever for up to 5 devices, 2 seats, 5 personal machines, 2 GB egress/mo and 7-day retention — no credit card required."
-    plusPlan: "PLUS · PERSONAL"
-    plusDetail: "Personal & homelab plan — 15 devices, 2 seats, 15 personal machines, 15 GB egress/mo, 14-day retention and MCP read and write tools ({per}/device/month). Need 5 team seats? Starter is {price:starter:month}/mo."
-    starterPlan: "STARTER"
-    starterDetail: "Includes 25 devices, 5 seats, 25 personal machines, 40 GB egress/mo, 30-day retention and MCP read and write tools ({per}/device/month, ops included)."
+    freeDetail: "Free forever for up to 10 active devices (archived free), 2 seats, 6 personal machines, 5 GB egress/mo, all 6 plugins, and all 38 MCP tools with human approval."
+    starterPlan: "STARTER · SMALL FLEETS"
+    starterDetail: "30 active devices, 5 seats, 25 personal machines, 50 GB relay/proxy egress, permanent Proxy-Edge URLs, and 38 MCP tools with autonomous policies ({per}/device/month)."
     starterAddonPlan: "STARTER + {add} EXTRA DEVICES ({rate}/EA)"
-    starterAddonDetail: "Starter {price:starter:month} + {add} add-on devices — 5 seats, 30-day retention and MCP read and write tools ({per}/device/month). Need >5 seats or 90-day audit exports? Upgrade directly to Pro ({price:scale:month})."
+    starterAddonDetail: "Starter {price:starter:month} + {add} add-on devices — 5 seats, 30-day retention, permanent Proxy-Edge, and autonomous MCP ({per}/device/month). Need >5 seats or 90-day audit exports? Upgrade to Pro ({price:scale:month})."
     proPlan: "PRO · RECOMMENDED"
-    proDetail: "Includes 90 devices, 15 seats, 60 personal machines, 250 GB relay/mo, 90-day audit exports and MCP write tools ({per}/device/month)."
+    proDetail: "100 active devices, 15 seats, 60 personal machines, 250 GB egress/mo, log & audit export, 90-day compliance audit, and priority support ({per}/device/month)."
     proAddonPlan: "PRO + {add} EXTRA DEVICES ({rate}/EA)"
-    proAddonDetail: "Pro {price:scale:month} + {add} add-on devices — 15 seats, 90-day audit exports and MCP write tools ({per}/device/month, network + full ops included)."
-    bizPlan: "BUSINESS"
-    bizDetail: "Includes 300 devices, 40 seats, 150 personal machines, 1 TB relay/mo, 365-day compliance audit and dedicated relay routing ({per}/device/month)."
+    proAddonDetail: "Pro {price:scale:month} + {add} add-on devices — 15 seats, 90-day audit exports, and autonomous MCP ({per}/device/month). Need SSO, B2B2X portals, or SIEM? Choose Business ({price:business:month})."
+    bizPlan: "BUSINESS · B2B2X & COMPLIANCE"
+    bizDetail: "300 active devices, 40 seats, 150 personal machines, 1 TB egress/mo, OIDC/SAML SSO, B2B2X Fleet Portals, 10 custom Proxy-Edge domains, 3 SIEM sinks & 365d audit ({per}/device/month)."
     foreverUnit: "/ forever"
     monthUnit: "/ month"
     includes:
-      - "Userspace WireGuard mesh + TCP 443 relay fallback"
-      - "Role-gated browser terminal (0 open ports)"
-      - "Container deployment by tag + 180s agent upgrade watchdog"
-      - "Telemetry · 32 MiB offline spool · alerts"
+      - "P2P direct mesh traffic 100% free & unlimited"
+      - "Archived devices free forever (no quota burn)"
+      - "All 6 plugins + 38 MCP tools included"
+      - "Zero surprise overage bills · explicit add-ons"
 
 faq:
-  - q: "How is Atoloa different from Tailscale, ZeroTier or NetBird?"
-    a: "Those are networking tools built mainly for people's laptops and phones. Atoloa includes a userspace WireGuard network — with Atoloa-operated encrypted relays — and builds machine operations on top: a recorded browser terminal, container deployment, a 180-second agent upgrade watchdog, a 32 MiB offline spool, telemetry, logs, alerts and audited MCP ops under one RBAC model. Atoloa has no desktop or mobile app yet, so keep your VPN for laptops and phones and run the devices here."
-  - q: "How is it safer than frp, ngrok or port forwarding for OpenClaw and Ollama?"
-    a: "Tunnels keep a local service exposed at a public URL where scanners can probe it. Atoloa keeps AI agent gateways and model APIs bound to localhost with no port open to the internet, and gives you a browser terminal and live logs over an authenticated outbound channel. To use a web UI yourself, forward its port to your laptop with atoloa-cli. Members of your organization can reach a device's ports on the private network unless you set its port list. Public HTTPS links are not ready for use yet, so keep frp or ngrok for anything the public must reach."
-  - q: "Do I have to flash a custom OS like balenaOS?"
-    a: "No. One command installs the agent on the Linux you already run (amd64, arm64, armv7, mipsle, mips, mips64le, mips64 softfloat) or macOS. The installer sets up a systemd, SysV, OpenWrt procd or launchd service; systemd installs have had the most testing. MeshCore runs WireGuard in userspace, so you don't even need a WireGuard kernel module."
-  - q: "Which hardware and networks are supported?"
-    a: "Linux (amd64, arm64, armv7, mipsle, mips, mips64le, mips64 softfloat — servers, Raspberry Pi, NVIDIA Jetson, industrial gateways) and macOS (arm64, amd64). An OpenWrt .ipk package is available; it has had less testing, and on OpenWrt the port list can't be set yet. Microcontrollers like ESP32, PLCs and IP cameras join via a Linux subnet-router gateway. Because agents only dial out and fall back to encrypted TCP 443 relays, machines work behind CGNAT, Starlink, 4G/5G and locked-down corporate firewalls."
-  - q: "How does MCP AI Ops work?"
-    a: "Atoloa's built-in MCP server (/api/v1/mcp) lets Claude Code, Cursor and any MCP-capable AI assistant inspect and operate devices. By default, changes requested by an assistant signed in through OAuth wait for a person's approval; clients using an API key are not held for approval by default. Read tools are on every plan, write tools from Plus up. PromQL queries are automatically rewritten to your organization's boundary, and every tool call is recorded in the append-only audit log."
-  - q: "Is there a free plan, and can we deploy on-premises?"
-    a: "Yes. Free is permanent for 5 devices, 2 seats, 5 personal machines and 7-day retention — no credit card required. For larger personal labs, Plus covers 15 devices and 2 seats for {price:plus:month}/month. On-premises deployment is available for Enterprise customers under a separate annual contract ([contact us](/contact/))."
+  - q: "Why choose Atoloa over Tailscale, ZeroTier, or NetBird?"
+    a: "Tailscale connects your machines; Atoloa actually runs them. Alongside userspace WireGuard networking (with free P2P direct traffic and TCP 443 DERP fallback), Atoloa puts recorded browser terminals, SSO Proxy-Edge with custom domains, container rollouts with host security policies, 32 MiB offline telemetry spool, 38 guardrailed MCP tools, and B2B2X customer portals in one control plane. Desktop and mobile client apps are still in development — keep Tailscale for employee laptops/phones and run your Linux fleets here."
+  - q: "Can we deliver isolated dashboards to multiple paying customers (B2B2X)?"
+    a: "Yes. On Business and Enterprise, you can create custom RBAC roles (up to 25) and restrict customer users to specific fleets via fail-closed PostgreSQL 16 Row-Level Security. Pair that with CNAME-verified custom Proxy-Edge domains (ACME or BYO TLS) and OIDC/SAML 2.0 SSO so each buyer sees only their own hardware."
+  - q: "Do I have to reflash my OS like balenaOS, and can containers access /dev?"
+    a: "No reflashing needed — install one binary on existing Ubuntu, Debian, Jetson, Raspberry Pi, OpenWrt, Docker, macOS, or Windows hosts. Unlike rigid platforms that block all hardware access, dual-enforced Container Host Security Policies let admins explicitly allowlist host networking, bind paths, and /dev entries per tenant and per app."
+  - q: "How does MCP AI Ops work on the Free tier?"
+    a: "Every plan including Free (10 active devices) unlocks all 38 built-in MCP tools via OAuth 2.1 (RFC 9728). On Free, all mutating actions are hard-locked behind the console human approval queue so AI can safely inspect and propose fixes while humans click Approve. Starter and above add configurable autonomous write policies."
+  - q: "Is Atoloa really free for 10 active devices, and what happens to archived devices?"
+    a: "Yes — Free has no time limit and requires no credit card: 10 active devices, 2 seats, 6 personal machines, all 6 built-in plugins, temporary SSO-gated Proxy-Edge URLs (≤24h · 2 ports), and all 38 MCP tools with human approval. Archived devices never count toward your active quota, and direct P2P WireGuard traffic is completely free and unmetered."
+  - q: "Do you offer self-hosted / on-premises deployments or a guided pilot?"
+    a: "Yes. Enterprise includes optional self-hosted on-premises commercial licensing alongside 1,000 active devices, 3-year compliance audit retention, 100 custom domains, 20 SIEM sinks, and custom SLA up to 99.95%. You can also book a free [15-minute Fleet Delivery Pilot](/contact/#pilot) where our engineers help onboard 5 pilot nodes and configure your first customer portal."
 
 cta:
-  title: "Reach your hardest-to-reach machine from a browser."
-  lead: "Install the agent and reach your first device from the browser. If the device page has no Terminal button, open Plugins and turn on Terminal, Containers, WireGuard, Telemetry and Logs. 5 devices free forever, no credit card, no OS reflashing."
+  title: "Run your fleet in 5 minutes — or launch isolated customer portals."
+  lead: "10 active devices free forever (archived devices free, P2P direct free) with all 6 plugins and 38 MCP tools. Hardware or on-prem team? Book a 15-min Fleet Delivery Pilot."
 ---

@@ -1,20 +1,16 @@
-{{- /* Homepage pricing: interactive Fleet Cost Estimator (driven strictly by
-       data/pricing.json) + plan cards with monthly/annual toggle. */ -}}
+{{- /* 07 // Homepage pricing: 3 commitments strip + interactive Fleet Cost Estimator
+       (driven strictly by data/pricing.json Catalog v6) + 4-tier cards + Enterprise row. */ -}}
 {{- with .Params.pricing }}
-{{- $plans := hugo.Data.pricing.plans -}}
+{{- $plans := where hugo.Data.pricing.plans "slug" "ne" "plus" -}}
 {{- $free := index (where $plans "slug" "trial") 0 -}}
-{{- $plus := index (where $plans "slug" "plus") 0 -}}
 {{- $starter := index (where $plans "slug" "starter") 0 -}}
 {{- $pro := index (where $plans "slug" "scale") 0 -}}
 {{- $biz := index (where $plans "slug" "business") 0 -}}
-{{- $plusM := partial "func/plan-price.html" (dict "plan" $plus "period" "month") -}}
 {{- $starterM := partial "func/plan-price.html" (dict "plan" $starter "period" "month") -}}
 {{- $proM := partial "func/plan-price.html" (dict "plan" $pro "period" "month") -}}
 {{- $bizM := partial "func/plan-price.html" (dict "plan" $biz "period" "month") -}}
 {{- $catalog := dict
   "freeMax" $free.max_devices
-  "plusMax" $plus.max_devices
-  "plusPrice" (div (float $plusM.amount_minor) 100)
   "starterMax" $starter.max_devices
   "starterPrice" (div (float $starterM.amount_minor) 100)
   "starterAddon" (div (float $starter.overage_device_price_minor) 100)
@@ -28,19 +24,19 @@
   <div class="container">
     <div class="section-head-split">
       <div>
-        <span class="eyebrow"><span class="idx">05 //</span> {{ .eyebrow }}</span>
+        <span class="eyebrow"><span class="idx">07 //</span> {{ .eyebrow }}</span>
         <h2 class="h-section">{{ .title }}</h2>
       </div>
       <p class="lead">{{ .lead }}</p>
     </div>
 
+    {{ partial "components/commitments.html" . }}
+
     {{- with .estimator }}
-    {{- $plusPer := printf "$%.2f" (div (div (float $plusM.amount_minor) 100.0) (float $plus.max_devices)) -}}
+    {{- $starterPer := printf "$%.2f" (div (div (float $starterM.amount_minor) 100.0) (float $starter.max_devices)) -}}
     {{- $i18n := dict
       "freePlan" .freePlan
       "freeDetail" (partial "func/fill.html" .freeDetail)
-      "plusPlan" .plusPlan
-      "plusDetail" (partial "func/fill.html" .plusDetail)
       "starterPlan" .starterPlan
       "starterDetail" (partial "func/fill.html" .starterDetail)
       "starterAddonPlan" .starterAddonPlan
@@ -60,14 +56,14 @@
           <div class="mono" style="font-size:11.5px;color:var(--ink-3)">{{ .kicker }}</div>
           <div style="font-weight:700;color:var(--ink);font-size:15px;margin-top:2px">{{ .subtitle }}</div>
         </div>
-        <div class="calc-count"><span data-calc-num>{{ $plus.max_devices }}</span><span class="unit">{{ .unit }}</span></div>
+        <div class="calc-count"><span data-calc-num>{{ $starter.max_devices }}</span><span class="unit">{{ .unit }}</span></div>
       </div>
-      <input type="range" class="calc-slider" min="1" max="{{ $biz.max_devices }}" value="{{ $plus.max_devices }}" aria-label="{{ .ariaLabel }}">
+      <input type="range" class="calc-slider" min="1" max="{{ $biz.max_devices }}" value="{{ $starter.max_devices }}" aria-label="{{ .ariaLabel }}">
       <div class="calc-result">
         <div>
           <div class="calc-plan-name" data-calc-plan>{{ .defaultPlan }}</div>
           <div class="calc-price" data-calc-price>{{ partial "func/fill.html" .defaultPrice | safeHTML }}</div>
-          <p class="calc-detail" data-calc-detail>{{ replace (partial "func/fill.html" .defaultDetail) "{per}" $plusPer }}</p>
+          <p class="calc-detail" data-calc-detail>{{ replace (partial "func/fill.html" .defaultDetail) "{per}" $starterPer }}</p>
         </div>
         <div class="calc-includes">
           {{- range .includes }}<span>{{ . }}</span>{{ end }}
@@ -76,7 +72,7 @@
     </div>
     {{- end }}
 
-    {{ partial "components/plans.html" (dict "page" $ "full" false) }}
+    {{ partial "components/plans.html" (dict "page" $ "full" false "showEnterprise" true) }}
   </div>
 </section>
 {{- end }}

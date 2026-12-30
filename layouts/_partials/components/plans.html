@@ -1,14 +1,17 @@
 {{- /*
-  Plan cards rendered from data/pricing.json (USD).
-  .page   the page (for links)
-  .full   true on the pricing page: monthly/annual toggle, all limits and
-          features, Enterprise row. false on the homepage teaser.
+  4+1 Plan cards rendered from data/pricing.json (Catalog v6 + Phase 2, USD).
+  Legacy `plus` is excluded even if an upstream snapshot still includes it.
+  .page            the page (for links)
+  .full            true on /pricing/: monthly/annual toggle + full limits
+  .showEnterprise  true renders the Enterprise & Self-Hosted row below the 4 cards
 */ -}}
 {{- $full := .full -}}
+{{- $showEnterprise := .showEnterprise | default $full -}}
 {{- $contact := "" }}{{ with site.GetPage "/contact" }}{{ $contact = .RelPermalink }}{{ end -}}
 {{- $self := site.GetPage "/pricing" -}}
+{{- $plans := where hugo.Data.pricing.plans "slug" "ne" "plus" -}}
 {{- $maxSave := 0.0 -}}
-{{- range hugo.Data.pricing.plans -}}
+{{- range $plans -}}
   {{- $m := partial "func/plan-price.html" (dict "plan" . "period" "month") -}}
   {{- $y := partial "func/plan-price.html" (dict "plan" . "period" "year") -}}
   {{- if and $m $y (gt $m.amount_minor 0) -}}
@@ -27,18 +30,25 @@
   </div>
   {{- end }}
   <div class="plans">
-    {{- range hugo.Data.pricing.plans }}
+    {{- range $plans }}
       {{- if ne .slug "enterprise" }}
       {{- $p := . -}}
       {{- $m := partial "func/plan-price.html" (dict "plan" . "period" "month") -}}
       {{- $y := partial "func/plan-price.html" (dict "plan" . "period" "year") -}}
       {{- $isFree := eq .slug "trial" -}}
       {{- $featured := eq .slug "scale" -}}
+      {{- $over := .overage_device_price_minor -}}
+      {{- $maxProxyTtl := .soft_limits.max_proxy_grant_ttl_seconds | default 0 -}}
+      {{- $maxProxyBinds := .soft_limits.max_proxy_active_binds | default 0 -}}
+      {{- $maxDomains := .soft_limits.max_custom_proxy_domains | default 0 -}}
+      {{- $maxSiem := .soft_limits.max_siem_sinks | default 0 -}}
     <div class="plan{{ if $featured }} featured{{ end }}" id="plan-{{ .slug }}">
       <div class="plan-head">
         <div class="plan-name">{{ .display_name }}</div>
         {{- if $featured }}<span class="plan-badge">{{ T "price_recommended" }}</span>{{ end }}
+        {{- if $isFree }}<span class="plan-badge is-free">{{ T "price_free_badge" }}</span>{{ end }}
       </div>
+      <div class="plan-kicker">{{ T (printf "plan_kicker_%s" .slug) }}</div>
       <p class="plan-desc">{{ T (printf "plan_desc_%s" .slug) }}</p>
       {{- with $m }}
       <div class="price-month">
@@ -49,22 +59,16 @@
       {{- if $full }}
       <div class="price-year">
         {{- if $y }}
-          {{- /* Show a monthly equivalent when it is an exact whole or half dollar
-                 ($90/yr → $7.50/mo, $390/yr → $32.50/mo); otherwise the annual total. */}}
-          {{- if eq (mod $y.amount_minor 600) 0 }}
-        <div class="plan-price"><span class="amt">{{ partial "func/money.html" (dict "minor" (div $y.amount_minor 12)) }}</span><span class="per">{{ T "price_per_month" }}</span></div>
+          {{- $monthlyEq := math.Round (div (float $y.amount_minor) 12.0) -}}
+        <div class="plan-price"><span class="amt">{{ partial "func/money.html" (dict "minor" $monthlyEq) }}</span><span class="per">{{ T "price_per_month" }}</span></div>
         <div class="plan-billing">{{ T "price_billed_annually" (dict "total" (partial "func/money.html" (dict "minor" $y.amount_minor))) }}</div>
-          {{- else }}
-        <div class="plan-price"><span class="amt">{{ partial "func/money.html" (dict "minor" $y.amount_minor) }}</span><span class="per">{{ T "price_per_year" }}</span></div>
-        <div class="plan-billing">{{ T "price_billed_annually_short" }}</div>
-          {{- end }}
         {{- else if $m }}
         <div class="plan-price"><span class="amt">{{ partial "func/money.html" (dict "minor" $m.amount_minor) }}</span><span class="per">{{ if $isFree }}{{ T "price_forever" }}{{ else }}{{ T "price_per_month" }}{{ end }}</span></div>
         <div class="plan-billing">{{ if $isFree }}{{ T "price_no_card" }}{{ end }}</div>
         {{- end }}
       </div>
       {{- end }}
-      <a class="btn {{ if $featured }}btn-primary{{ else }}btn-ghost{{ end }} btn-block" href="{{ site.Params.loginURL }}">{{ if $isFree }}{{ T "price_cta_free" }}{{ else }}{{ T "price_cta_plan" (dict "plan" .display_name) }}{{ end }}</a>
+      <a class="btn {{ if $featured }}btn-bone{{ else }}btn-wire{{ end }} btn-block" href="{{ site.Params.loginURL }}">{{ if $isFree }}{{ T "price_cta_free" }}{{ else }}{{ T "price_cta_plan" (dict "plan" .display_name) }}{{ end }}</a>
       <ul class="plan-limits">
         <li><span>{{ T "limit_devices" }}</span><span>{{ .max_devices }}</span></li>
         <li><span>{{ T "limit_members" }}</span><span>{{ .max_members }}</span></li>
@@ -76,52 +80,73 @@
         <li><span>{{ T "limit_audit" }}</span><span>{{ T "days_n" (dict "n" .audit_retention_days) }}</span></li>
         {{- end }}
       </ul>
-      {{- if $full }}
-      {{- $over := .overage_device_price_minor }}
       <ul class="ticks">
-        {{- if in .plugin_ids "proxy" }}<li>{{ T "feat_public_proxy" }}</li>{{ end }}
-        <li>{{ if .features.mcp_write }}{{ T "feat_mcp_rw" }}{{ else }}{{ T "feat_mcp_ro" }}{{ end }}</li>
-        {{- if .features.log_export }}<li>{{ T "feat_log_export" }}</li>{{ end }}
-        {{- if .features.audit_export }}<li>{{ T "feat_audit_export" }}</li>{{ end }}
-        {{- /* oidc_sso is a catalog flag without a shipped feature yet (bring-your-own
-               IdP SSO is not implemented), so the site does not advertise it. */}}
+        {{- if eq .slug "business" }}
+        {{- if .features.custom_roles }}<li><strong>{{ T "feat_custom_roles" }}</strong></li>{{ end }}
+        {{- if .features.custom_proxy_domains }}<li><strong>{{ T "feat_custom_domains" (dict "n" $maxDomains) }}</strong></li>{{ end }}
+        {{- if .features.oidc_sso }}<li><strong>{{ T "feat_oidc_sso" }}</strong></li>{{ end }}
+        {{- if .features.siem_export }}<li><strong>{{ T "feat_siem_export" (dict "n" $maxSiem) }}</strong></li>{{ end }}
         {{- if .features.dedicated_relay }}<li>{{ T "feat_dedicated_relay" }}</li>{{ end }}
+        {{- else if eq .slug "scale" }}
+        <li><strong>{{ T "feat_proxy_perm" }}</strong></li>
+        <li><strong>{{ T "feat_mcp_auto" }}</strong></li>
+        {{- if .features.audit_export }}<li>{{ T "feat_audit_export" }}</li>{{ end }}
+        {{- if .features.log_export }}<li>{{ T "feat_log_export" }}</li>{{ end }}
+        <li>{{ T "feat_archived_free" }}</li>
+        {{- else if eq .slug "starter" }}
+        <li><strong>{{ T "feat_proxy_perm" }}</strong></li>
+        <li><strong>{{ T "feat_mcp_auto" }}</strong></li>
+        <li>{{ T "feat_all_plugins" }}</li>
+        <li>{{ T "feat_archived_free" }}</li>
+        {{- else }}
+        <li><strong>{{ T "feat_archived_free" }}</strong></li>
+        <li><strong>{{ T "feat_mcp_hitl" }}</strong></li>
+        <li>{{ T "feat_proxy_temp" (dict "hours" (div $maxProxyTtl 3600) "ports" $maxProxyBinds) }}</li>
+        <li>{{ T "feat_all_plugins" }}</li>
+        {{- end }}
+        {{- if $full }}
         <li>{{ T (printf "sla_%s" .features.sla_tier) }}</li>
         {{- if gt $over 0 }}<li>{{ T "feat_addon_devices" (dict "price" (partial "func/money.html" (dict "minor" $over))) }}</li>{{ end }}
+        {{- end }}
       </ul>
-      {{- end }}
     </div>
       {{- end }}
     {{- end }}
   </div>
 
-  {{- if $full }}
-  {{- range where hugo.Data.pricing.plans "slug" "enterprise" }}
+  {{- if $showEnterprise }}
+  {{- range where $plans "slug" "enterprise" }}
   {{- $y := partial "func/plan-price.html" (dict "plan" . "period" "year") }}
   <div class="enterprise-row" id="plan-enterprise">
     <div>
-      <div class="plan-name">{{ .display_name }}</div>
+      <div class="plan-head" style="justify-content:flex-start;gap:.7rem">
+        <div class="plan-name">{{ .display_name }}</div>
+        <span class="plan-badge">{{ T "price_selfhosted_badge" }}</span>
+      </div>
       <p class="plan-desc" style="min-height:0">{{ T "plan_desc_enterprise" }}</p>
-      <ul class="ticks">
+      <ul class="ticks enterprise-ticks">
         <li>{{ T "ent_limits" (dict "devices" .max_devices "members" .max_members "peers" .max_client_peers) }}</li>
+        <li>{{ T "ent_phase2" (dict "domains" (.soft_limits.max_custom_proxy_domains | default 100) "sinks" (.soft_limits.max_siem_sinks | default 20)) }}</li>
         <li>{{ T "ent_retention" (dict "days" .telemetry_retention_days "audit" .audit_retention_days) }}</li>
         <li>{{ T "ent_mfa_sla" }}</li>
       </ul>
     </div>
     <div>
       {{- with $y }}
-        {{- if eq (mod .amount_minor 1200) 0 }}
-      <div class="plan-price"><span class="amt">{{ partial "func/money.html" (dict "minor" (div .amount_minor 12)) }}</span><span class="per">{{ T "price_per_month" }}</span></div>
-        {{- else }}
-      <div class="plan-price"><span class="amt">{{ partial "func/money.html" (dict "minor" .amount_minor) }}</span><span class="per">{{ T "price_per_year" }}</span></div>
-        {{- end }}
+        {{- $monthlyEq := math.Round (div (float .amount_minor) 12.0) -}}
+      <div class="plan-price"><span class="amt">{{ partial "func/money.html" (dict "minor" $monthlyEq) }}</span><span class="per">{{ T "price_per_month" }}</span></div>
       <div class="plan-billing">{{ T "price_annual_contract" (dict "total" (partial "func/money.html" (dict "minor" .amount_minor))) }}</div>
       {{- end }}
     </div>
-    <a class="btn btn-ghost" href="{{ $contact }}">{{ T "price_contact_sales" }}</a>
+    <div class="enterprise-actions">
+      <a class="btn btn-bone btn-sm" href="{{ $contact }}#pilot">{{ T "price_book_pilot" }}{{ partial "components/icon.html" "arrow" }}</a>
+      <a class="btn btn-wire btn-sm" href="{{ $contact }}#enterprise">{{ T "price_contact_sales" }}</a>
+    </div>
   </div>
   {{- end }}
-  {{- else }}
+  {{- end }}
+
+  {{- if not $full }}
   {{- with $self }}<p class="addon-note"><a class="link-arrow" href="{{ .RelPermalink }}">{{ T "price_see_all" }}{{ partial "components/icon.html" "arrow" }}</a></p>{{ end }}
   {{- end }}
 </div>

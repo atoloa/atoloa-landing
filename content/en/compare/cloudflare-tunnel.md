@@ -2,45 +2,48 @@
 title: "Atoloa vs Cloudflare Tunnel"
 linkTitle: "Atoloa vs Cloudflare Tunnel"
 seoTitle: "Cloudflare Tunnel Alternative for Private Mesh, Terminal & Edge Fleets | Atoloa"
-description: "Compare Atoloa and Cloudflare Tunnel (cloudflared) side by side. Cloudflare Tunnel puts public web apps behind Cloudflare's CDN on your domain; Atoloa gives you a WireGuard P2P mesh, browser terminal with session recording, container rollouts, telemetry, and revocable HTTPS Share Links with zero DNS setup."
+description: "Compare Atoloa and Cloudflare Tunnel (cloudflared) side by side. Cloudflare Tunnel puts public web apps behind Cloudflare's CDN and WAF; Atoloa delivers a free-P2P WireGuard mesh, recorded browser terminal, containers with host security policies, 38 MCP tools, and SSO Proxy-Edge with optional custom domains."
 icon: "shield"
-weight: 6
+weight: 5
+aliases:
+  - "/vs/cloudflare-tunnel/"
 eyebrow: "Cloudflare Tunnel Alternative"
 heading: 'Atoloa vs Cloudflare Tunnel: <span class="gradient-text">CDN ingress, or private mesh + fleet ops</span>'
-lead: "Cloudflare Tunnel (cloudflared) connects origins to Cloudflare's global edge so web apps sit behind your custom domain, WAF, and Access policies. Atoloa builds a direct peer-to-peer WireGuard mesh between your machines and adds a browser terminal, health-gated container rollouts, telemetry, alerts, and revocable HTTPS Share Links — with no domain or DNS setup required."
-checked: 2026-12-21
+lead: "Cloudflare Tunnel (cloudflared) connects origins to Cloudflare's global edge so public web apps sit behind Cloudflare DNS, WAF, and Access policies. Atoloa builds a direct peer-to-peer WireGuard mesh (free P2P traffic) between your machines and adds recorded browser terminals, container deployments with host security policies, 32 MiB offline telemetry spool, 38 MCP tools, and SSO Proxy-Edge URLs — working with zero DNS setup, plus custom domains and B2B2X portals on Business+."
+checked: 2026-12-30
 
 glance:
   title: "At a glance"
   rows:
-    - { label: "Public websites & custom domains", verdict: "Cloudflare Tunnel", side: "them", text: "Custom domain on Cloudflare DNS with CDN caching, WAF, and DDoS mitigation" }
-    - { label: "Direct peer-to-peer mesh", verdict: "Atoloa", side: "us", text: "WireGuard hole-punching P2P traffic; relays only see ciphertext when direct paths fail" }
-    - { label: "Device operations", verdict: "Atoloa", side: "us", text: "Browser terminal with recording, container rollouts, telemetry, logs, alerts, and 36 MCP tools" }
-    - { label: "Zero-DNS quick web share", verdict: "Atoloa", side: "us", text: "One-click random HTTPS Share Link with SSO or email allowlist, no Cloudflare DNS zone needed" }
-    - { label: "Enterprise IdP (Okta / Entra)", verdict: "Cloudflare Access", side: "them", text: "Zero Trust Access policies with Okta, Entra ID, SAML, and custom OIDC" }
+    - { label: "Public CDN, WAF & DDoS", verdict: "Cloudflare Tunnel", side: "them", text: "Global CDN caching, WAF rules, and DDoS mitigation on Cloudflare DNS" }
+    - { label: "Direct P2P WireGuard mesh", verdict: "Atoloa", side: "us", text: "NAT hole-punching P2P traffic (100% free); TCP 443 DERP relays see ciphertext only" }
+    - { label: "Fleet ops & MCP AI", verdict: "Atoloa", side: "us", text: "Recorded terminal, containers + host policy, 32 MiB spool, telemetry, logs, alerts & 38 MCP tools" }
+    - { label: "Zero-DNS & custom domains", verdict: "Atoloa", side: "us", text: "Zero-DNS SSO Proxy-Edge on Free/Starter+, plus CNAME custom ACME/BYO domains on Business+" }
+    - { label: "Enterprise SSO", verdict: "Both", side: "even", text: "Cloudflare Access across SaaS/web apps; Atoloa Business+ includes OIDC/SAML 2.0 SSO & B2B2X portals" }
+    - { label: "Pricing", verdict: "Different", side: "even", text: "Atoloa: Free 10 active nodes (archived free), Starter {price:starter:month}/mo; Cloudflare: free Tunnel + Access seats" }
 
 pillars:
   eyebrow: "Which one fits"
   title: "Choose by whether you are publishing a website or operating machines"
-  lead: "Cloudflare Tunnel terminates HTTP at Cloudflare's edge on your domain. Atoloa connects devices directly over WireGuard and lets you operate the fleet from one console."
+  lead: "Cloudflare Tunnel terminates HTTP at Cloudflare's edge on your DNS zone. Atoloa connects devices directly over WireGuard and operates the fleet from one control plane."
   items:
     - icon: "globe"
       size: "wide"
       title: "Cloudflare Tunnel fits better when…"
-      text: "…you are publishing a public web application or API on your own domain."
+      text: "…you are publishing a public website or API behind a global CDN and WAF."
       points:
-        - "Your domain already uses Cloudflare DNS and you want CDN caching, WAF rules, and DDoS absorption in front of an origin server"
-        - "You need Cloudflare Access policies backed by Okta, Microsoft Entra ID, or SAML across corporate SaaS and internal web apps"
-        - "You don't need machine-to-machine peer-to-peer UDP/TCP networking or fleet container rollouts"
+        - "Your domain uses Cloudflare DNS and you need CDN caching, WAF rules, and DDoS absorption in front of an origin server"
+        - "You want Cloudflare Access policies across corporate SaaS apps as well as internal web origins"
+        - "You don't need direct peer-to-peer WireGuard networking, container deployments, or host telemetry and logs"
     - icon: "server"
       size: "wide"
       title: "Atoloa fits better when…"
-      text: "…you are connecting and operating edge servers, homelabs, routers, or industrial devices behind NAT."
+      text: "…you are connecting and operating Linux servers, homelabs, routers, AI boxes, or industrial fleets behind NAT."
       points:
-        - "You want direct WireGuard peer-to-peer bandwidth (no hairpinning large streams or backups through an HTTP proxy)"
-        - "You need browser terminal access (with asciicast v2 session recording), container rollouts, live telemetry, logs, and alerts in one agent"
-        - "You want instant revocable HTTPS Share Links with console SSO or email allowlists without buying a domain or changing nameservers"
-        - "You manage OpenWrt/MIPS routers, Raspberry Pi, Linux, macOS, and Windows devices from one multi-tenant control plane"
+        - "You want direct WireGuard P2P bandwidth (100% free & unmetered — no hairpinning large streams or transfers through an HTTP proxy)"
+        - "You need a recorded browser terminal (`asciicast v2`), container deployments with host security policies, 32 MiB offline telemetry spool, logs, alerts, and 38 MCP tools in one agent"
+        - "You want zero-DNS SSO Proxy-Edge URLs immediately — with optional CNAME custom domains (ACME/BYO TLS), PG 16 RLS B2B2X customer portals, OIDC/SAML SSO, and SIEM on Business+"
+        - "You manage mixed Linux (`amd64`, `arm64`, `armv7`, `mips*` softfloat), OpenWrt `.ipk`, macOS, Docker, and Windows hosts from one multi-tenant control plane"
 
 compare:
   eyebrow: "Side by side"
@@ -49,28 +52,32 @@ compare:
   us: 1
   columns: ["", "Atoloa", "Cloudflare Tunnel (cloudflared)"]
   rows:
-    - label: "Works behind CGNAT, Starlink, and locked-down firewalls (outbound only)"
+    - label: "Works behind CGNAT, Starlink, and outbound-only firewalls"
       cells: ["yes", "yes"]
     - label: "Domain & DNS zone required before first connection"
       cells: ["No — works immediately with zero DNS setup", "Required for named tunnels (Quick Tunnels are ephemeral and unauthenticated)"]
     - label: "Direct peer-to-peer WireGuard mesh (no proxy hairpin)"
-      cells: ["yes", "no (traffic routes through Cloudflare edge; private networks require WARP client)"]
+      cells: ["yes (P2P direct traffic free; TCP 443 DERP fallback)", "no (traffic routes through Cloudflare edge; private networks require WARP client)"]
     - label: "End-to-end encryption where relays cannot read payloads"
       cells: ["yes (WireGuard mesh; relays only forward ciphertext)", "TLS terminates at Cloudflare edge for HTTP proxying"]
-    - label: "Custom vanity domains + global CDN + WAF"
-      cells: ["No (random HTTPS Share Links today)", "yes"]
-    - label: "Per-link identity gate (public, workspace members, or email allowlist)"
-      cells: ["yes (Share Links v2 with console SSO & email allowlist)", "yes (via Cloudflare Access policies)"]
+    - label: "Custom HTTPS domains"
+      cells: ["yes (Business: 10, Enterprise: 100 CNAME-verified Proxy-Edge domains with ACME or BYO TLS; zero-DNS URLs on all plans)", "yes (requires domain on Cloudflare DNS)"]
+    - label: "Global CDN caching, WAF & DDoS mitigation"
+      cells: ["no (built for device portals & internal UIs, not public websites)", "yes"]
+    - label: "Per-link identity gate & Enterprise SSO"
+      cells: ["yes (Proxy-Edge public, workspace SSO, or email allowlist; temp ≤24h / 2 ports Free, permanent Starter+; OIDC/SAML 2.0 SSO Business+)", "yes (via Cloudflare Access policies with Okta, Entra ID, SAML, OIDC)"]
     - label: "Browser terminal with RBAC and session recording"
-      cells: ["yes (xterm.js + asciicast v2 replay)", "Browser-rendered SSH via Cloudflare Access (requires sshd + Access setup)"]
-    - label: "Container deployments, wave rollouts, and health-gated rollback"
-      cells: ["yes (plus curated 1-click App Catalog templates)", "no"]
-    - label: "Device telemetry, log streaming, and alert rules"
-      cells: ["yes (CPU/RAM/disk/net, journald/file logs, email/Slack/webhook alerts)", "Tunnel health metrics only (no host OS metrics or log streaming)"]
-    - label: "OpenWrt / MIPS router & Windows native Service support"
-      cells: ["yes (Linux x86_64/arm64/armv7/MIPS + OpenWrt .ipk, macOS, Windows Service)", "Linux, macOS, Windows, Docker (limited MIPS router builds)"]
+      cells: ["yes (`xterm.js` + `asciicast v2` replay, zero SSH setup)", "Browser-rendered SSH via Cloudflare Access (requires `sshd` + Access setup)"]
+    - label: "Container deployments & host security policies"
+      cells: ["yes (deploy by tag, pre-pull restart protection, dual-enforced tenant+app `/dev`, bind-mount & host-network allowlists)", "no"]
+    - label: "Device telemetry, logs, 32 MiB offline spool & alerts"
+      cells: ["yes (CPU/RAM/disk/net, 32 MiB offline spool, PromQL dashboards, journald/file logs, email/Slack/webhook alerts)", "Tunnel health metrics only (no host OS metrics or log streaming)"]
+    - label: "MCP AI Ops & B2B2X customer portals"
+      cells: ["yes (all 38 MCP tools on Free with human approval; PG 16 RLS fleet portals & SIEM on Business+)", "no"]
+    - label: "Linux MIPS/OpenWrt & multi-platform support"
+      cells: ["yes (Linux `amd64`/`arm64`/`armv7`/`mips*` softfloat + OpenWrt `.ipk`, macOS, Docker, Windows cli/agent)", "Linux, macOS, Windows, Docker (limited MIPS router builds)"]
     - label: "Pricing model"
-      cells: ["Per device: Free for 5 devices; Plus {price:plus:month}/mo (15 devices); Starter {price:starter:month}/mo (25 devices)", "Tunnel is free on Cloudflare DNS; Cloudflare Access free up to 50 seats, then per-user Zero Trust plans"]
+      cells: ["Per active device: Free 10 active nodes (archived free, P2P free); Starter {price:starter:month}/mo (30); Pro {price:scale:month}/mo (100); Business {price:business:month}/mo (300, 10 custom domains); Enterprise {price:enterprise:year}/yr (1,000)", "Tunnel is free on Cloudflare DNS; Cloudflare Access free up to 50 seats, then per-user Zero Trust plans"]
   link:
     path: "/solutions/remote-access"
     text: "Remote access without port forwarding"
@@ -83,35 +90,37 @@ sources:
 
 faq:
   - q: "Should I replace Cloudflare Tunnel with Atoloa?"
-    a: "Keep Cloudflare Tunnel for public websites and APIs where you want your own custom domain behind Cloudflare's CDN and WAF. Use Atoloa when you want a direct peer-to-peer WireGuard mesh between machines, browser terminal with session recording, container rollouts, telemetry, and instant HTTPS Share Links without moving DNS."
+    a: "Keep Cloudflare Tunnel for public websites and APIs where you want Cloudflare's global CDN, WAF, and DDoS absorption on your domain. Use Atoloa when you want a direct peer-to-peer WireGuard mesh (free P2P traffic), recorded browser terminals, container deployments with host security policies, 32 MiB offline telemetry spool, 38 MCP tools, and SSO Proxy-Edge portals (zero-DNS to start, with custom domains and PG 16 RLS customer isolation on Business+)."
   - q: "Can I use Atoloa and Cloudflare Tunnel together?"
-    a: "Yes. Many teams keep public marketing or customer web endpoints on Cloudflare Tunnel while running Atoloa on the underlying Linux, Windows, or OpenWrt hosts for private WireGuard networking, remote terminal access, telemetry, and container rollouts."
-  - q: "Does Atoloa work without buying a domain or changing nameservers?"
-    a: "Yes. Devices enroll with a one-line claim token and immediately appear in the console. When you need to open a local web UI (such as Home Assistant, Grafana, or Node-RED), Atoloa generates a revocable HTTPS Share Link automatically with zero DNS configuration."
-  - q: "What about streaming media like Jellyfin or large transfers?"
-    a: "Cloudflare's free CDN terms restrict non-HTML heavy video streaming over proxied HTTP tunnels. Over Atoloa's WireGuard mesh, peers punch directly through NAT so media streams and SSH/SCP file transfers run peer-to-peer without hitting a proxy bandwidth cap."
+    a: "Yes. Many teams keep public marketing or customer web apps behind Cloudflare Tunnel while running Atoloa on the underlying Linux, OpenWrt, or macOS hosts for private WireGuard networking, recorded terminal access, telemetry, container deployments, and MCP AI ops."
+  - q: "Does Atoloa work without moving DNS — and can I add custom domains later?"
+    a: "Yes. Devices enroll with a single claim token and work with zero DNS setup: Free includes temporary SSO-gated Proxy-Edge HTTPS URLs (≤24h, 2 ports), and Starter/Pro unlock permanent unlimited URLs. When you are ready to brand customer portals on your own domain, Business (10 domains) and Enterprise (100 domains) support CNAME-verified custom Proxy-Edge domains with On-Demand ACME TLS or encrypted BYO certificates — without migrating your DNS zone."
+  - q: "What about streaming media or large transfers?"
+    a: "Cloudflare's free CDN terms restrict non-HTML heavy video streaming over proxied HTTP tunnels. Over Atoloa's WireGuard mesh, peers punch directly through NAT so media streams and SSH/SCP file transfers run peer-to-peer — 100% free and unmetered — without hitting an HTTP proxy bottleneck."
 ---
 
 ## The short version
 
-Cloudflare Tunnel is an **edge ingress proxy** designed to put web services on
-your own domain behind Cloudflare's CDN, WAF, and Access policies. Atoloa is a
-**private WireGuard mesh and device operations platform** designed for the
-machines themselves.
+Cloudflare Tunnel is an **edge ingress proxy** built to put public web apps on
+your domain behind Cloudflare's CDN, WAF, and Access policies. Atoloa is an
+**edge fleet control plane and WireGuard mesh** built to operate the machines
+themselves and deliver isolated B2B2X customer portals.
 
 If your primary goal is exposing a public website on `app.yourdomain.com` with
-edge caching and DDoS protection, Cloudflare Tunnel is hard to beat. If your
-goal is reaching and operating machines behind CGNAT — opening a recorded shell,
-rolling out containers, reading telemetry and logs, or sharing an internal UI
-behind an email allowlist with zero DNS setup — Atoloa handles the whole stack
-in one agent.
+global caching and DDoS protection, Cloudflare Tunnel is hard to beat. If your
+goal is reaching and operating machines behind CGNAT — opening recorded shells,
+deploying containers with host security policies, buffering 32 MiB of telemetry
+and logs through outages, running 38 guardrailed MCP tools, or handing buyers
+custom-domain SSO portals without migrating DNS — Atoloa handles the whole
+stack in one agent.
 
 ## Key architectural difference: edge proxy vs P2P mesh
 
 - **Cloudflare Tunnel** routes every byte through Cloudflare's edge PoPs, where
-  HTTP traffic is decrypted so WAF, caching, and Access rules can run.
-- **Atoloa** connects devices directly peer-to-peer over WireGuard (falling back
-  to zero-decrypt encrypted relays only when NAT prevents a direct path). For
-  browser convenience, Atoloa also includes on-demand HTTPS Share Links
-  (protected by public token, workspace SSO, or email allowlist) so you can
-  reach a local port from any browser in one click.
+  HTTP traffic is terminated so WAF, caching, and Access rules can run.
+- **Atoloa** connects devices directly peer-to-peer over userspace WireGuard
+  (100% free P2P traffic, falling back to zero-decrypt TCP 443 DERP relays only
+  when NAT blocks UDP). For browser access to local web UIs, Atoloa adds
+  on-demand Proxy-Edge HTTPS URLs gated by public access, workspace SSO, or
+  email allowlists — plus CNAME-verified custom domains, OIDC/SAML 2.0 SSO,
+  PostgreSQL 16 RLS customer portals, and SIEM streaming on Business+.

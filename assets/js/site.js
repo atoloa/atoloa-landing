@@ -181,9 +181,11 @@
 
     const widget = root.hasAttribute('data-sonar-deck')
       ? 'sonar_deck'
-      : root.closest('#workbench')
-        ? 'workbench'
-        : 'tabs';
+      : root.hasAttribute('data-audience-tabs')
+        ? 'audience_switcher'
+        : root.closest('#workbench')
+          ? 'workbench'
+          : 'tabs';
 
     function activate(idx, moveFocus, triggerSource) {
       tabs.forEach((tab, i) => {
@@ -281,7 +283,7 @@
 
     function update(n) {
       if (numEl) numEl.textContent = String(n);
-      const { freeMax, plusMax, plusPrice, starterMax, starterPrice, starterAddon, proMax, proPrice, proAddon, bizPrice } = cfg;
+      const { freeMax, starterMax, starterPrice, starterAddon, proMax, proPrice, proAddon, bizPrice } = cfg;
 
       let planName = '';
       let price = 0;
@@ -291,10 +293,6 @@
         planName = txt.freePlan;
         price = 0;
         detail = txt.freeDetail;
-      } else if (plusMax && n <= plusMax) {
-        planName = txt.plusPlan;
-        price = plusPrice;
-        detail = txt.plusDetail.replace('{per}', fmtUsd(price / n));
       } else if (n <= starterMax) {
         planName = txt.starterPlan;
         price = starterPrice;

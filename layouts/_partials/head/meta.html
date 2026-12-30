@@ -2,7 +2,7 @@
 {{- $plainTitle := partial "func/fill.html" (.Params.seoTitle | default .Title) -}}
 {{- $title := $plainTitle -}}
 {{- if and (not .IsHome) (not (strings.Contains $title $brand)) }}{{ $title = printf "%s | %s" $title $brand }}{{ end -}}
-{{- $desc := .Description | default site.Language.Params.description | plainify -}}
+{{- $desc := partial "func/fill.html" (.Description | default site.Language.Params.description | plainify) -}}
 {{- $ogImage := .Params.ogImage | default (printf "images/og/atoloa-og-%s.png" .Language.Lang) | absURL -}}
 {{- $alts := partial "func/alternates.html" . -}}
 

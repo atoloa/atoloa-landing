@@ -1,10 +1,10 @@
-{{- /* 02 // One Agent · Six Built-In Plugins + Copyable Install + 4-Tools-Replaced Strip */ -}}
+{{- /* 03 // One Agent · Six Built-In Plugins + Copyable Install + OS Strip + 4-Tools-Replaced Strip */ -}}
 {{- with .Params.agent }}
-<section class="section" id="agent">
+<section class="section section-alt" id="agent">
   <div class="container">
     <div class="section-head-split">
       <div>
-        <span class="eyebrow"><span class="idx">02 //</span> {{ .eyebrow }}</span>
+        <span class="eyebrow"><span class="idx">03 //</span> {{ .eyebrow }}</span>
         <h2 class="h-section">{{ .title | safeHTML }}</h2>
       </div>
       <p class="lead">{{ .lead }}</p>
@@ -16,7 +16,7 @@
         <div class="plug">
           <div class="plug-head">
             <span class="plug-name">{{ .code }}</span>
-            <span class="plug-stat">{{ .stat }}</span>
+            <span class="plug-stat{{ with .statTone }} is-{{ . }}{{ end }}">{{ .stat }}</span>
           </div>
           <h4>{{ .title }}</h4>
           <p>{{ .text }}</p>
@@ -52,6 +52,17 @@
         </div>
       </div>
     </div>
+
+    {{- with .platforms }}
+    <div class="os-strip">
+      {{- if $.Params.agent.platformsLabel }}<span class="os-strip-label">{{ $.Params.agent.platformsLabel }}</span>{{ end }}
+      <div class="platforms">
+        {{- range . }}
+        <span class="platform">{{ with .icon }}{{ partial "components/icon.html" . }}{{ end }}{{ .name }}{{ with .arch }} <small>{{ . }}</small>{{ end }}</span>
+        {{- end }}
+      </div>
+    </div>
+    {{- end }}
 
     {{- with .replaces }}
     <div class="replaces-bar">

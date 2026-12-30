@@ -12,7 +12,7 @@ Atoloa 是面向设备、服务器与 AI Agent 的零信任私有网络与集群
 
 ## 注册账号
 
-访问 [console.atoloa.com](https://console.atoloa.com) 用 Google 或 GitHub 注册，创建免费账号。免费版包含 5 台设备与核心运维能力，无需绑卡。
+访问 [console.atoloa.com](https://console.atoloa.com) 用 Google 或 GitHub 注册，创建免费账号。免费版包含 10 台活跃设备（归档设备免费、P2P 直连流量免费）、全部 6 大内置插件与 38 个受控 MCP 工具，无需绑卡。
 
 ## 自动创建组织
 
@@ -32,7 +32,7 @@ curl -fsSL https://console.atoloa.com/api/v1/agent/install.sh | CLAIM_TOKEN=<cla
 
 首台设备上线后，你可以打开浏览器终端、按集群分组、把容器部署到带同一标签的所有设备，并配置遥测仪表盘与告警。如果设备页面没有“终端”按钮，请打开“插件”，启用终端、容器、WireGuard、遥测和日志。请查阅[完整文档](https://docs.atoloa.com/zh/)获取详细说明。
 
-要用命令行工具从笔记本访问设备，请先在控制台的“组网”里新建一个网络：新组织默认没有。有密码的账号可以在笔记本上用 atoloa-cli 把本地端口经私有网络转发到设备，再用自己的 SSH 客户端连接。用 Google 或 GitHub 注册的账号目前无法使用 atoloa-cli，请用浏览器终端。
+新组织默认已自动创建绑定 Default 集群的 `Default Mesh` 网络。你可以在笔记本上用 `atoloa-cli` 把本地端口经私有网络转发到设备，再用自己的 SSH 客户端连接，或直接使用浏览器终端。
 
 ## 私有化部署（企业版）
 

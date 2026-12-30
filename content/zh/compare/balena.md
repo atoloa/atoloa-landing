@@ -1,46 +1,50 @@
 ---
 title: "Atoloa 与 balena 对比"
 linkTitle: "Atoloa 对比 balena"
-seoTitle: "Atoloa 和 balena 对比：不刷系统镜像，在现有 Linux 上运维设备集群"
-description: "balena 在 balenaOS 上运行你的容器，每台设备都要刷写它的系统镜像；Atoloa 直接装在设备现有的 Linux 上，并提供设备之间的私有网络、带健康检查的灰度发布、遥测和告警。逐项对比，FAQ 中附 Mender，含资料来源。"
+seoTitle: "Atoloa 和 balena 对比：不锁 balenaOS，在现有 Linux 上做容器运维与宿主安全策略"
+description: "balena 要求每台设备刷写 balenaOS 系统镜像；Atoloa 以单个二进制装在现有 Linux 上，提供租户+应用双层强制容器宿主安全策略（/dev 与挂载白名单）、免费 P2P WireGuard 组网、38 个 MCP 工具与 B2B2X 客户门户。"
 icon: "chip"
-weight: 4
+weight: 3
+aliases:
+  - "/vs/balena/"
 eyebrow: "Atoloa 对比 balena"
-heading: 'Atoloa 与 balena：<span class="gradient-text">托管系统，还是沿用你现有的 Linux</span>'
-lead: "balena 是一整套容器集群平台：每台设备运行 balenaOS，由 balena 负责更新，失败时可回滚。Atoloa 直接装在设备现有的 Linux 上，用私有 WireGuard 网络把设备连起来，并按健康检查分批发布容器镜像。"
-checked: 2026-12-10
+heading: 'Atoloa 与 balena：<span class="gradient-text">重刷托管系统，还是沿用你现有的 Linux</span>'
+lead: "balena 通过给每台设备刷写 balenaOS 接管整套软件栈，提供带回滚的系统更新与 docker-compose 增量发布。Atoloa 不锁定制系统：一条命令装进你现有的 Ubuntu、Debian、Jetson、树莓派或 OpenWrt Linux，配备双层强制容器宿主安全策略、免费 P2P WireGuard 组网与 B2B2X 客户门户。"
+checked: 2026-12-30
 
 glance:
   title: "一眼看懂"
   rows:
-    - { label: "系统更新", verdict: "balena", side: "them", text: "刷写 balenaOS，更新失败自动回滚" }
-    - { label: "现有 Linux", verdict: "Atoloa", side: "us", text: "一条命令安装，不用重刷" }
-    - { label: "容器流水线", verdict: "balena", side: "them", text: "云端构建、docker-compose 发布、增量更新" }
-    - { label: "设备之间的网络", verdict: "Atoloa", side: "us", text: "私有 WireGuard 网络；balena 禁止设备之间互通" }
-    - { label: "计费", verdict: "方式相同", side: "even", text: "都按设备计费，都有免费额度" }
+    - { label: "宿主机 OS 更新", verdict: "balena", side: "them", text: "刷写 balenaOS，支持双路径自动回滚的系统更新" }
+    - { label: "不锁定制系统", verdict: "Atoloa", side: "us", text: "单二进制装在现有 Linux（Debian、Ubuntu、Jetson、树莓派、OpenWrt），免重刷" }
+    - { label: "宿主安全策略", verdict: "Atoloa", side: "us", text: "租户 + 应用双层白名单精细放行 `/dev`、绑定挂载与 host 网络" }
+    - { label: "容器构建流水线", verdict: "balena", side: "them", text: "云端构建、docker-compose 多容器发布与二进制增量更新" }
+    - { label: "设备组网与门户", verdict: "Atoloa", side: "us", text: "免费 P2P WireGuard + SSO Proxy-Edge + B2B2X PG RLS 客户门户（Business+）" }
+    - { label: "计费方式", verdict: "按设备计费", side: "even", text: "Atoloa：10 台活跃免费（归档免费），Starter {price:starter:month}/月；balena：按设备规模套餐" }
 
 pillars:
   eyebrow: "怎么选"
-  title: "看操作系统由谁来管"
-  lead: "如果希望厂商连系统镜像一起管，选 balena；如果设备要保留自己的 Linux，选 Atoloa。"
+  title: "看你是否愿意把每台设备重刷成 balenaOS"
+  lead: "如果希望厂商在受支持开发板上连系统镜像一起托管更新，选 balena；如果设备要保留自己的 Linux 并需要受控硬件访问、组网和客户门户，选 Atoloa。"
   items:
     - icon: "chip"
       size: "wide"
       title: "这些情况，balena 更合适"
-      text: "你在受支持的开发板上做产品，希望整套软件栈都有人托管。"
+      text: "你在受支持的开发板上做产品，希望宿主机系统镜像由厂商托管。"
       points:
-        - "每台设备都可以刷写 balenaOS，并且需要带自动回滚的系统更新"
-        - "应用都是容器，用 docker-compose 发布，并支持增量（delta）更新"
-        - "希望有一个可以自己部署的开源服务端（openBalena），功能少一些也可以"
+        - "每台设备都可以刷写 balenaOS，并且需要带自动回滚的系统级更新"
+        - "发布流程依赖云端 docker-compose 构建与二进制增量（delta）更新"
+        - "需要开源自建服务端（`openBalena`，AGPL-3.0），哪怕不含 Web 面板与增量更新"
+        - "设备之间不需要点对点 WireGuard 私网互通"
     - icon: "server"
       size: "wide"
       title: "这些情况，Atoloa 更合适"
-      text: "设备已经跑着 Linux（或 macOS），而且要继续用下去。"
+      text: "设备已经跑着 Ubuntu、Debian、Jetson、树莓派系统或 OpenWrt，不能也不想重刷。"
       points:
-        - "不用重刷系统：一条命令就能在 amd64、arm64 或 armv7 的 Linux 上装好 Agent"
-        - "设备之间、设备和人之间需要一张私有网络，而不只是各自连到云端"
-        - "需要金丝雀或滚动发布，每一批都由设备上的健康检查把关"
-        - "设备离线时，告警要推送到邮件、Slack 或 Webhook"
+        - "零 balenaOS 锁定：在现有 Linux（`amd64`、`arm64`、`armv7`、`mips*`/`mips64*` 软浮点）、macOS 或 Windows 上装一个静态二进制即可"
+        - "双层强制容器宿主安全策略：默认封禁高危权限，允许管理员按租户和应用精细放行 `/dev` 硬件路径、绑定挂载与 host 网络"
+        - "纯用户态 WireGuard 组网（P2P 直连流量免费、TCP 443 DERP 回退）+ SSO Proxy-Edge HTTPS 入口与 Business+ 自定义域名"
+        - "免费版开放全部 38 个受人工审批保护的 MCP 工具与 32 MiB 断网缓冲；Business+ 解锁 B2B2X 集群级客户门户（PG 16 RLS）、OIDC/SAML SSO 与 SIEM"
 
 compare:
   eyebrow: "逐项对比"
@@ -50,28 +54,32 @@ compare:
   columns: ["", "Atoloa", "balena"]
   rows:
     - label: "设备上的操作系统"
-      cells: ["你现有的 Linux（amd64、arm64、armv7）或 macOS", "balenaOS，以系统镜像形式刷写"]
-    - label: "带自动回滚的系统更新"
-      cells: ["no", "yes"]
-    - label: "发布什么"
-      cells: ["容器镜像（以及按需显式开启的脚本执行）", "容器，以 docker-compose 发布，支持增量更新"]
-    - label: "发布控制"
-      cells: ["滚动或金丝雀分批发布，每批由健康检查把关", "按集群或按设备锁定版本；更新锁"]
-    - label: "设备之间的网络"
-      cells: ["设备与成员之间的 WireGuard 私有网络", "不提供：balena 的 Cloudlink 禁止设备之间互通"]
-    - label: "浏览器终端"
-      cells: ["yes", "yes"]
+      cells: ["沿用现有 Linux（`amd64`、`arm64`、`armv7`、`mips*`/`mips64*`）、macOS、Docker 或 Windows——免重刷系统", "balenaOS，以系统镜像形式刷写"]
+    - label: "带自动回滚的宿主机 OS 更新"
+      cells: ["no（Agent 自升级配有独立的 180 秒回滚看门狗）", "yes"]
+    - label: "部署对象与更新机制"
+      cells: ["按标签部署容器镜像（先拉取新镜像再停旧容器；新容器启动失败时重启旧容器）", "以 `docker-compose` 发布容器，支持云端构建、增量更新与版本锁定"]
+    - label: "容器宿主安全策略（/dev、绑定挂载、host 网络）"
+      cells: ["yes（默认拒绝；控制面与 Agent 端双重强制校验租户+应用白名单）", "在 balenaOS 的 `docker-compose` 服务定义中配置"]
+    - label: "设备之间的私有网络"
+      cells: ["纯用户态 WireGuard 组网（P2P 直连流量免费不限量、TCP 443 DERP 回退、现场局域网子网路由）", "不提供：balena 的 Cloudlink 禁止设备之间互通"]
+    - label: "录制浏览器终端"
+      cells: ["yes（出站 mTLS、按角色授权、`asciicast v2` 会话录制）", "yes"]
     - label: "访问设备的 Web 界面"
-      cells: ["公网反向代理：任意端口的随机 HTTPS 链接（预设、最长 365 天自定义或永久），随时撤销", "设备公网地址（80 端口）"]
-    - label: "设备指标与日志"
-      cells: ["10–60 秒可配间隔采集 CPU、内存、磁盘和网络（默认 30 秒，免费版最低 60 秒）；journald 与文件日志", "CPU、温度、内存和磁盘；日志与诊断"]
+      cells: ["Proxy-Edge HTTPS 链接（公开、工作区 SSO 或邮箱白名单）：免费版临时 ≤24h（2 端口），Starter+ 永久，Business+ 自定义域名（ACME/自有证书：10 / Enterprise 100）", "设备公网地址（80 端口）"]
+    - label: "设备遥测、日志、离线缓冲与告警"
+      cells: ["CPU、内存、磁盘与网络（最短间隔：免费版 60s、Starter 30s、Pro+ 10s）；32 MiB 断网缓冲；PromQL 仪表盘；journald/文件日志；邮件/Slack/Webhook 告警", "CPU、温度、内存与磁盘；日志与诊断"]
+    - label: "带人工审批队列的 MCP AI 运维"
+      cells: ["yes（免费版经 OAuth 2.1 开放全部 38 个工具，写操作进人工审批队列；Starter+ 支持自动策略）", "no"]
+    - label: "企业 SSO、B2B2X 客户门户与 SIEM"
+      cells: ["yes（Business+：OIDC & SAML 2.0 SSO、最多 25 个自定义 RBAC 角色、PG 16 RLS 集群级门户、实时 SIEM 审计流）", "高阶套餐提供 SAML SSO 与进阶访问控制"]
     - label: "自建方案"
-      cells: ["企业版可另行签约私有化部署", "openBalena：开源（AGPL-3.0），不含 Web 控制台和增量更新"]
+      cells: ["Enterprise 私有化商业授权", "openBalena：开源（AGPL-3.0），不含 Web 控制台与增量更新"]
     - label: "计费方式"
-      cells: ["按设备计费：免费版 5 台；Plus 个人档 {price:plus:month}/月（15 台、2 席位）；Starter 团队档 {price:starter:month}/月（25 台、5 席位）", "按设备计费：前几台设备免费，之后按集群规模选套餐"]
+      cells: ["按活跃设备计费：免费版 10 台（归档免费、P2P 免费）；Starter {price:starter:month}/月（30 台、5 席位）；Pro {price:scale:month}/月（100 台、15 席位）；Business {price:business:month}/月（300 台、40 席位）；Enterprise {price:enterprise:year}/年（1,000 台）", "按设备计费：前几台免费，之后按集群规模选套餐"]
   link:
     path: "/solutions"
-    text: "大家用 Atoloa 连接什么"
+    text: "看看团队如何用 Atoloa 运维设备"
 
 sources:
   - { title: "balena 价格", url: "https://www.balena.io/pricing" }
@@ -90,37 +98,46 @@ sources:
 
 faq:
   - q: "要不要从 balena 换到 Atoloa？"
-    a: "如果设备跑的是自己的 Linux，你发布的是容器应用，同时还需要私有网络和告警，换过来更合适。如果你希望系统镜像也由厂商托管，需要带回滚的系统更新，继续用 balena：Atoloa 不更新操作系统。"
+    a: "如果设备已经跑着 Ubuntu、Debian、Jetson、树莓派系统或 OpenWrt，不想重刷 balenaOS，并且需要双层强制容器宿主安全策略、免费 P2P WireGuard 组网、38 个 MCP 工具或 B2B2X 客户门户，换过来更合适。如果明确需要厂商托管的带回滚系统更新或云端增量构建，继续用 balena。"
   - q: "Atoloa 会更新操作系统或固件吗？"
-    a: "不会。Atoloa 发布的是容器镜像与它自己的 Agent（亦支持按需显式开启脚本执行），不会替换设备的操作系统或固件。Agent 升级有 180 秒看门狗保护，新版本出问题时会自动恢复上一版。"
+    a: "不会。Atoloa 部署容器镜像并升级自身 Agent，不会替换设备的操作系统或固件。Agent 自升级配有 180 秒看门狗，新版未能在 180 秒内正常上线时自动退回上一个版本。"
+  - q: "容器需要访问 /dev、GPU 或宿主机目录时，Atoloa 宿主安全策略怎么工作？"
+    a: "host 网络、绑定挂载和 `/dev` 硬件设备路径默认全部拒绝。租户管理员可以在租户级和应用级显式配置白名单，控制平面与设备端 Agent 在启动容器前双重核验——让机器人、视觉与工业应用安全访问所需硬件，同时不破坏集群隔离边界。"
   - q: "需要重刷设备吗？"
-    a: "不需要。一条命令就能在设备现有的 Linux 上装好 Agent，并配置为 systemd、OpenWrt procd、SysV init 或 launchd 服务。"
+    a: "不需要。一条命令即可在现有 Linux 上安装静态 Agent 二进制，并配置为 `systemd`、OpenWrt `procd`、SysV init 或 `launchd` 服务（其中 `systemd` 生产验证最充分）。"
   - q: "Mender 呢？"
-    a: "Mender 专注于 OTA 更新：根文件系统 A/B 整体更新，失败时自动回滚；应用则通过 update module 更新。它的客户端和服务端都以 Apache 2.0 开源，远程终端和端口转发属于 Troubleshoot 附加功能。Atoloa 不更新系统镜像，它提供私有网络、健康门控容器灰度发布、遥测和告警，两者负责的是不同层面。"
+    a: "Mender 专注于 OTA 更新：根文件系统 A/B 整体更新、失败自动回滚，以及通过 update module 更新应用。客户端与服务端均以 Apache 2.0 开源，远程终端和端口转发属于 Troubleshoot 附加功能。Atoloa 不更新系统镜像，而是提供 WireGuard 组网、带宿主安全策略的容器部署、32 MiB 断网遥测缓冲、告警、38 个 MCP 工具与 B2B2X 客户门户，两者负责不同层面。"
   - q: "价格怎么比？"
-    a: "两者都按设备计费。balena 前几台设备免费，之后按集群规模选套餐。Atoloa 免费版包含 5 台设备和 2 个成员，无需绑卡；Plus 个人档 {price:plus:month}/月起（15 台设备、2 席位），Starter 团队档 {price:starter:month}/月（25 台设备、5 席位）。"
+    a: "两者都按设备计费。balena 前几台设备免费，之后按集群规模选套餐。Atoloa 免费版永久包含 10 台活跃设备（归档免费、P2P 直连流量免费）与 2 个席位，无需绑卡（含 6 大插件与 38 个 MCP 工具）；Starter {price:starter:month}/月（30 台、5 席位），Pro {price:scale:month}/月（100 台、15 席位），Business {price:business:month}/月（300 台、40 席位，含 OIDC/SAML SSO、B2B2X 客户门户、10 个自定义 Proxy-Edge 域名与 3 个 SIEM 目标），Enterprise {price:enterprise:year}/年（1,000 台）。"
 ---
 
 ## 一句话总结
 
-balena 和 Atoloa 都能在一个控制台里管理一批设备上运行的软件，都能在浏览器里打开终端。
+balena 和 Atoloa 都能在一个控制台里给边缘设备集群部署容器，并直接打开浏览器终端。
 
-balena 管的是整套软件栈：每台设备运行 balenaOS，这是要刷写到设备上的系统镜像；
-balena 负责构建你的容器、以增量方式发布新版本，并更新系统、失败时自动回滚。
+balena 接管整套软件栈：每台设备刷写 balenaOS，由 balena 构建 `docker-compose`
+版本、下发二进制增量更新，并提供双路径自动回滚的系统更新。
 
-Atoloa 不碰操作系统：它装在设备现有的 Linux 上，把设备和人放进一张私有 WireGuard
-网络，并分批发布容器镜像，每一批都要通过健康检查。
+Atoloa 从不把你锁进专用系统：一条命令直接装进设备现有的 Linux——Ubuntu、Debian、
+NVIDIA Jetson、树莓派系统或 OpenWrt——叠加密钥级双层强制容器宿主安全策略、免费
+P2P WireGuard 组网，并能直接扩展到带自定义 Proxy-Edge 域名、OIDC/SAML 2.0 SSO
+与 SIEM 审计流的 B2B2X 客户门户。
 
 ## balena 领先的地方
 
-- **操作系统。** 系统更新有两条自动回滚路径。Atoloa 不更新操作系统或固件。
-- **容器流水线。** 在 balena 的服务器上构建、以 docker-compose 发布、增量更新、锁定版本。
-- **开源服务端。** openBalena（AGPL-3.0）可以自己部署，但没有 Web 控制台等部分功能。
+- **托管宿主机系统更新。** balenaOS 更新具备两条自动回滚路径。Atoloa 不触碰底层操作系统或固件。
+- **云端容器流水线。** 服务端构建镜像、多容器 `docker-compose` 发布、二进制增量更新与版本锁定。
+- **开源自建核心。** `openBalena`（AGPL-3.0）支持自建，但不含 Web 控制台与增量更新。
 
 ## Atoloa 多出来的部分
 
-- **不用重刷。** 在 amd64、arm64、armv7 的 Linux 或 macOS 上，一条命令装好。
-- **设备之间的网络。** 设备和人通过加密的 WireGuard 网络互联；balena 的 Cloudlink
-  只负责每台设备到云端的连接。
-- **按健康检查灰度发布。** 滚动或金丝雀分批发布，每一批都由设备上的 TCP 或 HTTP 健康
-  检查把关。balena 文档中做金丝雀发布的方式，是把选定的设备锁定到某个版本。
+- **不锁 balenaOS、免重刷。** 保留你现有的 Linux 发行版、厂商驱动和 BSP 内核，覆盖
+  `amd64`、`arm64`、`armv7` 及 `mips*` 软浮点设备。
+- **双层强制容器宿主安全策略。** host 网络、绑定挂载和 `/dev` 路径默认禁止，由租户策略与
+  应用白名单双重核验（控制面与 Agent 端双端强制执行），让机器人、AI 视觉和工业应用安全接入硬件。
+- **P2P 免费的私有 WireGuard 组网。** 通过纯用户态 WireGuard 把设备和成员直接连通（支持
+  TCP 443 DERP 密文回退与现场局域网子网路由）；balena 的 Cloudlink 禁止设备之间互通。
+- **B2B2X 客户门户、SSO Proxy-Edge 与 38 个 MCP 工具。** 发布受 SSO 保护或自定义域名的
+  HTTPS 门户（Business 10 个 / Enterprise 100 个），用 PostgreSQL 16 RLS 把买家隔离到专属集群，
+  实时推送审计流到 SIEM，断网期间用 32 MiB 本地缓冲暂存遥测与日志，并在免费版即开放全部 38 个
+  受人工审批保护的 MCP 工具。

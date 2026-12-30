@@ -2,7 +2,7 @@
 title: "Secure remote access for AI agents"
 linkTitle: "AI agents"
 seoTitle: "Self-Hosted AI Agent Remote Access & Security: OpenClaw, Hermes Agent VPS & Ollama | Atoloa"
-description: "Run self-hosted AI agents (OpenClaw, Hermes Agent on a VPS or home Mac mini, Ollama, ComfyUI) with no port open to the internet. Browser terminal, live logs, container deployment, alerts and an MCP server — free for 5 devices."
+description: "Run self-hosted AI agents (OpenClaw, Hermes Agent on a VPS or home Mac mini, Ollama, ComfyUI) with no port open to the internet. Browser terminal, live logs, container deployment, alerts, SSO Proxy-Edge, and 38 MCP tools — free for 10 active devices."
 icon: "ai"
 weight: 1
 eyebrow: "AI agents"
@@ -19,8 +19,8 @@ glance:
     - { label: "Runs with", text: "OpenClaw, Hermes Agent, Ollama, ComfyUI" }
     - { label: "Open ports", text: "None on the public internet" }
     - { label: "From any browser", text: "Terminal, live logs, telemetry, container restarts" }
-    - { label: "Web dashboards", text: "Forward the port to your laptop. Public HTTPS links are not ready for use yet." }
-    - { label: "Free plan", text: "5 devices and 5 personal machines (Plus: 15 devices at {price:plus:month}/mo)" }
+    - { label: "Web dashboards", text: "Publish SSO- or email-allowlist-gated Proxy-Edge HTTPS links (temp ≤24h on Free, permanent from Starter; custom domains on Business+), or forward the port with `atoloa-cli`." }
+    - { label: "Free plan", text: "10 active devices (archived free) and 6 personal machines — all 38 MCP tools included" }
 
 problem:
   eyebrow: "The problem"
@@ -50,20 +50,20 @@ pillars:
       points:
         - "No SSH port, no public IP, no VPN app needed for the browser terminal"
         - "Access is granted by role"
-        - "To open Open WebUI or another web UI from your laptop, forward its port with `atoloa-cli` (it needs an account with a password; accounts created with Google or GitHub can't use it yet)"
+        - "To open Open WebUI or another web UI, publish an SSO-gated Proxy-Edge HTTPS link or forward its port with `atoloa-cli` (it needs an account with a password; accounts created with Google or GitHub can't use it yet)"
     - icon: "chart"
       size: "wide"
       title: "Logs, metrics and alerts"
-      text: "Tail journald and log files live, watch CPU, memory, disk and network telemetry (shortest interval: 60s on Free, 30s on Plus and Starter, 10s from Pro), and get an alert by email, Slack or webhook when the host goes offline or the disk fills up."
+      text: "Tail journald and log files live, watch CPU, memory, disk and network telemetry (shortest interval: 60s on Free, 30s on Starter, 10s from Pro), and get an alert by email, Slack or webhook when the host goes offline or the disk fills up."
     - icon: "box"
       title: "Containers and updates"
       text: "Start, stop and restart the containers your stack runs in. Deploy a container to every device with a given tag. A device pulls the new image before it stops the old container, and starts the old one again if the new one fails to start. Rollouts don't wait between batches, check app health or roll back the group, so check the result on the device."
     - icon: "ai"
       title: "Let your assistant help (MCP)"
-      text: "An MCP server lets AI assistants inspect and operate devices. By default, changes requested by an assistant signed in through OAuth wait for a person's approval; clients using an API key are not held for approval by default. Read tools are on every plan, write tools from Plus up. Tool calls go to the audit log. The server is built into Atoloa and works with Claude Code, Cursor and other MCP-capable assistants."
+      text: "An MCP server lets AI assistants inspect and operate devices over OAuth 2.1 (RFC 9728). All 38 built-in tools are included on every plan including Free: on Free, all mutating actions require human approval in the console queue; Starter and above unlock configurable autonomous write policies (clients using an API key are not held for approval by default). Every tool call goes to the append-only audit log (streamable to SIEM on Business+). Built into Atoloa at /api/v1/mcp and works with Claude Code, Cursor and other MCP-capable assistants."
     - icon: "mesh"
       title: "Reach the model API (advanced)"
-      text: "Need Ollama's API from your laptop? Create a mesh network (a new organization has none), then forward port 11434 with `atoloa-cli` (it needs an account with a password; accounts created with Google or GitHub can't use it yet)."
+      text: "Need Ollama's API from your laptop? New workspaces auto-provision a Default Mesh (direct P2P traffic is free) — forward port 11434 with `atoloa-cli` (it needs an account with a password; accounts created with Google or GitHub can't use it yet)."
 
 how:
   eyebrow: "How it works"
@@ -77,7 +77,7 @@ how:
     - title: "Keep the agent's ports private"
       text: "Leave OpenClaw's gateway, Ollama (port 11434) and ComfyUI (port 8188) bound to the machine itself. You no longer need to forward them on the router or tunnel them to a public address."
     - title: "Operate from any browser"
-      text: "Sign in to the console from your laptop or phone: open a terminal, tail logs, restart a container or deploy a container update. Add alert rules so you hear about problems first. Before you use `atoloa-cli`, create a mesh network."
+      text: "Sign in to the console from your laptop or phone: open a terminal, tail logs, publish an SSO-gated Proxy-Edge HTTPS link, restart a container or deploy a container update. Add alert rules so you hear about problems first. When you need local port forwarding, connect to your auto-provisioned Default Mesh with `atoloa-cli`."
 
 checklist:
   eyebrow: "Why this is safer"
@@ -117,17 +117,17 @@ faq:
   - q: "How do I access OpenClaw remotely without exposing it to the internet?"
     a: "Keep OpenClaw's gateway bound to the machine it runs on and install the Atoloa agent next to it. From any browser you can then open a terminal on that machine, read its logs, watch its metrics, and restart its container from the console if it runs in one. Nothing is forwarded or tunnelled to a public address."
   - q: "Is it safe to put an AI agent's web UI on a public address?"
-    a: "Be deliberate about it. Anything on a public address can be probed, and an agent typically holds API keys and can run commands on its host. Keep the agent on localhost or a private network. When you need a web UI from elsewhere, forward its port to your laptop with `atoloa-cli` (it needs an account with a password; accounts created with Google or GitHub can't use it yet). Public HTTPS links are not ready for use yet. For anything the public must reach, keep the tunnel you already have (frp, ngrok, Cloudflare Tunnel)."
+    a: "Be deliberate about it. Anything on a public address can be probed, and an agent typically holds API keys and can run commands on its host. Keep the agent on localhost or a private network. When you need a web UI from elsewhere, use an SSO-gated Proxy-Edge HTTPS link (temporary ≤24h on Free, permanent from Starter+) or forward its port to your laptop with `atoloa-cli`."
   - q: "Can I reach Ollama's API from another computer?"
-    a: "Yes. Create a mesh network, then forward port 11434 to your laptop with `atoloa-cli` (it needs an account with a password; accounts created with Google or GitHub can't use it yet). Nothing is opened to the internet. On the private network, every member of your organization can reach that port unless you set the device's port list."
+    a: "Yes. Use your auto-provisioned Default Mesh and forward port 11434 to your laptop with `atoloa-cli` (it needs an account with a password; accounts created with Google or GitHub can't use it yet). Nothing is opened to the internet. On the private network, every member of your organization can reach that port unless you set the device's port list."
   - q: "Should my agent run on a VPS or at home?"
     a: "Either works. Because the Atoloa agent only makes outbound connections, a Mac mini behind your home router and a VPS in a data centre are operated the same way — and neither needs an open port."
   - q: "Does Atoloa show GPU usage?"
-    a: "Not yet. Telemetry covers CPU, memory, disk and network (shortest interval: 60s on Free, 30s on Plus and Starter, 10s from Pro); GPU metrics are not collected today. You can still check the GPU from the browser terminal."
+    a: "Not yet. Telemetry covers CPU, memory, disk and network (shortest interval: 60s on Free, 30s on Starter, 10s from Pro); GPU metrics are not collected today. You can still check the GPU from the browser terminal."
   - q: "Can an AI assistant operate my machines through Atoloa?"
-    a: "Yes. An MCP server lets AI assistants inspect and operate devices. By default, changes requested by an assistant signed in through OAuth wait for a person's approval; clients using an API key are not held for approval by default. Read tools are on every plan, write tools from Plus up. Tool calls go to the audit log. Atoloa's server is built in at /api/v1/mcp and works with Claude Code, Cursor and any MCP-capable assistant. Queries are confined to your organization."
+    a: "Yes. An MCP server lets AI assistants inspect and operate devices over OAuth 2.1 (RFC 9728). All 38 built-in tools are included on every plan including Free: on Free, all mutating actions require human approval in the console queue; Starter and above unlock configurable autonomous write policies (clients using an API key are not held for approval by default). Every tool call goes to the append-only audit log. Atoloa's server is built in at /api/v1/mcp and works with Claude Code, Cursor and any MCP-capable assistant. Queries are confined to your organization."
   - q: "Is there a free plan?"
-    a: "Yes. Free covers 5 devices and 5 personal machines with no credit card — enough for an AI host, a GPU box and a Raspberry Pi. Need more? Plus covers 15 devices and 2 seats for {price:plus:month}/month. Plans include the seats shown. Adding teammates from the console doesn't work yet: write to us and we add them. See [pricing](/pricing/)."
+    a: "Yes. Free covers 10 active devices (archived free), 2 seats, 6 personal machines, all 6 built-in plugins, and all 38 MCP tools (human-approved writes) with no credit card. Need more? Starter covers 30 devices and 5 seats for {price:starter:month}/month with autonomous MCP write policies and permanent Proxy-Edge URLs. Inviting teammates works directly from the console. See [pricing](/pricing/)."
 ---
 
 ## A safer way to run OpenClaw, Hermes Agent and local models

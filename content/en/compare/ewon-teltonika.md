@@ -2,45 +2,48 @@
 title: "Atoloa vs Ewon Flexy & Teltonika RMS"
 linkTitle: "Atoloa vs Ewon & Teltonika RMS"
 seoTitle: "Ewon Flexy & Teltonika RMS Alternative for Industrial Edge & PLC Remote Access | Atoloa"
-description: "Compare Atoloa with Ewon Flexy (Talk2M) and Teltonika RMS for remote PLC, HMI, and industrial router access. Run one software agent on OpenWrt/MIPS routers, Linux IPCs, or Raspberry Pi with subnet routing, recorded browser terminal, and no hardware vendor lock-in."
+description: "Compare Atoloa with Ewon Flexy (Talk2M) and Teltonika RMS for remote PLC, HMI, and industrial edge access. Run one outbound binary on any Linux IPC, OpenWrt/MIPS router, or Raspberry Pi with subnet routing, recorded terminals, host security policies, and B2B2X customer portals."
 icon: "chip"
-weight: 7
+weight: 8
+aliases:
+  - "/vs/ewon-teltonika/"
 eyebrow: "Industrial & OT Remote Access"
 heading: 'Atoloa vs Ewon &amp; Teltonika RMS: <span class="gradient-text">open hardware, modern WireGuard ops</span>'
-lead: "Ewon Flexy (Talk2M) and Teltonika RMS solve remote PLC and site-LAN access by bundling proprietary hardware gateways with vendor cloud VPNs. Atoloa brings the same outbound-only remote access and LAN subnet routing to any Linux IPC, Raspberry Pi, OpenWrt/MIPS router, or Windows edge host — plus container rollouts, recorded terminals, and predictable per-device pricing."
-checked: 2026-12-21
+lead: "Ewon Flexy (Talk2M) and Teltonika RMS solve remote PLC and site-LAN access by bundling proprietary hardware gateways with vendor cloud VPNs. Atoloa brings outbound-only remote access, site LAN subnet routing, recorded browser terminals, container host security policies, 32 MiB offline spool, and B2B2X customer portals to any Linux IPC, Raspberry Pi, OpenWrt/MIPS router, macOS, or Windows host."
+checked: 2026-12-30
 
 glance:
   title: "At a glance"
   rows:
-    - { label: "Hardware lock-in", verdict: "Atoloa", side: "us", text: "Runs on any Linux IPC, OpenWrt/MIPS router, Raspberry Pi, macOS, or Windows host" }
-    - { label: "Proprietary PLC serial/fieldbus ports", verdict: "Ewon Flexy", side: "them", text: "Built-in DIN-rail hardware with optional MPI/PROFIBUS/serial expansion cards" }
-    - { label: "Transport protocol", verdict: "Atoloa", side: "us", text: "Direct P2P WireGuard mesh + TCP-443 encrypted relay fallback (vs OpenVPN hub)" }
-    - { label: "Audit & compliance", verdict: "Atoloa", side: "us", text: "RBAC, mandatory admin MFA, Share Link SSO/allowlist, and asciicast v2 terminal recording" }
-    - { label: "Edge app delivery", verdict: "Atoloa", side: "us", text: "Health-gated container rollouts (Node-RED, Mosquitto, Grafana) + offline-buffered telemetry" }
+    - { label: "Hardware lock-in", verdict: "Atoloa", side: "us", text: "Hardware-agnostic: Linux IPCs, OpenWrt/MIPS routers, Raspberry Pi, Jetson, macOS, or Windows" }
+    - { label: "Proprietary PLC serial/fieldbus cards", verdict: "Ewon Flexy", side: "them", text: "Built-in DIN-rail hardware with optional MPI, PROFIBUS, and serial expansion cards" }
+    - { label: "Transport protocol", verdict: "Atoloa", side: "us", text: "Direct P2P WireGuard (100% free) + TCP 443 DERP ciphertext relay fallback (vs OpenVPN hub)" }
+    - { label: "B2B2X portals & compliance", verdict: "Atoloa", side: "us", text: "PG 16 RLS customer portals, OIDC/SAML 2.0 SSO, custom Proxy-Edge domains, SIEM & asciicast v2 recordings" }
+    - { label: "Edge containers & spool", verdict: "Atoloa", side: "us", text: "Container deployments by tag with `/dev` host security allowlists + 32 MiB offline telemetry & log spool" }
+    - { label: "Pricing", verdict: "Software vs hardware", side: "even", text: "Atoloa: Free 10 active nodes (archived free), Starter {price:starter:month}/mo; Ewon/Teltonika: hardware + cloud/credits" }
 
 pillars:
   eyebrow: "Which one fits"
   title: "Dedicated PLC appliance, or software-defined edge fleet"
-  lead: "Both eliminate on-site truck rolls. They differ in whether you want a vendor-locked hardware box or one software control plane across every gateway and IPC."
+  lead: "Both eliminate on-site truck rolls. They differ in whether you want a single-vendor hardware box or one software control plane across every gateway, IPC, and customer site."
   items:
     - icon: "chip"
       size: "wide"
       title: "Ewon or Teltonika RMS fits better when…"
       text: "…your deployment standardizes exclusively on their DIN-rail hardware."
       points:
-        - "Ewon Flexy: you need native legacy fieldbus cards (MPI, PROFIBUS, RS-232/485) built straight into the VPN appliance"
+        - "Ewon Flexy: you need legacy fieldbus cards (MPI, PROFIBUS, RS-232/485) built directly into the VPN appliance"
         - "Teltonika RMS: your entire fleet consists of Teltonika RUT/TRB routers and you want router-firmware-specific RMS credit billing"
         - "Your commissioning engineers already standardize on eCatcher desktop workflows"
     - icon: "server"
       size: "wide"
       title: "Atoloa fits better when…"
-      text: "…you run mixed edge hardware (OpenWrt routers, industrial Linux IPCs, Raspberry Pi, Windows HMIs) and want full fleet operations."
+      text: "…you run mixed edge hardware or ship equipment to multiple industrial buyers who each need isolated access."
       points:
-        - "One Linux or OpenWrt gateway advertises the site LAN subnet (`192.168.x.0/24`) so engineers reach PLCs, cameras, and HMIs without installing agents on OT gear"
-        - "Install a native `.ipk` package on OpenWrt/MIPS routers or a one-line service on Linux/Windows in under 60 seconds"
-        - "Every browser terminal session can be recorded (asciicast v2) for OT security audits, and web HMIs can be shared with time-limited email-allowlisted HTTPS links"
-        - "Deploy and roll back Node-RED, MQTT brokers, and data collectors across hundreds of sites with canary health gates"
+        - "One Linux or OpenWrt gateway subnet-routes the site LAN (`192.168.x.0/24`) so engineers reach PLCs, cameras, and HMIs without touching OT firmware"
+        - "Install one static binary on Linux IPCs, Raspberry Pi, Jetson, or OpenWrt/MIPS routers (note: `systemd` Linux has the widest production testing)"
+        - "Record browser terminal sessions (`asciicast v2`), publish SSO or email-allowlisted Proxy-Edge HMI links, and hand each factory buyer an isolated B2B2X portal (PG 16 RLS + custom domain + SIEM on Business+)"
+        - "Deploy containerized edge collectors by tag with dual-enforced Host Security Policies allowing controlled `/dev` and host-network access, plus 32 MiB offline spool and 38 MCP tools"
 
 compare:
   eyebrow: "Side by side"
@@ -52,21 +55,23 @@ compare:
     - label: "Works behind 4G/5G CGNAT & factory outbound-only firewalls"
       cells: ["yes", "yes", "yes"]
     - label: "Hardware requirement"
-      cells: ["Hardware-agnostic (Linux, OpenWrt/MIPS, ARM, Windows, macOS)", "Requires Ewon Flexy/Cosy hardware", "Primarily Teltonika RUT/TRB/RUTM routers"]
+      cells: ["Hardware-agnostic (Linux `amd64`/`arm64`/`armv7`/`mips*`, OpenWrt `.ipk`, macOS, Docker, Windows cli/agent)", "Requires Ewon Flexy/Cosy hardware", "Primarily Teltonika RUT/TRB/RUTM routers"]
     - label: "Site LAN subnet routing for PLCs, HMIs, and IP cameras"
-      cells: ["yes (Linux/OpenWrt subnet router)", "yes", "yes (RMS VPN Hubs / Connect)"]
-    - label: "Direct peer-to-peer WireGuard tunnel"
-      cells: ["yes (falls back to HTTPS DERP relay)", "no (OpenVPN via Talk2M servers)", "OpenVPN / WireGuard via RMS VPN Hub"]
+      cells: ["yes (Linux / OpenWrt subnet router)", "yes", "yes (RMS VPN Hubs / Connect)"]
+    - label: "Direct peer-to-peer WireGuard mesh"
+      cells: ["yes (P2P direct traffic free; TCP 443 DERP ciphertext fallback)", "no (OpenVPN via Talk2M servers)", "OpenVPN / WireGuard via RMS VPN Hub"]
     - label: "Browser terminal with RBAC & session recording"
-      cells: ["yes (xterm.js + asciicast v2 replay)", "no (desktop eCatcher / M2Web)", "Web CLI for Teltonika devices"]
-    - label: "Time-limited HTTPS access to local HMI / Node-RED UIs"
-      cells: ["yes (Share Links with workspace SSO or email allowlist, 1-click revoke)", "M2Web portal", "RMS Connect (credit/pack metered)"]
-    - label: "Docker container rollouts & health-gated rollback"
-      cells: ["yes (with Node-RED, Mosquitto, Grafana templates)", "no (BASIC/Java scripting on Flexy)", "no"]
+      cells: ["yes (`xterm.js` + `asciicast v2` replay, zero SSH setup)", "no (desktop eCatcher / M2Web)", "Web CLI for Teltonika devices"]
+    - label: "HTTPS access to local web HMIs"
+      cells: ["Proxy-Edge HTTPS URLs (workspace SSO or email allowlist): temp ≤24h (2 ports) Free, permanent Starter+, custom ACME/BYO domains Business+", "M2Web portal", "RMS Connect (credit/pack metered)"]
+    - label: "Container deployments & host security policies (/dev, host net)"
+      cells: ["yes (deploy by tag, pre-pull restart protection, dual-enforced tenant+app allowlists)", "no (BASIC/Java scripting on Flexy)", "no"]
     - label: "Offline telemetry & log buffering during cellular dropouts"
-      cells: ["yes (local ring-buffer syncs automatically on reconnect)", "DataMailbox / Flexy tag logging", "RMS monitoring"]
+      cells: ["yes (32 MiB on-disk spool flushes on reconnect + PromQL dashboards + alerts)", "DataMailbox / Flexy tag logging", "RMS monitoring"]
+    - label: "B2B2X multi-customer portals, Enterprise SSO & SIEM"
+      cells: ["yes (Business+: PG 16 RLS fleet-scoped portals, OIDC/SAML 2.0 SSO, custom domains, SIEM streaming; plus 38 MCP tools from Free)", "Talk2M user groups / eCatcher", "RMS Companies & role permissions"]
     - label: "Pricing model"
-      cells: ["Transparent per-device plans: Free (5 devices), Plus {price:plus:month}/mo (15), Starter {price:starter:month}/mo (25)", "Hardware purchase + Talk2M Free+ (single concurrent user) or Talk2M Pro subscription", "Hardware purchase + per-device RMS credits / management packs"]
+      cells: ["Per active device: Free 10 active nodes (archived free, P2P free); Starter {price:starter:month}/mo (30); Pro {price:scale:month}/mo (100); Business {price:business:month}/mo (300); Enterprise {price:enterprise:year}/yr (1,000 + self-hosted option)", "Hardware purchase + Talk2M Free+ (single concurrent user) or Talk2M Pro subscription", "Hardware purchase + per-device RMS credits / management packs"]
   link:
     path: "/solutions/remote-access"
     text: "How outbound-only remote access works"
@@ -79,21 +84,24 @@ faq:
   - q: "Can Atoloa reach PLCs that cannot run an agent?"
     a: "Yes. Install `atoloa-agent` on a single Linux IPC, Raspberry Pi, or OpenWrt router on the machine LAN and advertise the site subnet (for example `192.168.10.0/24`). Authorized engineers can reach PLCs, Modbus gateways, and HMIs behind that router without touching PLC firmware."
   - q: "Does Atoloa support OpenWrt and low-memory MIPS industrial routers?"
-    a: "Yes. Atoloa ships static softfloat MIPS (`mipsle`, `mips`, `mips64`, `mips64le`), ARMv7, ARM64, and x86_64 binaries plus zero-dependency OpenWrt `.ipk` packages with `procd` and UCI configuration."
-  - q: "How do we audit contractor access to factory equipment?"
-    a: "Grant a contractor either a scoped role or an email-allowlisted HTTPS Share Link that expires automatically (from 5 minutes to 365 days) and can be revoked immediately. Browser terminal sessions are recorded in asciicast v2 format alongside the organization's append-only audit log."
+    a: "Yes. Atoloa publishes static softfloat MIPS (`mipsle`, `mips`, `mips64`, `mips64le`), ARMv7, ARM64, and x86_64 binaries plus an OpenWrt `.ipk` package with `procd` setup (note: OpenWrt builds have had less production testing than `systemd` Linux, and per-device port filtering via `ATOLOA_WG_MESHCORE_EXPORTS` is not yet configurable on OpenWrt)."
+  - q: "How do we isolate and audit contractor or factory-buyer access?"
+    a: "For temporary contractor access, generate a revocable Proxy-Edge HTTPS URL gated by workspace SSO or an email allowlist (temp ≤24h on Free, permanent or custom-TTL on Starter+). For OEMs delivering equipment to multiple paying factories, Business and Enterprise add PostgreSQL 16 RLS Fleet-Scoped customer portals, OIDC/SAML 2.0 SSO, custom Proxy-Edge domains, and real-time SIEM audit streaming alongside `asciicast v2` terminal recordings."
   - q: "What happens if a site runs on 4G/5G cellular with intermittent connectivity?"
-    a: "The agent maintains an outbound-only mTLS control connection with automatic reconnect, keeps local telemetry and logs buffered during outages, and negotiates WireGuard over UDP or TCP-443 relays cleanly across cellular CGNAT."
+    a: "The agent maintains an outbound-only mTLS 1.3 control connection with automatic reconnect, buffers up to 32 MiB of telemetry and logs on disk during outages and flushes them on reconnect, and negotiates WireGuard over UDP or TCP 443 DERP relays across cellular CGNAT."
 ---
 
 ## The short version
 
 Traditional industrial remote-access platforms tie cloud connectivity to
-single-vendor DIN-rail hardware. That works well when every panel has the same
-gateway, but breaks down as soon as a factory mixes industrial PCs, Raspberry Pi
-gateways, OpenWrt 4G/5G routers, and Windows HMI stations.
+single-vendor DIN-rail hardware. That works when every panel carries the same
+gateway, but breaks down once a fleet mixes industrial Linux PCs, Raspberry Pi
+gateways, Jetson edge nodes, OpenWrt 4G/5G routers, and Windows HMI hosts — or
+when an OEM needs isolated customer portals across dozens of factories.
 
-Atoloa decouples the control plane from the hardware: one lightweight Go agent
-turns any Linux box, OpenWrt router, or Windows IPC into a managed node with
-WireGuard subnet routing, recorded browser terminal access, revocable HTTPS HMI
-links, and wave-based container rollouts.
+Atoloa decouples the control plane from the hardware: one lightweight Go binary
+gives any Linux box or edge gateway free-P2P WireGuard subnet routing, recorded
+browser terminals, SSO-gated Proxy-Edge HMI links, container deployments with
+dual-enforced host security policies, a 32 MiB offline telemetry spool, 38 MCP
+tools, and Business+ B2B2X customer portals with custom domains, OIDC/SAML SSO,
+and SIEM streaming.

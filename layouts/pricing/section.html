@@ -1,10 +1,11 @@
 {{ define "main" }}
-{{- $plans := hugo.Data.pricing.plans -}}
+{{- $plans := where hugo.Data.pricing.plans "slug" "ne" "plus" -}}
 {{ partial "components/page-hero.html" . }}
 
 <section class="section" style="padding-top:3.5rem">
   <div class="container">
-    {{ partial "components/plans.html" (dict "page" . "full" true) }}
+    {{ partial "components/commitments.html" . }}
+    {{ partial "components/plans.html" (dict "page" . "full" true "showEnterprise" true) }}
     <p class="addon-note">{{ T "price_payment" }}</p>
   </div>
 </section>
@@ -42,6 +43,10 @@
           <tr><th scope="row">{{ T .k }}</th>
             {{- range $plans }}<td{{ if eq .slug "scale" }} class="col-us"{{ end }}>{{ lang.FormatNumberCustom 0 (index . $f) }}</td>{{ end }}</tr>
           {{- end }}
+          <tr><th scope="row">{{ T "row_archived_free" }}</th>
+            {{- range $plans }}<td{{ if eq .slug "scale" }} class="col-us"{{ end }}><span class="yes"><span class="sr-only">{{ T "mark_yes" }}</span></span></td>{{ end }}</tr>
+          <tr><th scope="row">{{ T "row_p2p_free" }}</th>
+            {{- range $plans }}<td{{ if eq .slug "scale" }} class="col-us"{{ end }}>{{ T "val_unlimited_free" }}</td>{{ end }}</tr>
           <tr><th scope="row">{{ T "row_extra_device" }}</th>
             {{- range $plans }}{{ $o := .overage_device_price_minor }}
             <td{{ if eq .slug "scale" }} class="col-us"{{ end }}>{{ if gt $o 0 }}{{ partial "func/money.html" (dict "minor" $o) }}{{ T "per_device_month" }}{{ else }}—{{ end }}</td>{{ end }}</tr>
@@ -73,20 +78,33 @@
           <tr><th scope="row">{{ T .k }}</th>
             {{- range $plans }}<td{{ if eq .slug "scale" }} class="col-us"{{ end }}>{{ lang.FormatNumberCustom 0 (index .soft_limits $f) }}</td>{{ end }}</tr>
           {{- end }}
+          <tr><th scope="row">{{ T "row_proxy_edge" }}</th>
+            {{- range $plans }}
+            {{- $ttl := .soft_limits.max_proxy_grant_ttl_seconds | default 0 -}}
+            {{- $binds := .soft_limits.max_proxy_active_binds | default 0 -}}
+            <td{{ if eq .slug "scale" }} class="col-us"{{ end }}>{{ if gt $ttl 0 }}{{ T "val_proxy_temp" (dict "hours" (div $ttl 3600) "ports" $binds) }}{{ else }}{{ T "val_proxy_perm" }}{{ end }}</td>
+            {{- end }}</tr>
+          <tr><th scope="row">{{ T "row_mcp_tools" }}</th>
+            {{- range $plans }}
+            <td{{ if eq .slug "scale" }} class="col-us"{{ end }}>{{ if .features.mcp_autonomous_write }}{{ T "val_mcp_auto" }}{{ else }}{{ T "val_mcp_hitl" }}{{ end }}</td>
+            {{- end }}</tr>
           {{- $flags := slice
-            (dict "k" "row_mcp_write" "f" "mcp_write")
+            (dict "k" "row_oidc_sso" "f" "oidc_sso")
+            (dict "k" "row_custom_roles" "f" "custom_roles")
             (dict "k" "row_log_export" "f" "log_export")
             (dict "k" "row_audit_export" "f" "audit_export")
             (dict "k" "row_dedicated_relay" "f" "dedicated_relay")
           }}
-          <tr><th scope="row">{{ T "row_public_proxy" }}</th>
-            {{- range $plans }}<td{{ if eq .slug "scale" }} class="col-us"{{ end }}>{{ if in .plugin_ids "proxy" }}<span class="yes"><span class="sr-only">{{ T "mark_yes" }}</span></span>{{ else }}<span class="no"><span class="sr-only">{{ T "mark_no" }}</span></span>{{ end }}</td>{{ end }}</tr>
-          <tr><th scope="row">{{ T "row_mcp_read" }}</th>
-            {{- range $plans }}<td{{ if eq .slug "scale" }} class="col-us"{{ end }}>{{ if .features.mcp_read }}<span class="yes"><span class="sr-only">{{ T "mark_yes" }}</span></span>{{ else }}<span class="no"><span class="sr-only">{{ T "mark_no" }}</span></span>{{ end }}</td>{{ end }}</tr>
           {{- range $flags }}{{ $f := .f }}
           <tr><th scope="row">{{ T .k }}</th>
             {{- range $plans }}<td{{ if eq .slug "scale" }} class="col-us"{{ end }}>{{ if index .features $f }}<span class="yes"><span class="sr-only">{{ T "mark_yes" }}</span></span>{{ else }}<span class="no"><span class="sr-only">{{ T "mark_no" }}</span></span>{{ end }}</td>{{ end }}</tr>
           {{- end }}
+          <tr><th scope="row">{{ T "row_custom_domains" }}</th>
+            {{- range $plans }}{{ $d := .soft_limits.max_custom_proxy_domains | default 0 }}
+            <td{{ if eq .slug "scale" }} class="col-us"{{ end }}>{{ if gt $d 0 }}{{ $d }}{{ else }}—{{ end }}</td>{{ end }}</tr>
+          <tr><th scope="row">{{ T "row_siem_export" }}</th>
+            {{- range $plans }}{{ $s := .soft_limits.max_siem_sinks | default 0 }}
+            <td{{ if eq .slug "scale" }} class="col-us"{{ end }}>{{ if gt $s 0 }}{{ T "val_siem_sinks" (dict "n" $s) }}{{ else }}—{{ end }}</td>{{ end }}</tr>
           <tr><th scope="row">{{ T "row_mfa" }}</th>
             {{- range $plans }}<td{{ if eq .slug "scale" }} class="col-us"{{ end }}>{{ if .mfa_required }}{{ T "mfa_all" }}{{ else }}{{ T "mfa_admins" }}{{ end }}</td>{{ end }}</tr>
           <tr><th scope="row">{{ T "row_support" }}</th>

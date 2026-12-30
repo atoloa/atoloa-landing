@@ -1,0 +1,56 @@
+{{- /* 05 // Direct Competitor Comparison Matrix (Atoloa vs Tailscale vs balena vs Teleport) */ -}}
+{{- with .Params.compareMatrix }}
+<section class="section section-alt" id="compare">
+  <div class="container">
+    <div class="section-head-split">
+      <div>
+        <span class="eyebrow"><span class="idx">05 //</span> {{ .eyebrow }}</span>
+        <h2 class="h-section">{{ .title | safeHTML }}</h2>
+      </div>
+      <p class="lead">{{ .lead }}</p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            {{- range $i, $col := .columns }}
+            <th scope="col"{{ if eq $i $.Params.compareMatrix.us }} class="col-us"{{ end }}>{{ $col }}</th>
+            {{- end }}
+          </tr>
+        </thead>
+        <tbody>
+          {{- range .rows }}
+          <tr>
+            <th scope="row">{{ .label }}</th>
+            {{- range $i, $cell := .cells }}
+            <td{{ if eq (add $i 1) $.Params.compareMatrix.us }} class="col-us"{{ end }}>
+              {{- if eq $cell "yes" -}}
+                <span class="yes">{{ T "mark_yes" }}</span>
+              {{- else if eq $cell "no" -}}
+                <span class="no">{{ T "mark_no" }}</span>
+              {{- else if eq $cell "part" -}}
+                <span class="part">{{ T "mark_part" }}</span>
+              {{- else -}}
+                {{ partial "func/fill.html" $cell }}
+              {{- end -}}
+            </td>
+            {{- end }}
+          </tr>
+          {{- end }}
+        </tbody>
+      </table>
+    </div>
+
+    {{- with .links }}
+    <div class="compare-links">
+      {{- range . }}
+        {{- with site.GetPage .path }}
+      <a class="link-arrow" href="{{ .RelPermalink }}">{{ .LinkTitle | default .Title }}{{ partial "components/icon.html" "arrow" }}</a>
+        {{- end }}
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</section>
+{{- end }}

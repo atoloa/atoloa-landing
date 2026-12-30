@@ -1,73 +1,77 @@
 ---
 title: "Atoloa vs ngrok & frp"
 linkTitle: "Atoloa vs ngrok & frp"
-seoTitle: "ngrok Alternative & frp Alternative: Private Mesh + Revocable HTTPS Proxy | Atoloa"
-description: "Looking for an ngrok alternative or frp alternative without hosting a VPS? Compare ngrok, frp and Atoloa: keep services private on WireGuard by default, publish revocable HTTPS links (temporary, custom or permanent) on demand, plus browser terminal and fleet ops. Free for 5 devices."
+seoTitle: "ngrok Alternative & frp Alternative: WireGuard Mesh + SSO Proxy-Edge | Atoloa"
+description: "Looking for an ngrok alternative or frp alternative without hosting a VPS? Compare ngrok, frp, and Atoloa: outbound-only WireGuard mesh (free P2P), SSO-gated Proxy-Edge HTTPS URLs (custom domains on Business+), recorded browser terminal, 38 MCP tools, and B2B2X portals."
 icon: "link"
-weight: 3
+weight: 4
+aliases:
+  - "/vs/frp-ngrok/"
 eyebrow: "ngrok & frp Alternative"
-heading: 'ngrok &amp; frp alternative: <span class="gradient-text">private by default, public on demand</span>'
-lead: "frp and ngrok are tunnels: they make a service behind NAT reachable at a public address. Atoloa keeps services on a private, post-quantum WireGuard network by default, and when you want to publish a web service or webhook, its built-in reverse proxy gives any local HTTP/WebSocket port a random HTTPS link — temporary, custom (up to 365 days) or permanent, revocable anytime — with no port opened and no server to run."
-checked: 2026-12-17
+heading: 'ngrok &amp; frp alternative: <span class="gradient-text">zero open ports, SSO Proxy-Edge on demand</span>'
+lead: "frp and ngrok are tunnels: they publish a service behind NAT at a public address. Atoloa puts your machines on an encrypted userspace WireGuard mesh (with free P2P direct traffic) and adds built-in Proxy-Edge HTTPS URLs gated by public access, workspace SSO, or email allowlists — with custom domains (ACME/BYO TLS) on Business+, no open ports, and no VPS to run."
+checked: 2026-12-30
 
 glance:
   title: "At a glance"
   rows:
-    - { label: "Short-lived public link", verdict: "Atoloa, ngrok", side: "even", text: "Atoloa: one click (preset, custom up to 365d, or permanent), included on Free; frp needs your own server" }
-    - { label: "Custom domains / raw TCP", verdict: "frp, ngrok", side: "them", text: "Custom vanity domains, raw TCP/UDP port forwarding and Traffic Policy rules" }
-    - { label: "Private access", verdict: "Atoloa", side: "us", text: "Only enrolled devices and signed-in members" }
-    - { label: "Server to run", verdict: "frp only", side: "even", text: "frps needs a machine with a public IP" }
-    - { label: "Operating devices", verdict: "Atoloa", side: "us", text: "Terminal, rollouts, telemetry and alerts" }
-    - { label: "Pricing", verdict: "Different", side: "even", text: "frp free (you pay for the server); ngrok by plan and usage; Atoloa per device" }
+    - { label: "SSO HTTPS Proxy-Edge", verdict: "Atoloa", side: "us", text: "Temp ≤24h (2 ports) on Free, permanent Starter+, custom ACME/BYO domains on Business+" }
+    - { label: "Raw TCP/UDP & edge rules", verdict: "frp, ngrok", side: "them", text: "Raw public TCP/UDP port forwarding, self-hosted frps, and ngrok Traffic Policy rules" }
+    - { label: "Direct P2P mesh", verdict: "Atoloa", side: "us", text: "Encrypted WireGuard mesh with free P2P direct traffic and TCP 443 DERP fallback" }
+    - { label: "Server to run", verdict: "frp only", side: "even", text: "frps requires a machine with a public IP that you host and patch" }
+    - { label: "Fleet ops & B2B2X", verdict: "Atoloa", side: "us", text: "Recorded terminal, containers + host policy, telemetry/32 MiB spool, 38 MCP tools & B2B2X portals" }
+    - { label: "Pricing", verdict: "Different", side: "even", text: "frp free (you pay for the server); ngrok by plan/usage; Atoloa Free 10 active nodes, Starter {price:starter:month}/mo" }
 
 pillars:
   eyebrow: "Which one fits"
-  title: "Choose by who needs to reach the service"
-  lead: "If people or services on the internet must reach it, use a tunnel. If only you, your team and your machines do, keep it private."
+  title: "Choose by whether you need raw public tunnels or fleet operations"
+  lead: "If arbitrary internet traffic needs raw TCP/UDP ports or programmable HTTP gateway rules, use a tunnel. If you operate remote Linux boxes, internal UIs, or customer portals, Atoloa replaces the tunnel and the ops glue."
   items:
     - icon: "link"
       size: "wide"
       title: "A tunnel fits better when…"
-      text: "…something on the internet has to reach your service."
+      text: "…arbitrary public clients need raw TCP/UDP forwarding or edge HTTP rules."
       points:
-        - "You need custom vanity domains, raw TCP/UDP port tunnels or gateway rules in front of a public website"
-        - "frp: you already run a server with a public IP and want an open-source tool under your control"
-        - "ngrok: you want a hosted endpoint in minutes, with rules such as OAuth or IP restrictions in front of it"
+        - "You need raw public TCP/UDP port tunnels (non-HTTP protocols) or programmable HTTP Traffic Policy rules"
+        - "frp: you already run a server with a public IP and want an open-source reverse proxy under your own control"
+        - "ngrok: you want a hosted public API gateway with Traffic Policy actions such as OAuth, JWT validation, or IP restrictions"
     - icon: "shield"
       size: "wide"
       title: "Atoloa fits better when…"
-      text: "…only you, your team or your other machines need access."
+      text: "…you connect and operate remote devices, internal dashboards, or B2B2X customer portals."
       points:
-        - "Strangers shouldn't reach the device at all, not even its login page"
-        - "You reach many devices, not one service, and want a terminal, rollouts, telemetry and alerts for them"
-        - "You'd rather not run and patch a public server for the tunnel"
-        - "You want to publish a device's web UI or webhook without opening ports: built-in public reverse-proxy gives it a random HTTPS link — preset, custom (up to 365 days) or permanent — and you can revoke it in one click"
+        - "Devices never open inbound ports — team members connect over a free-P2P WireGuard mesh or a recorded browser terminal"
+        - "You want SSO-gated Proxy-Edge HTTPS URLs for local web UIs (temp ≤24h on Free, permanent on Starter+, custom ACME/BYO domains on Business+)"
+        - "You manage many devices and want container deployments with host security policies, 32 MiB offline telemetry spool, alerts, and 38 MCP tools in one agent"
+        - "You'd rather not host, TLS-renew, and patch a public frps relay server"
 
 compare:
   eyebrow: "Side by side"
-  title: "Atoloa, frp and ngrok, feature by feature"
+  title: "Atoloa, frp, and ngrok, feature by feature"
   lead: "What frp and ngrok offer comes from their own documentation and pricing pages; the sources and the date they were checked are listed at the end of this page."
   us: 1
   columns: ["", "Atoloa", "frp", "ngrok"]
   rows:
     - label: "What it is"
-      cells: ["A private network with device operations", "An open-source reverse proxy you run yourself", "A hosted tunnel service"]
+      cells: ["Edge fleet control plane with WireGuard mesh & Proxy-Edge", "Open-source reverse proxy you run yourself", "Hosted tunnel and API gateway service"]
     - label: "Where a service becomes reachable"
-      cells: ["Inside your private network, or at a random public HTTPS link (preset, custom up to 365d, or permanent)", "On a port or domain of your frps server", "At an ngrok endpoint: public, unless you make it internal"]
+      cells: ["Over the private WireGuard mesh, or via Proxy-Edge HTTPS URLs (random or custom domain on Business+)", "On a port or domain of your `frps` server", "At an ngrok endpoint: public, unless made internal"]
     - label: "Server you have to run"
-      cells: ["None", "frps, on a machine with a public IP", "None"]
+      cells: ["None (managed cloud; Enterprise self-hosted option)", "`frps`, on a machine with a public IP", "None"]
     - label: "Encryption"
-      cells: ["WireGuard end to end; relays only see ciphertext", "TLS between frpc and frps by default; frpc checks the server certificate only if you configure a CA", "The agent connects out to ngrok on port 443"]
-    - label: "Who can connect"
-      cells: ["Enrolled devices and signed-in members, by role; anyone with a temporary public link you created", "Anyone who reaches the port, unless you add basic auth (HTTP proxies only) or use STCP or XTCP with a shared secret", "Anyone with the URL, unless you add Traffic Policy rules such as OAuth, OIDC, IP restrictions or basic auth"]
-    - label: "A short-lived public link anyone can open (a demo, a preview, testing a webhook)"
-      cells: ["Built-in public reverse proxy: random HTTPS link (5m–30d presets, custom up to 365d, or permanent), revocable anytime", "yes", "yes"]
-    - label: "A public address that stays up (webhook endpoints, web UIs)"
-      cells: ["yes (permanent or custom-TTL random HTTPS links for HTTP/WebSocket ports; no custom domains yet)", "yes", "yes"]
-    - label: "For device fleets"
-      cells: ["Terminal, health-gated container rollouts, telemetry, logs and alerts", "A dashboard of proxies and their traffic", "A device gateway: an endpoint and credentials per device, for remote access"]
+      cells: ["End-to-end WireGuard (hybrid X25519 + ML-KEM-768); relays only see ciphertext; mTLS 1.3 control plane", "TLS between `frpc` and `frps` by default; `frpc` checks server cert only if you configure a CA", "Agent connects out to ngrok on port 443"]
+    - label: "Access control & enterprise SSO"
+      cells: ["Workspace RBAC, Proxy-Edge public/SSO/email-allowlist gates, plus Business+ OIDC/SAML 2.0 SSO & PG 16 RLS customer portals", "Open to anyone who reaches the port unless you add HTTP basic auth or STCP/XTCP shared secrets", "Open to anyone with the URL unless you add Traffic Policy rules (OAuth, OIDC, IP rules, basic auth)"]
+    - label: "Short-lived or permanent HTTPS web URLs"
+      cells: ["Proxy-Edge HTTPS URLs: temp ≤24h (2 ports) on Free, permanent unlimited on Starter+, revocable anytime", "yes", "yes"]
+    - label: "Custom HTTPS domains"
+      cells: ["yes (Business: 10, Enterprise: 100 CNAME-verified domains with On-Demand ACME or BYO TLS)", "yes (on your `frps` server)", "yes"]
+    - label: "Raw public TCP/UDP tunnels"
+      cells: ["no (use WireGuard mesh / `atoloa-cli` port forwarding for private TCP access)", "yes", "yes (TCP / TLS)"]
+    - label: "Fleet operations & AI ops"
+      cells: ["Recorded browser terminal, containers + host security policy, telemetry, 32 MiB spool, logs, alerts, 38 MCP tools & SIEM", "Dashboard of proxies and their traffic", "Device gateway: an endpoint and credentials per device"]
     - label: "Pricing model"
-      cells: ["Per device: Free for 5 devices; Plus {price:plus:month}/mo (15 devices, 2 seats); Starter {price:starter:month}/mo (25 devices, 5 seats)", "Free and open source (Apache-2.0); you pay for the server", "A free plan with usage limits; paid plans, some billed by usage"]
+      cells: ["Per active device: Free 10 active nodes (archived free, P2P free); Starter {price:starter:month}/mo (30, permanent Proxy-Edge); Pro {price:scale:month}/mo (100); Business {price:business:month}/mo (300, 10 custom domains); Enterprise {price:enterprise:year}/yr (1,000)", "Free and open source (Apache-2.0); you pay for the server", "Free plan with usage limits; paid plans, some billed by usage"]
   link:
     path: "/solutions/remote-access"
     text: "Remote access without port forwarding"
@@ -87,53 +91,59 @@ sources:
 
 faq:
   - q: "Should I replace frp or ngrok with Atoloa?"
-    a: "Replace them when you want machines private by default, want zero-setup HTTPS links (temporary, custom up to 365 days, or permanent) without running an frps server, and want built-in terminal, rollouts, telemetry and alerts on the same agent. Keep frp or ngrok when you need custom vanity domains, raw TCP/UDP forwarding or edge Traffic Policy rules for a public website. See [remote access without port forwarding](/solutions/remote-access/)."
+    a: "Replace them when you want zero inbound ports, free P2P WireGuard access, SSO-gated Proxy-Edge HTTPS URLs (with custom ACME/BYO domains on Business+) without running an `frps` server, and built-in terminal, container deployments, telemetry, alerts, and 38 MCP tools on the same agent. Keep frp or ngrok when you need raw public TCP/UDP port forwarding, open-source self-hosted `frps`, or programmable edge Traffic Policy rules for a public website. See [remote access without port forwarding](/solutions/remote-access/)."
   - q: "Is it safe to expose a service with frp?"
-    a: "It depends on what you add. frp encrypts the link between frpc and frps with TLS by default, but frpc only checks the server's certificate if you configure a CA. A service published on frps is open to anyone who reaches the port unless you add basic auth (HTTP proxies only) or switch to STCP or XTCP, which need a visitor with a shared secret. With Atoloa the device opens no port, so there is no public port of yours to protect."
+    a: "It depends on what you configure. `frp` encrypts the link between `frpc` and `frps` with TLS by default, but `frpc` only checks the server's certificate if you configure a CA. A service published on `frps` is open to anyone who reaches the port unless you add basic auth (HTTP proxies only) or switch to STCP/XTCP with a shared secret. With Atoloa the device opens no public port; Proxy-Edge links are opt-in and can require workspace SSO or an email allowlist."
   - q: "Do I need a server with a public IP?"
-    a: "For frp, yes: frps has to be reachable from the internet. ngrok is hosted, so you don't. Atoloa doesn't need one either: the agent only makes outbound connections."
-  - q: "Can I receive webhooks or share a demo with Atoloa?"
-    a: "Yes. Public reverse-proxy access gives any device HTTP/WebSocket port a random HTTPS link that browsers and webhook senders can reach directly — choose 5m–30d presets, any custom duration up to 365 days, or a permanent link, and revoke it anytime. It is included on every plan including Free. For custom vanity domains or raw TCP/UDP ports, keep a tunnel."
+    a: "For frp, yes: `frps` must be reachable from the internet. ngrok is hosted, so you don't. Atoloa doesn't need one either: the agent makes only outbound connections."
+  - q: "Can I expose web UIs, receive webhooks, or attach my own domain with Atoloa?"
+    a: "Yes. Proxy-Edge gives device HTTP/WebSocket ports revocable HTTPS URLs gated by public access, workspace SSO, or an email allowlist: Free includes temporary URLs (≤24h, up to 2 active ports), Starter and Pro unlock permanent unlimited URLs, and Business (10) and Enterprise (100) add CNAME-verified custom domains with On-Demand ACME TLS or encrypted BYO certificates. For raw public TCP/UDP ports, keep a tunnel."
   - q: "How does Atoloa compare to Cloudflare Tunnel?"
-    a: "Cloudflare Tunnel excels at putting public web applications behind Cloudflare's CDN and Access policies on your own custom domain. Atoloa is built for private machine-to-machine networking and fleet operations: browser terminal, health-gated container rollouts, telemetry, alerts, 33 MCP tools, and revocable random HTTPS links on demand — with no DNS setup required."
+    a: "Cloudflare Tunnel excels at putting public web applications behind Cloudflare's CDN, WAF, and Access policies on Cloudflare DNS. Atoloa is built for private machine-to-machine networking and fleet operations: free-P2P WireGuard, recorded browser terminal, container deployments with host security policies, 32 MiB offline telemetry spool, 38 guardrailed MCP tools, and SSO Proxy-Edge with optional custom domains (Business+) — with zero DNS setup required to start."
   - q: "How does pricing compare?"
-    a: "frp is free and open source (Apache-2.0); you pay for, run and patch the server for frps. ngrok has a free plan with usage limits and paid plans, some billed by usage. Atoloa charges per device: Free covers 5 devices and 2 members (with public proxy links included), Plus starts at {price:plus:month} a month for 15 devices and 2 seats, and Starter is {price:starter:month} a month for 25 devices and 5 team seats."
+    a: "frp is free and open source (Apache-2.0); you pay for, run, and patch the server for `frps`. ngrok has a free plan with usage limits and paid plans, some billed by usage. Atoloa charges per active device (archived devices free, P2P direct traffic free): Free covers 10 active devices and 2 seats (temp ≤24h Proxy-Edge + 38 MCP tools), Starter is {price:starter:month}/month for 30 devices and 5 seats (permanent Proxy-Edge), Pro is {price:scale:month}/month for 100 devices, and Business is {price:business:month}/month for 300 devices including 10 custom domains, OIDC/SAML SSO, B2B2X customer portals, and SIEM."
 ---
 
 ## The short version
 
 frp and ngrok solve "my service is behind NAT and the internet can't reach it"
-by giving the service an address on the internet. Atoloa solves "I can't reach
-my own machines" by putting them, and you, on a private network.
+by giving the service an address on the public internet. Atoloa solves "I need
+to reach, operate, and safely expose my fleet of machines" — putting devices on
+a free-P2P WireGuard mesh and letting you open SSO-gated Proxy-Edge HTTPS URLs
+only when needed.
 
-Both are useful. A tunnel is the right tool when strangers or other services
-must connect. A private network is the right tool when only you, your team and
-your machines need to.
+Both have clear roles. A raw tunnel is the right tool when strangers need public
+TCP/UDP ports or programmable CDN/API-gateway policies. Atoloa is the right tool
+when you are operating remote Linux devices, internal dashboards, or B2B2X
+customer portals.
 
 ## How the tunnels work
 
-- **frp** is open-source software. You run frps on a server with a public IP,
-  and frpc next to the service dials out to it. frps then serves the service on
-  one of its ports, or on a domain for HTTP and HTTPS.
+- **frp** is open-source software. You run `frps` on a server with a public IP,
+  and `frpc` next to the service dials out to it. `frps` then exposes the
+  service on one of its ports or domains.
 - **ngrok** is a hosted service. Its agent dials out over port 443, and ngrok
-  serves an HTTP, HTTPS, TCP or TLS endpoint for you. Endpoints are public
-  unless you make them internal.
+  serves an HTTP, HTTPS, TCP, or TLS endpoint (public unless set internal).
 
 ## What to check before you publish
 
-- **Who can reach it.** A published port or URL is open to anyone who finds it
-  until you add a rule. frp offers basic auth on HTTP proxies, and STCP or XTCP
-  for visitors with a shared secret. ngrok offers Traffic Policy rules such as
-  OAuth, OpenID Connect, IP restrictions and basic auth.
-- **The tunnel itself.** frp turns TLS on by default between frpc and frps,
-  but frpc only checks the server's certificate if you configure a CA.
-- **The service behind it.** Whatever is published is now reachable from the
-  internet, so its own login and updates matter.
+- **Who can reach it.** A published port or URL is open to anyone who discovers
+  it until you add rules. frp offers basic auth on HTTP proxies and STCP/XTCP
+  for visitors with a shared secret; ngrok offers Traffic Policy rules such as
+  OAuth, OpenID Connect, IP restrictions, and basic auth.
+- **The tunnel itself.** frp enables TLS between `frpc` and `frps` by default,
+  but `frpc` only verifies the server's certificate if you configure a CA.
+- **The service behind it.** Any service reachable from the internet must keep
+  its own authentication and security patches up to date.
 
 ## What Atoloa does instead
 
-Each device runs one agent that only makes outbound connections and joins an
-encrypted WireGuard network. Only enrolled devices and signed-in members can
-use it, and access follows their roles. From the same console you open a
-terminal on the device, roll out containers with health checks, and watch telemetry,
-logs and alerts.
+Each device runs one lightweight agent that only makes outbound mTLS connections
+and joins an encrypted WireGuard mesh with zero inbound ports opened on the
+device. Inside your workspace, access follows RBAC roles (with per-device port
+filtering via `ATOLOA_WG_MESHCORE_EXPORTS` and Business+ PostgreSQL 16 RLS
+fleet-scoped customer portals). When you want browser access to a local web UI,
+Proxy-Edge publishes a revocable HTTPS link gated by workspace SSO or an email
+allowlist — with CNAME-verified custom domains on Business+ — alongside a
+recorded browser terminal, container deployments with host security policies,
+32 MiB offline telemetry spool, alerts, and 38 guardrailed MCP tools.

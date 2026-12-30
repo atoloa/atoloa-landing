@@ -14,7 +14,7 @@ image: "/images/blog/wireguard-mesh.svg"
 
 ## 在 Atoloa 中的工作原理
 
-新组织默认没有私有网络，需要先为一个设备集群（Fleet）创建网络。之后 Atoloa 会通过用户态 MeshCore（`wireguard-go` + 用户态网络栈，无需 WireGuard 内核模块或 TUN 设备）自动管理完整生命周期：
+新工作区会自动创建一个绑定 `Default` 集群的 `Default Mesh`。此后，Atoloa 通过用户态 MeshCore（`wireguard-go` + 用户态网络栈，无需 WireGuard 内核模块或 TUN 设备；P2P 点对点直连流量 100% 免费）自动管理完整生命周期：
 
 1. **密钥生成** -- 每台设备在本地生成唯一的 WireGuard 密钥对，私钥永远不会离开设备。
 2. **IP 分配** -- Atoloa 从集群对应 WireGuard 网络的子网中为每台设备分配唯一 IP，确保跨网络无冲突。

@@ -35,7 +35,7 @@
 
 {{- if or .IsHome (eq .Section "pricing") (eq .Section "features") (eq .Section "download") -}}
   {{- $offers := slice -}}
-  {{- range hugo.Data.pricing.plans -}}
+  {{- range where hugo.Data.pricing.plans "slug" "ne" "plus" -}}
     {{- $plan := . -}}
     {{- $row := partial "func/plan-price.html" (dict "plan" $plan "period" "month") -}}
     {{- $dur := "P1M" -}}
@@ -60,12 +60,11 @@
     "applicationCategory" "DeveloperApplication"
     "applicationSubCategory" (T "schema_subcategory")
     "operatingSystem" (T "schema_os")
-    "softwareVersion" "0.1.1"
     "downloadUrl" "https://dl.atoloa.com/latest/"
     "releaseNotes" "https://dl.atoloa.com/latest/checksums.txt"
     "softwareHelp" (dict "@type" "CreativeWork" "url" $docsURL)
     "url" (printf "%s/" $global)
-    "description" site.Language.Params.description
+    "description" (partial "func/fill.html" site.Language.Params.description)
     "featureList" (T "schema_features")
     "publisher" (dict "@id" $orgID)
     "offers" $offers
@@ -118,7 +117,7 @@
   {{- $graph = $graph | append (dict
     "@type" "BlogPosting"
     "headline" .Title
-    "description" (.Description | default .Summary | plainify)
+    "description" (partial "func/fill.html" (.Description | default .Summary | plainify))
     "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
     "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
     "inLanguage" site.Language.Locale
