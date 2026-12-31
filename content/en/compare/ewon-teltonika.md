@@ -36,7 +36,7 @@ pillars:
       points:
         - "Ewon (Talk2M): you need legacy fieldbus cards (MPI, PROFIBUS, RS-232/485) built directly into the VPN appliance and already run eCatcher desktop workflows"
         - "Teltonika RMS: your entire fleet consists of Teltonika RUT/TRB/RUTM routers and you want firmware-level RMS management (~$3/device/mo) and RMS Connect packs"
-        - "You don't need hardware-agnostic container deployments, 38 MCP tools, or multi-tenant PostgreSQL RLS portals across third-party IPCs"
+        - "You don't need hardware-agnostic container deployments, 38 MCP tools, or strictly isolated multi-tenant customer portals across third-party IPCs"
     - icon: "server"
       size: "wide"
       title: "Atoloa fits better when…"
@@ -71,7 +71,7 @@ compare:
     - label: "Offline telemetry & log buffering during cellular dropouts"
       cells: ["Yes (32 MiB on-disk spool flushes on reconnect + PromQL dashboards + alerts)", "DataMailbox (5M–10M datapoints/mo by tier) / Flexy tag logging", "RMS router monitoring"]
     - label: "B2B2X multi-customer portals, Enterprise SSO & SIEM"
-      cells: ["Yes (Pro: 3 custom roles, PG 16 RLS fleet portals, 2 custom domains; Business: 25 roles, 10 domains, OIDC/SAML 2.0 SSO, 3 SIEM sinks, dedicated relay & 99.9% SLA; 38 MCP tools from Free)", "Talk2M user groups / device pools (advanced access on Talk2M Pro)", "RMS Companies & role permissions"]
+      cells: ["Yes (Pro: 3 custom roles, isolated fleet portals, 2 custom domains; Business: 25 roles, 10 domains, OIDC/SAML 2.0 SSO, 3 SIEM sinks, dedicated relay & 99.9% SLA; 38 MCP tools from Free)", "Talk2M user groups / device pools (advanced access on Talk2M Pro)", "RMS Companies & role permissions"]
     - label: "Pricing model & operational constraints"
       cells: ["Per active device (archived & P2P free): Free 10 active nodes forever (no hardware quota); Starter {price:starter:month}/mo (30); Pro {price:scale:month}/mo (100); Business {price:business:month}/mo (300); Enterprise {price:enterprise:year}/yr (1,000 + self-hosted)", "Hardware purchase + Talk2M Free+ (1 concurrent VPN, 3 GB/mo; **requires registering 1 new Ewon device every 12 months or account is suspended**), Talk2M Light (2 VPNs, 5 GB/mo, SLA), or Talk2M Pro (5+ VPNs, 20+ GB/mo, SLA)", "Router purchase + RMS Management (~$3/device/mo via credits or non-transferable multi-year packs) + metered RMS Connect/VPN data (credits or data packs)"]
   link:
@@ -102,7 +102,7 @@ how:
     - title: "Advertise the site subnet & expose a web HMI"
       text: "Route the machine LAN (e.g., `192.168.10.0/24`) over free-P2P WireGuard to reach PLCs and cameras, or publish a local web HMI behind an SSO/email-allowlisted Proxy-Edge HTTPS URL."
     - title: "Hand a factory buyer an isolated portal"
-      text: "Enable starter B2B2X on Pro ({price:scale:month}/mo: 3 custom roles, PG 16 RLS fleet portal, 2 custom domains) or upgrade to Business ({price:business:month}/mo: 25 roles, 10 domains, OIDC/SAML SSO, 3 SIEM sinks)."
+      text: "Enable starter B2B2X on Pro ({price:scale:month}/mo: 3 custom roles, isolated fleet portal, 2 custom domains) or upgrade to Business ({price:business:month}/mo: 25 roles, 10 domains, OIDC/SAML SSO, 3 SIEM sinks)."
 
 faq:
   - q: "Can Atoloa reach PLCs that cannot run an agent?"
@@ -112,7 +112,7 @@ faq:
   - q: "Does Atoloa support OpenWrt, MIPS routers, macOS, and Windows?"
     a: "Yes, with clear platform roles: Linux (`amd64`, `arm64`, `armv7`, and softfloat `mipsle`/`mips`/`mips64`/`mips64le`) and OpenWrt `.ipk` gateways handle site LAN subnet routing and containerized workloads with Host Security Policies (`systemd` Linux has the widest production testing; `ATOLOA_WG_MESHCORE_EXPORTS` port filtering is not yet configurable on OpenWrt). Native macOS (`launchd`) and Windows (`AtoloaAgent` service) agents handle remote access, MeshCore, Proxy-Edge, telemetry, and file logs — note that Windows does not yet support Docker container management or ConPTY terminal resizing."
   - q: "How do we isolate and audit contractor or factory-buyer access?"
-    a: "For temporary contractor access, generate a revocable Proxy-Edge HTTPS URL gated by workspace SSO or an email allowlist (temp ≤24h on Free, permanent on Starter+). For OEMs delivering equipment to multiple paying factories, Pro ({price:scale:month}/mo) starts B2B2X with 3 custom roles, PostgreSQL 16 RLS Fleet-Scoped portals, and 2 custom domains, while Business ({price:business:month}/mo) scales to 25 roles, 10 custom domains, OIDC/SAML 2.0 SSO, 3 real-time SIEM sinks, dedicated relay, and 99.9% SLA alongside `asciicast v2` terminal recordings."
+    a: "For temporary contractor access, generate a revocable Proxy-Edge HTTPS URL gated by workspace SSO or an email allowlist (temp ≤24h on Free, permanent on Starter+). For OEMs delivering equipment to multiple paying factories, Pro ({price:scale:month}/mo) starts B2B2X with 3 custom roles, fail-closed Fleet-Scoped portals, and 2 custom domains, while Business ({price:business:month}/mo) scales to 25 roles, 10 custom domains, OIDC/SAML 2.0 SSO, 3 real-time SIEM sinks, dedicated relay, and 99.9% SLA alongside `asciicast v2` terminal recordings."
   - q: "What happens if a site runs on 4G/5G cellular with intermittent connectivity?"
     a: "The agent maintains an outbound-only mTLS 1.3 control connection with automatic reconnect, buffers up to 32 MiB of telemetry and logs on disk during outages and flushes them on reconnect, protects agent upgrades with a 180-second anti-brick automatic rollback watchdog, and negotiates WireGuard over UDP or TCP 443 DERP relays across cellular CGNAT."
 ---

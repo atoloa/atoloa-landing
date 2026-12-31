@@ -74,7 +74,7 @@ compare:
     - label: "带人工审批队列的 MCP AI 运维"
       cells: ["支持（免费版经 OAuth 2.1 开放全部 38 个工具，写操作进人工审批队列；Starter+ 支持自动策略）", "no"]
     - label: "企业 SSO、B2B2X 客户门户与 SIEM"
-      cells: ["Pro（{price:scale:month}/月）：3 自定义 RBAC 角色、PG 16 RLS 集群门户与 2 域名；Business（{price:business:month}/月）：25 角色、10 域名、OIDC & SAML 2.0 SSO、3 个 SIEM 目标、专属中继与 99.9% SLA", "Prototype（$159/月）起提供 SAML SSO；付费档提供组织访问控制"]
+      cells: ["Pro（{price:scale:month}/月）：3 自定义 RBAC 角色、集群级隔离门户与 2 域名；Business（{price:business:month}/月）：25 角色、10 域名、OIDC & SAML 2.0 SSO、3 个 SIEM 目标、专属中继与 99.9% SLA", "Prototype（$159/月）起提供 SAML SSO；付费档提供组织访问控制"]
     - label: "自建方案"
       cells: ["Enterprise 私有化商业授权", "openBalena：开源（AGPL-3.0），不含 Web 控制台与增量更新"]
     - label: "计费方式"
@@ -148,7 +148,7 @@ Atoloa 从不把你锁进专用系统：一条命令直接装进设备现有的 
 - **不锁 balenaOS、免重刷。** 保留你现有的 Linux 发行版、厂商驱动和 BSP 内核，覆盖 `amd64`、`arm64`、`armv7` 及 `mips*` 软浮点设备（另提供 macOS 与 Windows 原生 Agent 负责远程接入与基础运维；Windows 暂不支持 Docker 容器管理与 ConPTY 缩放）。
 - **录制终端与双层强制宿主安全策略。** 相比 balena 无内置录制回放的浏览器 SSH 终端，Atoloa 自动录制每段 `asciicast v2` 会话；host 网络、绑定挂载和 `/dev` 路径默认禁止，由租户策略与应用白名单双重核验放行。
 - **P2P 免费的私有 WireGuard 组网。** 通过纯用户态 WireGuard 把设备和成员直接连通（支持 TCP 443 DERP 密文回退与现场局域网子网路由）；balena 的 Cloudlink 禁止设备之间互通。
-- **B2B2X 客户门户、SSO Proxy-Edge 与 38 个 MCP 工具。** Pro（{price:scale:month}/月）即开放入门 B2B2X（3 自定义角色、PG 16 RLS 集群门户与 2 个自定义域名）；Business（{price:business:month}/月）升级至 25 角色、10 域名、OIDC/SAML 2.0 SSO、3 个 SIEM 目标、专属中继与 99.9% SLA；同时配备 32 MiB 断网缓冲、升级过程 180 秒抗变砖自动回滚看门狗与免费版全部 38 个受控 MCP 工具。
+- **B2B2X 客户门户、SSO Proxy-Edge 与 38 个 MCP 工具。** Pro（{price:scale:month}/月）即开放入门 B2B2X（3 自定义角色、集群级隔离门户与 2 个自定义域名）；Business（{price:business:month}/月）升级至 25 角色、10 域名、OIDC/SAML 2.0 SSO、3 个 SIEM 目标、专属中继与 99.9% SLA；同时配备 32 MiB 断网缓冲、升级过程 180 秒抗变砖自动回滚看门狗与免费版全部 38 个受控 MCP 工具。
 
 ## 树莓派安全发布：容器先拉后停与 180 秒 Agent 看门狗
 

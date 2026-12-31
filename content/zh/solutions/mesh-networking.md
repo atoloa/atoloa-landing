@@ -18,7 +18,7 @@ heroCTA:
 glance:
   title: "一眼看懂"
   rows:
-    - { label: "数据面", text: "纯用户态 WireGuard（`wireguard-go` + 用户态网络栈）：免内核模块、免宿主 TUN 网卡" }
+    - { label: "数据面", text: "纯用户态 WireGuard：免内核模块、免宿主 TUN 网卡" }
     - { label: "路径与后量子", text: "优先 P2P 直连（100% 免费）；TCP 443 密文 DERP 兜底；混合 X25519 + ML-KEM-768" }
     - { label: "支持平台", text: "Agent 与 `atoloa-cli` 均覆盖 Linux（x86_64/ARM/MIPS）、macOS 与 Windows（`install.ps1`）" }
     - { label: "整个现场", text: "纯用户态零 root SNAT 子网路由（推荐部署在 Linux 网关）" }
@@ -31,7 +31,7 @@ pillars:
     - icon: "mesh"
       size: "wide"
       title: "纯用户态 WireGuard，免内核模块与宿主 TUN"
-      text: "MeshCore 让 WireGuard 完全运行在用户态（`wireguard-go` + gVisor netstack），默认协商混合后量子密钥交换 `X25519 + ML-KEM-768`（`Noise_IKhfs`），设备上无需内核模块，也不创建宿主 TUN 网卡。"
+      text: "MeshCore 让 WireGuard 完全运行在用户态，默认协商混合后量子密钥交换 `X25519 + ML-KEM-768`（`Noise_IKhfs`），设备上无需内核模块，也不创建宿主 TUN 网卡。"
       points:
         - "通过 NAT 打洞（STUN、UPnP、NAT-PMP、PCP）建立点对点直连"
         - "加密 DERP 中继兜底，网络只放行 443 端口时自动切换纯 TCP 443 模式"
@@ -55,7 +55,7 @@ pillars:
       text: "装了 Agent 的每台设备同时也是受管设备：自动录制的 `asciicast v2` 浏览器终端、带宿主安全策略的容器部署、32 MiB 离线缓冲遥测、实时日志、告警与 38 个 MCP 工具。"
     - icon: "users"
       title: "组织、B2B2X 门户与审计"
-      text: "全套餐内置角色、绑定角色的 API Key 与只可追加审计日志；Pro 起开放入门 B2B2X（3 个自定义角色与 PG 16 RLS 集群门户 + 2 个自定义域名）；Business 与 Enterprise 升级至 25 个角色、10/100 个域名、OIDC/SAML 2.0 SSO 与实时 SIEM。"
+      text: "全套餐内置角色、绑定角色的 API Key 与只可追加审计日志；Pro 起开放入门 B2B2X（3 个自定义角色与集群级隔离门户 + 2 个自定义域名）；Business 与 Enterprise 升级至 25 个角色、10/100 个域名、OIDC/SAML 2.0 SSO 与实时 SIEM。"
 
 compare:
   eyebrow: "对比"
@@ -87,7 +87,7 @@ faq:
   - q: "支持 OpenWrt 路由器、MIPS 设备和 Windows 吗？"
     a: "支持。MeshCore 完全在用户态运行 WireGuard（免内核模块、免宿主 TUN），官方提供 Linux `mipsle`、`mips`、`mips64le`、`mips64` 软浮点、`armv7`/`arm64`/`amd64`、macOS（`arm64`/`amd64`）与 Windows（通过 `install.ps1` 安装原生服务 `AtoloaAgent`）二进制包。另提供 OpenWrt 的 `.ipk` 安装包，测试不如其他 Linux 版本充分，且 OpenWrt 上暂时不能设置端口清单。详见 [OpenWrt 与 MIPS 指南](https://docs.atoloa.com/zh/guide/openwrt-mips)。"
   - q: "用的是 WireGuard 吗？"
-    a: "是。MeshCore 在用户态运行 WireGuard（`wireguard-go` + gVisor netstack），默认启用混合后量子 `X25519 + ML-KEM-768`，通过 NAT 打洞建立免费 P2P 直连，打洞失败时回退到经 TLS（TCP 443）的加密 DERP 中继。"
+    a: "是。MeshCore 完全在用户态运行 WireGuard，默认启用混合后量子 `X25519 + ML-KEM-768`，通过 NAT 打洞建立免费 P2P 直连，打洞失败时回退到经 TLS（TCP 443）的加密 DERP 中继。"
   - q: "怎么通过网络访问设备上的服务？"
     a: "新工作区已自动启用全部 6 大插件并创建绑定 `Default` 集群的 `Default Mesh`。在 macOS、Linux 或 Windows 上执行 `atoloa-cli login --server https://api.atoloa.com`（支持 Google/GitHub 浏览器 OAuth、`--email` 与 `--api-key`）后，即可使用 `atoloa-cli ssh`、本地 SOCKS5 代理或端口转发，也可在控制台直接签发受 SSO 保护的 Proxy-Edge HTTPS 链接。在私有网络内，组织成员默认可访问设备端口（含 `127.0.0.1`），除非通过 `ATOLOA_WG_MESHCORE_EXPORTS` 限制。暂不支持自动域名解析（MagicDNS），桌面与移动客户端正在开发中。"
   - q: "中继能看到我的流量吗？"

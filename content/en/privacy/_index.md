@@ -65,7 +65,7 @@ Where the EU GDPR, UK GDPR, or equivalent privacy law applies, we rely on the fo
 
 ### 3.1 Deployment & Regional Architecture
 - **Enterprise On-Premises**: All operational and device data stays strictly on your own infrastructure; Atoloa has no access to it.
-- **Managed Cloud Control Plane & Storage**: Our primary control plane, PostgreSQL 16 database (isolated per tenant and B2B2X fleet scope via Row-Level Security / RLS through a non-owner role), telemetry store, log store, and audit logs are hosted in the **United States**.
+- **Managed Cloud Control Plane & Storage**: Our primary control plane, managed relational database (with fail-closed per-tenant and B2B2X fleet isolation), telemetry store, log store, and audit logs are hosted in the **United States**.
 - **Global Edge Transport Nodes**: Edge device connectors, zero-decrypt WireGuard DERP relays, and opt-in Proxy-Edge nodes operate across the **United States, European Union (Frankfurt), and Japan (Tokyo)** to provide low-latency regional routing.
 
 ### 3.2 Cryptographic Boundaries & Security Controls
@@ -85,9 +85,9 @@ To operate the managed Service, we rely on the following sub-processors under da
 
 | Sub-processor | Processing Location | Role |
 | :--- | :--- | :--- |
-| **IONOS** | United States | Primary control plane hosting, PostgreSQL database, telemetry, log, and audit storage |
+| **IONOS** | United States | Primary control plane hosting, relational database, telemetry, log, and audit storage |
 | **Google Cloud Platform (GCP)** | United States, EU (Frankfurt), Japan (Tokyo) | Multi-region edge device connectors, zero-decrypt DERP relays, and Proxy-Edge nodes |
-| **Cloudflare** | Global edge network | DNS, WAF/DDoS protection, R2 client binary distribution (`dl.atoloa.com`), and static docs hosting (`docs.atoloa.com`) |
+| **Cloudflare** | Global edge network | DNS, WAF/DDoS protection, client binary distribution (`dl.atoloa.com`), and static docs hosting (`docs.atoloa.com`) |
 | **Stripe** | United States / Global | Subscription billing, payment card processing, invoicing, Checkout, and Billing Portal |
 | **Resend** | United States (`us-east-1`) | Transactional email delivery (`noreply@atoloa.com`) for invitations, password resets, email verification, quota warnings, and alert notifications |
 | **Google & GitHub** *(optional)* | United States / Global | OAuth sign-in when you choose to sign in with Google or GitHub |

@@ -63,7 +63,7 @@ compare:
     - label: "笔记本和手机客户端"
       cells: ["开发中；目前可用浏览器控制台与 `atoloa-cli`（Linux、macOS、Windows）", "Windows、macOS、Linux、iOS、Android，以及 MikroTik、OpenWrt 等路由器"]
     - label: "访问策略与 B2B2X 隔离"
-      cells: ["Pro 起支持 3 自定义 RBAC 角色 + PG 16 RLS 集群门户，Business+ 升至 25 角色；设备侧支持 `ATOLOA_WG_MESHCORE_EXPORTS` 端口过滤", "flow rules 在每台设备上执行；自定义规则需更高档套餐"]
+      cells: ["Pro 起支持 3 自定义 RBAC 角色 + 集群级隔离门户，Business+ 升至 25 角色；设备侧支持 `ATOLOA_WG_MESHCORE_EXPORTS` 端口过滤", "flow rules 在每台设备上执行；自定义规则需更高档套餐"]
     - label: "登录与企业单点登录（SSO）"
       cells: ["自助注册使用 Google 或 GitHub OAuth（受邀或已设密码账号支持邮箱密码登录，密码管理员须启两步验证）；Business 与 Enterprise 内置 OIDC & SAML 2.0 SSO（JIT 与强制 SSO）", "付费套餐支持 OIDC 单点登录"]
     - label: "Proxy-Edge HTTPS 入口与自定义域名"
@@ -103,7 +103,7 @@ how:
     - title: "体验 ZeroTier 不具备的运维能力"
       text: "打开 `asciicast v2` 录制浏览器终端、按 `/dev` 宿主安全白名单发布容器、查看带 32 MiB 断网缓冲的 PromQL 遥测并接入 38 个 MCP 工具。"
     - title: "发布 SSO Proxy-Edge 或 B2B2X 门户"
-      text: "立即为设备 Web 管理页开启受工作区 SSO 保护的 HTTPS 链接，或在 Pro（{price:scale:month}/月，3 角色、PG 16 RLS 门户、2 域名）启动客户交付。"
+      text: "立即为设备 Web 管理页开启受工作区 SSO 保护的 HTTPS 链接，或在 Pro（{price:scale:month}/月，3 角色、集群级隔离门户、2 域名）启动客户交付。"
 
 faq:
   - q: "要不要从 ZeroTier 换到 Atoloa？"
@@ -132,14 +132,14 @@ Atoloa 是为你要运维的机器而做的纯用户态 WireGuard 控制平面�
 
 - **二层网络。** 以太网桥接、组播和非 IP 协议都能在 ZeroTier 网络上跑。Atoloa 只做三层 IP 路由。
 - **客户端覆盖面广。** Windows、macOS、Linux、iOS、Android、Docker 以及 MikroTik、OpenWrt 等路由器均有原生客户端。Atoloa 桌面和移动客户端仍在开发中。
-- **包级 flow rules。** 规则在收发两端每台设备上执行。Atoloa 侧重工作区 RBAC、B2B2X 集群级客户门户（PostgreSQL 16 RLS），以及设备侧 `ATOLOA_WG_MESHCORE_EXPORTS` 端口过滤。
+- **包级 flow rules。** 规则在收发两端每台设备上执行。Atoloa 侧重工作区 RBAC、严格隔离的 B2B2X 集群级客户门户，以及设备侧 `ATOLOA_WG_MESHCORE_EXPORTS` 端口过滤。
 
 ## Atoloa 多出来的部分
 
 - **录制浏览器终端。** 走 Agent 出站 mTLS 连接，按角色授予浏览器终端权限并自动以 `asciicast v2` 格式录制。
 - **容器部署与宿主安全策略。** 按标签部署容器镜像（先拉新镜像再停旧容器、启动失败重启旧容器），并由租户与应用双层白名单精细控制 host 网络、绑定挂载与 `/dev` 路径。
 - **遥测、日志、32 MiB 缓冲与 180 秒看门狗。** 可配采集间隔的 CPU、内存、磁盘与网络遥测（60s / 30s / 10s）、PromQL 仪表盘、journald/文件日志、邮件/Slack/Webhook 告警、32 MiB 断网缓冲，且升级过程配备 180 秒抗变砖自动回滚看门狗。
-- **MCP AI 运维、SSO Proxy-Edge 与 B2B2X 门户。** 免费版经 OAuth 2.1 开放全部 38 个受人工审批的 MCP 工具；内置 SSO Proxy-Edge 链接；Pro（{price:scale:month}/月）开放入门 B2B2X（3 自定义角色、PG 16 RLS 门户与 2 自定义域名），Business（{price:business:month}/月）升级至 25 角色、10 域名、OIDC/SAML 2.0 SSO、3 个 SIEM 目标、专属中继与 99.9% SLA。
+- **MCP AI 运维、SSO Proxy-Edge 与 B2B2X 门户。** 免费版经 OAuth 2.1 开放全部 38 个受人工审批的 MCP 工具；内置 SSO Proxy-Edge 链接；Pro（{price:scale:month}/月）开放入门 B2B2X（3 自定义角色、集群级隔离门户与 2 自定义域名），Business（{price:business:month}/月）升级至 25 角色、10 域名、OIDC/SAML 2.0 SSO、3 个 SIEM 目标、专属中继与 99.9% SLA。
 
 ## 关于 ZeroTier 1.16.0 控制器许可证
 

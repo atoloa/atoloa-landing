@@ -45,7 +45,7 @@ pillars:
       points:
         - "You want a recorded browser terminal, container deployments with host security policies, live logs, telemetry, 32 MiB offline spool, and alerts in one outbound agent"
         - "You want all 38 host-level MCP AI Ops tools via OAuth 2.1 with a console human approval queue on Free forever"
-        - "You deliver hardware to paying buyers and want B2B2X Fleet-Scoped portals (PG 16 RLS) + custom Proxy-Edge domains starting on Pro ({price:scale:month}/mo: 3 roles, 2 domains) and scaling on Business ({price:business:month}/mo: 25 roles, 10 domains, OIDC/SAML SSO, 3 SIEM sinks, dedicated relay, 99.9% SLA)"
+        - "You deliver hardware to paying buyers and want strictly isolated B2B2X Fleet-Scoped portals + custom Proxy-Edge domains starting on Pro ({price:scale:month}/mo: 3 roles, 2 domains) and scaling on Business ({price:business:month}/mo: 25 roles, 10 domains, OIDC/SAML SSO, 3 SIEM sinks, dedicated relay, 99.9% SLA)"
         - "You want per-active-device pricing (10 active nodes free, archived devices free, P2P direct traffic free) rather than paying per seat"
 
 compare:
@@ -66,7 +66,7 @@ compare:
     - label: "Automatic OS-level DNS names (MagicDNS)"
       cells: ["No (reference devices by name in the console and `atoloa-cli`)", "yes"]
     - label: "Network & fleet access policy"
-      cells: ["Starter B2B2X on Pro (3 custom RBAC roles + PG 16 RLS Fleet-Scoped portals); up to 25 roles on Business+; per-device port filtering via `ATOLOA_WG_MESHCORE_EXPORTS`", "ACLs and grants in a policy file, with tags, plus Tailscale PAM for privileged access"]
+      cells: ["Starter B2B2X on Pro (3 custom RBAC roles + isolated Fleet-Scoped portals); up to 25 roles on Business+; per-device port filtering via `ATOLOA_WG_MESHCORE_EXPORTS`", "ACLs and grants in a policy file, with tags, plus Tailscale PAM for privileged access"]
     - label: "Unattended enrollment"
       cells: ["Single-use claim tokens and reusable fleet enrollment tokens (new workspaces auto-create a Default Mesh)", "Auth keys"]
     - label: "Browser terminal & privileged access"
@@ -123,7 +123,7 @@ how:
     - title: "Test ops beyond the VPN"
       text: "Open a recorded browser terminal without touching `sshd`, tail live journald logs, deploy a container by tag, and connect Claude Code or Cursor to the 38 MCP tools."
     - title: "Publish an SSO Proxy-Edge or customer portal"
-      text: "Share a device web UI behind workspace SSO on Free/Starter, or test starter B2B2X (3 custom roles, PG 16 RLS fleet portal, 2 custom domains) on Pro ({price:scale:month}/mo)."
+      text: "Share a device web UI behind workspace SSO on Free/Starter, or test starter B2B2X (3 custom roles, isolated fleet portal, 2 custom domains) on Pro ({price:scale:month}/mo)."
 
 faq:
   - q: "Should I switch from Tailscale to Atoloa?"
@@ -195,7 +195,7 @@ starting at Pro ({price:scale:month}/mo) and scaling to Business
   tenant-scoped PromQL) with mutating actions held in a console human approval
   queue on Free and configurable autonomous policies from Starter up.
 - **B2B2X customer portals & Proxy-Edge.** Pro ({price:scale:month}/mo) opens
-  starter B2B2X with 3 custom RBAC roles, PostgreSQL 16 RLS Fleet-Scoped
+  starter B2B2X with 3 custom RBAC roles, fail-closed Fleet-Scoped
   customer portals, and 2 custom Proxy-Edge domains (ACME/BYO TLS). Business
   ({price:business:month}/mo) expands to 25 custom roles, 10 custom domains,
   OIDC/SAML 2.0 SSO, 3 real-time SIEM sinks, dedicated relay, and 99.9% SLA.

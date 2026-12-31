@@ -21,7 +21,7 @@ glance:
     - { label: "Direct P2P WireGuard mesh", verdict: "Atoloa", side: "us", text: "NAT hole-punching P2P traffic (100% free); TCP 443 DERP relays see ciphertext only" }
     - { label: "Fleet ops & 38 host MCP", verdict: "Atoloa", side: "us", text: "Recorded zero-SSH terminal, containers + host policy, 32 MiB spool, telemetry, logs, alerts & 38 host MCP tools with approval queue" }
     - { label: "Zero-DNS & B2B2X portals", verdict: "Atoloa", side: "us", text: "Zero-DNS SSO Proxy-Edge on Free/Starter; Pro ({price:scale:month}/mo) adds 3 roles & 2 custom domains; Business ({price:business:month}/mo) adds 25 roles, 10 domains, OIDC/SAML SSO, 3 SIEM sinks & 99.9% SLA" }
-    - { label: "Enterprise SSO", verdict: "Both", side: "even", text: "Cloudflare Access across SaaS/web apps; Atoloa Business+ includes OIDC/SAML 2.0 SSO & PG 16 RLS B2B2X portals" }
+    - { label: "Enterprise SSO", verdict: "Both", side: "even", text: "Cloudflare Access across SaaS/web apps; Atoloa Business+ includes OIDC/SAML 2.0 SSO & isolated B2B2X portals" }
     - { label: "Pricing", verdict: "Different", side: "even", text: "Atoloa: Free 10 active nodes (archived free), Starter {price:starter:month}/mo; Cloudflare: Tunnel free on CF DNS, Zero Trust Free (50 users) or Standard $7/user/mo" }
 
 pillars:
@@ -44,7 +44,7 @@ pillars:
       points:
         - "You want direct WireGuard P2P bandwidth (100% free & unmetered — no hairpinning large streams or SCP transfers through an HTTP proxy)"
         - "You need a zero-SSH recorded browser terminal (`asciicast v2`), container deployments with host security policies, 32 MiB offline telemetry/log spool, alerts, and 38 built-in host MCP tools with a human approval queue"
-        - "You want zero-DNS SSO Proxy-Edge URLs immediately — scaling into CNAME custom domains (ACME/BYO TLS) and PG 16 RLS B2B2X portals on Pro ({price:scale:month}/mo: 3 roles, 2 domains) and Business ({price:business:month}/mo: 25 roles, 10 domains, OIDC/SAML SSO, 3 SIEM sinks, dedicated relay, 99.9% SLA)"
+        - "You want zero-DNS SSO Proxy-Edge URLs immediately — scaling into CNAME custom domains (ACME/BYO TLS) and isolated B2B2X portals on Pro ({price:scale:month}/mo: 3 roles, 2 domains) and Business ({price:business:month}/mo: 25 roles, 10 domains, OIDC/SAML SSO, 3 SIEM sinks, dedicated relay, 99.9% SLA)"
         - "You manage Linux (`amd64`, `arm64`, `armv7`, `mips*` softfloat + OpenWrt `.ipk`, full 6-plugin parity) alongside native macOS and Windows agents (Windows excludes Docker containers & ConPTY resize today)"
 
 compare:
@@ -77,7 +77,7 @@ compare:
     - label: "MCP AI integration"
       cells: ["38 built-in host-level edge ops MCP tools + console human approval queue (from Free)", "Cloudflare Access MCP Server Portals (authenticates, aggregates & logs access to external/hosted MCP servers; no host fleet ops engine)"]
     - label: "B2B2X customer portals & SIEM"
-      cells: ["Yes (Pro: 3 custom roles & PG 16 RLS fleet portals; Business: 25 roles, 3 SIEM sinks, dedicated relay & 99.9% SLA)", "Enterprise Zero Trust policies & Logpush; no built-in fleet-scoped device portal"]
+      cells: ["Yes (Pro: 3 custom roles & isolated fleet portals; Business: 25 roles, 3 SIEM sinks, dedicated relay & 99.9% SLA)", "Enterprise Zero Trust policies & Logpush; no built-in fleet-scoped device portal"]
     - label: "Linux MIPS/OpenWrt & multi-platform support"
       cells: ["Yes (Linux `amd64`/`arm64`/`armv7`/`mips*` softfloat + OpenWrt `.ipk` with full 6-plugin parity; native macOS & Windows agents — Windows excludes Docker containers & ConPTY resize)", "Linux, macOS, Windows, Docker (limited MIPS router builds)"]
     - label: "Pricing model"
@@ -108,11 +108,11 @@ how:
     - title: "Test P2P WireGuard, terminal & 38 host MCP tools"
       text: "Open a zero-SSH recorded browser terminal, deploy a container by tag, verify 32 MiB offline spooling, and connect Claude Code or Cursor to the 38 approval-gated host MCP tools."
     - title: "Attach a custom domain without migrating DNS"
-      text: "Generate an instant SSO Proxy-Edge URL on Free/Starter, or bind a CNAME custom domain (ACME/BYO TLS) and PG 16 RLS customer portal starting on Pro ({price:scale:month}/mo: 2 domains, 3 roles)."
+      text: "Generate an instant SSO Proxy-Edge URL on Free/Starter, or bind a CNAME custom domain (ACME/BYO TLS) and isolated fleet-scoped customer portal starting on Pro ({price:scale:month}/mo: 2 domains, 3 roles)."
 
 faq:
   - q: "Should I replace Cloudflare Tunnel with Atoloa?"
-    a: "Keep Cloudflare Tunnel for public websites, APIs, and Access MCP Server Portals where you want Cloudflare's global CDN, WAF, and DDoS absorption on your domain. Use Atoloa when you want a direct peer-to-peer WireGuard mesh (free P2P traffic), zero-SSH recorded browser terminals, container deployments with host security policies, 32 MiB offline telemetry spool, 38 built-in host MCP tools, and zero-DNS SSO Proxy-Edge portals scaling into custom domains and PG 16 RLS customer portals from Pro ({price:scale:month}/mo) up."
+    a: "Keep Cloudflare Tunnel for public websites, APIs, and Access MCP Server Portals where you want Cloudflare's global CDN, WAF, and DDoS absorption on your domain. Use Atoloa when you want a direct peer-to-peer WireGuard mesh (free P2P traffic), zero-SSH recorded browser terminals, container deployments with host security policies, 32 MiB offline telemetry spool, 38 built-in host MCP tools, and zero-DNS SSO Proxy-Edge portals scaling into custom domains and isolated fleet-scoped customer portals from Pro ({price:scale:month}/mo) up."
   - q: "How do Cloudflare Access MCP Server Portals compare to Atoloa's MCP server?"
     a: "Cloudflare Access MCP Server Portals govern, authenticate, and aggregate access to external or self-hosted MCP servers you already build and run. Atoloa ships 38 built-in host-level edge operations MCP tools (container deployments, logs, commands, shadow state, tenant-scoped PromQL) directly on top of your fleet with a console human approval queue on Free."
   - q: "Does Atoloa work without moving DNS — and can I add custom domains later?"
@@ -147,7 +147,7 @@ without migrating DNS — Atoloa handles the whole stack in one agent.
   (100% free P2P traffic, falling back to zero-decrypt TCP 443 DERP relays only
   when NAT blocks UDP). For browser access to local web UIs, Atoloa adds
   on-demand Proxy-Edge HTTPS URLs gated by public access, workspace SSO, or
-  email allowlists — starting CNAME-verified custom domains and PostgreSQL 16
-  RLS customer portals on Pro ({price:scale:month}/mo: 2 domains, 3 roles) and
+  email allowlists — starting CNAME-verified custom domains and strictly
+  isolated customer portals on Pro ({price:scale:month}/mo: 2 domains, 3 roles) and
   expanding to 10 domains, 25 roles, OIDC/SAML 2.0 SSO, 3 SIEM sinks, dedicated
   relay, and 99.9% SLA on Business ({price:business:month}/mo).

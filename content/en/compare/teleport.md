@@ -46,7 +46,7 @@ pillars:
       points:
         - "You need container rollouts, live journald/file logs, telemetry, alerts, and 32 MiB offline spool alongside the terminal"
         - "Devices sit behind 4G/Starlink CGNAT and benefit from a userspace WireGuard mesh with free P2P direct traffic"
-        - "You ship hardware to multiple buyers and want B2B2X Fleet-Scoped portals (PG 16 RLS) + custom Proxy-Edge domains starting on Pro ({price:scale:month}/mo: 3 roles, 2 domains) and scaling on Business ({price:business:month}/mo: 25 roles, 10 domains, OIDC/SAML SSO, 3 SIEM sinks, dedicated relay, 99.9% SLA)"
+        - "You ship hardware to multiple buyers and want strictly isolated B2B2X Fleet-Scoped portals + custom Proxy-Edge domains starting on Pro ({price:scale:month}/mo: 3 roles, 2 domains) and scaling on Business ({price:business:month}/mo: 25 roles, 10 domains, OIDC/SAML SSO, 3 SIEM sinks, dedicated relay, 99.9% SLA)"
         - "You want 38 built-in host-level MCP AI Ops tools with a console human approval queue on Free forever"
 
 compare:
@@ -74,7 +74,7 @@ compare:
       cells: ["Yes (Business & Enterprise)", "Yes (OIDC, SAML, Active Directory)"]
     - label: "Real-time SIEM audit streaming"
       cells: ["Yes (Business: 3 sinks / Enterprise: 20 sinks — Splunk HEC, Datadog, Elastic NDJSON, Webhook)", "Yes (Event Handler / Enterprise integrations)"]
-    - label: "B2B2X Fleet-Scoped customer portals (PG RLS)"
+    - label: "B2B2X Fleet-Scoped customer portals"
       cells: ["Yes (Pro: 3 custom roles / Business & Enterprise: 25 roles)", "Requires separate clusters or complex RBAC partitioning"]
     - label: "Custom Proxy-Edge HTTPS domains (ACME/BYO TLS)"
       cells: ["Yes (Pro: 2 / Business: 10 / Enterprise: 100)", "Application Access on your cluster domain"]
@@ -111,7 +111,7 @@ how:
     - title: "Turn on ops & Proxy-Edge"
       text: "Open the recorded browser terminal, tail live journald logs, deploy a container by tag, and generate an SSO-gated Proxy-Edge HTTPS URL for the device's web UI."
     - title: "Scope a customer portal"
-      text: "Start B2B2X on Pro ({price:scale:month}/mo: 3 custom roles, PG 16 RLS fleet portal, 2 custom domains) or upgrade to Business ({price:business:month}/mo: 25 roles, 10 domains, OIDC/SAML SSO, 3 SIEM sinks)."
+      text: "Start B2B2X on Pro ({price:scale:month}/mo: 3 custom roles, isolated fleet portal, 2 custom domains) or upgrade to Business ({price:business:month}/mo: 25 roles, 10 domains, OIDC/SAML SSO, 3 SIEM sinks)."
 
 faq:
   - q: "Should we replace Teleport with Atoloa?"
@@ -119,7 +119,7 @@ faq:
   - q: "How does Teleport's MCP support differ from Atoloa's?"
     a: "Teleport acts as an identity-aware access gateway that enrolls, filters, and audits calls to external MCP servers you already operate. Atoloa ships 38 built-in host-level edge fleet operations MCP tools (container deployments, logs, commands, shadow state, tenant-scoped PromQL) directly over OAuth 2.1 with a console human approval queue included on Free."
   - q: "Does Atoloa support Enterprise SSO, SIEM, and B2B2X portals?"
-    a: "Yes. Pro ({price:scale:month}/mo) opens starter B2B2X with 3 custom RBAC roles, PostgreSQL 16 RLS Fleet-Scoped portals, and 2 custom Proxy-Edge domains. Business ({price:business:month}/mo) expands to 25 custom roles, 10 custom domains, OIDC & SAML 2.0 SSO (DNS-verified domains, JIT provisioning, enforce-SSO), 3 real-time SIEM sinks (Splunk HEC, Datadog, Elastic NDJSON, HMAC webhooks), dedicated relay, and 99.9% SLA."
+    a: "Yes. Pro ({price:scale:month}/mo) opens starter B2B2X with 3 custom RBAC roles, fail-closed Fleet-Scoped portals, and 2 custom Proxy-Edge domains. Business ({price:business:month}/mo) expands to 25 custom roles, 10 custom domains, OIDC & SAML 2.0 SSO (DNS-verified domains, JIT provisioning, enforce-SSO), 3 real-time SIEM sinks (Splunk HEC, Datadog, Elastic NDJSON, HMAC webhooks), dedicated relay, and 99.9% SLA."
   - q: "How does Atoloa handle device identity and post-quantum security?"
     a: "Each agent generates `ML-DSA-65` (NIST FIPS 204) post-quantum keys locally on-device, authenticates over outbound-only mTLS 1.3 with `X25519MLKEM768` using 90-day CRL-checked certificates, and negotiates hybrid `X25519 + ML-KEM-768` WireGuard data sessions."
 ---
@@ -144,5 +144,5 @@ Teleport and Atoloa both eliminate open inbound SSH ports, record interactive se
 - **Full device operations in one binary.** Container rollouts by tag with dual-enforced Host Security Policies, live logs, CPU/memory/disk/network telemetry, PromQL dashboards, alerts, and a 180-second anti-brick automatic rollback watchdog protecting agent upgrades.
 - **Outage resilience.** A 32 MiB on-disk spool buffers telemetry and logs through 4G/Starlink drops and flushes automatically on reconnect.
 - **P2P WireGuard mesh.** Direct peer-to-peer paths are 100% free and unmetered, with TCP 443 DERP fallback when UDP is blocked.
-- **B2B2X customer delivery from Pro up.** Start on Pro ({price:scale:month}/mo) with 3 custom RBAC roles, PostgreSQL 16 RLS fleet-scoped portals, and 2 CNAME-verified custom Proxy-Edge domains (ACME or BYO TLS); scale on Business ({price:business:month}/mo) to 25 roles, 10 domains, OIDC/SAML 2.0 SSO, 3 SIEM sinks, dedicated relay, and 99.9% SLA.
+- **B2B2X customer delivery from Pro up.** Start on Pro ({price:scale:month}/mo) with 3 custom RBAC roles, fail-closed fleet-scoped portals, and 2 CNAME-verified custom Proxy-Edge domains (ACME or BYO TLS); scale on Business ({price:business:month}/mo) to 25 roles, 10 domains, OIDC/SAML 2.0 SSO, 3 SIEM sinks, dedicated relay, and 99.9% SLA.
 - **38 built-in host MCP tools on Free.** Connect Claude Code or Cursor via OAuth 2.1 with mutations held in a human approval queue on the permanent Free tier (10 active nodes).

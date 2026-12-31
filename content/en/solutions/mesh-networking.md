@@ -18,7 +18,7 @@ heroCTA:
 glance:
   title: "At a glance"
   rows:
-    - { label: "Data plane", text: "Userspace WireGuard (`wireguard-go` + netstack): no kernel module, no host TUN device" }
+    - { label: "Data plane", text: "Pure userspace WireGuard: no kernel module, no host TUN device" }
     - { label: "Paths & PQC", text: "Direct P2P first (100% free); TCP 443 ciphertext DERP fallback; hybrid X25519 + ML-KEM-768" }
     - { label: "Platforms", text: "Agent & `atoloa-cli` on Linux (x86_64/ARM/MIPS), macOS, and Windows (`install.ps1`)" }
     - { label: "Whole sites", text: "Pure userspace zero-root SNAT subnet routing (Linux gateway recommended)" }
@@ -31,7 +31,7 @@ pillars:
     - icon: "mesh"
       size: "wide"
       title: "Userspace WireGuard, no kernel module or TUN"
-      text: "MeshCore runs WireGuard entirely in userspace (`wireguard-go` + gVisor netstack) with hybrid post-quantum `X25519 + ML-KEM-768` (`Noise_IKhfs`), so devices need no kernel module and no host TUN interface."
+      text: "MeshCore runs WireGuard entirely in userspace with hybrid post-quantum `X25519 + ML-KEM-768` (`Noise_IKhfs`), so devices need no kernel module and no host TUN interface."
       points:
         - "Direct peer-to-peer paths through NAT hole punching (STUN, UPnP, NAT-PMP, PCP)"
         - "Encrypted DERP relay fallback, including TCP 443-only mode for locked-down networks"
@@ -55,7 +55,7 @@ pillars:
       text: "Every device running the agent is also managed: recorded `asciicast v2` browser terminal, container deployment with Host Security Policies, 32 MiB offline spool telemetry, live logs, alerts, and 38 MCP tools."
     - icon: "users"
       title: "Organizations, B2B2X portals & audit"
-      text: "Built-in roles, role-bound API keys, and append-only audit logs on every plan; Pro unlocks starter B2B2X (3 custom roles & PG 16 RLS fleet portals + 2 custom device domains); Business and Enterprise expand to 25 custom roles, 10/100 custom domains, OIDC/SAML 2.0 SSO, and real-time SIEM streaming."
+      text: "Built-in roles, role-bound API keys, and append-only audit logs on every plan; Pro unlocks starter B2B2X (3 custom roles & isolated fleet portals + 2 custom device domains); Business and Enterprise expand to 25 custom roles, 10/100 custom domains, OIDC/SAML 2.0 SSO, and real-time SIEM streaming."
 
 compare:
   eyebrow: "Compared"
@@ -87,7 +87,7 @@ faq:
   - q: "Does Atoloa support OpenWrt routers, MIPS devices, and Windows without kernel WireGuard?"
     a: "Yes. MeshCore runs WireGuard entirely in userspace (no kernel module or host TUN device required) and ships official binaries for Linux `mipsle`, `mips`, `mips64le`, `mips64` (softfloat), `armv7`, `arm64`, `amd64`, macOS (`arm64`/`amd64`), and Windows (`amd64`/`arm64` native service via `install.ps1`). An OpenWrt `.ipk` package is available; it has had less testing, and on OpenWrt the port list can't be set yet. See the [OpenWrt & MIPS guide](https://docs.atoloa.com/guide/openwrt-mips)."
   - q: "Does Atoloa use WireGuard?"
-    a: "Yes. MeshCore runs WireGuard in userspace (`wireguard-go` + gVisor netstack) with hybrid post-quantum `X25519 + ML-KEM-768`, punches through NAT for free P2P paths, and falls back to encrypted DERP relays over TLS on TCP 443."
+    a: "Yes. MeshCore runs WireGuard entirely in userspace with hybrid post-quantum `X25519 + ML-KEM-768`, punches through NAT for free P2P paths, and falls back to encrypted DERP relays over TLS on TCP 443."
   - q: "How do I reach services on my devices over the mesh?"
     a: "New workspaces auto-provision a `Default Mesh` bound to your `Default` fleet and enable all 6 plugins. Sign in on macOS, Linux, or Windows with `atoloa-cli login --server https://api.atoloa.com` (Google/GitHub browser OAuth, `--email`, or `--api-key`), then use `atoloa-cli ssh`, a local SOCKS5 proxy, or a TCP port forward — or publish an SSO-gated Proxy-Edge HTTPS link directly from the console. On the private network, any member of your organization can reach the device's ports (including `127.0.0.1` services) unless limited with `ATOLOA_WG_MESHCORE_EXPORTS`. There is no automatic DNS (MagicDNS) yet, and desktop/mobile apps are in development."
   - q: "Can Atoloa's relays read my traffic?"

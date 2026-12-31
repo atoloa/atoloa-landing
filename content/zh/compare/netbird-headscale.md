@@ -45,7 +45,7 @@ pillars:
         - "不想自己维护协调服务器和中继，希望一个控制台搞定录制浏览器终端、双层强制容器宿主安全策略、升级过程 180 秒抗变砖自动回滚看门狗、32 MiB 断网缓冲与遥测告警"
         - "需要全部 38 个宿主机边缘运维 MCP 工具（容器、命令、影子、日志、租户隔离 PromQL）及免费版控制台人工审批队列"
         - "现场有嵌入式 Linux 或缺少内核 WireGuard 模块的 OpenWrt 路由器（官方提供 `amd64`/`arm64`/`armv7` 与 `mipsle`/`mips`/`mips64le`/`mips64` 软浮点静态二进制）"
-        - "需要向买家交付 B2B2X 集群门户（PG 16 RLS）与自定义 Proxy-Edge 域名——Pro（{price:scale:month}/月）起步含 3 角色 + 2 域名，Business（{price:business:month}/月）升级至 25 角色、10 域名、OIDC/SAML SSO、3 SIEM、专属中继与 99.9% SLA"
+        - "需要向买家交付严格隔离的 B2B2X 集群门户与自定义 Proxy-Edge 域名——Pro（{price:scale:month}/月）起步含 3 角色 + 2 域名，Business（{price:business:month}/月）升级至 25 角色、10 域名、OIDC/SAML SSO、3 SIEM、专属中继与 99.9% SLA"
 
 compare:
   eyebrow: "逐项对比"
@@ -59,7 +59,7 @@ compare:
     - label: "部署模式与开源许可"
       cells: ["全托管云（Enterprise 支持私有化商业授权）", "Cloud SaaS 或社区自建（服务端/面板 AGPLv3、客户端 BSD-3-Clause）+ 商业企业版", "仅自建（BSD-3-Clause，需自备 VPS、TLS 与备份）", "全托管云 SaaS（协调服务器闭源）"]
     - label: "多租户与 B2B2X 客户门户"
-      cells: ["支持（PG 16 RLS 隔离；Pro 3 角色 / Business+ 25 角色集群级客户门户）", "支持（云版与商业版多账号组织）", "不支持（单实例仅支持单个 tailnet）", "支持（云版多 tailnet）"]
+      cells: ["支持（默认拒绝租户与集群隔离；Pro 3 角色 / Business+ 25 角色集群级客户门户）", "支持（云版与商业版多账号组织）", "不支持（单实例仅支持单个 tailnet）", "支持（云版多 tailnet）"]
     - label: "托管中继 / NAT 穿透"
       cells: ["支持（P2P 直连流量免费；Atoloa 自营 TCP 443 DERP 密文中继）", "支持（云版内置；自建含 Coturn/Relay 组件）", "需自管（内置 DERP 或社区/官方 DERP 列表）", "支持（全球托管 DERP 网络）"]
     - label: "纯用户态 WireGuard 与 MIPS 软浮点"
@@ -107,13 +107,13 @@ how:
     - title: "对比 VPN 之外的宿主机运维能力"
       text: "实测带 `/dev` 白名单的容器部署、32 MiB 断网遥测与日志缓冲，并将 Claude Code 或 Cursor 接入全部 38 个受人工审批保护的宿主机 MCP 工具。"
     - title: "验证 B2B2X 客户交付"
-      text: "在 Pro（{price:scale:month}/月，3 自定义角色、PG 16 RLS 集群门户与 2 个自定义域名）免自建体验多客户隔离交付。"
+      text: "在 Pro（{price:scale:month}/月，3 自定义角色、集群级隔离门户与 2 个自定义域名）免自建体验多客户隔离交付。"
 
 faq:
   - q: "如果只做个人或团队 VPN，NetBird、Tailscale、Headscale 怎么选？"
     a: "想要零运维且全平台体验最顺手，选 **Tailscale**；想要开源可自建、自带 Web 面板、私有 DNS、WASM 浏览器 SSH/RDP、自定义域名反向代理、SIEM 流与官方网络 MCP，选 **NetBird**（留意服务端采用 AGPLv3）；想配合 Tailscale 官方客户端在单组织内自己掌控协调服务器且不介意 CLI 维护 VPS/DERP，选 **Headscale**。"
   - q: "什么场景下 Atoloa 比 NetBird 或 Headscale 更划算？"
-    a: "当你的目标是**运维网络里的 Linux 机器**而不仅仅是管理网络策略时。即便 NetBird 已具备网络/策略 MCP、WASM 浏览器 SSH/RDP 与 SIEM 事件流，Atoloa 仍将用户态 WireGuard（P2P 免费）与 38 个宿主机运维 MCP 工具 + 人工审批队列、双层强制容器宿主安全策略（`/dev`、挂载、host 网络）、32 MiB 断网缓冲、升级过程 180 秒抗变砖自动回滚看门狗、官方 MIPS 软浮点包以及 PG 16 RLS B2B2X 客户门户（Pro+ 3 角色/2 域名；Business+ 25 角色/10 域名/OIDC+SAML SSO/3 SIEM/99.9% SLA）合而为一。"
+    a: "当你的目标是**运维网络里的 Linux 机器**而不仅仅是管理网络策略时。即便 NetBird 已具备网络/策略 MCP、WASM 浏览器 SSH/RDP 与 SIEM 事件流，Atoloa 仍将用户态 WireGuard（P2P 免费）与 38 个宿主机运维 MCP 工具 + 人工审批队列、双层强制容器宿主安全策略（`/dev`、挂载、host 网络）、32 MiB 断网缓冲、升级过程 180 秒抗变砖自动回滚看门狗、官方 MIPS 软浮点包以及默认拒绝隔离的 B2B2X 客户门户（Pro+ 3 角色/2 域名；Business+ 25 角色/10 域名/OIDC+SAML SSO/3 SIEM/99.9% SLA）合而为一。"
   - q: "NetBird 的 AGPLv3 许可对商业交付有什么边界？"
     a: "NetBird 客户端采用 BSD-3-Clause，但其管理端、信令与面板服务端采用 AGPLv3。如果你修改并托管其服务端作为商业多客户门户对外提供服务，需遵循 AGPLv3 传染条款或采购 NetBird 商业授权。Atoloa 直接在 Pro（{price:scale:month}/月）与 Business（{price:business:month}/月）提供开箱即用的多租户 B2B2X 门户，并在 Enterprise 提供商业私有化授权。"
   - q: "在装不了内核 WireGuard 的 OpenWrt MIPS 路由器上能用 Atoloa 吗？"
@@ -133,6 +133,6 @@ faq:
 
 - **Headscale**（BSD-3-Clause）复用了 Tailscale 成熟的客户端，但仅支持单 tailnet、官方无 Web 界面、不支持 Funnel，且协调服务器的高可用与 DERP 中继都要自己维护。
 - **NetBird** 是一套功能非常全面的开源零信任 VPN：提供私有 DNS、IdP SSO、WASM 浏览器 SSH/RDP、自定义域名反向代理、Datadog/S3/HTTP SIEM 事件流与官方网络/策略 MCP 服务器——但服务端采用 AGPLv3，且不包含容器发布、宿主硬件安全策略或 32 MiB 主机断网遥测缓冲。
-- **Atoloa** 将纯用户态 WireGuard 私网与**默认开启**的三层全栈后量子保护（设备端 `ML-DSA-65` + 控制面 TLS 1.3 `X25519MLKEM768` + 数据面混合 `X25519 + ML-KEM-768` + 90 天 CRL 校验，对比 NetBird v0.85+ 可选 `--enable-pq-mlkem` 与 Tailscale v1.106+ 数据面 `ML-KEM-768`）及完整的机器运维平面合一：录制浏览器终端、双层强制容器宿主安全策略、升级过程 180 秒抗变砖自动回滚看门狗、32 MiB 断网缓冲、免费版 38 个受人工审批保护的宿主机 MCP 工具，以及 Pro（{price:scale:month}/月，3 角色、2 自定义域名）起步、Business（{price:business:month}/月，25 角色、10 域名、OIDC/SAML SSO、3 SIEM、专属中继、99.9% SLA）满配的 PostgreSQL 16 RLS B2B2X 客户门户。
+- **Atoloa** 将纯用户态 WireGuard 私网与**默认开启**的三层全栈后量子保护（设备端 `ML-DSA-65` + 控制面 TLS 1.3 `X25519MLKEM768` + 数据面混合 `X25519 + ML-KEM-768` + 90 天 CRL 校验，对比 NetBird v0.85+ 可选 `--enable-pq-mlkem` 与 Tailscale v1.106+ 数据面 `ML-KEM-768`）及完整的机器运维平面合一：录制浏览器终端、双层强制容器宿主安全策略、升级过程 180 秒抗变砖自动回滚看门狗、32 MiB 断网缓冲、免费版 38 个受人工审批保护的宿主机 MCP 工具，以及 Pro（{price:scale:month}/月，3 角色、2 自定义域名）起步、Business（{price:business:month}/月，25 角色、10 域名、OIDC/SAML SSO、3 SIEM、专属中继、99.9% SLA）满配的严格隔离 B2B2X 客户门户。
 
 延伸对比：[Atoloa 对比 Tailscale](/compare/tailscale/)、[Atoloa 对比 ZeroTier](/compare/zerotier/)、[Atoloa 对比 ngrok / frp](/compare/frp-ngrok/)。

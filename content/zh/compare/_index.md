@@ -22,7 +22,7 @@ aliases:
 | [balena](/compare/balena/) | 沿用现有 Linux 时可以 | 免重刷系统、宿主策略白名单、P2P 组网、B2B2X 门户（Pro+） | 托管 OS 回滚、compose 构建、增量更新 |
 | [frp、ngrok](/compare/frp-ngrok/) | 设备访问与门户可以 | 免自建服务器、SSO/自定义域名 Proxy-Edge（Pro+）、完整集群运维 | 原始公网 TCP/UDP 隧道、边缘 Traffic Policy |
 | [Cloudflare Tunnel](/compare/cloudflare-tunnel/) | 内部设备工具和 SSH 可以 | 点对点直连、免迁 DNS、容器/日志/遥测、38 宿主机 MCP 工具 | 全球 CDN、WAF、Access MCP 门户、公开网站托管 |
-| [NetBird、Headscale](/compare/netbird-headscale/) | 设备可以，笔记本不行 | 一站式运维、38 宿主机 MCP+审批、容器、B2B2X RLS 门户 | 开源免费自建、MagicDNS/私有 DNS、ACL 规则 |
+| [NetBird、Headscale](/compare/netbird-headscale/) | 设备可以，笔记本不行 | 一站式运维、38 宿主机 MCP+审批、容器、B2B2X 门户（Pro+） | 开源免费自建、MagicDNS/私有 DNS、ACL 规则 |
 | [ZeroTier](/compare/zerotier/) | 三层路由场景可以 | WireGuard、10 台商用免费、完整运维、SSO Proxy-Edge、38 MCP | 二层桥接、全平台客户端 |
 | [Ewon (Talk2M) & Teltonika RMS](/compare/ewon-teltonika/) | Web HMI、SSH 与数据可以 | 不限 Linux 硬件、容器、录制终端、B2B2X 门户（Pro+） | PLC 现场总线卡、串口、工业认证 |
 

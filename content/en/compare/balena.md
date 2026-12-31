@@ -21,7 +21,7 @@ glance:
     - { label: "No OS lock-in", verdict: "Atoloa", side: "us", text: "One binary on existing Linux (Debian, Ubuntu, Jetson, Pi, OpenWrt) — zero reflashing" }
     - { label: "Host security policy", verdict: "Atoloa", side: "us", text: "Dual-enforced tenant + app allowlists for `/dev`, bind mounts, and host networking" }
     - { label: "Container pipeline", verdict: "balena", side: "them", text: "Cloud builds, docker-compose multi-container releases, and delta updates" }
-    - { label: "Device mesh & portals", verdict: "Atoloa", side: "us", text: "Free P2P WireGuard + SSO Proxy-Edge + B2B2X PG RLS portals (Pro: 3 roles, 2 domains; Business: 25 roles, 10 domains, SSO, SIEM, 99.9% SLA)" }
+    - { label: "Device mesh & portals", verdict: "Atoloa", side: "us", text: "Free P2P WireGuard + SSO Proxy-Edge + isolated B2B2X portals (Pro: 3 roles, 2 domains; Business: 25 roles, 10 domains, SSO, SIEM, 99.9% SLA)" }
     - { label: "Pricing", verdict: "Per device", side: "even", text: "Atoloa: Free 10 active nodes (archived free), Starter {price:starter:month}/mo (30), Pro {price:scale:month}/mo (100); balena: Free 10, Prototype $159/mo (30), Pilot $329/mo, Production $1,439/mo" }
 
 pillars:
@@ -74,7 +74,7 @@ compare:
     - label: "MCP AI Ops with human approval queue"
       cells: ["Yes (all 38 tools via OAuth 2.1 on Free with human approval; autonomous policies Starter+)", "no"]
     - label: "Enterprise SSO, B2B2X customer portals & SIEM"
-      cells: ["Pro ({price:scale:month}/mo): 3 custom RBAC roles, PG 16 RLS fleet portals & 2 custom domains; Business ({price:business:month}/mo): 25 roles, 10 domains, OIDC & SAML 2.0 SSO, 3 SIEM sinks, dedicated relay & 99.9% SLA", "SAML SSO from Prototype ($159/mo) upward; organization access controls on paid plans"]
+      cells: ["Pro ({price:scale:month}/mo): 3 custom RBAC roles, isolated fleet portals & 2 custom domains; Business ({price:business:month}/mo): 25 roles, 10 domains, OIDC & SAML 2.0 SSO, 3 SIEM sinks, dedicated relay & 99.9% SLA", "SAML SSO from Prototype ($159/mo) upward; organization access controls on paid plans"]
     - label: "Self-hosted option"
       cells: ["Enterprise on-premises commercial licensing", "openBalena: open source (AGPL-3.0), without the web dashboard or delta updates"]
     - label: "Pricing model"
@@ -171,7 +171,7 @@ portals starting on Pro ({price:scale:month}/mo) and scaling on Business
   members directly over userspace WireGuard (with TCP 443 DERP fallback and site
   LAN subnet routing); balena's Cloudlink blocks device-to-device traffic.
 - **B2B2X customer portals, SSO Proxy-Edge & 38 MCP tools.** Start B2B2X on Pro
-  ({price:scale:month}/mo: 3 custom roles, PG 16 RLS fleet portals, 2 custom
+  ({price:scale:month}/mo: 3 custom roles, isolated fleet portals, 2 custom
   domains) and expand on Business ({price:business:month}/mo: 25 roles, 10
   domains, OIDC/SAML 2.0 SSO, 3 SIEM sinks, dedicated relay, 99.9% SLA), backed
   by a 32 MiB offline spool, a 180-second anti-brick upgrade rollback watchdog,

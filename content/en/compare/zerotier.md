@@ -63,7 +63,7 @@ compare:
     - label: "Apps for laptops and phones"
       cells: ["In development; today the browser console and `atoloa-cli` (Linux, macOS, Windows)", "Windows, macOS, Linux, iOS, and Android, plus routers such as MikroTik and OpenWrt"]
     - label: "Access policy & B2B2X isolation"
-      cells: ["Pro: 3 custom RBAC roles + PG 16 RLS Fleet-Scoped portals; Business+: up to 25 roles; per-device port filtering via `ATOLOA_WG_MESHCORE_EXPORTS`", "Flow rules enforced on every device; custom rules on higher plans"]
+      cells: ["Pro: 3 custom RBAC roles + isolated Fleet-Scoped portals; Business+: up to 25 roles; per-device port filtering via `ATOLOA_WG_MESHCORE_EXPORTS`", "Flow rules enforced on every device; custom rules on higher plans"]
     - label: "Sign-in & Enterprise SSO"
       cells: ["Self-serve sign-up via Google or GitHub OAuth (invited or password-enabled accounts also support email/password with required 2FA for password admins); Business & Enterprise add OIDC & SAML 2.0 SSO (JIT & enforce-SSO)", "OIDC single sign-on on paid plans"]
     - label: "Proxy-Edge HTTPS URLs & custom domains"
@@ -103,7 +103,7 @@ how:
     - title: "Try ops ZeroTier does not include"
       text: "Open an `asciicast v2` recorded browser terminal, deploy a container with `/dev` host security allowlists, inspect PromQL telemetry with 32 MiB offline spool, and connect 38 MCP tools."
     - title: "Publish SSO Proxy-Edge or B2B2X portals"
-      text: "Expose a device web UI behind workspace SSO immediately, or start B2B2X customer delivery on Pro ({price:scale:month}/mo: 3 custom roles, PG 16 RLS portal, 2 custom domains)."
+      text: "Expose a device web UI behind workspace SSO immediately, or start B2B2X customer delivery on Pro ({price:scale:month}/mo: 3 custom roles, isolated fleet portal, 2 custom domains)."
 
 faq:
   - q: "Should I switch from ZeroTier to Atoloa?"
@@ -147,8 +147,8 @@ Business ({price:business:month}/mo: 25 roles, 10 domains, OIDC/SAML 2.0 SSO,
   Docker, and routers such as MikroTik and OpenWrt. Atoloa's desktop and mobile
   apps are in development.
 - **Packet-level flow rules.** Flow rules are enforced by sender and receiver
-  on every node. Atoloa focuses on workspace RBAC, B2B2X fleet-scoped portals
-  (PostgreSQL 16 RLS), and per-device port filtering via
+  on every node. Atoloa focuses on workspace RBAC, strictly isolated B2B2X
+  fleet-scoped portals, and per-device port filtering via
   `ATOLOA_WG_MESHCORE_EXPORTS`.
 
 ## What Atoloa adds
@@ -166,7 +166,7 @@ Business ({price:business:month}/mo: 25 roles, 10 domains, OIDC/SAML 2.0 SSO,
   protecting agent upgrades.
 - **MCP AI Ops, SSO Proxy-Edge & B2B2X portals.** All 38 MCP tools via OAuth 2.1
   with human approval on Free; SSO-gated Proxy-Edge URLs; starter B2B2X on Pro
-  ({price:scale:month}/mo: 3 custom roles, PG 16 RLS fleet portals, 2 custom
+  ({price:scale:month}/mo: 3 custom roles, isolated fleet portals, 2 custom
   domains); and full Business ({price:business:month}/mo: 25 roles, 10 domains,
   OIDC/SAML 2.0 SSO, 3 SIEM sinks, dedicated relay, 99.9% SLA).
 

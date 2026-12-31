@@ -1,11 +1,11 @@
 ---
 title: "Security"
 seoTitle: "Security — Zero-Trust Edge Fleet Architecture | Atoloa"
-description: "Zero-inbound-port edge security: on-device ML-DSA-65 keys, TLS 1.3 X25519MLKEM768, WireGuard ML-KEM-768, PG 16 RLS tenant isolation, MFA, SIEM, and SHA-256."
+description: "Zero-inbound-port edge security: on-device ML-DSA-65 keys, TLS 1.3 X25519MLKEM768, WireGuard ML-KEM-768, strict tenant & fleet isolation, MFA, SIEM, and SHA-256."
 lastmod: 2026-12-30
 eyebrow: "Security"
 heading: 'No inbound ports. <span class="gradient-text">Verifiable by design.</span>'
-lead: "Every control on this page is how Atoloa works today, from the agent on your device to the database behind the console."
+lead: "Every control on this page is how Atoloa works today, from the agent on your device to the control plane behind the console."
 heroCTA:
   secondary:
     text: "Security FAQ"
@@ -18,7 +18,7 @@ glance:
     - { label: "Device keys & TLS", text: "On-device ML-DSA-65 (NIST FIPS 204), 90-day CRL-checked certs, TLS 1.3 X25519MLKEM768" }
     - { label: "Accounts & MFA", text: "TOTP MFA required for Tenant Admins (password or Enterprise SSO; passwordless consumer OAuth exempted below Enterprise) and all Enterprise members" }
     - { label: "Audit", text: "Append-only control-plane, proxy, and MCP audit log; real-time SIEM on Business+" }
-    - { label: "Data", text: "PostgreSQL 16 RLS per tenant & fleet via non-owner role; secrets encrypted with AES-256-GCM" }
+    - { label: "Data", text: "Fail-closed multi-tenant & fleet data isolation at the storage layer; secrets encrypted with AES-256-GCM" }
 
 pillars:
   eyebrow: "Controls"
@@ -45,13 +45,13 @@ pillars:
         - "Enrollment tokens are single-use, or reusable for a set number of devices until they expire"
     - icon: "users"
       title: "Accounts, SSO & fleet-scoped RBAC"
-      text: "Tenant Admins who sign in with a password or Enterprise OIDC/SAML SSO must enable TOTP two-factor authentication (only passwordless consumer Google/GitHub OAuth admins below Enterprise are exempted); Enterprise requires TOTP MFA for every member. Pro unlocks starter B2B2X (up to 3 custom RBAC roles and fleet-scoped customer portals); Business and Enterprise add OIDC & SAML 2.0 SSO (DNS-verified domains, JIT provisioning, optional strict SSO enforcement) and up to 25 custom roles enforced via PostgreSQL 16 RLS through a non-owner application role."
+      text: "Tenant Admins who sign in with a password or Enterprise OIDC/SAML SSO must enable TOTP two-factor authentication (only passwordless consumer Google/GitHub OAuth admins below Enterprise are exempted); Enterprise requires TOTP MFA for every member. Pro unlocks starter B2B2X (up to 3 custom RBAC roles and fleet-scoped customer portals); Business and Enterprise add OIDC & SAML 2.0 SSO (DNS-verified domains, JIT provisioning, optional strict SSO enforcement) and up to 25 custom roles backed by fail-closed fleet isolation."
     - icon: "eye"
       title: "Audit & real-time SIEM streaming"
-      text: "API keys are hashed, shown once, and bound to a role. Control-plane changes, Proxy-Edge grants, and MCP tool calls write to an append-only audit log that the database refuses to edit or delete. Business and Enterprise stream audit events live to Splunk HEC, Datadog, Elastic NDJSON, and HMAC-signed webhooks."
+      text: "API keys are hashed, shown once, and bound to a role. Control-plane changes, Proxy-Edge grants, and MCP tool calls write to an immutable, append-only audit log that rejects edits and deletions. Business and Enterprise stream audit events live to Splunk HEC, Datadog, Elastic NDJSON, and HMAC-signed webhooks."
     - icon: "lock"
       title: "Data isolation, host policy & encryption"
-      text: "Every organization's rows and B2B2X fleet scopes are separated by PostgreSQL 16 Row-Level Security (RLS) enforced via a non-owner database role. Container host networking, bind mounts, and /dev paths are denied by default unless allowlisted by dual tenant/app Host Security Policies. Stored secrets use AES-256-GCM."
+      text: "Every organization and B2B2X customer fleet is separated by fail-closed, storage-enforced data isolation. Container host networking, bind mounts, and /dev paths are denied by default unless allowlisted by dual tenant/app Host Security Policies. Stored secrets use AES-256-GCM."
     - icon: "box"
       size: "full"
       title: "Verifiable releases and guarded upgrades"
@@ -76,9 +76,9 @@ faq:
   - q: "Can Atoloa's relays read my traffic?"
     a: "No. Relays never hold network private keys. They forward WireGuard ciphertext between enrolled peers and refuse any key that isn't enrolled."
   - q: "How are organizations and B2B2X customer fleets kept apart?"
-    a: "In the database itself: PostgreSQL 16 Row-Level Security (RLS) policies scope rows to their organization and, for fleet-scoped customer users, to their assigned fleet IDs (`app.fleet_scoped` and `app.allowed_fleet_ids`). The application connects with a non-owner role that cannot bypass RLS."
+    a: "Through fail-closed isolation enforced at both the control-plane and storage layers: every request is strictly scoped to its verified organization boundary and, for fleet-scoped customer members, restricted to their assigned fleets so unauthorized cross-tenant or cross-customer access is denied by default."
   - q: "What is in the audit log?"
-    a: "Control-plane changes — devices, members, roles, apps, rollouts, networks, alerts and more — plus device secret lookups, reverse-proxy grants/revocations and MCP tool calls, with who did it and when. The database rejects edits and deletions; entries are removed only by the retention job, after 7 days to 3 years depending on the plan."
+    a: "Control-plane changes — devices, members, roles, apps, rollouts, networks, alerts and more — plus device secret lookups, reverse-proxy grants/revocations and MCP tool calls, with who did it and when. Audit logs are immutable and append-only; entries are removed only by the retention job, after 7 days to 3 years depending on the plan."
   - q: "Is Atoloa SOC 2 or ISO 27001 certified?"
     a: "Not yet. This page lists the controls in place today."
   - q: "Does Atoloa support single sign-on?"

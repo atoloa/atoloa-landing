@@ -18,9 +18,9 @@ Atoloa 是面向边缘节点与 Linux 机群的零信任控制平面，以托管
 
 - **10 台活跃设备**（归档设备免费不占配额，P2P 点对点直连流量 100% 免费）
 - **全部 6 大内置插件默认启用**（`terminal`、`container`、`wireguard`、`telemetry`、`logs`、`proxy`）
-- **全部 38 个 MCP AI 运维工具**，默认由人工审批队列（`map_*`）守护写操作
+- **全部 38 个 MCP AI 运维工具**，默认由人工审批队列守护写操作
 
-首次登录后，系统会自动创建受 PostgreSQL 16 行级安全（RLS）隔离的租户工作区，预置 `Default` 集群、默认告警规则与管理员邮件通知渠道，并自动创建绑定该集群的 `Default Mesh` 网络（`100.64.0.0/16`）—— 不再需要手动逐一开启插件或从零新建网络。
+首次登录后，系统会自动创建严格隔离的多租户工作区，预置 `Default` 集群、默认告警规则与管理员邮件通知渠道，并自动创建绑定该集群的 `Default Mesh` 网络（`100.64.0.0/16`）—— 不再需要手动逐一开启插件或从零新建网络。
 
 ## 2. 一键接入首台设备
 
@@ -44,14 +44,14 @@ curl -fsSL https://api.atoloa.com/api/v1/agent/install.sh | CLAIM_TOKEN=<claim-t
 $env:CLAIM_TOKEN="<claim-token>"; irm https://api.atoloa.com/api/v1/agent/install.ps1 | iex
 ```
 
-`install.ps1` 会校验二进制 SHA-256 摘要、注册原生 Windows 服务 `AtoloaAgent` 并自动使用 `$env:CLAIM_TOKEN` 完成出站注册。由于 MeshCore 全程运行在用户态（`wireguard-go` + `gVisor netstack`），Windows 端无需额外安装内核 TUN 驱动。需要注意：容器编排与子网路由面向 Linux 宿主机，Windows 与 macOS Agent 主要提供远程接入与核心设备运维能力。
+`install.ps1` 会校验二进制 SHA-256 摘要、注册原生 Windows 服务 `AtoloaAgent` 并自动使用 `$env:CLAIM_TOKEN` 完成出站注册。由于 MeshCore 全程运行在用户态，Windows 端无需额外安装内核 TUN 驱动。需要注意：容器编排与子网路由面向 Linux 宿主机，Windows 与 macOS Agent 主要提供远程接入与核心设备运维能力。
 
 ## 3. 通过浏览器终端或 `atoloa-cli` 连接设备
 
 设备上线后，无需任何额外插件配置即可直接运维：
 
 - **可回放浏览器终端**：在设备详情页点击 **Terminal**，即可打开带 `asciicast v2` 会话录制的交互式终端。
-- **笔记本零配置 SSH 直连**：前往[下载页](/download/)安装 `atoloa-cli`。直接运行下方登录命令即可通过浏览器 RFC 8252 + PKCE `S256` 完成 Google / GitHub 账号登录（无图形界面机器可加 `--no-browser` 粘贴回调地址；密码账号支持 `--email`；CI / 自动化脚本可使用 `ATOLOA_API_KEY=skd_...` 配合 `--api-key`）：
+- **笔记本零配置 SSH 直连**：前往[下载页](/download/)安装 `atoloa-cli`。直接运行下方登录命令即可通过浏览器 RFC 8252 + PKCE `S256` 完成 Google / GitHub 账号登录（无图形界面机器可加 `--no-browser` 粘贴回调地址；密码账号支持 `--email`；CI / 自动化脚本可使用 `ATOLOA_API_KEY=<api-key>` 配合 `--api-key`）：
 
 ```bash
 atoloa-cli login --server https://api.atoloa.com

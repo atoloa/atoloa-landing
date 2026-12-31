@@ -12,13 +12,13 @@ image: "/images/blog/wireguard-mesh.svg"
 
 ## 纯用户态架构：无需内核模块与宿主 TUN 网卡
 
-新创建的 Atoloa 工作区会自动预置绑定 `Default` 集群的 `Default Mesh`（`100.64.0.0/16`）。在 Agent 与 CLI 内部，MeshCore 将 `wireguard-go`、`magicsock` 与进程内 `gVisor netstack`（`userspaceTUN`）融为一体，仅绑定临时 UDP 端口即可运行：
+新创建的 Atoloa 工作区会自动预置绑定 `Default` 集群的 `Default Mesh`（`100.64.0.0/16`）。在 Agent 与 CLI 内部，MeshCore 内嵌纯用户态 WireGuard 引擎与进程内 TCP/IP 协议栈，仅绑定临时 UDP 端口即可运行：
 
 1. **端侧本地生钥**：每台节点在本地生成独立 WireGuard 密钥对，私钥永远不离开设备。
 2. **自动分配 IP 与同步节点**：控制平面按集群子网分配无冲突覆盖网 IP，并自动同步对端公钥、AllowedIPs、DISCO 密钥与候选端点。
 3. **跨平台零内核依赖**：加解密与 TCP/IP 协议栈全在用户态闭环，无需加载内核模块或创建 OS TUN 网卡，即可在 Ubuntu、Debian、Jetson、树莓派、OpenWrt MIPS 路由器、macOS 与 Windows 上一致运行。
 
-这一设计也直接解释了一个重要的边界因果：**设备 A 上的普通本地程序不能直接向设备 B 的覆盖网 IP 发起 socket 拨号**，原因正是纯用户态运行不会创建宿主 TUN 网卡，也不会篡改宿主机系统路由表。实际访问通过 `atoloa-cli ssh`、`atoloa-cli network connect`（本地端口转发或 SOCKS5）、Proxy-Edge HTTPS 链接或浏览器终端完成；同时 Linux 网关支持通过零 root 用户态 SNAT（`AdvertisedRoutes`）转发整段现场局域网子网。
+这一设计也直接解释了一个重要的边界因果：**设备 A 上的普通本地程序不能直接向设备 B 的覆盖网 IP 发起 socket 拨号**，原因正是纯用户态运行不会创建宿主 TUN 网卡，也不会篡改宿主机系统路由表。实际访问通过 `atoloa-cli ssh`、`atoloa-cli network connect`（本地端口转发或 SOCKS5）、Proxy-Edge HTTPS 链接或浏览器终端完成；同时 Linux 网关支持通过零 root 用户态 SNAT 转发整段现场局域网子网。
 
 ## 全栈后量子加密防护
 

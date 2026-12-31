@@ -1,7 +1,7 @@
 ---
 title: "Atoloa"
 seoTitle: "Atoloa — 边缘设备管理、MCP AI 运维与客户门户"
-description: "零端口边缘设备管理与无公网 IP 远程访问控制平面。10 台活跃设备永久免费，内置录制终端、SSO 代理、38 个受控 MCP 工具与 RLS 客户门户。"
+description: "零端口边缘设备管理与无公网 IP 远程访问控制平面。10 台活跃设备永久免费，内置录制终端、SSO 代理、38 个受控 MCP 工具与多租户隔离客户门户。"
 lastmod: 2026-12-30
 aliases:
   - "/features/"
@@ -9,19 +9,19 @@ aliases:
 llmsFacts:
   - "Atoloa 是面向边缘设备管理、无公网 IP 远程访问、MCP AI 运维与 B2B2X 硬件交付的零入站端口控制平面，在 atoloa.com 以全球托管云服务提供（美元计价），Enterprise 年度合同支持私有化商业授权。"
   - "每台机器仅需一个只建立出站 mTLS 连接的轻量二进制（Linux amd64/arm64/armv7/mips*/mips64* 软浮点、macOS arm64/amd64、Windows amd64/arm64（原生 Windows 服务 AtoloaAgent 与 install.ps1）；Linux 具备 6 大插件完整能力，macOS launchd 与 Windows 支持核心管控、MeshCore、Proxy-Edge、遥测、文件日志与远程终端），0 入站端口、无需公网 IP、无需重刷系统镜像；官方二进制与 SHA-256 清单位于 dl.atoloa.com/latest/。"
-  - "新组织自动启用全部 6 大内置插件并创建绑定 Default 集群的 Default Mesh。MeshCore 为纯用户态 WireGuard（wireguard-go + 用户态网络栈），优先 NAT 打洞直连，失败经 Atoloa 自营 TCP 443 DERP 密文中继回退。P2P 直连流量 100% 免费不限量。"
+  - "新组织自动启用全部 6 大内置插件并创建绑定 Default 集群的 Default Mesh。MeshCore 为纯用户态 WireGuard（免内核模块、免宿主 TUN 网卡），优先 NAT 打洞直连，失败经 Atoloa 自营 TCP 443 DERP 密文中继回退。P2P 直连流量 100% 免费不限量。"
   - "Proxy-Edge 为单台设备的本地 Web 端口（device_port，如 127.0.0.1:8080）签发可撤销 HTTPS 链接，支持公开、组织成员 SSO 或邮箱白名单三种鉴权：免费版含临时链接（≤24h、最多 2 端口），Starter 起含永久不限端口链接，CNAME 校验自定义域名（ACME 自动 TLS 或自有证书）在 Pro（2 个）、Business（10 个）与 Enterprise（100 个）开放。"
-  - "Model Context Protocol（MCP）AI 运维全套餐（含免费版）通过 OAuth 2.1（RFC 9728）开放全部 38 个内置工具。免费版所有写操作（含 API Key 调用）强制进入控制台人工审批队列（审批 ID 前缀 map_）；Starter 起支持可配置自动写入策略。PromQL 强制改写限定在调用者组织与集群范围，每次调用记入只可追加审计日志。"
-  - "B2B2X 多客户交付与企业治理：多设备集群级隔离门户运行在 console.atoloa.com，由非属主应用角色通过 PostgreSQL 16 行级安全（RLS）强制执行。Pro（$119/月）开放入门级 B2B2X（最多 3 个自定义 RBAC 角色与集群隔离门户 + 2 个自定义 Proxy-Edge 域名）；Business（$349/月）与 Enterprise（$11,988/年）升级至最多 25 个自定义角色（权限上限 tenant_admin）、10/100 个自定义域名、OIDC & SAML 2.0 SSO（DNS 校验域名、JIT 开通、可选强制 SSO）以及实时 SIEM 审计流推送（3/20 个目标：Splunk HEC、Datadog、Elastic NDJSON、HMAC 签名 Webhook）。"
+  - "Model Context Protocol（MCP）AI 运维全套餐（含免费版）通过 OAuth 2.1（RFC 9728）开放全部 38 个内置工具。免费版所有写操作（含 API Key 调用）强制进入控制台人工审批队列；Starter 起支持可配置自动写入策略。PromQL 强制改写限定在调用者组织与集群范围，每次调用记入只可追加审计日志。"
+  - "B2B2X 多客户交付与企业治理：多设备集群级隔离门户运行在 console.atoloa.com，在控制平面与存储层实施默认拒绝（Fail-Closed）的多租户与集群隔离。Pro（$119/月）开放入门级 B2B2X（最多 3 个自定义 RBAC 角色与集群隔离门户 + 2 个自定义 Proxy-Edge 域名）；Business（$349/月）与 Enterprise（$11,988/年）升级至最多 25 个自定义角色（权限上限组织管理员）、10/100 个自定义域名、OIDC & SAML 2.0 SSO（DNS 校验域名、JIT 开通、可选强制 SSO）以及实时 SIEM 审计流推送（3/20 个目标：Splunk HEC、Datadog、Elastic NDJSON、HMAC 签名 Webhook）。"
   - "容器发布支持租户级与应用级双层强制宿主安全策略白名单（host 网络、绑定挂载路径与 /dev 设备路径），先拉取新镜像再停旧容器、启动失败自动恢复旧容器；Agent 升级配有独立 180 秒抗变砖自动回滚看门狗。"
   - "弱网抗性与可观测性：32 MiB 本地磁盘离线缓冲同时暂存遥测与日志；支持 PromQL 仪表盘、实时 journald/文件日志流、asciicast v2 终端会话录制与邮件/Slack/Webhook 告警。"
-  - "安全：出站 mTLS 1.3 优先 TLS 1.3 X25519MLKEM768，本机生成 ML-DSA-65（NIST FIPS 204）密钥与 90 天 CRL 核验短证书，MeshCore 默认协商 X25519 + ML-KEM-768；PostgreSQL 16 RLS 非属主角色租户与集群隔离；AES-256-GCM 密钥加密；只可追加审计日志；全量公布 SHA-256、GitHub Release Cosign OIDC 签名与 SBOM。桌面与移动端客户端仍在开发中（当前提供浏览器控制台与支持浏览器 OAuth 登录的 atoloa-cli）。"
+  - "安全：出站 mTLS 1.3 优先 TLS 1.3 X25519MLKEM768，本机生成 ML-DSA-65（NIST FIPS 204）密钥与 90 天 CRL 核验短证书，MeshCore 默认协商 X25519 + ML-KEM-768；默认拒绝的多租户与集群强隔离；AES-256-GCM 密钥加密；不可篡改的只可追加审计日志；全量公布 SHA-256、GitHub Release Cosign OIDC 签名与 SBOM。桌面与移动端客户端仍在开发中（当前提供浏览器控制台与支持浏览器 OAuth 登录的 atoloa-cli）。"
   - "全球公开美元套餐（USD）：Free 永久免费（10 台活跃设备、归档免费、2 席位、6 台个人机器、6 大插件、38 MCP 人工审批）、Starter {price:starter:month}/月（30 台、5 席位、永久 Proxy-Edge、MCP 自动策略）、Pro {price:scale:month}/月（100 台、15 席位、入门 B2B2X 含 3 自定义角色与门户 + 2 自定义域名、90 天审计、日志与审计导出）、Business {price:business:month}/月（300 台、40 席位、OIDC/SAML SSO、25 自定义角色与 B2B2X 门户、10 自定义域名、3 SIEM 目标、专属中继、99.9% SLA）、Enterprise {price:enterprise:year}/年（1,000 台、100 席位、全员强制 MFA、3 年审计、100 自定义域名、20 SIEM 目标、支持私有化授权）。额外设备加购：{addon:starter} / {addon:scale} / {addon:business}。"
 
 hero:
   eyebrow: "边缘设备管理 // MCP AI 运维与 B2B2X 客户门户"
   title: '零端口接管边缘机群：<br><span class="gradient-text">受控 AI 运维</span>，或直接交付客户门户。'
-  lead: "<strong>一个轻量二进制，0 入站端口，不重刷系统——面向边缘设备管理与无公网 IP 远程访问的一体化控制平面。</strong>10 台 Linux、macOS 或 Windows 活跃设备永久免费，内置录制终端与 38 个受审批护栏约束的 <strong>MCP</strong> 工具；或直接交付基于 PG 16 RLS 的 <strong>B2B2X</strong> 独立客户门户、自定义域名与企业 SSO/SIEM。"
+  lead: "<strong>一个轻量二进制，0 入站端口，不重刷系统——面向边缘设备管理与无公网 IP 远程访问的一体化控制平面。</strong>10 台 Linux、macOS 或 Windows 活跃设备永久免费，内置录制终端与 38 个受审批护栏约束的 <strong>MCP</strong> 工具；或直接交付严格隔离的 <strong>B2B2X</strong> 独立客户门户、自定义域名与企业 SSO/SIEM。"
   primary: "10 台活跃永久免费"
   secondary:
     text: "预约 15 分钟交付试点"
@@ -32,7 +32,7 @@ hero:
     - code: "02 // AI 运维可控审批"
       text: "全部 38 个 MCP 工具免费开放，写操作默认进入控制台人工审批队列"
     - code: "03 // B2B2X 客户门户"
-      text: "PG 16 RLS 集群级隔离、Pro 起自定义域名、Business+ 企业 SSO 与 SIEM"
+      text: "集群级强隔离门户、Pro 起自定义域名、Business+ 企业 SSO 与 SIEM"
   sonar:
     header: "ATOLL_SONAR // 东北单向出站"
     status: "在线 · 0 开放端口"
@@ -48,7 +48,7 @@ hero:
         meta: "Ollama · MCP"
         badge: "38 MCP · HITL"
         badgeTone: ""
-        text: "<strong>ai-box-01：</strong>本地模型保持绑定 127.0.0.1。Claude Code 或 Cursor 经 OAuth 2.1 接入 MCP——只读实时执行，写操作进入人工审批队列（<code>map_...</code>），全量记入审计。"
+        text: "<strong>ai-box-01：</strong>本地模型保持绑定 127.0.0.1。Claude Code 或 Cursor 经 OAuth 2.1 接入 MCP——只读实时执行，写操作进入人工审批队列，全量记入审计。"
       - name: "gw-saopaulo"
         meta: "ARM64 · 4G"
         badge: "TCP 443 DERP · SUBNET"
@@ -56,9 +56,9 @@ hero:
         text: "<strong>gw-saopaulo：</strong>运营商 CGNAT 阻断 UDP 时自动经 Atoloa 自营 DERP 走 TCP 443 密文回退，并以纯用户态零 root 子网路由接入现场 PLC 与摄像头。"
       - name: "robot-cust-07"
         meta: "B2B2X · 门户"
-        badge: "RLS · CUSTOM TLS"
+        badge: "SCOPED · CUSTOM TLS"
         badgeTone: "cyan"
-        text: "<strong>robot-cust-07：</strong>归属 Acme 客户专属集群范围，客户通过 Okta SSO 登录 <code>console.atoloa.com</code>（PG 16 RLS 隔离），并通过 <code>robot07.acme-robots.com</code> 直达单机面板。"
+        text: "<strong>robot-cust-07：</strong>严格限定在 Acme 客户专属集群范围内，客户通过 Okta SSO 登录 <code>console.atoloa.com</code> 隔离门户，并通过 <code>robot07.acme-robots.com</code> 直达单机面板。"
       - name: "edge-berlin-12"
         meta: "集群 · 策略"
         badge: "HOST POLICY · 180S WD"
@@ -97,21 +97,21 @@ audiences:
       simBadgeClass: "tag-warn"
       rows:
         - { key: "调用客户端", val: "Claude Code · 工作区运维员", color: "#9aa7ba" }
-        - { key: "申请动作", val: 'deployments.create(app_id="app_edge01", version_id="ver_241", group_id="flt_prod")', color: "#22d3ee" }
+        - { key: "申请动作", val: 'deployments.create(app="vision-agent", version="v2.4.1", fleet="prod-eu")', color: "#22d3ee" }
         - { key: "PromQL 租户隔离", badge: "已锁定当前组织", badgeClass: "tag-ok" }
         - { key: "执行状态", badge: "等待人工批准 / 拒绝", badgeClass: "tag-warn" }
       codeBlock:
         - '<span class="c"># 无需把生产 Root SSH 密钥交给大模型：</span>'
-        - '<span class="k">POST</span> /api/v1/mcp -> 入队 <span class="s">map_8xk2...</span> -> audit_logs'
+        - '<span class="k">POST</span> /api/v1/mcp -> <span class="s">进入人工审批队列</span> -> 不可篡改审计'
     - code: "02 // 硬件交付与多客户门户"
       tab: "硬件、机器人与私有化交付"
       tabSub: "独立客户门户 · 自定义域名 · OIDC/SAML SSO · SIEM"
-      kicker: "硬件交付与多客户门户 // 数据库层隔离就绪"
+      kicker: "硬件交付与多客户门户 // 多客户底层隔离就绪"
       title: "不自己造控制平面，直接给每个客户交付独立运维门户"
       text: "向出海或企业买家交付边缘网关、AI 盒子或机器人？Pro 档即可启用 <strong>3 个自定义角色与集群隔离门户（运行于 console.atoloa.com）+ 2 个单机自定义域名</strong>；升级 Business 解锁 25 个角色、10 个自定义域名、Okta/Entra SSO 与实时 SIEM 外发。"
       points:
         - title: "B2B2X 集群级客户门户"
-          text: "多设备门户运行在 console.atoloa.com，由 PG 16 RLS 隔离（Pro 含 3 角色，Business+ 最多 25 角色）。"
+          text: "多设备门户运行在 console.atoloa.com，底层默认拒绝强隔离（Pro 含 3 角色，Business+ 最多 25 角色）。"
         - title: "自定义 Proxy-Edge 域名"
           text: "将单台设备的本地 Web 端口（127.0.0.1:8080）绑定自有域名与 ACME/自有证书（Pro 2 · Biz 10 · Ent 100）。"
         - title: "OIDC 与 SAML 2.0 SSO"
@@ -126,7 +126,7 @@ audiences:
         text: "查看 B2B2X 客户门户方案"
         url: "/solutions/b2b2x-customer-portals/"
       simHead: "B2B2X 客户门户 // 买家：ACME ROBOTICS"
-      simBadge: "PG 16 RLS 隔离"
+      simBadge: "集群级强隔离"
       simBadgeClass: "tag-ok"
       rows:
         - { key: "多设备客户门户", val: "console.atoloa.com · fleet:acme-eu-west（42 台）", color: "#34d399" }
@@ -134,8 +134,8 @@ audiences:
         - { key: "企业身份源", badge: "SAML 2.0 · OKTA 已验签", badgeClass: "tag-ok" }
         - { key: "实时审计外发", badge: "DATADOG + SPLUNK HEC", badgeClass: "tag-sky" }
       codeBlock:
-        - '<span class="c">-- 由 PostgreSQL 16 RLS（非属主应用角色）强制执行：</span>'
-        - '<span class="k">app.fleet_scoped</span> = <span class="s">true</span> · <span class="k">app.allowed_fleet_ids</span> = <span class="s">''flt_acme_eu''</span>'
+        - '<span class="c"># 服务端底层强制执行默认拒绝的集群隔离：</span>'
+        - '<span class="k">scope</span> = <span class="s">fleet-only</span> · <span class="k">allowed_fleets</span> = <span class="s">acme-eu-west</span>'
 
 incidents:
   eyebrow: "现场对比 · 拼凑 5 套工具 vs 1 个二进制"
@@ -147,13 +147,13 @@ incidents:
       failLabel: "端口映射与内核 VPN 的死胡同"
       failText: "CGNAT 没有公网 IP 可映射；裁剪版内核装不上 WireGuard 模块；反向 SSH 跳板机悄悄断连无人知晓。"
       winLabel: "Atoloa MeshCore 优势"
-      winText: "纯用户态 wireguard-go 优先 P2P 打洞直连（流量 100% 免费不限量），失败自动回退 Atoloa TCP 443 DERP 密文中继；单台网关可零 root 用户态子网路由整片局域网。"
+      winText: "纯用户态 WireGuard 优先 P2P 打洞直连（流量 100% 免费不限量），失败自动回退 Atoloa TCP 443 DERP 密文中继；单台网关可零 root 用户态子网路由整片局域网。"
     - id: "场景 02 // Web 面板暴露与客户交付"
       title: "需要把设备 Web 界面或运维门户安全交付给买家，并挂上自有域名"
       failLabel: "ngrok、frp 与纯 VPN 的短板"
       failText: "公网隧道把未鉴权面板暴露给扫描器；纯 VPN 要求非技术客户安装客户端，还要手动维护脆弱的 ACL 规则。"
       winLabel: "Atoloa Proxy-Edge + B2B2X 优势"
-      winText: "一键为设备本地端口签发受 SSO 或邮箱白名单保护的 HTTPS 链接（免费版临时 ≤24h，Starter 起永久）；Pro 起支持绑定单机自定义域名（ACME/自有证书）并在 console.atoloa.com 交付 PG 16 RLS 集群隔离门户，Business+ 进一步解锁 OIDC/SAML SSO。"
+      winText: "一键为设备本地端口签发受 SSO 或邮箱白名单保护的 HTTPS 链接（免费版临时 ≤24h，Starter 起永久）；Pro 起支持绑定单机自定义域名（ACME/自有证书）并在 console.atoloa.com 交付严格隔离的集群客户门户，Business+ 进一步解锁 OIDC/SAML SSO。"
     - id: "场景 03 // 硬件设备访问与高风险升级"
       title: "边缘容器需要受控访问 /dev，同时一次失败更新绝不能拖垮 80 个现场"
       failLabel: "非黑即白方案的两难"
@@ -199,7 +199,7 @@ agent:
       text: "一键生成公开、成员 SSO 或邮箱白名单链接；Pro 起解锁 ACME/自有证书单机自定义域名。"
   deployTag: "DEPLOY IN 1 COMMAND"
   deployTitle: "适配你手头已有的全部硬件"
-  deployText: "提供 Linux（amd64 · arm64 · armv7 · mips/mipsle · mips64/mips64le 软浮点）、macOS（arm64 · amd64）、Windows（amd64 · arm64）与 Docker 静态 Go 二进制。安装脚本自动配置 systemd、SysV、OpenWrt procd、macOS launchd 或原生 Windows 服务（AtoloaAgent）。Linux 具备 6 大插件完整能力；Windows 容器命名管道与 ConPTY 缩放持续完善中。"
+  deployText: "提供 Linux（amd64 · arm64 · armv7 · mips/mipsle · mips64/mips64le 软浮点）、macOS（arm64 · amd64）、Windows（amd64 · arm64）与 Docker 单一静态二进制。安装脚本自动配置 systemd、SysV、OpenWrt procd、macOS launchd 或原生 Windows 服务（AtoloaAgent）。Linux 具备 6 大插件完整能力；Windows 容器命名管道与 ConPTY 缩放持续完善中。"
   install:
     label: "INSTALL // 单机认领或集群批量注册令牌"
     copy: "复制命令"
@@ -210,7 +210,7 @@ agent:
       text: "OAuth 2.1 + 人工审批队列"
     - title: "atoloa-cli"
       text: "浏览器 OAuth · SSH 与 SOCKS5"
-    - title: "REST & ConnectRPC"
+    - title: "REST 与 RPC API"
       text: "作用域 API Key 与 RBAC"
     - title: "SIEM & Webhooks"
       text: "Splunk、Datadog、Elastic"
@@ -258,15 +258,15 @@ workbench:
       simBadge: "38 工具 · 全量审计"
       simBadgeClass: "tag-ok"
       rows:
-        - { key: "工具调用", val: 'commands.send(device_id="dev_gpu01", command_type="reboot")', color: "#22d3ee" }
+        - { key: "工具调用", val: 'commands.send(device="gpu-box-01", command_type="reboot")', color: "#22d3ee" }
         - { key: "免费版策略", badge: "强制人工审批锁定", badgeClass: "tag-warn" }
         - { key: "Starter 及以上", badge: "支持可配置自动策略", badgeClass: "tag-sky" }
       code:
-        - '<span class="c"># 审批单 map_8xk2... 经管理员 alice@acme.com 批准后执行</span>'
-        - '<span class="s">✓</span> audit_logs.append(actor=oauth:claude, approval=map_8xk2..., result=ok)'
+        - '<span class="c"># 审批单经管理员 alice@acme.com 批准后执行</span>'
+        - '<span class="s">✓</span> 已写入不可篡改审计（actor=oauth:claude, status=approved, result=ok）'
     - tab: "自定义域名代理 & B2B2X 门户"
       title: "隔离每个客户的设备集群，并为单机面板挂上自有域名"
-      text: "在 <code>console.atoloa.com</code> 通过 PostgreSQL 16 RLS 为每位买家交付多设备<strong>集群隔离门户</strong>；同时将单台设备的本地 HTTP 界面（127.0.0.1:8080）绑定到 CNAME 校验的<strong>自定义 Proxy-Edge 域名</strong>（ACME 自动 TLS 或加密自有证书）。Pro 起开放 3 角色 + 2 域名，Business+ 升级至 25 角色、10 域名、OIDC/SAML SSO 与 3 SIEM。"
+      text: "在 <code>console.atoloa.com</code> 为每位买家交付严格隔离的多设备<strong>集群级客户门户</strong>；同时将单台设备的本地 HTTP 界面（127.0.0.1:8080）绑定到 CNAME 校验的<strong>自定义 Proxy-Edge 域名</strong>（ACME 自动 TLS 或加密自有证书）。Pro 起开放 3 角色 + 2 域名，Business+ 升级至 25 角色、10 域名、OIDC/SAML SSO 与 3 SIEM。"
       facts:
         - "免费版含临时 Proxy-Edge 链接（≤24h · 2 端口）与 SSO 保护；Starter 起永久不限端口"
         - "Pro 含入门级 B2B2X：最多 3 个自定义角色与集群门户 + 2 个单机自定义域名"
@@ -279,7 +279,7 @@ workbench:
       simBadgeClass: "tag-ok"
       rows:
         - { key: "单机端口绑定", val: "robot-cust-07 -> 127.0.0.1:8080", color: "#34d399" }
-        - { key: "多设备客户门户", val: "console.atoloa.com · PG 16 RLS（仅 Acme）", color: "#22d3ee" }
+        - { key: "多设备客户门户", val: "console.atoloa.com · 集群级隔离（仅 Acme）", color: "#22d3ee" }
         - { key: "访问鉴权", badge: "成员 SSO / 邮箱白名单 · BIZ+ 含 OIDC/SAML", badgeClass: "tag-sky" }
     - tab: "容器发布 & 宿主安全策略"
       title: "不刷系统镜像，在受控白名单下安全访问硬件"
@@ -331,7 +331,7 @@ compareMatrix:
       cells: ["yes", "part", "part", "yes"]
     - label: "38 个 MCP AI 运维工具 + 审批队列"
       cells: ["yes", "part", "no", "part"]
-    - label: "B2B2X 集群级客户门户（PG RLS）"
+    - label: "B2B2X 集群级隔离客户门户"
       cells: ["yes", "no", "part", "no"]
     - label: "自定义域名 SSO 代理（ACME / 自有证书）"
       cells: ["yes", "no", "no", "part"]
@@ -351,22 +351,22 @@ compareMatrix:
     - { path: "/compare" }
 
 security:
-  eyebrow: "VERIFIABLE ZERO TRUST · 每一条都在生产代码运行"
-  title: "不开入站端口，隔离直达 PostgreSQL 行级。"
-  lead: "不编造可用性数字，不虚构未取得认证。下面每一项安全机制均已在生产代码上线并有测试覆盖。"
+  eyebrow: "VERIFIABLE ZERO TRUST · 生产环境实际运行"
+  title: "不开入站端口，租户与客户集群底层强隔离。"
+  lead: "不编造可用性数字，不虚构未取得认证。下面每一项安全机制均已在生产环境上线运行。"
   items:
     - code: "01 // ZERO INBOUND + PQC"
       title: "ML-DSA-65 + TLS 1.3 X25519MLKEM768"
       text: "Agent 仅主动外连，设备端生成后量子密钥与 90 天短证书，每次握手核验吊销列表 CRL。"
-    - code: "02 // PG 16 RLS"
+    - code: "02 // 多租户隔离"
       title: "租户与 B2B2X 集群双层隔离"
-      text: "组织边界与客户可见集群范围均在 PostgreSQL 16 内由非属主应用角色经行级安全策略强制执行。"
+      text: "组织边界与客户可见集群范围均在控制平面与底层存储实施默认拒绝（Fail-Closed）强隔离。"
     - code: "03 // OIDC & SAML 2.0 SSO"
       title: "企业身份集成与 JIT 开通"
       text: "DNS 验证邮箱域名、AEAD 加密 OIDC 密钥、验签 SAML 2.0 断言，支持强制 SSO 模式。"
     - code: "04 // APPEND-ONLY + SIEM"
       title: "实时审计流外发"
-      text: "数据库触发器禁止篡改/删除审计记录；Business+ 支持实时推送 Splunk、Datadog、Elastic 与 Webhook。"
+      text: "存储层强制执行不可篡改、只可追加的审计日志；Business+ 支持实时推送 Splunk、Datadog、Elastic 与 Webhook。"
     - code: "05 // CONTAINER HOST POLICY"
       title: "双层强制容器硬件白名单"
       text: "host 网络、绑定挂载与 /dev 路径默认禁止，并由租户策略与应用白名单双重核验放行。"
@@ -413,7 +413,7 @@ faq:
   - q: "和 Tailscale、ZeroTier、NetBird 有什么本质区别？"
     a: "Tailscale 解决网络连通层，Atoloa 提供完整的边缘设备管理控制平面。除纯用户态 WireGuard 组网（P2P 直连免费、TCP 443 DERP 兜底）外，Atoloa 将录制浏览器终端、带自定义域名的 SSO Proxy-Edge、支持宿主安全策略的容器发布、32 MiB 断网缓冲（遥测与日志）、38 个受控 MCP 工具与 B2B2X 客户门户集成进同一个控制平面。桌面与手机客户端仍在开发中，笔记本和手机继续用原有 VPN，Linux 集群交给 Atoloa。"
   - q: "能直接用来给多个付费客户交付独立隔离的门户（B2B2X）吗？"
-    a: "可以。多设备集群级客户门户运行在 `console.atoloa.com`，由 PostgreSQL 16 行级安全（RLS）严格隔离客户可见范围；自定义 Proxy-Edge 域名用于为单台设备的本地 Web 端口（如 `robot07.acme-robots.com -> 127.0.0.1:8080`）提供自有域名 HTTPS 入口。Pro（{price:scale:month}/月）起开放最多 3 个自定义 RBAC 角色与 2 个自定义域名；Business（{price:business:month}/月）与 Enterprise 扩展至最多 25 个角色、10/100 个自定义域名、OIDC/SAML 2.0 SSO 与 3/20 个 SIEM 目标。详见[B2B2X 客户门户方案](/solutions/b2b2x-customer-portals/)。"
+    a: "可以。多设备集群级客户门户运行在 `console.atoloa.com`，在控制平面与存储层实施默认拒绝的客户范围隔离；自定义 Proxy-Edge 域名用于为单台设备的本地 Web 端口（如 `robot07.acme-robots.com -> 127.0.0.1:8080`）提供自有域名 HTTPS 入口。Pro（{price:scale:month}/月）起开放最多 3 个自定义 RBAC 角色与 2 个自定义域名；Business（{price:business:month}/月）与 Enterprise 扩展至最多 25 个角色、10/100 个自定义域名、OIDC/SAML 2.0 SSO 与 3/20 个 SIEM 目标。详见[B2B2X 客户门户方案](/solutions/b2b2x-customer-portals/)。"
   - q: "需要像 balena 一样重刷 OS 吗？容器能访问 /dev 吗？"
     a: "不需要重刷系统——直接在现有 Ubuntu、Debian、Jetson、树莓派、OpenWrt、Docker、macOS 或 Windows 上装一个二进制即可。相比完全禁止硬件访问的刚性方案，双层强制容器宿主安全策略允许管理员按租户和应用精细放行 host 网络、挂载目录与 /dev 路径。"
   - q: "免费版也能用全部 38 个 MCP AI 运维工具吗？"

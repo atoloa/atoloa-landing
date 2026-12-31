@@ -45,7 +45,7 @@ pillars:
       points:
         - "希望单个出站 Agent 同时带来录制浏览器终端、带宿主安全策略的容器部署、实时日志、遥测、32 MiB 断网缓冲与告警"
         - "希望永久免费版就开放全部 38 个经 OAuth 2.1 接入且受人工审批队列保护的宿主机 MCP 工具"
-        - "需要向付费买家交付 B2B2X 集群级客户门户（PG 16 RLS）与自定义 Proxy-Edge 域名——Pro（{price:scale:month}/月）即开放 3 自定义角色 + 2 域名，Business（{price:business:month}/月）升级至 25 角色、10 域名、OIDC/SAML SSO、3 个 SIEM 目标、专属中继与 99.9% SLA"
+        - "需要向付费买家交付严格隔离的 B2B2X 集群级客户门户与自定义 Proxy-Edge 域名——Pro（{price:scale:month}/月）即开放 3 自定义角色 + 2 域名，Business（{price:business:month}/月）升级至 25 角色、10 域名、OIDC/SAML SSO、3 个 SIEM 目标、专属中继与 99.9% SLA"
         - "希望按活跃设备计费（10 台永久免费、归档免费、P2P 直连流量免费），而不是按人头付费"
 
 compare:
@@ -66,7 +66,7 @@ compare:
     - label: "系统级自动域名解析（MagicDNS）"
       cells: ["不支持（目前可在控制台和 `atoloa-cli` 中按设备名访问）", "yes"]
     - label: "网络与集群访问策略"
-      cells: ["Pro 起支持入门 B2B2X（3 自定义 RBAC 角色 + PG 16 RLS 集群级门户），Business+ 升级至 25 角色；设备侧支持 `ATOLOA_WG_MESHCORE_EXPORTS` 端口过滤", "策略文件中的 ACL 与 grants（支持标签），以及 Tailscale PAM 特权访问管理"]
+      cells: ["Pro 起支持入门 B2B2X（3 自定义 RBAC 角色 + 集群级隔离门户），Business+ 升级至 25 角色；设备侧支持 `ATOLOA_WG_MESHCORE_EXPORTS` 端口过滤", "策略文件中的 ACL 与 grants（支持标签），以及 Tailscale PAM 特权访问管理"]
     - label: "无人值守接入"
       cells: ["一次性认领令牌与可复用集群注册令牌（新组织自动创建 Default Mesh）", "Auth key"]
     - label: "浏览器终端与特权访问"
@@ -123,7 +123,7 @@ how:
     - title: "实测 VPN 之外的集群运维"
       text: "无需配置 `sshd` 即可打开录制浏览器终端、实时跟踪 journald 日志、按标签发布容器，并将 Claude Code 或 Cursor 接入全部 38 个 MCP 工具。"
     - title: "发布 SSO Proxy-Edge 或客户门户"
-      text: "在免费版/Starter 签发受 SSO 保护的设备 Web 入口，或在 Pro（{price:scale:month}/月）验证入门级 B2B2X（3 自定义角色、PG 16 RLS 门户与 2 自定义域名）。"
+      text: "在免费版/Starter 签发受 SSO 保护的设备 Web 入口，或在 Pro（{price:scale:month}/月）验证入门级 B2B2X（3 自定义角色、集群级隔离门户与 2 自定义域名）。"
 
 faq:
   - q: "要不要从 Tailscale 换到 Atoloa？"
@@ -161,7 +161,7 @@ Atoloa 专为端到端运维 Linux 机器而设计：提供全栈后量子加密
 - **录制浏览器终端。** 走 Agent 出站 mTLS 连接，按角色授予浏览器终端权限，自动以 `asciicast v2` 格式录制，设备上无需配置 SSH。
 - **容器部署与宿主安全策略。** 按标签部署容器镜像——Agent 先拉取新镜像再停旧容器，新容器启动失败时自动重启旧容器。租户与应用双层强制的宿主安全策略允许管理员精细放行 host 网络、绑定挂载与 `/dev` 设备路径，同时守住集群安全边界。
 - **免费版开放全部 38 个宿主机 MCP AI 运维工具。** 通过 OAuth 2.1（RFC 9728）接入 Claude Code 或 Cursor。区别于纯网络层 MCP，Atoloa 覆盖容器、发布、命令、影子、日志与租户隔离 PromQL 等 38 个宿主机运维工具；免费版写操作进入控制台人工审批队列，Starter 及以上支持可配置自动策略。
-- **Pro 起开放 B2B2X 客户门户与自定义域名。** Pro（{price:scale:month}/月）解锁入门级 B2B2X（3 个自定义 RBAC 角色 + PostgreSQL 16 RLS 集群级客户门户 + 2 个自定义 Proxy-Edge 域名）；Business（{price:business:month}/月）升级至 25 个自定义角色、10 个自定义域名、OIDC/SAML 2.0 SSO、3 个实时 SIEM 审计目标、专属中继与 99.9% SLA。
+- **Pro 起开放 B2B2X 客户门户与自定义域名。** Pro（{price:scale:month}/月）解锁入门级 B2B2X（3 个自定义 RBAC 角色 + 集群级隔离客户门户 + 2 个自定义 Proxy-Edge 域名）；Business（{price:business:month}/月）升级至 25 个自定义角色、10 个自定义域名、OIDC/SAML 2.0 SSO、3 个实时 SIEM 审计目标、专属中继与 99.9% SLA。
 - **遥测、日志、32 MiB 缓冲与 180 秒看门狗。** 可配采集间隔的 CPU、内存、磁盘与网络遥测（60s / 30s / 10s）、PromQL 仪表盘、实时 journald/文件日志、邮件/Slack/Webhook 告警、32 MiB 本地磁盘离线缓冲，且升级过程配备 180 秒抗变砖自动回滚看门狗。
 
 ## 两者一起用

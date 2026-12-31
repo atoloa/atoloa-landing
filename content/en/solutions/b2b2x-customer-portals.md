@@ -2,14 +2,14 @@
 title: "B2B2X customer portals for hardware & OEM fleets"
 linkTitle: "B2B2X customer portals"
 seoTitle: "B2B2X Customer Portals for Hardware & Edge Fleets | Atoloa"
-description: "Deliver isolated B2B2X customer portals for robots, AI boxes, and gateways using PG 16 RLS, custom device domains, OIDC/SAML SSO, and real-time SIEM."
+description: "Deliver isolated B2B2X customer portals for robots, AI boxes, and gateways with fail-closed fleet isolation, custom domains, OIDC/SAML SSO, and SIEM."
 icon: "users"
 weight: 1
 date: 2026-12-30
 lastmod: 2026-12-30
 eyebrow: "B2B2X Hardware & OEM Delivery"
 heading: 'Ship isolated customer portals — <span class="gradient-text">without building a control plane.</span>'
-lead: "Shipping industrial gateways, robots, or edge AI appliances to enterprise buyers? Isolate each buyer's fleet inside PostgreSQL 16 Row-Level Security on console.atoloa.com, bind individual device web UIs to custom domains, and check off OIDC/SAML SSO and SIEM in one afternoon."
+lead: "Shipping industrial gateways, robots, or edge AI appliances to enterprise buyers? Give each buyer a strictly isolated fleet portal on console.atoloa.com, bind individual device web UIs to custom domains, and check off OIDC/SAML SSO and SIEM in one afternoon."
 heroCTA:
   secondary:
     text: "Book 15-min Fleet Pilot"
@@ -18,7 +18,7 @@ heroCTA:
 glance:
   title: "At a glance"
   rows:
-    - { label: "Multi-device portals", text: "Fleet-Scoped portals on `console.atoloa.com` isolated by PostgreSQL 16 RLS (non-owner role)" }
+    - { label: "Multi-device portals", text: "Fleet-Scoped portals on `console.atoloa.com` with fail-closed multi-tenant and fleet isolation" }
     - { label: "Custom domains", text: "CNAME-verified Proxy-Edge HTTPS domains for single device web ports (`device_port`, ACME or BYO TLS)" }
     - { label: "Starter B2B2X (Pro)", text: "{price:scale:month}/mo — up to 3 custom RBAC roles & fleet portals + 2 custom domains (100 active devices)" }
     - { label: "Enterprise Delivery (Business)", text: "{price:business:month}/mo — up to 25 custom roles, 10 custom domains, OIDC/SAML 2.0 SSO, 3 SIEM sinks, 99.9% SLA" }
@@ -38,21 +38,21 @@ problem:
     - kicker: "Field fragility"
       title: "On-site networks block inbound ports"
       text: "Factory floors, hospitals, and retail stores sit behind CGNAT and TCP-443-only firewalls, and you cannot ask customers to reflash hardware with a proprietary OS."
-  answer: "Atoloa puts database-enforced PostgreSQL 16 RLS fleet portals, custom Proxy-Edge device domains, OIDC/SAML 2.0 SSO, and real-time SIEM on top of one outbound-only Linux/macOS/Windows agent."
+  answer: "Atoloa puts strictly isolated fleet-scoped customer portals, custom Proxy-Edge device domains, OIDC/SAML 2.0 SSO, and real-time SIEM on top of one outbound-only Linux/macOS/Windows agent."
 
 pillars:
   eyebrow: "What ships in production today"
-  title: "Clear isolation boundaries from database row to device port"
-  lead: "No black-box magic or vague white-label promises — here is the exact architecture your security team and buyers can verify."
+  title: "Clear isolation boundaries from customer workspace to device port"
+  lead: "No black-box magic or vague white-label promises — here is the exact boundary model your security team and buyers can verify."
   items:
     - icon: "lock"
       size: "wide"
-      title: "PostgreSQL 16 RLS Fleet-Scoped customer portals"
-      text: "Multi-device customer portals run on `console.atoloa.com`. Every request sets session-scoped GUCs (`app.tenant_id`, `app.fleet_scoped`, and `app.allowed_fleet_ids`) enforced by PostgreSQL 16 Row-Level Security through a non-owner database role (`atoloa_app`)."
+      title: "Fail-closed Fleet-Scoped customer portals"
+      text: "Multi-device customer portals run on `console.atoloa.com`. Every request is bound to its verified organization and assigned fleet boundaries at both the control-plane and storage layers."
       points:
-        - "Assign up to 3 custom RBAC roles on Pro ($119/mo) or up to 25 custom roles on Business+ (all capped strictly at `tenant_admin` ceiling)"
+        - "Assign up to 3 custom RBAC roles on Pro ($119/mo) or up to 25 custom roles on Business+ (all capped strictly at workspace-admin ceiling)"
         - "Fleet-scoped members see only their assigned fleets across devices, shadows, terminal recordings, PromQL queries, logs, and alerts"
-        - "Fail-closed isolation: application bugs cannot accidentally query another buyer's rows"
+        - "Fail-closed isolation: unauthorized cross-tenant or cross-customer reads are rejected by default"
     - icon: "globe"
       size: "wide"
       title: "Custom Proxy-Edge domains for device web UIs"
@@ -66,7 +66,7 @@ pillars:
       text: "Integrate with Okta, Microsoft Entra ID, Google Workspace, or any standard IdP. Supports DNS-verified corporate email domain routing, signed SAML 2.0 assertions, AEAD-encrypted OIDC client secrets, JIT role provisioning, and optional strict enforce-SSO mode."
     - icon: "eye"
       title: "Append-only audit & real-time SIEM streaming"
-      text: "Database triggers block updates or deletes on audit logs, capturing control-plane changes, recorded `asciicast v2` terminal sessions, Proxy-Edge grants, and MCP tool calls. Business (3 sinks) and Enterprise (20 sinks) stream events live to Splunk HEC, Datadog, Elastic NDJSON, and HMAC-signed webhooks."
+      text: "Immutable storage controls block updates or deletes on audit logs, capturing control-plane changes, recorded `asciicast v2` terminal sessions, Proxy-Edge grants, and MCP tool calls. Business (3 sinks) and Enterprise (20 sinks) stream events live to Splunk HEC, Datadog, Elastic NDJSON, and HMAC-signed webhooks."
     - icon: "box"
       title: "Existing Linux + Host Security Policies"
       text: "Deploy containers to customer fleets on Debian, Ubuntu, Jetson, or Raspberry Pi without OS reflashing. Dual-enforced tenant and application Host Security Policies deny privileged escapes by default while letting you allowlist specific `/dev` devices and bind mounts."
@@ -81,7 +81,7 @@ how:
       code:
         - '<span class="p">$</span> curl -fsSL https://api.atoloa.com/api/v1/agent/install.sh | <span class="nowrap">CLAIM_TOKEN=<span class="s">&lt;fleet-token&gt;</span> sh</span>'
     - title: "Create a custom RBAC role & scope the buyer's portal"
-      text: "On Pro (up to 3 custom roles) or Business+ (up to 25), create a least-privilege role (for example, viewer + terminal + container restart) and bind customer users to `acme-eu-west`. PostgreSQL 16 RLS locks them to those exact nodes on `console.atoloa.com`."
+      text: "On Pro (up to 3 custom roles) or Business+ (up to 25), create a least-privilege role (for example, viewer + terminal + container restart) and bind customer users to `acme-eu-west`. Fail-closed fleet isolation locks them to those exact nodes on `console.atoloa.com`."
     - title: "Attach custom Proxy-Edge domains to device UIs"
       text: "Verify your CNAME + TXT record and map individual device local ports (such as `robot07.acme-robots.com -> 127.0.0.1:8080`) behind workspace SSO or an email allowlist — with automated ACME TLS or BYO certificates."
     - title: "Connect buyer SSO & SIEM as deals scale"
@@ -93,7 +93,7 @@ checklist:
   items:
     - icon: "shield"
       title: "Portal domain vs. custom device domains"
-      text: "Multi-device customer fleet portals operate on `console.atoloa.com` (PG 16 RLS). Custom Proxy-Edge domains in v1 bind individual device local ports (`device_port`, e.g. `robot07.acme-robots.com -> 127.0.0.1:8080`) rather than rebranding the entire multi-device console URL."
+      text: "Multi-device customer fleet portals operate on `console.atoloa.com` with fail-closed fleet isolation. Custom Proxy-Edge domains in v1 bind individual device local ports (`device_port`, e.g. `robot07.acme-robots.com -> 127.0.0.1:8080`) rather than rebranding the entire multi-device console URL."
     - icon: "users"
       title: "Start lean on Pro, scale to Business"
       text: "Seed hardware teams with 15–100 nodes don't have to pay enterprise minimums on day one: Pro ($119/mo) includes 3 custom roles/portals + 2 custom domains, while Business ($349/mo) unlocks 25 roles, 10 domains, OIDC/SAML SSO, and 3 SIEM sinks."
@@ -110,7 +110,7 @@ compare:
   us: 1
   columns: ["Capability", "Atoloa (Pro → Enterprise)", "In-house portal + VPN", "Plain mesh VPN (e.g. Tailscale)"]
   rows:
-    - label: "Database-level PG 16 RLS customer fleet isolation"
+    - label: "Fail-closed multi-tenant & customer fleet isolation"
       cells: ["yes", "part", "no"]
     - label: "Custom-domain HTTPS device UIs (ACME / BYO TLS)"
       cells: ["yes", "part", "no"]
@@ -128,11 +128,11 @@ compare:
 
 faq:
   - q: "How is a B2B2X Fleet-Scoped portal different from a Custom Proxy-Edge domain?"
-    a: "A **Fleet-Scoped portal** runs on `console.atoloa.com` and lets a buyer view and operate all devices in their assigned fleet(s) — including status, metrics, logs, alerts, containers, and recorded terminals — isolated at the database layer by PostgreSQL 16 RLS. A **Custom Proxy-Edge domain** (v1 `device_port`) maps a branded HTTPS hostname like `robot07.acme-robots.com` straight to one device's local HTTP port (`127.0.0.1:8080`) behind workspace SSO or an email allowlist."
+    a: "A **Fleet-Scoped portal** runs on `console.atoloa.com` and lets a buyer view and operate all devices in their assigned fleet(s) — including status, metrics, logs, alerts, containers, and recorded terminals — strictly isolated at the control-plane and storage layers. A **Custom Proxy-Edge domain** (v1 `device_port`) maps a branded HTTPS hostname like `robot07.acme-robots.com` straight to one device's local HTTP port (`127.0.0.1:8080`) behind workspace SSO or an email allowlist."
   - q: "Can we pilot B2B2X customer portals before buying Business?"
     a: "Yes. **Pro ({price:scale:month}/month)** includes starter B2B2X right out of the box: 100 active devices, up to **3 custom RBAC roles & Fleet-Scoped portals**, and **2 custom Proxy-Edge domains**. Upgrade to **Business ({price:business:month}/month)** when you need OIDC/SAML 2.0 SSO, real-time SIEM streaming, dedicated relays, 99.9% SLA, or up to 25 roles and 10 custom domains."
-  - q: "Can a customer's custom role ever escalate privileges above tenant_admin?"
-    a: "No. Database triggers enforce both the per-plan role count ceiling (3 on Pro, 25 on Business/Enterprise) and a strict permission ceiling capped at `tenant_admin`. Fleet-scoped users also cannot escape their assigned `app.allowed_fleet_ids` across REST, ConnectRPC, PromQL, or MCP calls."
+  - q: "Can a customer's custom role ever escalate privileges above workspace admin?"
+    a: "No. Server-side and storage-layer controls enforce both the per-plan role count ceiling (3 on Pro, 25 on Business/Enterprise) and a strict workspace-admin permission ceiling. Fleet-scoped users also cannot escape their assigned fleet boundaries across console, API, PromQL, or MCP calls."
   - q: "Do our customers' operators need to install a VPN app on their laptops?"
     a: "No. Buyers access their fleet portal and recorded browser terminals directly at `console.atoloa.com` and open device web panels through HTTPS Proxy-Edge URLs — zero client install required. Engineers who want local OpenSSH or port forwarding can optionally use `atoloa-cli`."
   - q: "Can we deploy Atoloa on-premises inside a buyer's VPC or air-gapped datacenter?"
@@ -153,4 +153,4 @@ Building that control plane in-house diverts senior backend and security enginee
 - **Scaling OEMs (100–300+ nodes)**: Upgrade to **Business ($349/mo)** for OIDC & SAML 2.0 SSO, up to 25 custom RBAC roles, 10 custom domains, 3 real-time SIEM sinks, dedicated relays, and a 99.9% uptime SLA.
 - **Regulated & on-premises buyers**: License **Enterprise ($11,988/yr)** for 1,000 devices, 100 custom domains, 20 SIEM sinks, mandatory MFA for every user, 3-year compliance retention, and self-hosted on-premises deployment.
 
-Explore [transparent USD pricing](/pricing/), review our [PostgreSQL 16 RLS & PQC security architecture](/security/), or [book a free 15-minute Fleet Delivery Pilot](/contact/#pilot).
+Explore [transparent USD pricing](/pricing/), review our [zero-trust & PQC security architecture](/security/), or [book a free 15-minute Fleet Delivery Pilot](/contact/#pilot).

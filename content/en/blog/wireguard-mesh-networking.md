@@ -4,7 +4,7 @@ date: 2026-03-25
 lastmod: 2026-12-30
 author: "Atoloa Engineering"
 tags: ["networking", "wireguard", "security", "post-quantum"]
-description: "How Atoloa MeshCore runs wireguard-go and gVisor netstack in userspace with free P2P, TCP 443 DERP fallback, Default Mesh, and ML-KEM-768 encryption."
+description: "How Atoloa MeshCore runs pure userspace WireGuard with free P2P, TCP 443 DERP fallback, Default Mesh, and ML-KEM-768 post-quantum encryption."
 image: "/images/blog/wireguard-mesh.svg"
 ---
 
@@ -12,13 +12,13 @@ Connecting edge devices spread across cellular modems, customer LANs, and locked
 
 ## Pure Userspace by Design (Zero Kernel Module or Host TUN)
 
-Every new Atoloa workspace auto-provisions a `Default Mesh` (`100.64.0.0/16`) bound to the `Default` Fleet. Inside both `atoloa-agent` and `atoloa-cli`, MeshCore combines `wireguard-go`, `magicsock`, and an in-process `gVisor netstack` (`userspaceTUN`) listening on an ephemeral UDP port:
+Every new Atoloa workspace auto-provisions a `Default Mesh` (`100.64.0.0/16`) bound to the `Default` Fleet. Inside both `atoloa-agent` and `atoloa-cli`, MeshCore embeds the WireGuard protocol and an in-process userspace TCP/IP stack listening on an ephemeral UDP port:
 
 1. **On-Device Key Generation** — Each node generates its WireGuard keys locally; private keys never leave the device.
 2. **Automatic IP & Peer Sync** — The control plane assigns non-overlapping overlay IPs from the fleet network CIDR and distributes peer public keys, allowed IPs, DISCO keys, and candidate endpoints automatically.
 3. **Zero Kernel Dependency** — Because packet encapsulation and TCP/IP termination happen entirely in userspace, MeshCore runs identically on Ubuntu, Debian, Jetson, Raspberry Pi, OpenWrt MIPS routers, macOS, and Windows without kernel modules or OS TUN interfaces.
 
-This userspace boundary also explains an important architectural fact: **ordinary processes running on Device A cannot open a socket directly to Device B's overlay IP**, because MeshCore intentionally does not create a host TUN network interface or mutate the host OS routing table. Instead, operators reach devices through `atoloa-cli ssh`, `atoloa-cli network connect` (local port forwarding or SOCKS5 proxy), Proxy-Edge HTTPS links, or the browser terminal — and Linux gateways can expose whole site LAN subnets via zero-root userspace SNAT (`AdvertisedRoutes`).
+This userspace boundary also explains an important architectural fact: **ordinary processes running on Device A cannot open a socket directly to Device B's overlay IP**, because MeshCore intentionally does not create a host TUN network interface or mutate the host OS routing table. Instead, operators reach devices through `atoloa-cli ssh`, `atoloa-cli network connect` (local port forwarding or SOCKS5 proxy), Proxy-Edge HTTPS links, or the browser terminal — and Linux gateways can expose whole site LAN subnets via zero-root userspace SNAT.
 
 ## Full-Stack Post-Quantum Cryptography
 

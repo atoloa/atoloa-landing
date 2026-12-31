@@ -11,7 +11,7 @@ aliases:
   - "/vs/netbird-headscale/"
 eyebrow: "NetBird vs Tailscale vs Headscale vs Atoloa"
 heading: 'NetBird vs Tailscale vs Headscale vs Atoloa: <span class="gradient-text">network only, or full fleet ops</span>'
-lead: "NetBird, Headscale, and Tailscale all build WireGuard meshes across NAT. Headscale self-hosts a coordination server for Tailscale clients; NetBird delivers an open-source zero-trust VPN with private DNS, WASM browser SSH/RDP, SIEM streaming, reverse proxy custom domains, and a network MCP server; Atoloa operates the Linux machines themselves — adding container host policies, 32 MiB offline spool, 38 host-level MCP tools with human approval, full-stack PQC, and B2B2X PG 16 RLS portals from Pro up."
+lead: "NetBird, Headscale, and Tailscale all build WireGuard meshes across NAT. Headscale self-hosts a coordination server for Tailscale clients; NetBird delivers an open-source zero-trust VPN with private DNS, WASM browser SSH/RDP, SIEM streaming, reverse proxy custom domains, and a network MCP server; Atoloa operates the Linux machines themselves — adding container host policies, 32 MiB offline spool, 38 host-level MCP tools with human approval, full-stack PQC, and strictly isolated B2B2X portals from Pro up."
 checked: 2026-12-30
 
 glance:
@@ -45,7 +45,7 @@ pillars:
         - "You want zero control-plane upkeep plus recorded browser terminals, container deployments with dual-enforced Host Security Policies, 180s anti-brick upgrade rollback watchdog, 32 MiB offline spool, telemetry, and alerts in one console"
         - "You want 38 host-level edge operations MCP tools (containers, commands, shadow, logs, tenant-scoped PromQL) with a console human approval queue on Free forever"
         - "You run embedded Linux or OpenWrt routers without kernel WireGuard modules (official Linux `amd64`/`arm64`/`armv7` plus `mipsle`/`mips`/`mips64le`/`mips64` softfloat binaries)"
-        - "You deliver fleets to buyers and want PostgreSQL 16 RLS B2B2X portals + custom Proxy-Edge domains starting on Pro ({price:scale:month}/mo: 3 roles, 2 domains) and scaling on Business ({price:business:month}/mo: 25 roles, 10 domains, OIDC/SAML SSO, 3 SIEM sinks, dedicated relay, 99.9% SLA)"
+        - "You deliver fleets to buyers and want fail-closed B2B2X fleet portals + custom Proxy-Edge domains starting on Pro ({price:scale:month}/mo: 3 roles, 2 domains) and scaling on Business ({price:business:month}/mo: 25 roles, 10 domains, OIDC/SAML SSO, 3 SIEM sinks, dedicated relay, 99.9% SLA)"
 
 compare:
   eyebrow: "Side by side"
@@ -59,7 +59,7 @@ compare:
     - label: "Hosting & licensing"
       cells: ["Managed cloud (Enterprise on-premises commercial license)", "Cloud SaaS or self-hosted Community (server/dashboard AGPLv3, client BSD-3-Clause) + Enterprise", "Self-hosted only (BSD-3-Clause; bring your own VPS, TLS & backups)", "Managed cloud SaaS (control server is closed source)"]
     - label: "Multi-tenant & B2B2X customer portals"
-      cells: ["Yes (PG 16 RLS tenant isolation; Pro 3 custom roles / Business+ 25 roles for B2B2X fleet portals)", "Yes (Cloud & commercial tiers; multi-account organizations)", "No (single tailnet per instance)", "Yes (multi-tailnet on cloud)"]
+      cells: ["Yes (fail-closed tenant & fleet isolation; Pro 3 custom roles / Business+ 25 roles for B2B2X fleet portals)", "Yes (Cloud & commercial tiers; multi-account organizations)", "No (single tailnet per instance)", "Yes (multi-tailnet on cloud)"]
     - label: "Managed relays / NAT traversal"
       cells: ["Yes (P2P direct traffic free; Atoloa-operated TCP 443 DERP ciphertext relays)", "Yes (Cloud relays; self-hosted includes Coturn/relay stack)", "Self-managed (embedded DERP or community/Tailscale DERP map)", "Yes (global Tailscale DERP network)"]
     - label: "Userspace WireGuard (no kernel module) & MIPS softfloat"
@@ -107,13 +107,13 @@ how:
     - title: "Compare host-level ops beyond VPN access"
       text: "Run container deployments with `/dev` host security allowlists, test 32 MiB offline telemetry/log spooling, and connect Claude Code or Cursor to the 38 approval-gated host MCP tools."
     - title: "Evaluate B2B2X customer delivery"
-      text: "Try starter B2B2X on Pro ({price:scale:month}/mo: 3 custom RBAC roles, PG 16 RLS fleet portal, 2 custom Proxy-Edge domains) without hosting or maintaining a self-managed stack."
+      text: "Try starter B2B2X on Pro ({price:scale:month}/mo: 3 custom RBAC roles, isolated fleet portal, 2 custom Proxy-Edge domains) without hosting or maintaining a self-managed stack."
 
 faq:
   - q: "NetBird vs Tailscale vs Headscale: which should I pick if I only need a personal or team VPN?"
     a: "Pick **Tailscale** if you want the smoothest managed VPN experience across laptops and phones with zero server upkeep. Pick **NetBird** if you want an open-source, self-hostable zero-trust VPN with a built-in web UI, private DNS, WASM browser SSH/RDP, reverse proxy custom domains, SIEM streaming, and an official network MCP server (note server components use AGPLv3). Pick **Headscale** if you specifically want to self-host a single-tailnet control server for official Tailscale clients and don't mind CLI administration and running your own VPS/DERP."
   - q: "When is Atoloa better than NetBird or Headscale?"
-    a: "Atoloa is built for **operating the Linux machines on the mesh**, not just managing network policies. Even though NetBird ships a network/policy MCP server, WASM browser SSH/RDP, and SIEM streaming, Atoloa combines userspace WireGuard (free P2P) with 38 host-level operations MCP tools + a human approval queue, container deployments with dual-enforced Host Security Policies (`/dev`, bind mounts, host net), a 32 MiB offline telemetry/log spool, a 180-second anti-brick upgrade rollback watchdog, official Linux MIPS softfloat binaries, and PG 16 RLS B2B2X customer portals (Pro+ 3 roles / 2 custom domains; Business+ 25 roles / 10 domains / OIDC+SAML SSO / 3 SIEM sinks / 99.9% SLA)."
+    a: "Atoloa is built for **operating the Linux machines on the mesh**, not just managing network policies. Even though NetBird ships a network/policy MCP server, WASM browser SSH/RDP, and SIEM streaming, Atoloa combines userspace WireGuard (free P2P) with 38 host-level operations MCP tools + a human approval queue, container deployments with dual-enforced Host Security Policies (`/dev`, bind mounts, host net), a 32 MiB offline telemetry/log spool, a 180-second anti-brick upgrade rollback watchdog, official Linux MIPS softfloat binaries, and fail-closed B2B2X customer portals (Pro+ 3 roles / 2 custom domains; Business+ 25 roles / 10 domains / OIDC+SAML SSO / 3 SIEM sinks / 99.9% SLA)."
   - q: "How does NetBird's AGPLv3 license compare to commercial embedding?"
     a: "NetBird's client is BSD-3-Clause, while its management, signal, and dashboard server components are licensed under AGPLv3. If you modify and host those server components as a commercial multi-customer portal, AGPLv3 copyleft obligations apply unless you license NetBird commercially. Atoloa provides turnkey multi-tenant B2B2X portals on Pro ({price:scale:month}/mo) and Business ({price:business:month}/mo), with commercial on-premises licensing on Enterprise."
   - q: "Can I run Atoloa on OpenWrt routers where NetBird or kernel WireGuard is hard to fit?"
@@ -133,6 +133,6 @@ People searching **NetBird vs Tailscale** or **Headscale vs Tailscale** usually 
 
 - **Headscale** reuses Tailscale's polished client apps (BSD-3-Clause), but is strictly single-tailnet, ships without an official web UI, lacks Funnel, and puts coordination uptime and DERP relays on your own VPS.
 - **NetBird** offers an impressive open-source zero-trust VPN: private DNS, IdP SSO, WASM browser SSH/RDP, reverse proxy with custom domains, Datadog/S3/HTTP SIEM streaming, and an official network/policy MCP server — with server components under AGPLv3 and no built-in container rollout, host hardware policy, or 32 MiB offline host telemetry spool.
-- **Atoloa** pairs a userspace WireGuard mesh with **default-on** three-layer post-quantum security (on-device `ML-DSA-65` + control-plane TLS 1.3 `X25519MLKEM768` + data-plane hybrid `X25519 + ML-KEM-768` + 90-day CRL-checked certs, compared with NetBird's v0.85+ opt-in `--enable-pq-mlkem` and Tailscale's v1.106+ data-plane `ML-KEM-768`) and a complete machine operations plane: recorded `asciicast v2` terminals, container deployments with dual-enforced host security policies, a 180-second anti-brick automatic rollback watchdog protecting agent upgrades, 32 MiB offline telemetry/log spool, 38 host-level MCP tools with a human approval queue from Free, and PostgreSQL 16 RLS B2B2X customer portals from Pro ({price:scale:month}/mo: 3 custom roles, 2 custom domains) through Business ({price:business:month}/mo: 25 roles, 10 domains, OIDC/SAML SSO, 3 SIEM sinks, dedicated relay, 99.9% SLA).
+- **Atoloa** pairs a userspace WireGuard mesh with **default-on** three-layer post-quantum security (on-device `ML-DSA-65` + control-plane TLS 1.3 `X25519MLKEM768` + data-plane hybrid `X25519 + ML-KEM-768` + 90-day CRL-checked certs, compared with NetBird's v0.85+ opt-in `--enable-pq-mlkem` and Tailscale's v1.106+ data-plane `ML-KEM-768`) and a complete machine operations plane: recorded `asciicast v2` terminals, container deployments with dual-enforced host security policies, a 180-second anti-brick automatic rollback watchdog protecting agent upgrades, 32 MiB offline telemetry/log spool, 38 host-level MCP tools with a human approval queue from Free, and fail-closed B2B2X customer portals from Pro ({price:scale:month}/mo: 3 custom roles, 2 custom domains) through Business ({price:business:month}/mo: 25 roles, 10 domains, OIDC/SAML SSO, 3 SIEM sinks, dedicated relay, 99.9% SLA).
 
 See also: [Atoloa vs Tailscale](/compare/tailscale/), [Atoloa vs ZeroTier](/compare/zerotier/), and [Atoloa vs ngrok & frp](/compare/frp-ngrok/).

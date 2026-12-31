@@ -22,7 +22,7 @@ Judged for teams running Linux fleets, AI boxes, or hardware delivered to multip
 | [balena](/compare/balena/) | Yes on existing Linux | No OS reflashing, host policy allowlists, P2P mesh, B2B2X portals (Pro+) | Managed balenaOS rollback, compose builds, delta updates |
 | [frp, ngrok](/compare/frp-ngrok/) | For device access & portals | Zero server upkeep, SSO/custom-domain Proxy-Edge (Pro+), full fleet ops | Raw public TCP/UDP tunnels, edge Traffic Policy |
 | [Cloudflare Tunnel](/compare/cloudflare-tunnel/) | For internal device tools & SSH | Direct P2P, zero-DNS start, containers/logs/telemetry, 38 host MCP tools | Global CDN, WAF, Access MCP Portals, public web hosting |
-| [NetBird, Headscale](/compare/netbird-headscale/) | For devices, not for laptops | Turnkey ops, 38 host MCP tools + approval, containers, B2B2X RLS portals | Open-source self-hosting, MagicDNS/private DNS, ACL rules |
+| [NetBird, Headscale](/compare/netbird-headscale/) | For devices, not for laptops | Turnkey ops, 38 host MCP tools + approval, containers, B2B2X portals (Pro+) | Open-source self-hosting, MagicDNS/private DNS, ACL rules |
 | [ZeroTier](/compare/zerotier/) | For routed Linux fleets | WireGuard, 10 commercial nodes free, full ops, SSO Proxy-Edge, 38 MCP tools | Layer 2 bridging, ubiquitous client apps |
 | [Ewon (Talk2M) & Teltonika RMS](/compare/ewon-teltonika/) | Web HMIs, SSH & data | Any Linux hardware, containers, recorded shells, B2B2X portals (Pro+) | PLC fieldbus cards, serial ports, industrial certifications |
 

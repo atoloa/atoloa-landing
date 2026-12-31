@@ -18,9 +18,9 @@ Head to [console.atoloa.com](https://console.atoloa.com) and sign in with Google
 
 - **10 active devices** (archived devices are free and do not count toward quota; direct P2P WireGuard traffic is 100% free)
 - **All 6 built-in plugins** enabled by default (`terminal`, `container`, `wireguard`, `telemetry`, `logs`, and `proxy`)
-- **All 38 MCP AI Ops tools** protected by a mandatory Human-in-the-Loop approval queue (`map_*`)
+- **All 38 MCP AI Ops tools** protected by a mandatory Human-in-the-Loop approval queue
 
-On first sign-in, Atoloa automatically provisions your multi-tenant workspace isolated by PostgreSQL 16 Row-Level Security (RLS), binds a `Default` Fleet, seeds default alert rules and an owner email notification channel, and auto-provisions a `Default Mesh` WireGuard network (`100.64.0.0/16`) so you do not need to enable plugins or wire up a network manually before connecting.
+On first sign-in, Atoloa automatically provisions your strictly isolated multi-tenant workspace, binds a `Default` Fleet, seeds default alert rules and an owner email notification channel, and auto-provisions a `Default Mesh` WireGuard network (`100.64.0.0/16`) so you do not need to enable plugins or wire up a network manually before connecting.
 
 ## 2. Enroll Your First Device
 
@@ -44,14 +44,14 @@ On Windows (`amd64` or `arm64`), open an elevated PowerShell prompt (**Run as Ad
 $env:CLAIM_TOKEN="<claim-token>"; irm https://api.atoloa.com/api/v1/agent/install.ps1 | iex
 ```
 
-`install.ps1` verifies the binary SHA-256 checksum, installs `atoloa-agent` as the native `AtoloaAgent` Windows Service, and completes outbound mTLS enrollment. Because MeshCore runs purely in userspace (`wireguard-go` + `gVisor netstack`), no kernel TUN driver is required. Note that container orchestration and subnet routing target Linux hosts, while Windows and macOS agents provide remote access and core device operations.
+`install.ps1` verifies the binary SHA-256 checksum, installs `atoloa-agent` as the native `AtoloaAgent` Windows Service, and completes outbound mTLS enrollment. Because MeshCore runs purely in userspace, no kernel TUN driver is required. Note that container orchestration and subnet routing target Linux hosts, while Windows and macOS agents provide remote access and core device operations.
 
 ## 3. Connect from Browser Console or `atoloa-cli`
 
 Once the device shows online in **Devices**, you can act on it immediately without any extra plugin toggle:
 
 - **Recorded browser terminal**: Click **Terminal** to open an interactive shell with `asciicast v2` session recording.
-- **Zero-config SSH from your laptop**: Install `atoloa-cli` from the [Download page](/download/), authenticate via your browser (RFC 8252 loopback + PKCE `S256` works directly with Google and GitHub accounts — pass `--no-browser` on headless machines, `--email` for password accounts, or `ATOLOA_API_KEY=skd_... atoloa-cli login --server https://api.atoloa.com --api-key` for CI/automation):
+- **Zero-config SSH from your laptop**: Install `atoloa-cli` from the [Download page](/download/), authenticate via your browser (RFC 8252 loopback + PKCE `S256` works directly with Google and GitHub accounts — pass `--no-browser` on headless machines, `--email` for password accounts, or `ATOLOA_API_KEY=<api-key> atoloa-cli login --server https://api.atoloa.com --api-key` for CI/automation):
 
 ```bash
 atoloa-cli login --server https://api.atoloa.com
@@ -66,5 +66,5 @@ With your first node reporting telemetry and ready for commands, pick the workfl
 
 - **AI-assisted fleet operations**: Connect Claude Code or Cursor to `/api/v1/mcp` over OAuth 2.1 with all 38 tools and a human approval queue — explore the [AI Agents solution](/solutions/ai-agents/).
 - **Container deployments without reflashing Linux**: Push Docker/Podman workloads with dual-enforced `/dev` host security policies, pull-before-stop swaps, and a 180-second anti-brick agent rollback watchdog — compare [Atoloa vs balena](/compare/balena/) and review [Security](/security/).
-- **Multi-customer OEM delivery**: Isolate customer fleets inside PostgreSQL 16 RLS portals (starting on Pro at $119/mo with 3 custom roles and 2 custom Proxy-Edge domains, scaling on Business at $349/mo with OIDC/SAML 2.0 SSO and SIEM streaming) — explore [B2B2X Customer Portals](/solutions/b2b2x-customer-portals/).
+- **Multi-customer OEM delivery**: Isolate customer fleets inside Fleet-Scoped B2B2X portals (starting on Pro at $119/mo with 3 custom roles and 2 custom Proxy-Edge domains, scaling on Business at $349/mo with OIDC/SAML 2.0 SSO and SIEM streaming) — explore [B2B2X Customer Portals](/solutions/b2b2x-customer-portals/).
 - **Full remote access workflows & pricing**: Check [Remote Access](/solutions/remote-access/), [Pricing](/pricing/), the [official documentation](https://docs.atoloa.com/), or [book a 15-minute Fleet Pilot](/contact/#pilot) if you need on-premises Enterprise licensing.

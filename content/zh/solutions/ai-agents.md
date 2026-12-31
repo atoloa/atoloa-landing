@@ -62,7 +62,7 @@ pillars:
       text: "在 Linux（或配置 `DOCKER_HOST` 的 macOS）上启动、停止、重启 AI 应用容器，支持按集群或设备标签部署。设备先拉取新镜像再停旧容器，启动失败自动恢复旧容器；租户与应用双层宿主安全策略严格控制 `/dev` 与挂载路径。控制台暂未开放分批等待与整批自动回滚开关，发布后建议在设备上确认结果。"
     - icon: "ai"
       title: "经 Model Context Protocol（MCP）让 AI 助手协同运维"
-      text: "内置的 **Model Context Protocol**（MCP）服务（`/api/v1/mcp`）让 Claude Code、Cursor 等客户端经 OAuth 2.1（RFC 9728）查看和操作设备。全套餐（含免费版）开放全部 38 个内置工具：**免费版**所有写操作（**包含使用 API Key 的调用**）均硬性锁定在控制台人工审批队列（`map_...`）；**Starter 及以上**解锁可配置自动写入策略（使用 API Key 的客户端默认免审批，也可按需开启）。PromQL 查询强制限定在你的组织与集群内，每次调用均写入只可追加审计日志（Business+ 支持实时推送 SIEM）。"
+      text: "内置的 **Model Context Protocol**（MCP）服务（`/api/v1/mcp`）让 Claude Code、Cursor 等客户端经 OAuth 2.1（RFC 9728）查看和操作设备。全套餐（含免费版）开放全部 38 个内置工具：**免费版**所有写操作（**包含使用 API Key 的调用**）均硬性锁定在控制台人工审批队列；**Starter 及以上**解锁可配置自动写入策略（使用 API Key 的客户端默认免审批，也可按需开启）。PromQL 查询强制限定在你的组织与集群内，每次调用均写入只可追加审计日志（Business+ 支持实时推送 SIEM）。"
     - icon: "mesh"
       title: "经 MeshCore 安全调用模型 API"
       text: "需要在 macOS、Linux 或 Windows 笔记本上调用 Ollama 的 API？新工作区已自动创建 Default Mesh（P2P 直连流量 100% 免费），执行 `atoloa-cli login --server https://api.atoloa.com` 登录后即可私密转发 11434 端口。"

@@ -65,7 +65,7 @@ layout: "single"
 
 ### 3.1 部署方式与区域分布
 - **Enterprise 私有化部署**：全部运行与设备数据仅保存在您自有基础设施上，Atoloa 无法访问。
-- **云端控制平面与存储**：主控制平面、PostgreSQL 16 数据库（由非属主应用角色经行级安全策略 RLS 实现严格租户与 B2B2X 集群隔离）、遥测存储、日志存储与审计日志托管于 **美国（United States）**。
+- **云端控制平面与存储**：主控制平面、托管关系型数据库（采用默认拒绝的租户与 B2B2X 集群隔离机制）、遥测存储、日志存储与审计日志托管于 **美国（United States）**。
 - **全球边缘传输节点**：设备边缘接入节点（Connector）、零解密 WireGuard DERP 中继节点与可选 Proxy-Edge 代理节点部署在 **美国、欧盟（法兰克福）与日本（东京）**，为各区域设备提供低延迟路由。
 
 ### 3.2 加密边界与安全措施
@@ -85,9 +85,9 @@ layout: "single"
 
 | 子处理商 | 处理位置 | 服务职责 |
 | :--- | :--- | :--- |
-| **IONOS** | 美国 | 主控制平面托管、PostgreSQL 数据库、遥测、日志与审计存储 |
+| **IONOS** | 美国 | 主控制平面托管、关系型数据库、遥测、日志与审计存储 |
 | **Google Cloud Platform (GCP)** | 美国、欧盟（法兰克福）、日本（东京） | 多区域边缘接入节点（Connector）、零解密 DERP 中继与 Proxy-Edge 代理边缘节点 |
-| **Cloudflare** | 全球边缘网络 | DNS 解析、WAF/DDoS 防护、R2 客户端二进制分发（`dl.atoloa.com`）与静态文档托管（`docs.atoloa.com`） |
+| **Cloudflare** | 全球边缘网络 | DNS 解析、WAF/DDoS 防护、客户端二进制分发（`dl.atoloa.com`）与静态文档托管（`docs.atoloa.com`） |
 | **Stripe** | 美国 / 全球 | 订阅计费、银行卡支付处理、发票、Stripe Checkout 与 Billing Portal |
 | **Resend** | 美国（`us-east-1`） | 事务性邮件发送（`noreply@atoloa.com`），涵盖成员邀请、密码重置、邮箱验证、配额预警与监控告警通知 |
 | **Google 与 GitHub** *（可选）* | 美国 / 全球 | 在您选择通过 Google 或 GitHub OAuth 登录时提供认证 |

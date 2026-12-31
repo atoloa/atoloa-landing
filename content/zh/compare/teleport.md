@@ -74,7 +74,7 @@ compare:
       cells: ["支持（Business 及 Enterprise）", "支持（OIDC、SAML、Active Directory）"]
     - label: "实时 SIEM 审计流"
       cells: ["支持（Business 3 个 / Enterprise 20 个目标：Splunk、Datadog、Elastic、Webhook）", "支持（Event Handler / 企业集成）"]
-    - label: "B2B2X 集群级客户门户（PG RLS）"
+    - label: "B2B2X 集群级隔离客户门户"
       cells: ["支持（Pro 3 自定义角色 / Business 与 Enterprise 25 角色）", "通常需多集群或复杂 RBAC 拆分"]
     - label: "自定义 Proxy-Edge HTTPS 域名（ACME/自有证书）"
       cells: ["支持（Pro 2 / Business 10 / Enterprise 100）", "基于集群域名的 Application Access"]
@@ -111,7 +111,7 @@ how:
     - title: "体验运维与 Proxy-Edge"
       text: "打开录制浏览器终端、实时跟踪 journald 日志、按标签发布一个容器，并为设备 Web 管理页签发受 SSO 保护的 HTTPS 链接。"
     - title: "划分一个客户专属门户"
-      text: "在 Pro（{price:scale:month}/月，3 自定义角色与 2 域名）或 Business（{price:business:month}/月，25 角色、10 域名与企业 SSO）中用 PostgreSQL 16 RLS 限制买家仅见自有设备。"
+      text: "在 Pro（{price:scale:month}/月，3 自定义角色与 2 域名）或 Business（{price:business:month}/月，25 角色、10 域名与企业 SSO）中通过集群级强隔离限制买家仅见自有设备。"
 
 faq:
   - q: "需要用 Atoloa 替代 Teleport 吗？"
@@ -119,7 +119,7 @@ faq:
   - q: "Teleport 的 MCP 支持与 Atoloa 有何不同？"
     a: "Teleport 定位为身份感知的外部 MCP 访问网关，用于纳管、按工具过滤并审计你已有的外部 MCP 服务器。Atoloa 直接在控制平面内置 38 个宿主机边缘运维 MCP 工具（容器发布、日志、命令、影子、租户隔离 PromQL），通过 OAuth 2.1 接入并在免费版即提供控制台人工审批队列。"
   - q: "Atoloa 如何支持 B2B2X 门户、企业 SSO 与 SIEM？"
-    a: "Pro（{price:scale:month}/月）现已开放入门级 B2B2X（3 个自定义 RBAC 角色、PostgreSQL 16 RLS 集群级门户与 2 个自定义 Proxy-Edge 域名）；Business（{price:business:month}/月）升级至 25 角色、10 域名、OIDC & SAML 2.0 SSO（DNS 校验域名、JIT 开通与强制 SSO）、3 个实时 SIEM 目标（Splunk HEC、Datadog、Elastic NDJSON、Webhook）、专属中继与 99.9% SLA。"
+    a: "Pro（{price:scale:month}/月）现已开放入门级 B2B2X（3 个自定义 RBAC 角色、集群级隔离门户与 2 个自定义 Proxy-Edge 域名）；Business（{price:business:month}/月）升级至 25 角色、10 域名、OIDC & SAML 2.0 SSO（DNS 校验域名、JIT 开通与强制 SSO）、3 个实时 SIEM 目标（Splunk HEC、Datadog、Elastic NDJSON、Webhook）、专属中继与 99.9% SLA。"
   - q: "Atoloa 如何保护设备身份与传输？"
     a: "每台 Agent 在本机生成 `ML-DSA-65`（NIST FIPS 204）后量子密钥，仅通过出站 mTLS 1.3（`X25519MLKEM768`）使用 90 天短证书连接并在每次握手时核验吊销列表 CRL，数据面走混合 `X25519 + ML-KEM-768`。"
 ---
@@ -144,5 +144,5 @@ Teleport 和 Atoloa 都能消除公网 22 端口、录制交互会话并提供�
 - **单二进制内置完整运维**：按标签容器发布、双层强制宿主安全策略、实时日志、遥测告警、PromQL 仪表盘，升级过程配备 180 秒抗变砖自动回滚看门狗。
 - **弱网离线缓冲**：32 MiB 本地磁盘离线缓冲在 4G/星链断网期间暂存遥测与日志，恢复后自动补传。
 - **免费 P2P WireGuard 组网**：点对点直连流量 100% 免费不限量，UDP 受阻时经 TCP 443 DERP 密文回退。
-- **Pro 起开放 B2B2X 客户交付**：Pro（{price:scale:month}/月）提供 3 自定义角色、PostgreSQL 16 RLS 集群级门户与 2 个 CNAME 校验自定义 Proxy-Edge 域名（ACME / 自有证书）；Business（{price:business:month}/月）升级至 25 角色、10 域名、OIDC/SAML 2.0 SSO、3 个 SIEM 目标、专属中继与 99.9% SLA。
+- **Pro 起开放 B2B2X 客户交付**：Pro（{price:scale:month}/月）提供 3 自定义角色、严格隔离的集群级门户与 2 个 CNAME 校验自定义 Proxy-Edge 域名（ACME / 自有证书）；Business（{price:business:month}/月）升级至 25 角色、10 域名、OIDC/SAML 2.0 SSO、3 个 SIEM 目标、专属中继与 99.9% SLA。
 - **免费版开放全部 38 个宿主机 MCP 工具**：OAuth 2.1 原生接入 Claude Code 与 Cursor，写操作默认进入人工审批队列。

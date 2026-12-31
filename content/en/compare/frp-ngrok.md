@@ -63,7 +63,7 @@ compare:
     - label: "Encryption"
       cells: ["Full-stack PQC: on-device `ML-DSA-65`, control-plane TLS 1.3 `X25519MLKEM768`, WireGuard hybrid `X25519 + ML-KEM-768`; relays see ciphertext only", "TLS between `frpc` and `frps` by default; `frpc` checks server cert only if you configure a CA", "Agent connects out to ngrok on port 443"]
     - label: "Access control & enterprise SSO"
-      cells: ["Workspace RBAC, Proxy-Edge public/SSO/email-allowlist gates, Pro+ PG 16 RLS fleet portals (3 roles Pro / 25 Business+), and Business+ OIDC/SAML 2.0 SSO", "Open to anyone who reaches the port unless you add HTTP basic auth, STCP/XTCP shared secrets, or custom server plugins", "Open to anyone with the URL unless you add Traffic Policy rules (OAuth, OIDC, IP rules, basic auth)"]
+      cells: ["Workspace RBAC, Proxy-Edge public/SSO/email-allowlist gates, Pro+ isolated fleet portals (3 roles Pro / 25 Business+), and Business+ OIDC/SAML 2.0 SSO", "Open to anyone who reaches the port unless you add HTTP basic auth, STCP/XTCP shared secrets, or custom server plugins", "Open to anyone with the URL unless you add Traffic Policy rules (OAuth, OIDC, IP rules, basic auth)"]
     - label: "Short-lived or permanent HTTPS web URLs"
       cells: ["Proxy-Edge HTTPS URLs: temp ≤24h (2 ports) Free, permanent unlimited Starter+, revocable anytime, no browser warning interstitial", "yes", "Yes (Free tier shows an interstitial browser warning page on HTTP)"]
     - label: "Custom HTTPS domains"
@@ -105,7 +105,7 @@ how:
     - title: "Publish a clean SSO Proxy-Edge URL"
       text: "Expose a local HTTP/WebSocket dashboard behind public, workspace SSO, or email allowlist gates (temp ≤24h on Free, permanent on Starter+) — plus open a recorded browser terminal."
     - title: "Attach custom domains & customer portals"
-      text: "Upgrade to Pro ({price:scale:month}/mo) for 2 CNAME-verified custom Proxy-Edge domains and 3 custom RBAC roles (PG 16 RLS), or Business ({price:business:month}/mo) for 10 domains, OIDC/SAML SSO, and SIEM."
+      text: "Upgrade to Pro ({price:scale:month}/mo) for 2 CNAME-verified custom Proxy-Edge domains and 3 custom RBAC roles (isolated fleet portals), or Business ({price:business:month}/mo) for 10 domains, OIDC/SAML SSO, and SIEM."
 
 faq:
   - q: "Should I replace frp or ngrok with Atoloa?"
@@ -159,7 +159,7 @@ customer portals.
 Each device runs one lightweight agent that only makes outbound mTLS connections
 and joins an encrypted WireGuard mesh with zero inbound ports opened on the
 device. Inside your workspace, access follows RBAC roles (with per-device port
-filtering via `ATOLOA_WG_MESHCORE_EXPORTS`, starter B2B2X PG 16 RLS portals on
+filtering via `ATOLOA_WG_MESHCORE_EXPORTS`, starter B2B2X isolated fleet portals on
 Pro, and 25-role SSO/SIEM governance on Business+). When you want browser access
 to a local web UI, Proxy-Edge publishes a revocable HTTPS link gated by
 workspace SSO or an email allowlist — with CNAME-verified custom domains on Pro

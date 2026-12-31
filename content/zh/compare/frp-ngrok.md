@@ -63,7 +63,7 @@ compare:
     - label: "加密"
       cells: ["全栈后量子：设备端 `ML-DSA-65`、控制面 TLS 1.3 `X25519MLKEM768`、WireGuard 混合 `X25519 + ML-KEM-768`；中继仅见密文", "`frpc` 与 `frps` 之间默认启用 TLS；仅在配置 CA 后 `frpc` 才校验服务器证书", "Agent 通过 443 端口向 ngrok 发起出站连接"]
     - label: "访问控制与企业 SSO"
-      cells: ["工作区 RBAC、Proxy-Edge 公开/SSO/邮箱白名单鉴权，Pro+ PG 16 RLS 集群门户（Pro 3 角色 / Business+ 25 角色）及 Business+ OIDC/SAML 2.0 SSO", "任何连上该端口的人均可访问，除非加 HTTP basic auth、STCP/XTCP 共享密钥或自定义服务端插件", "任何拿到地址的人均可访问，除非加 Traffic Policy 规则（OAuth、OIDC、IP 限制、basic auth）"]
+      cells: ["工作区 RBAC、Proxy-Edge 公开/SSO/邮箱白名单鉴权，Pro+ 集群级隔离门户（Pro 3 角色 / Business+ 25 角色）及 Business+ OIDC/SAML 2.0 SSO", "任何连上该端口的人均可访问，除非加 HTTP basic auth、STCP/XTCP 共享密钥或自定义服务端插件", "任何拿到地址的人均可访问，除非加 Traffic Policy 规则（OAuth、OIDC、IP 限制、basic auth）"]
     - label: "临时或永久 HTTPS 网页链接"
       cells: ["Proxy-Edge HTTPS 链接：免费版临时 ≤24h（2 端口），Starter+ 永久不限端口，随时一键撤销，无插页警告", "yes", "支持（免费版 HTTP 入口会弹出浏览器插页警告页）"]
     - label: "自定义 HTTPS 域名"
@@ -105,7 +105,7 @@ how:
     - title: "签发无插页的 SSO Proxy-Edge 链接"
       text: "将本地 HTTP/WebSocket 面板放在公开、工作区 SSO 或邮箱白名单后（免费版临时 ≤24h，Starter+ 永久），同时体验录制浏览器终端。"
     - title: "接入自定义域名与客户门户"
-      text: "在 Pro（{price:scale:month}/月）解锁 2 个 CNAME 自定义 Proxy-Edge 域名与 3 个自定义 RBAC 角色（PG 16 RLS），或在 Business（{price:business:month}/月）升级至 10 域名、企业 SSO 与 SIEM。"
+      text: "在 Pro（{price:scale:month}/月）解锁 2 个 CNAME 自定义 Proxy-Edge 域名与 3 个自定义 RBAC 角色（集群级隔离门户），或在 Business（{price:business:month}/月）升级至 10 域名、企业 SSO 与 SIEM。"
 
 faq:
   - q: "可以用 Atoloa 替换 frp 或 ngrok 吗？"
@@ -139,4 +139,4 @@ frp 和 ngrok 解决的是"服务在 NAT 后面，互联网访问不到"：给�
 
 ## Atoloa 的做法
 
-每台设备运行一个只建立出站 mTLS 连接的轻量 Agent，加入加密 WireGuard 私网，设备上零入站端口暴露。在工作区内，访问按 RBAC 角色控制（设备侧支持 `ATOLOA_WG_MESHCORE_EXPORTS` 端口过滤，Pro 起开放 PG 16 RLS 集群级客户门户，Business+ 升级至 25 角色、OIDC/SAML SSO 与 3 个 SIEM 目标）。需要用浏览器打开本地 Web 界面时，Proxy-Edge 按需签发无插页警告的受控 HTTPS 链接（自定义域名：Pro 2 / Business 10 / Enterprise 100），同时内置录制浏览器终端、带宿主安全策略的容器部署、32 MiB 断网缓冲、升级过程 180 秒抗变砖自动回滚看门狗、告警与 38 个受控 MCP 工具。
+每台设备运行一个只建立出站 mTLS 连接的轻量 Agent，加入加密 WireGuard 私网，设备上零入站端口暴露。在工作区内，访问按 RBAC 角色控制（设备侧支持 `ATOLOA_WG_MESHCORE_EXPORTS` 端口过滤，Pro 起开放集群级隔离客户门户，Business+ 升级至 25 角色、OIDC/SAML SSO 与 3 个 SIEM 目标）。需要用浏览器打开本地 Web 界面时，Proxy-Edge 按需签发无插页警告的受控 HTTPS 链接（自定义域名：Pro 2 / Business 10 / Enterprise 100），同时内置录制浏览器终端、带宿主安全策略的容器部署、32 MiB 断网缓冲、升级过程 180 秒抗变砖自动回滚看门狗、告警与 38 个受控 MCP 工具。
