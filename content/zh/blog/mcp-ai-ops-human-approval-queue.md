@@ -1,5 +1,6 @@
 ---
 title: "38 个 MCP 集群运维工具与人工审批队列架构实践"
+draft: true
 date: 2026-12-28
 lastmod: 2026-12-30
 author: "Atoloa 工程团队"

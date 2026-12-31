@@ -64,7 +64,7 @@ Because `Default Mesh` is already active, `atoloa-cli ssh` resolves the target d
 
 With your first node reporting telemetry and ready for commands, pick the workflow that matches your fleet:
 
-- **AI-assisted fleet operations**: Connect Claude Code or Cursor to `/api/v1/mcp` over OAuth 2.1 — read our deep dive on [38 MCP Fleet Ops Tools Behind a Human Approval Queue](/blog/mcp-ai-ops-human-approval-queue/) or the [AI Agents solution](/solutions/ai-agents/).
-- **Container deployments without reflashing Linux**: Push Docker/Podman workloads with dual-enforced `/dev` host security policies and pull-before-stop swaps — see [Zero-Reflash Edge Containers & 180s Anti-Brick Rollback](/blog/zero-reflash-edge-containers-host-policy/).
+- **AI-assisted fleet operations**: Connect Claude Code or Cursor to `/api/v1/mcp` over OAuth 2.1 with all 38 tools and a human approval queue — explore the [AI Agents solution](/solutions/ai-agents/).
+- **Container deployments without reflashing Linux**: Push Docker/Podman workloads with dual-enforced `/dev` host security policies, pull-before-stop swaps, and a 180-second anti-brick agent rollback watchdog — compare [Atoloa vs balena](/compare/balena/) and review [Security](/security/).
 - **Multi-customer OEM delivery**: Isolate customer fleets inside PostgreSQL 16 RLS portals (starting on Pro at $119/mo with 3 custom roles and 2 custom Proxy-Edge domains, scaling on Business at $349/mo with OIDC/SAML 2.0 SSO and SIEM streaming) — explore [B2B2X Customer Portals](/solutions/b2b2x-customer-portals/).
 - **Full remote access workflows & pricing**: Check [Remote Access](/solutions/remote-access/), [Pricing](/pricing/), the [official documentation](https://docs.atoloa.com/), or [book a 15-minute Fleet Pilot](/contact/#pilot) if you need on-premises Enterprise licensing.

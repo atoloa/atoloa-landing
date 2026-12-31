@@ -1,5 +1,6 @@
 ---
 title: "Surviving 4G CGNAT: Userspace WireGuard & 32 MiB Spool"
+draft: true
 date: 2026-12-08
 lastmod: 2026-12-30
 author: "Atoloa Engineering"

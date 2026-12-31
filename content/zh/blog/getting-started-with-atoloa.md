@@ -64,7 +64,7 @@ ssh -o ProxyCommand='atoloa-cli ssh %h' ops@<device-name>
 
 首台设备在线并开始上报指标后，你可以按实际业务推进以下能力：
 
-- **受控 AI 运维（MCP）**：用 OAuth 2.1 把 Claude Code 或 Cursor 接入 `/api/v1/mcp`，深入阅读[《38 个 MCP 集群运维工具与人工审批队列架构实践》](/blog/mcp-ai-ops-human-approval-queue/)与 [AI Agent 方案](/solutions/ai-agents/)。
-- **免刷 OS 的边缘容器发布**：在标准 Linux 上启用双层 `/dev` 宿主安全策略与先拉后切容器升级，详见[《免刷机边缘容器安全策略与 180 秒抗变砖看门狗》](/blog/zero-reflash-edge-containers-host-policy/)。
+- **受控 AI 运维（MCP）**：用 OAuth 2.1 把 Claude Code 或 Cursor 接入 `/api/v1/mcp`，免费开放全部 38 个工具并配人工审批队列 —— 查看 [AI Agent 方案](/solutions/ai-agents/)。
+- **免刷 OS 的边缘容器发布**：在标准 Linux 上启用双层 `/dev` 宿主安全策略、先拉后切容器升级与 180 秒抗变砖看门狗 —— 对比 [Atoloa vs balena](/compare/balena/) 或查阅[安全架构](/security/)。
 - **B2B2X 多客户隔离门户**：硬件与交付团队可在 Pro 档（$119/月，含 3 自定义角色与 2 自定义域名）起步交付隔离客户门户，并在 Business 档（$349/月）升级 OIDC/SAML 2.0 SSO 与实时 SIEM 审计流 —— 查看 [B2B2X 客户门户方案](/solutions/b2b2x-customer-portals/)。
 - **完整远程接入与企业私有化**：查阅[远程访问方案](/solutions/remote-access/)、[定价详情](/pricing/)、[产品文档](https://docs.atoloa.com/zh/)，或直接[预约 15 分钟集群交付试点](/contact/#pilot)了解企业版私有化部署授权。

@@ -54,4 +54,4 @@ atoloa-cli network connect <network-id> --forward 127.0.0.1:8080=<mesh-ip>:8080
 - **本地端口暴露白名单（`ATOLOA_WG_MESHCORE_EXPORTS`）**：默认配置（`all`）会把发往设备 Mesh IP 的端口转发到宿主机 `127.0.0.1:<port>`，方便开箱即用 SSH 与本地管理页；如需收紧暴露面，可设为 `none` 或显式白名单（如 `22=127.0.0.1:22,8080=127.0.0.1:8080`）。
 - **当前能力边界**：暂未提供 Mesh 内按成员或按端口的细粒度 ACL 与 MagicDNS；同组织具备网络权限的成员共享该 Mesh 可达性（客户隔离场景请配合 B2B2X 集群范围门户控制可见范围）。
 
-想深入拆解极端 4G 断网、DERP 中继与 32 MiB 离线磁盘缓冲细节，欢迎继续阅读[《4G CGNAT 穿透：用户态 WireGuard 与离线缓冲》](/blog/surviving-cgnat-userspace-wireguard-offline-spool/)，或浏览 [Mesh 组网方案](/solutions/mesh-networking/)、[CGNAT 与 Starlink 方案](/solutions/cgnat-starlink/)、[Atoloa vs Tailscale 对比](/compare/tailscale/)、[定价](/pricing/)及[网络配置文档](https://docs.atoloa.com/zh/guide/network)。
+想深入拆解极端 4G 断网、DERP 中继与 32 MiB 离线磁盘缓冲细节，欢迎继续浏览 [Mesh 组网方案](/solutions/mesh-networking/)、[CGNAT 与 Starlink 方案](/solutions/cgnat-starlink/)、[Atoloa vs Tailscale 对比](/compare/tailscale/)、[定价](/pricing/)及[网络配置文档](https://docs.atoloa.com/zh/guide/network)。

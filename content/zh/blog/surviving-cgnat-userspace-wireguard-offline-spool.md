@@ -1,5 +1,6 @@
 ---
 title: "4G CGNAT 穿透：用户态 WireGuard 与离线缓冲"
+draft: true
 date: 2026-12-08
 lastmod: 2026-12-30
 author: "Atoloa 工程团队"

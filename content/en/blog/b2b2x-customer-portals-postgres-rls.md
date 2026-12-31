@@ -1,5 +1,6 @@
 ---
 title: "Fail-Closed B2B2X Customer Portals on PostgreSQL 16 RLS"
+draft: true
 date: 2026-12-22
 lastmod: 2026-12-30
 author: "Atoloa Engineering"

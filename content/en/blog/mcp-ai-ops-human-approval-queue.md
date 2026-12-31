@@ -1,5 +1,6 @@
 ---
 title: "38 MCP Fleet Ops Tools Behind a Human Approval Queue"
+draft: true
 date: 2026-12-28
 lastmod: 2026-12-30
 author: "Atoloa Engineering"

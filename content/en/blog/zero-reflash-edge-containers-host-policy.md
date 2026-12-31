@@ -1,5 +1,6 @@
 ---
 title: "Zero-Reflash Edge Containers & 180s Anti-Brick Rollback"
+draft: true
 date: 2026-12-15
 lastmod: 2026-12-30
 author: "Atoloa Engineering"
