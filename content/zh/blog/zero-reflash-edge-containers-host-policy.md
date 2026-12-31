@@ -6,7 +6,7 @@ lastmod: 2026-12-30
 author: "Atoloa 工程团队"
 tags: ["容器", "边缘设备管理", "安全", "linux", "看门狗"]
 description: "详解 Atoloa 如何在标准 Linux 上双层强制 /dev 硬件白名单与先拉后切容器升级，并用 180 秒 SHA-256 看门狗防止边缘节点变砖。"
-image: "/images/blog/zero-reflash-edge-containers-host-policy.svg"
+image: "/images/blog/zero-reflash-edge-containers-host-policy.svg" # staged in draft-assets/blog/; move to static/images/blog/ only when publishing
 ---
 
 向 NVIDIA Jetson、树莓派、工业工控机以及客户自有 Ubuntu / Debian 服务器交付 Docker 容器的团队，往往会被逼进一道很难受的二选题：
@@ -18,7 +18,7 @@ Atoloa 拒绝这种两难。你继续保留现场原有的 Linux 发行版（`am
 
 1. **云端 + 边缘双层强制的容器宿主安全策略**：默认零 `privileged`、零 `hostNetwork`、零任意宿主挂载，仅通过双层白名单放行受控 `/dev` 硬件与安全路径。
 2. **先拉新镜像再停旧容器的安全切换**：启动失败自动还原并重启旧容器。
-3. **独立的 180 秒 / 3 次启动失败抗变砖看门狗**：Agent 升级超时失联或崩溃循环时，自动恢复经 SHA-256 校验的已知可用二进制与状态快照。
+3. **独立的 180 秒 SHA-256 抗变砖看门狗**：具备崩溃循环检测，Agent 升级超时失联或反复启动失败时，自动恢复经 SHA-256 校验的已知可用二进制与状态快照。
 
 ## 为什么边缘容器不该滥用 `privileged: true`
 
@@ -28,22 +28,22 @@ Atoloa 拒绝这种两难。你继续保留现场原有的 Linux 发行版（`am
 
 ### 1. 永久禁区与运行时控制套接字封锁
 
-以下宿主目录与高危节点永久禁止作为 bind mount 挂载：
+敏感宿主区域与高逃逸风险资源永久禁止作为 bind mount 或设备直通挂载：
 
-- 系统与运行时核心路径：`/etc`、`/root`、`/proc`、`/sys`、`/boot`、`/var/run`、`/run`、`/usr`、`/bin`、`/sbin`、`/lib*`；
+- 操作系统核心配置、内核虚拟文件系统、启动分区与系统可执行目录；
 - 容器运行时与 Agent 自身状态目录（含正在运行的 Agent 数据目录）；
-- 任意路径中包含容器引擎控制套接字：`docker.sock`、`podman.sock`、`containerd.sock`、`crio.sock`；
-- 高危 `/dev` 设备节点：`/dev` 根目录本身、`/dev/mem`、`/dev/kmem`、`/dev/port`、块存储（`/dev/sd*`、`/dev/nvme*`、`/dev/mmcblk*`、`/dev/loop*`、`/dev/disk/*`、`/dev/mapper/*`、`/dev/dm-*`）、`/dev/kvm`、`/dev/fuse`、`/dev/console`、`/dev/ptmx`、`/dev/pts/*`、`/dev/shm/*`、`/dev/vhost-*`。
+- 任意路径中的容器引擎控制套接字；
+- 高危宿主机设备类别，包括内核内存、原始块存储、虚拟化/FUSE/控制台/伪终端节点以及 `/dev` 根目录本身。
 
 ### 2. 受控边缘硬件白名单（绝不放行 `/dev/*` 宽通配）
 
 为了兼顾机器人、AI 盒子和工业网关的真实外设需求，Atoloa 明确划定了允许按需放行的安全硬件族：
 
-- **串口 / UART**：`/dev/ttyUSB*`、`/dev/ttyACM*`、`/dev/ttyS*`、`/dev/ttyAMA*`、`/dev/ttyTHS*`、`/dev/serial/by-id/*`
-- **GPU / NPU / 视频采集**：`/dev/dri*`、`/dev/nvidia*`、`/dev/video*`、`/dev/apex_*`（Coral）、`/dev/hailo*`、`/dev/rknpu*`
-- **工业总线与 USB**：`/dev/i2c-*`、`/dev/spidev*`、`/dev/gpiochip*`、`/dev/can*`、`/dev/bus/usb/*`
+- **串口 / UART 外设**（如 USB 转串口与 PLC 通信接口，例如 `/dev/ttyUSB0`）
+- **GPU / NPU / 视频加速外设**（如图形、摄像头与边缘 AI 推理设备，例如 `/dev/nvidia0` 或 `/dev/video0`）
+- **工业总线与受控 USB 外设**（如 I2C、SPI、GPIO、CAN 总线及受控 USB 设备节点）
 
-宽泛通配符 `/dev/*` 一律拒绝；设备直通的 cgroup 权限默认为 `rw` 且**永远不允许包含 `m`（`mknod`）**。
+宽泛通配符 `/dev/*` 一律拒绝；设备直通的 cgroup 权限受到严格约束，且**永远不允许创建设备节点（`mknod`）**。
 
 ## 云端 + 边缘双层强制：三层交集与可信通道隔离
 
@@ -77,17 +77,17 @@ Atoloa 对托管容器执行严格的四步切换：
 
 同时，Atoloa 只操作由平台托管的容器，绝不会误删或覆盖运维人员在控制平面之外手动启动的宿主机容器。
 
-## 180 秒 / 3 次启动失败：SHA-256 抗变砖看门狗
+## 180 秒 SHA-256 抗变砖看门狗
 
 容器切换护住了业务应用，而独立的宿主机级看门狗则保护 **`atoloa-agent` 自身**在升级或配置变更后不把远端设备搞失联：
 
 - **健康截止窗口**：**180 秒**
-- **最大崩溃重启次数**：**连续 3 次启动失败**
+- **崩溃循环防护**：持续监测反复启动失败并在设备失联前自动触发恢复
 
 整个自愈闭环自动运行：
 
 1. **快照与自动布防**：在升级重启前（以及启动时检测到二进制摘要变化时），看门狗会核验已知可用二进制、配置与本地影子快照的 SHA-256 完整性，并布防 180 秒倒计时。
-2. **崩溃循环与超时双重闸门**：每次启动原子递增尝试次数；一旦崩溃重启超过 **3 次**，或 180 秒到期仍未完成云端健康同步，立即触发自动回滚。
+2. **崩溃循环与超时双重闸门**：每次启动原子更新恢复状态；一旦进入崩溃循环，或 180 秒到期仍未完成云端健康同步，立即触发自动回滚。
 3. **克制而精准的“健康”判定**：只有当 Agent 完成 mTLS 连接、身份认证，并跑完**首个完整影子同步往返**后，才解除看门狗并把当前版本晋升为新的已知可用版本。需特别区分边界：*单个业务容器启动失败只会如实上报状态，不会触发 Agent 回滚* —— 因为此时最需要的是 Agent 保持在线，让工程师远程修好应用。
 4. **SHA-256 校验后的原子回滚**：回滚前重新校验备份二进制的 SHA-256，原子恢复配置与可执行文件，记录回滚原因（可通过 `atoloa-agent watchdog-status` 查看）后重启恢复在线。
 
@@ -99,7 +99,7 @@ Atoloa 对托管容器执行严格的四步切换：
 
 1. **租户策略上限**放行 `/srv/models` 与 `/dev/nvidia*`、`/dev/ttyUSB*`，保持宿主机网络禁用。
 2. **应用级子集授权**只给 `vision-worker` 分配 `/srv/models` + `/dev/nvidia*`，只给 `modbus-bridge` 分配 `/dev/ttyUSB*`。
-3. 一旦有人误把 `/dev/nvidia0`、`/etc/shadow` 或 `/var/run/docker.sock` 写进 `modbus-bridge` 新版本，云端准入会直接拒单，边缘 Agent 也会在调用 Docker 前二次拦死。
+3. 一旦有人误把 `/dev/nvidia0`、受禁系统路径或容器运行时控制套接字写进 `modbus-bridge` 新版本，云端准入会直接拒单，边缘 Agent 也会在调用 Docker 前二次拦死。
 
 ## 三种边缘容器交付路线对比
 

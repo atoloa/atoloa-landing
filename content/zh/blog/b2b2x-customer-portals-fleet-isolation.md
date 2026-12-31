@@ -6,7 +6,7 @@ lastmod: 2026-12-30
 author: "Atoloa 工程团队"
 tags: ["b2b2x", "sso", "siem", "安全", "边缘设备管理"]
 description: "解析 Atoloa 如何用默认拒绝的租户与集群强隔离、权限封顶自定义角色、单机自定义域名、OIDC/SAML SSO 与实时 SIEM 流交付 B2B2X 客户门户。"
-image: "/images/blog/b2b2x-customer-portals-fleet-isolation.svg"
+image: "/images/blog/b2b2x-customer-portals-fleet-isolation.svg" # staged in draft-assets/blog/; move to static/images/blog/ only when publishing
 ---
 
 几乎每一家机器人、工业网关或边缘 AI 盒子厂商，在签下第 5 家企业客户时都会撞上同一堵墙：前期交付靠自家研发在一个总后台看所有设备就行，但等到连锁医院、制造集团或海外大客户签约时，对方采购清单里一定写着四条硬指标：

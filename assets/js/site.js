@@ -177,7 +177,7 @@
       } catch (_) {}
       const group = /\/api\/v1\/agent\/install\.(sh|ps1)|CLAIM_TOKEN=/i.test(cmd)
         ? 'install_agent'
-        : /dl\.atoloa\.com\/latest\/atoloa-cli-|\/api\/v1\/cli\//i.test(cmd)
+        : /dl\.atoloa\.com\/latest\/atoloa-cli-/i.test(cmd)
           ? 'install_cli'
           : /\bProxyCommand\b|^\s*ssh\s+/i.test(cmd)
             ? 'ssh'
@@ -418,7 +418,10 @@
       if (planEl) planEl.textContent = planName;
       if (priceEl) {
         const unit = price === 0 ? txt.foreverUnit : txt.monthUnit;
-        priceEl.innerHTML = `${fmtUsd(price)} <small>${unit}</small>`;
+        const small = document.createElement('small');
+        small.textContent = unit || '';
+        priceEl.textContent = `${fmtUsd(price)} `;
+        priceEl.appendChild(small);
       }
       if (detailEl) detailEl.textContent = detail;
       if (ctaEl && loginURL) {
@@ -635,8 +638,7 @@
     if (!link) return;
 
     const href = link.href || '';
-    const dlMatch = href.match(/dl\.atoloa\.com\/latest\/atoloa-(cli|agent)-([a-z0-9]+)-([a-z0-9_]+)(?:\.[a-z0-9]+)?/i)
-      || href.match(/\/api\/v1\/(cli|agent)\/download\/([a-z0-9_-]+)\/([a-z0-9_-]+)/i);
+    const dlMatch = href.match(/dl\.atoloa\.com\/latest\/atoloa-(cli|agent)-([a-z0-9]+)-([a-z0-9_]+)(?:\.[a-z0-9]+)?/i);
     if (dlMatch) {
       track('binary_download', {
         artifact: dlMatch[1].toLowerCase(),

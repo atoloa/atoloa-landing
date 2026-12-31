@@ -1,0 +1,10 @@
+{
+  "name": "atoloa-landing",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "hugo --minify --cleanDestinationDir -d public",
+    "audit:dist": "node scripts/audit-dist.mjs",
+    "workers:build": "npm run build && npm run audit:dist"
+  }
+}

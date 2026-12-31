@@ -28,7 +28,7 @@ Welcome to Atoloa ("Atoloa", "the Platform", or "we"). This Privacy Policy expla
 
 ### 1.4 Automatically Collected Network & Technical Information
 - **Connection & Request Logs**: IP address, browser type, operating system, API request metadata, error diagnostics, and rate-limiting / abuse-prevention events.
-- **Locale & Timezone Initialization**: At registration, we read your browser's language and timezone settings and look up approximate country/region and timezone from your IP address against an **offline GeoIP database (DB-IP City Lite)** hosted on our own servers. Your IP address is never sent to third-party GeoIP APIs.
+- **Locale & Timezone Initialization**: At registration, we read your browser's language and timezone settings and look up approximate country/region and timezone from your IP address against **an offline geolocation database hosted on our own servers**. Your IP address is never sent to third-party GeoIP APIs.
 
 ### 1.5 IoT Device & Fleet Operational Data
 - **Device Metadata**: Device name, OS/architecture, agent version, network/WireGuard endpoint addresses, on-device ML-DSA-65 public certificate fingerprint, and online status.
@@ -72,7 +72,7 @@ Where the EU GDPR, UK GDPR, or equivalent privacy law applies, we rely on the fo
 - **Control Plane (mTLS 1.3 + ML-DSA-65 + X25519MLKEM768)**: Device connections authenticate via mutual TLS 1.3 prioritizing post-quantum `X25519MLKEM768` key exchange using on-device ML-DSA-65 private keys and 90-day CRL-checked certificates.
 - **WireGuard Mesh & DERP Relays (Zero-Decrypt)**: Peer-to-peer tunnels negotiate hybrid `X25519 + ML-KEM-768` keys generated on your devices. Even when traffic traverses our DERP relays behind strict NAT, payloads remain end-to-end encrypted and unreadable by Atoloa.
 - **Opt-In Proxy-Edge (`*.atoloa.dev` & Custom Domains)**: When you explicitly publish an HTTPS proxy link or CNAME-verified custom domain for a device-local HTTP service (`device_port`), public HTTPS TLS (ACME On-Demand TLS or AEAD-encrypted BYO certificate) is terminated transiently at the Atoloa proxy edge to forward HTTP requests into your device's authenticated tunnel. Request and response payloads are streamed transiently in memory and are not stored or logged; only grant metadata and egress byte counters are retained.
-- **User & Access Security**: Short-lived JWT access tokens (15 minutes) with HttpOnly/SameSite session cookies and CSRF protection; mandatory TOTP MFA for Tenant Admins signing in with a password or Enterprise SSO (only passwordless consumer Google/GitHub OAuth admins below Enterprise are exempted; all members mandatory on Enterprise); least-privilege RBAC; AEAD-encrypted secrets and BYO TLS keys at rest; and append-only audit logs.
+- **User & Access Security**: Short-lived access tokens and bounded rotating refresh sessions with HttpOnly/SameSite session cookies and CSRF protection; mandatory TOTP MFA for Tenant Admins signing in with a password or Enterprise SSO (only passwordless consumer Google/GitHub OAuth admins below Enterprise are exempted; all members mandatory on Enterprise); least-privilege RBAC; AEAD-encrypted secrets and BYO TLS keys at rest; and append-only audit logs.
 
 See our [Security](/security/) page for detailed cryptographic and architectural documentation.
 
@@ -85,11 +85,11 @@ To operate the managed Service, we rely on the following sub-processors under da
 
 | Sub-processor | Processing Location | Role |
 | :--- | :--- | :--- |
-| **IONOS** | United States | Primary control plane hosting, relational database, telemetry, log, and audit storage |
-| **Google Cloud Platform (GCP)** | United States, EU (Frankfurt), Japan (Tokyo) | Multi-region edge device connectors, zero-decrypt DERP relays, and Proxy-Edge nodes |
-| **Cloudflare** | Global edge network | DNS, WAF/DDoS protection, client binary distribution (`dl.atoloa.com`), and static docs hosting (`docs.atoloa.com`) |
+| **IONOS** | United States | Cloud infrastructure hosting for core platform services and managed data storage |
+| **Google Cloud Platform (GCP)** | United States, European Union, Japan | Multi-region cloud infrastructure and regional network edge hosting |
+| **Cloudflare** | Global edge network | DNS, WAF/DDoS protection, software distribution (`dl.atoloa.com`), and static documentation hosting (`docs.atoloa.com`) |
 | **Stripe** | United States / Global | Subscription billing, payment card processing, invoicing, Checkout, and Billing Portal |
-| **Resend** | United States (`us-east-1`) | Transactional email delivery (`noreply@atoloa.com`) for invitations, password resets, email verification, quota warnings, and alert notifications |
+| **Resend** | United States | Transactional email delivery (`noreply@atoloa.com`) for invitations, password resets, email verification, quota warnings, and alert notifications |
 | **Google & GitHub** *(optional)* | United States / Global | OAuth sign-in when you choose to sign in with Google or GitHub |
 | **pvuv.ai & Google Analytics / Tag Manager (`GTM-KK7WVSX6`)** | Global | Aggregate first-party web and product analytics (see Section 9; respects GPC; never loaded on Enterprise on-premises) |
 
@@ -109,7 +109,7 @@ Where personal data originating in the European Economic Area (EEA), United King
 ## 6. Data Retention & Deletion
 
 - **Account & Organization Data**: Retained for the duration of your active account or organization.
-- **Authentication Sessions**: Access tokens expire in 15 minutes; refresh sessions expire after 7 days (or earlier upon sign-out or revocation).
+- **Authentication Sessions**: Short-lived access tokens and bounded rotating refresh sessions expire automatically (or earlier upon sign-out or revocation).
 - **Device Telemetry & Logs**: Queried and retained according to your subscription plan (**7 to 365 days** depending on tier). When monthly log volume caps are reached, new log ingestion is not blocked and expired log partitions roll off automatically on the log store's retention schedule.
 - **Audit Logs & Terminal Session Recordings**: Audit logs and compressed `asciicast v2` terminal recordings are retained according to your subscription plan's audit retention window (**7 days to 1,095 days / 3 years**) and purged automatically by our retention job upon expiration.
 - **Account / Organization Deletion**: Upon verified deletion request or self-service deletion, active personal and operational data is purged or irreversibly anonymized from production databases within **30 days**. Encrypted disaster-recovery backups expire automatically on their rolling retention cycle (up to an additional 30 days).
@@ -142,7 +142,7 @@ Depending on your jurisdiction (including the EEA/UK under GDPR/UK GDPR and Cali
 
 - **Essential Console Cookies (`console.atoloa.com`)**: Strictly necessary HttpOnly session cookies, CSRF protection tokens, and local storage for UI preferences (language, timezone, theme).
 - **Stripe Checkout & Billing Portal Cookies**: When you open Stripe Checkout or Stripe Billing Portal to subscribe or manage payment methods, **Stripe** sets strictly necessary security and fraud-prevention cookies governed by Stripe's privacy policy.
-- **Web & Product Analytics (`atoloa.com`, `docs.atoloa.com`, `console.atoloa.com`)**: We use **pvuv.ai** (`analytics.auto7lab.com/f.js` reporting to `in-analytics.auto7lab.com`, with mobile motion sensors and ad scripts disabled) and **Google Analytics 4** (loaded via Google Tag `GTM-KK7WVSX6`) with first-party analytics cookies (such as `_pv_*` and `_ga`) to measure aggregate traffic, onboarding funnels, and feature usage. On `console.atoloa.com`, token-bearing authentication routes (OAuth callbacks, Enterprise `/auth/sso/*` callbacks, `/oauth/mcp/*` authorization routes, password resets, invitations, email verification) and personal identifiers are excluded from analytics events, and Enterprise on-premises deployments never load cloud analytics. Both `pvuv.ai` and Google Tag Manager honor browser **Global Privacy Control (GPC)** signals and do not load when GPC is active; we do not use advertising cookies or cross-site ad retargeting, and you may block analytics cookies at any time via browser settings or content blockers.
+- **Web & Product Analytics (`atoloa.com`, `docs.atoloa.com`, `console.atoloa.com`)**: We use **pvuv.ai** (`analytics.auto7lab.com/f.js` reporting to `in-analytics.auto7lab.com`, with mobile motion sensors and ad scripts disabled) and **Google Analytics 4** (loaded via Google Tag `GTM-KK7WVSX6`) with first-party analytics cookies (such as `_pv_*` and `_ga`) to measure aggregate traffic, onboarding funnels, and feature usage. On `console.atoloa.com`, token-bearing authentication routes (OAuth and Enterprise SSO callbacks, MCP authorization flows, password resets, invitations, and email verification) and personal identifiers are excluded from analytics events, and Enterprise on-premises deployments never load cloud analytics. Both `pvuv.ai` and Google Tag Manager honor browser **Global Privacy Control (GPC)** signals and do not load when GPC is active; we do not use advertising cookies or cross-site ad retargeting, and you may block analytics cookies at any time via browser settings or content blockers.
 
 ## 10. Children's Privacy
 

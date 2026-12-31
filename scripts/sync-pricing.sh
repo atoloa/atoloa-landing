@@ -6,8 +6,7 @@
 # unauthenticated GET /api/v1/pricing. Run this after a catalog change so the
 # site cannot advertise prices the product does not charge.
 #
-# Use the Global API: the mainland build omits Stripe rows from its response,
-# while the Global response carries both the USD and the CNY rows.
+# Defaults to https://api.atoloa.com (USD commercial catalog).
 #
 #   scripts/sync-pricing.sh                       # https://api.atoloa.com
 #   scripts/sync-pricing.sh http://localhost:8080 # a local dev server

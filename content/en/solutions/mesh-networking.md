@@ -31,7 +31,7 @@ pillars:
     - icon: "mesh"
       size: "wide"
       title: "Userspace WireGuard, no kernel module or TUN"
-      text: "MeshCore runs WireGuard entirely in userspace with hybrid post-quantum `X25519 + ML-KEM-768` (`Noise_IKhfs`), so devices need no kernel module and no host TUN interface."
+      text: "MeshCore runs WireGuard entirely in userspace with hybrid post-quantum `X25519 + ML-KEM-768` handshakes, so devices need no kernel module and no host TUN interface."
       points:
         - "Direct peer-to-peer paths through NAT hole punching (STUN, UPnP, NAT-PMP, PCP)"
         - "Encrypted DERP relay fallback, including TCP 443-only mode for locked-down networks"

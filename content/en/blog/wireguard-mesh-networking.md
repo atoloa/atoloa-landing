@@ -12,10 +12,10 @@ Connecting edge devices spread across cellular modems, customer LANs, and locked
 
 ## Pure Userspace by Design (Zero Kernel Module or Host TUN)
 
-Every new Atoloa workspace auto-provisions a `Default Mesh` (`100.64.0.0/16`) bound to the `Default` Fleet. Inside both `atoloa-agent` and `atoloa-cli`, MeshCore embeds the WireGuard protocol and an in-process userspace TCP/IP stack listening on an ephemeral UDP port:
+Every new Atoloa workspace auto-provisions a `Default Mesh` bound to the `Default` Fleet. Inside both `atoloa-agent` and `atoloa-cli`, MeshCore embeds the WireGuard protocol and an in-process userspace TCP/IP stack listening on an ephemeral UDP port:
 
 1. **On-Device Key Generation** — Each node generates its WireGuard keys locally; private keys never leave the device.
-2. **Automatic IP & Peer Sync** — The control plane assigns non-overlapping overlay IPs from the fleet network CIDR and distributes peer public keys, allowed IPs, DISCO keys, and candidate endpoints automatically.
+2. **Automatic IP & Peer Sync** — The control plane assigns non-overlapping overlay IPs from the fleet network CIDR and distributes peer public keys, allowed IPs, and candidate endpoints automatically.
 3. **Zero Kernel Dependency** — Because packet encapsulation and TCP/IP termination happen entirely in userspace, MeshCore runs identically on Ubuntu, Debian, Jetson, Raspberry Pi, OpenWrt MIPS routers, macOS, and Windows without kernel modules or OS TUN interfaces.
 
 This userspace boundary also explains an important architectural fact: **ordinary processes running on Device A cannot open a socket directly to Device B's overlay IP**, because MeshCore intentionally does not create a host TUN network interface or mutate the host OS routing table. Instead, operators reach devices through `atoloa-cli ssh`, `atoloa-cli network connect` (local port forwarding or SOCKS5 proxy), Proxy-Edge HTTPS links, or the browser terminal — and Linux gateways can expose whole site LAN subnets via zero-root userspace SNAT.
@@ -26,11 +26,11 @@ WireGuard mesh sessions in Atoloa are protected across all three planes by defau
 
 - **Device & Control-Plane Identity**: On-device **NIST FIPS 204 `ML-DSA-65`** keys paired with 90-day short-lived mTLS certificates.
 - **Control Plane & DERP TLS**: TLS 1.3 preferring **NIST FIPS 203 hybrid `X25519MLKEM768`** key exchange.
-- **WireGuard Data Plane**: Hybrid **`Noise_IKhfs+psk2_25519+MLKEM768`** handshakes enabled by default on MeshCore peers (with optional extra symmetric pre-shared key layering), guarding long-lived edge deployments against harvest-now, decrypt-later threats.
+- **WireGuard Data Plane**: Hybrid **`X25519 + ML-KEM-768`** WireGuard handshakes enabled by default on MeshCore peers (with optional extra symmetric pre-shared key layering), guarding long-lived edge deployments against harvest-now, decrypt-later threats.
 
 ## 100% Free Direct P2P + Encrypted TCP 443 DERP Relays
 
-Most edge machines sit behind NAT or carrier-grade NAT (CGNAT). MeshCore discovers candidate paths via STUN, DISCO encrypted probes, and UPnP / NAT-PMP / PCP port mapping to punch direct peer-to-peer UDP tunnels whenever the network permits. **Direct P2P traffic never touches Atoloa servers and is 100% free with zero metering.**
+Most edge machines sit behind NAT or carrier-grade NAT (CGNAT). MeshCore discovers candidate paths via STUN, encrypted NAT traversal probes, and UPnP / NAT-PMP / PCP port mapping to punch direct peer-to-peer UDP tunnels whenever the network permits. **Direct P2P traffic never touches Atoloa servers and is 100% free with zero metering.**
 
 When symmetric NAT or strict corporate firewalls block UDP altogether (or when an operator forces `ATOLOA_WG_MESHCORE_ONLY443=1`), MeshCore seamlessly falls back to Atoloa-operated **DERP relays over TLS on TCP 443**. Relays admit only enrolled peer public keys and forward WireGuard ciphertext exclusively — they never hold peer private keys and cannot inspect or modify traffic.
 

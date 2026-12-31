@@ -6,8 +6,6 @@ author: "Atoloa 工程团队"
 tags: ["快速入门", "教程", "边缘设备管理"]
 description: "三步上手 Atoloa：免费接入 10 台活跃设备，默认开启 6 大插件与 Default Mesh，支持 Linux/macOS/Windows。"
 image: "/images/blog/getting-started.svg"
-aliases:
-  - "/blog/getting-started-with-weave/"
 ---
 
 Atoloa 是面向边缘节点与 Linux 机群的零信任控制平面，以托管云服务形式提供。每台纳管设备只需运行单个纯出站二进制进程（`atoloa-agent`），通过双向 TLS 主动连接控制平面 —— 无需自建 VPN 服务器，也无需在现场防火墙上开放任何入站端口。本文带你从零完成注册、接入首批 Linux / macOS / Windows 设备，并用浏览器或 `atoloa-cli` 发起安全连接。
@@ -20,7 +18,7 @@ Atoloa 是面向边缘节点与 Linux 机群的零信任控制平面，以托管
 - **全部 6 大内置插件默认启用**（`terminal`、`container`、`wireguard`、`telemetry`、`logs`、`proxy`）
 - **全部 38 个 MCP AI 运维工具**，默认由人工审批队列守护写操作
 
-首次登录后，系统会自动创建严格隔离的多租户工作区，预置 `Default` 集群、默认告警规则与管理员邮件通知渠道，并自动创建绑定该集群的 `Default Mesh` 网络（`100.64.0.0/16`）—— 不再需要手动逐一开启插件或从零新建网络。
+首次登录后，系统会自动创建严格隔离的多租户工作区，预置 `Default` 集群、默认告警规则与管理员邮件通知渠道，并自动创建绑定该集群的 `Default Mesh` 网络 —— 不再需要手动逐一开启插件或从零新建网络。
 
 ## 2. 一键接入首台设备
 
@@ -58,7 +56,7 @@ atoloa-cli login --server https://api.atoloa.com
 ssh -o ProxyCommand='atoloa-cli ssh %h' ops@<device-name>
 ```
 
-由于 `Default Mesh` 已自动就绪，`atoloa-cli ssh` 可直接按设备名、设备 ID 或覆盖网 IP 发起端到端加密的用户态 WireGuard 隧道，优先走免费的 DISCO P2P 直连，UDP 受阻时自动无缝回退到 TCP 443 DERP 密文中继。
+由于 `Default Mesh` 已自动就绪，`atoloa-cli ssh` 可直接按设备名、设备 ID 或覆盖网 IP 发起端到端加密的用户态 WireGuard 隧道，优先走免费的 P2P NAT 穿透直连，UDP 受阻时自动无缝回退到 TCP 443 DERP 密文中继。
 
 ## 4. 下一步进阶实践
 

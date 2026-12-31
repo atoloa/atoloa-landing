@@ -31,7 +31,7 @@ pillars:
       points:
         - "WireGuard end to end between peers; relays forward ciphertext only"
         - "Relays admit only enrolled device and client keys, and fail closed"
-        - "Hybrid post-quantum key exchange runs on both planes by default: MeshCore tunnels negotiate Noise_IKhfs (X25519 + ML-KEM-768) between peers, and control-plane, Proxy-Edge, and DERP mTLS 1.3 connections prioritize TLS 1.3 X25519MLKEM768."
+        - "Hybrid post-quantum key exchange runs on both planes by default: MeshCore tunnels negotiate hybrid X25519 + ML-KEM-768 WireGuard handshakes between peers, and control-plane, Proxy-Edge, and DERP mTLS 1.3 connections prioritize TLS 1.3 X25519MLKEM768."
         - "A TCP 443-only relay mode for networks that block everything else"
         - "The agent only dials out; you open no inbound port for it. On the private network, any member of your organization can reach the device's ports, including services bound to 127.0.0.1, unless you limit them with the agent setting ATOLOA_WG_MESHCORE_EXPORTS. There are no per-person or per-port rules yet."
     - icon: "key"
@@ -41,7 +41,7 @@ pillars:
       points:
         - "ML-DSA-65 (NIST FIPS 204) key generated on the device during enrollment"
         - "90-day certificates, renewed automatically with 30 days left"
-        - "Revocation list reloaded every 5 minutes and checked on every connection"
+        - "Revocation list propagated rapidly across edge gateways and checked on every connection"
         - "Enrollment tokens are single-use, or reusable for a set number of devices until they expire"
     - icon: "users"
       title: "Accounts, SSO & fleet-scoped RBAC"

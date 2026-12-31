@@ -31,7 +31,7 @@ pillars:
     - icon: "mesh"
       size: "wide"
       title: "纯用户态 WireGuard，免内核模块与宿主 TUN"
-      text: "MeshCore 让 WireGuard 完全运行在用户态，默认协商混合后量子密钥交换 `X25519 + ML-KEM-768`（`Noise_IKhfs`），设备上无需内核模块，也不创建宿主 TUN 网卡。"
+      text: "MeshCore 让 WireGuard 完全运行在用户态，默认协商混合后量子密钥交换 `X25519 + ML-KEM-768`，设备上无需内核模块，也不创建宿主 TUN 网卡。"
       points:
         - "通过 NAT 打洞（STUN、UPnP、NAT-PMP、PCP）建立点对点直连"
         - "加密 DERP 中继兜底，网络只放行 443 端口时自动切换纯 TCP 443 模式"

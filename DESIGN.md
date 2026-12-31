@@ -31,14 +31,14 @@ Radii: `2px / 2px / 3px / 4px`. Container `1240px`. Header `60px`. `color-scheme
 
 ## 3. Core Homepage Architecture (8-Screen Dual-Engine Blueprint)
 
-1. **Top Telemetry Rail & Sticky Header (`header.html`)**: Engineering rail (`INBOUND_PORTS: 0`, `FREE_TIER: 10_NODES`, `MCP_TOOLS: 38_HITL`, `B2B2X_ISOLATION: PG_RLS`, `WATCHDOG: 180S_ROLLBACK`).
+1. **Top Telemetry Rail & Sticky Header (`header.html`)**: Engineering rail (`INBOUND_PORTS: 0`, `FREE_TIER: 10_NODES`, `MCP_TOOLS: 38_HITL`, `B2B2X_ISOLATION: FAIL_CLOSED`, `WATCHDOG: 180S_ROLLBACK`).
 2. **Hero (`home/hero.html`)**: *"Tailscale connects your machines. Atoloa actually runs them."* — dual CTAs (`Start free · 10 active nodes` + `Book 15-min Fleet Pilot`), 3 pillars, and interactive **Bathymetric Atoll Sonar** deck.
 3. **01 // Dual-Audience Switcher (`home/audiences.html`)**: Accessible segmented switcher (`hidden="until-found"` + `beforematch`) separating **Engine 1: Developers & AI Ops** and **Engine 2: Hardware, Robotics & On-Prem Delivery Teams**.
 4. **02 // Field Stress Test (`home/incidents.html`)**: Four concrete production failure scenarios contrasting stitched single-purpose tools vs one binary.
 5. **03 // One Agent · Six Built-In Plugins (`home/agent.html`)**: 2×3 plugin matrix (including live `plugin.proxy` with SSO & custom domains and `plugin.container` host security policy), copyable 1-command install, OS compatibility chip strip, and 4-tools-replaced bar.
 6. **04 // Live Console Workbench (`home/workbench.html`)**: Interactive 4-tab workflow preview leading with MCP AI Ops + Approval Queue, Custom-Domain Proxy & B2B2X Portal, Container Rollouts & Host Policy, and Browser Terminal & Telemetry.
 7. **05 // Competitor Comparison Matrix (`home/compare-matrix.html`)**: Direct 7-row comparison table across Atoloa, Tailscale, balena, and Teleport with links to full compare pages.
-8. **06 // Verifiable Zero Trust (`home/security.html`)**: 3×2 code-verifiable matrix including `ML-DSA-65` + `X25519MLKEM768`, PostgreSQL 16 Force RLS tenant/fleet isolation, OIDC & SAML 2.0 SSO, Append-Only + Real-Time SIEM streaming, Dual-Enforced Container Host Policy, and SHA-256 + AES-256-GCM.
+8. **06 // Verifiable Zero Trust (`home/security.html`)**: 3×2 code-verifiable matrix including `ML-DSA-65` + `X25519MLKEM768`, fail-closed storage-enforced tenant/fleet isolation, OIDC & SAML 2.0 SSO, Append-Only + Real-Time SIEM streaming, Dual-Enforced Container Host Policy, and SHA-256 + AES-256-GCM.
 9. **07 // Catalog v6 + Phase 2 Pricing (`home/pricing.html`)**: 3-item billing commitments strip (P2P free, archived free, 10 free active nodes & 38 MCP tools), live USD **Fleet Cost Estimator** (`1–300 active devices`), 4-card grid (`Free`, `Starter`, `Pro [Recommended]`, `Business`), and Enterprise Cloud/Self-Hosted row.
 10. **08 // FAQ (`components/faq.html`) & Dual-Track Chamfered CTA (`components/cta.html`)**.
 
@@ -48,7 +48,7 @@ All copy is rendered into static HTML by Hugo for search engines and `/llms.txt`
 
 ## 5. Content & Truthfulness Rules
 
-- **Claim only what ships** in `atoloa/atoloa` `main`: Catalog v6 (10 active nodes free, archived free, P2P direct free, legacy `Plus` retired from public catalog), live Proxy-Edge HTTPS links + custom domains (ACME/BYO TLS on Business+), 38 MCP tools on Free with human approval queue, OIDC & SAML 2.0 SSO (Business+), Custom RBAC & B2B2X Fleet-Scoped PostgreSQL 16 RLS portals (Business+), Real-Time SIEM streaming (Business+), dual-enforced Container Host Security Policy, console member invitations, and auto-provisioned Default Mesh.
+- **Claim only what ships** in the current Atoloa production release: Catalog v6 (10 active nodes free, archived free, P2P direct free, legacy `Plus` retired from public catalog), live Proxy-Edge HTTPS links + custom domains (ACME/BYO TLS on Business+), 38 MCP tools on Free with human approval queue, OIDC & SAML 2.0 SSO (Business+), Custom RBAC & B2B2X Fleet-Scoped isolated portals (Business+), Real-Time SIEM streaming (Business+), dual-enforced Container Host Security Policy, console member invitations, and auto-provisioned Default Mesh.
 - **Honest limitations**: desktop/mobile client apps remain in development (`atoloa-cli` + browser console ship today), no MagicDNS, no SOC 2 / ISO 27001 badges, no "tamper-proof" audit wording, no third-party plugin marketplace.
-- **Global-only site (`atoloa.com`, USD)**: no mainland China / `weave.yun` / CNY / WeChat / Alipay / DingTalk / Feishu / Grainpeak references anywhere on the site.
+- **Global-only site (`atoloa.com`, USD)**: keep copy strictly scoped to Atoloa's global product brand, USD pricing, and supported global integrations.
 - **Responsive**: zero horizontal scroll on narrow mobile viewports in both English and Chinese.

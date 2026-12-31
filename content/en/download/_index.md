@@ -22,7 +22,7 @@ glance:
 clients:
   eyebrow: "DESKTOP & MOBILE APPS · PERSONAL MACHINES"
   title: "One client app across five operating systems."
-  lead: "Native VPN integration powered by MeshCore (embedded atoloa-netd on desktop, NetworkExtension on Apple, VpnService on Android). Public installers are currently in development."
+  lead: "Native VPN integration powered by MeshCore (built-in background tunnel service on desktop, native system tunnel frameworks on Apple and Android). Public installers are currently in development."
   downloadBtn: "Download"
   previewBtn: "Request early access"
   platforms:
@@ -30,13 +30,13 @@ clients:
       name: "macOS"
       arch: "Apple Silicon & Intel · .zip"
       status: "IN DEV"
-      desc: "Menu-bar app with embedded atoloa-netd daemon, direct MeshCore routing and built-in terminal."
+      desc: "Menu-bar app with built-in background tunnel service, direct MeshCore routing and built-in terminal."
       cta: "Request macOS preview"
     - icon: "windows"
       name: "Windows"
       arch: "Windows x64 · Installer & ZIP"
       status: "IN DEV"
-      desc: "Desktop client with bundled atoloa-netd.exe service, tray status and local SOCKS5/SSH forwarding."
+      desc: "Desktop client with built-in background tunnel service, tray status and local SOCKS5/SSH forwarding."
       cta: "Request Windows preview"
     - icon: "linux"
       name: "Linux Desktop"
@@ -54,7 +54,7 @@ clients:
       name: "iOS"
       arch: "iPhone & iPad · TestFlight"
       status: "IN DEV"
-      desc: "Low-memory NEPacketTunnelProvider extension engineered for iOS background memory caps."
+      desc: "Low-memory built-in background tunnel service engineered for iOS background memory caps."
       cta: "Join iOS waitlist"
   note:
     title: "Need remote access from a laptop or phone today?"
@@ -81,12 +81,14 @@ cli:
   cmdLabel: "SHELL // INSTALL ATOLOA-CLI"
   copy: "Copy"
   copied: "Copied ✓"
-  copyText: "OS=$(uname -s | tr '[:upper:]' '[:lower:]'); ARCH=$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/;s/armv7l/armv7/;s/armhf/armv7/'); curl -fsSL -o /tmp/atoloa-cli \"https://dl.atoloa.com/latest/atoloa-cli-${OS}-${ARCH}\" && chmod +x /tmp/atoloa-cli && sudo mv /tmp/atoloa-cli /usr/local/bin/atoloa-cli"
+  copyText: "( set -e; OS=$(uname -s | tr '[:upper:]' '[:lower:]'); ARCH=$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/;s/armv7l/armv7/;s/armhf/armv7/'); BIN=\"atoloa-cli-${OS}-${ARCH}\"; tmp=\"$(mktemp)\"; trap 'rm -f \"$tmp\"' EXIT; curl -fsSL -o \"$tmp\" \"https://dl.atoloa.com/latest/atoloa-cli-${OS}-${ARCH}\"; expected=\"$(curl -fsSL https://dl.atoloa.com/latest/checksums.txt | awk -v f=\"$BIN\" '{sub(/^\\*/,\"\",$2); if($2==f){print $1; exit}}')\"; [ -n \"$expected\" ]; actual=\"$( (sha256sum \"$tmp\" 2>/dev/null || shasum -a 256 \"$tmp\") | awk '{print $1}' )\"; [ \"$actual\" = \"$expected\" ]; sudo install -m 0755 \"$tmp\" /usr/local/bin/atoloa-cli )"
   cmdHtml: |
-    <span class="p">$</span> curl -fsSL -o /tmp/atoloa-cli \
-      https://dl.atoloa.com/latest/atoloa-cli-darwin-arm64 \
-      &amp;&amp; chmod +x /tmp/atoloa-cli \
-      &amp;&amp; sudo mv /tmp/atoloa-cli /usr/local/bin/atoloa-cli
+    <span class="p">$</span> tmp="$(mktemp)" &amp;&amp; trap 'rm -f "$tmp"' EXIT
+    <span class="p">$</span> curl -fsSL -o "$tmp" https://dl.atoloa.com/latest/atoloa-cli-darwin-arm64
+    <span class="p">$</span> curl -fsSL https://dl.atoloa.com/latest/checksums.txt \
+      | awk -v f="$tmp" '$2=="atoloa-cli-darwin-arm64"{print $1 "  " f}' \
+      | shasum -a 256 -c -
+    <span class="p">$</span> sudo install -m 0755 "$tmp" /usr/local/bin/atoloa-cli
   sshLabel: "LOGIN & SSH // BROWSER OAUTH · NO PORT 22 OPEN"
   sshCopyText: "atoloa-cli login --server https://api.atoloa.com\nssh -o ProxyCommand='atoloa-cli ssh %h' user@<device-name>\n# Or forward any TCP port / SOCKS5 over your Default Mesh:\natoloa-cli network list\natoloa-cli network peers <network-id>\natoloa-cli network connect <network-id> --forward 127.0.0.1:8080=<mesh-ip>:8080"
   sshHtml: |

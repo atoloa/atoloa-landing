@@ -5,8 +5,8 @@ date: 2026-12-08
 lastmod: 2026-12-30
 author: "Atoloa Engineering"
 tags: ["cgnat", "wireguard", "post-quantum", "telemetry", "edge-fleet"]
-description: "Inside Atoloa MeshCore: pure userspace WireGuard, hybrid ML-KEM-768, TCP 443 DERP relays, and a 32 MiB CRC32 offline disk spool."
-image: "/images/blog/surviving-cgnat-userspace-wireguard-offline-spool.svg"
+description: "Inside Atoloa MeshCore: pure userspace WireGuard, hybrid ML-KEM-768, TCP 443 DERP relays, and a 32 MiB integrity-checked offline disk spool."
+image: "/images/blog/surviving-cgnat-userspace-wireguard-offline-spool.svg" # staged in draft-assets/blog/; move to static/images/blog/ only when publishing
 ---
 
 Deploy a fleet of Linux gateways onto 4G/5G cellular modems, Starlink terminals, or customer factory LANs and three hostile realities hit on day one:
@@ -25,11 +25,11 @@ Atoloa embeds **MeshCore** completely in userspace inside both `atoloa-agent` an
 
 - **Userspace cryptographic data plane**: Runs the WireGuard protocol in-process on an ephemeral local UDP port, avoiding root privileges and port collisions.
 - **In-process TCP/IP stack**: Terminates IPv4, IPv6, TCP, UDP, and ICMP inside the agent without touching the host kernel network stack or `iptables`.
-- **Adaptive NAT path discovery**: Combines STUN, encrypted DISCO path probes, and UPnP / NAT-PMP / PCP port mapping to establish direct tunnels whenever possible.
+- **Adaptive NAT path discovery**: Combines STUN, encrypted NAT traversal probes, and UPnP / NAT-PMP / PCP port mapping to establish direct tunnels whenever possible.
 
 ### Zero-Root Userspace Subnet Routing (and the Honest Trade-Off)
 
-Because overlay flows terminate inside the userspace engine, a Linux gateway can advertise site LAN CIDRs (for example `192.168.10.0/24`) and forward TCP/UDP traffic to local PLCs or cameras with **automatic userspace SNAT** — no `iptables` scripts, no `ip_forward` kernel tweaks, bounded concurrent forwarding limits, and built-in cloud metadata IP protection (`169.254.169.254` / `fd00:ec2::254`).
+Because overlay flows terminate inside the userspace engine, a Linux gateway can advertise site LAN CIDRs (for example `192.168.10.0/24`) and forward TCP/UDP traffic to local PLCs or cameras with **automatic userspace SNAT** — no `iptables` scripts, no `ip_forward` kernel tweaks, bounded concurrent forwarding limits, and built-in cloud metadata service protection.
 
 Equally important is being candid about the flip side of zero host TUN: because MeshCore never installs an OS TUN interface or host kernel route, **an arbitrary process on Device A cannot dial Device B's mesh IP directly**. Connectivity flows from operator laptops (`atoloa-cli ssh`, `atoloa-cli network connect --forward` / `--socks5`), Proxy-Edge HTTPS links, or the recorded browser terminal. On devices, `ATOLOA_WG_MESHCORE_EXPORTS` defaults to `all` (forwarding overlay ports to host `127.0.0.1`) and can be locked down to `none` or an explicit allowlist such as `22=127.0.0.1:22,8080=127.0.0.1:8080`.
 
@@ -41,26 +41,26 @@ Hardware deployed in solar fields, factories, and medical carts often stays in s
 | :--- | :--- |
 | **Device Identity & Auth** | **NIST FIPS 204 `ML-DSA-65`** on-device keys + 90-day CRL-checked mTLS certs |
 | **Control Plane & DERP TLS** | **TLS 1.3 `X25519MLKEM768`** (NIST FIPS 203 hybrid KEX) |
-| **WireGuard Mesh Data Plane** | Hybrid **`Noise_IKhfs+psk2_25519+MLKEM768`** enabled by default |
+| **WireGuard Mesh Data Plane** | Hybrid **`X25519 + ML-KEM-768`** WireGuard handshakes enabled by default |
 
 Optional static 32-byte WireGuard pre-shared key layering remains available alongside ephemeral `ML-KEM-768` for extra symmetric defense-in-depth.
 
 ## 100% Free Direct P2P + Encrypted TCP 443 DERP Relays
 
-When two peers can punch through NAT via STUN/DISCO or port mapping, MeshCore upgrades the session to a **direct UDP tunnel**. Direct P2P traffic never touches Atoloa infrastructure and is **100% free with zero bandwidth metering**.
+When two peers can punch through NAT via STUN, NAT traversal probes, or port mapping, MeshCore upgrades the session to a **direct UDP tunnel**. Direct P2P traffic never touches Atoloa infrastructure and is **100% free with zero bandwidth metering**.
 
 When symmetric CGNAT or a strict plant firewall blocks all UDP — or when an engineer sets `ATOLOA_WG_MESHCORE_ONLY443=1` — MeshCore routes seamlessly through Atoloa-operated **DERP relays over TLS on TCP 443**. Relays admit only enrolled peer public keys and forward WireGuard ciphertext blindly; they never possess peer private keys and cannot inspect or alter a single payload byte.
 
-## Surviving Multi-Hour Outages: The 32 MiB CRC32 Offline Disk Spool
+## Surviving Multi-Hour Outages: The 32 MiB Integrity-Checked Offline Disk Spool
 
 On 4G/Starlink sites, links don't merely jitter — they vanish for hours right when an anomalous temperature spike or OOM kill occurs. If your agent holds telemetry only in RAM, either it drops the crucial pre-crash metrics or it OOMs the gateway trying to buffer unboundedly.
 
 Atoloa's offline spool is a crash-safe, disk-backed FIFO ring buffer designed specifically for flash-constrained edge nodes:
 
-- **Hard 32 MiB disk cap**: Rotated in **256 KiB segments** with oldest-segment FIFO eviction once disk usage hits 32 MiB, so flash storage can never fill up and wedge Linux.
-- **Per-record CRC32 integrity**: Every framed record carries a length header and IEEE CRC32 checksum. If power cuts mid-write, corrupt trailing records are skipped cleanly without stalling replay.
+- **Hard 32 MiB disk cap**: Rotated in bounded on-disk segments with oldest-segment FIFO eviction once disk usage hits 32 MiB, so flash storage can never fill up and wedge Linux.
+- **Per-record integrity checks**: Every stored record is verified on replay. If power cuts mid-write, corrupt trailing records are skipped cleanly without stalling replay.
 - **Unified coverage**: Persists **telemetry reports, device logs, and app health updates** whenever the outbound mTLS stream drops.
-- **Anti-thundering-herd paced replay**: Upon reconnect, buffered data replays FIFO in batches of **50 messages** paced every **25 ms**, advancing the persistent cursor only after confirmed delivery — preventing both data loss on flapping links and backend storms when an entire cell tower recovers.
+- **Anti-thundering-herd paced replay**: Upon reconnect, buffered data replays FIFO in paced batches, advancing the persistent cursor only after confirmed delivery — preventing both data loss on flapping links and backend storms when an entire cell tower recovers.
 
 ## Telemetry Cadence Floors & Graceful 5-Minute Overage Degradation
 
@@ -98,7 +98,7 @@ atoloa-cli network connect <network-id> --socks5 127.0.0.1:1080
 | **UDP-Blocked Firewall Traversal** | Fails without custom wrapper | Proprietary cloud relay | **Automatic TCP 443 DERP ciphertext fallback** |
 | **Direct P2P Metering** | Self-managed | Often metered or tied to hardware credits | **100% free direct P2P** |
 | **Post-Quantum Coverage** | Classical Curve25519 only | Classical TLS / VPN | **Full-stack `ML-DSA-65` + `X25519MLKEM768` + `ML-KEM-768`** |
-| **Offline Metric + Log Buffering** | None (separate stack needed) | Limited device-specific logging | **Built-in 32 MiB CRC32 spool · 50-batch paced replay** |
+| **Offline Metric + Log Buffering** | None (separate stack needed) | Limited device-specific logging | **Built-in 32 MiB integrity-checked spool · paced batch replay** |
 
 ## Test It Behind Your Toughest Cellular Modem
 

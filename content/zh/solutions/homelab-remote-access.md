@@ -84,7 +84,7 @@ faq:
   - q: "Home Assistant 和 Ollama 推荐怎么远程访问？"
     a: "两者都一样：可签发受 SSO/邮箱白名单保护的 Proxy-Edge HTTPS 链接，或在 macOS、Linux、Windows 上用 `atoloa-cli` 把端口转发到笔记本。Ollama（`:11434`）本身没有登录鉴权，请务必把 Proxy-Edge 访问范围限定为组织成员或指定邮箱，切勿设为公开。"
   - q: "支持树莓派、Proxmox 和 Windows 吗？"
-    a: "支持。官方发布零依赖静态 Go 二进制，覆盖 Linux `amd64`、`arm64`、`armv7` 与 MIPS，以及 macOS（`launchd`）和 Windows（`install.ps1` 注册原生服务 `AtoloaAgent`）。容器部署支持 Linux（及配置 `DOCKER_HOST` 的 macOS），Windows Docker 命名管道与 ConPTY 缩放持续完善中。"
+    a: "支持。官方发布零依赖单文件静态二进制，覆盖 Linux `amd64`、`arm64`、`armv7` 与 MIPS，以及 macOS（`launchd`）和 Windows（`install.ps1` 注册原生服务 `AtoloaAgent`）。容器部署支持 Linux（及配置 `DOCKER_HOST` 的 macOS），Windows Docker 命名管道与 ConPTY 缩放持续完善中。"
   - q: "能在控制台里部署 Node-RED、Home Assistant 这类应用吗？"
     a: "可以。普通容器默认支持命名卷；如果应用需要宿主机网络、宿主机目录挂载或 `/dev` 硬件路径（例如 Home Assistant 局域网发现或 USB Zigbee 网关），租户管理员可通过租户与应用双层强制的宿主安全策略精细放行白名单路径，也可以直接在设备上用 Docker 启动并通过同一张私有网络管理。"
 ---

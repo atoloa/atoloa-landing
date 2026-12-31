@@ -22,7 +22,7 @@ glance:
 clients:
   eyebrow: "DESKTOP & MOBILE APPS · 个人电脑与手机客户端"
   title: "一套原生客户端，覆盖五大操作系统。"
-  lead: "基于 MeshCore 的原生网络集成（桌面端内置 atoloa-netd 守护进程，Apple 端采用 NetworkExtension，Android 端采用 VpnService）。公开安装包目前正在开发打磨中。"
+  lead: "基于 MeshCore 的原生网络集成（桌面端采用内置后台隧道服务，移动端采用系统原生隧道框架）。公开安装包目前正在开发打磨中。"
   downloadBtn: "立即下载"
   previewBtn: "申请内测体验"
   platforms:
@@ -30,13 +30,13 @@ clients:
       name: "macOS"
       arch: "Apple Silicon & Intel · .zip"
       status: "开发中"
-      desc: "菜单栏常驻应用，内置 atoloa-netd 守护进程、MeshCore 路由与内建终端。"
+      desc: "菜单栏常驻应用，采用内置后台隧道服务、MeshCore 路由与内建终端。"
       cta: "申请 macOS 预览版"
     - icon: "windows"
       name: "Windows"
       arch: "Windows x64 · 安装包 & 绿色 ZIP"
       status: "开发中"
-      desc: "桌面客户端内置 atoloa-netd.exe 服务，支持托盘状态切换与本地 SOCKS5 / SSH 转发。"
+      desc: "桌面客户端采用内置后台隧道服务，支持托盘状态切换与本地 SOCKS5 / SSH 转发。"
       cta: "申请 Windows 预览版"
     - icon: "linux"
       name: "Linux 桌面版"
@@ -54,7 +54,7 @@ clients:
       name: "iOS"
       arch: "iPhone & iPad · TestFlight"
       status: "开发中"
-      desc: "专为 iOS 后台内存上限优化的低开销 NEPacketTunnelProvider 扩展。"
+      desc: "专为 iOS 后台内存上限优化的低开销内置后台隧道服务。"
       cta: "加入 iOS 等候名单"
   note:
     title: "现在就想从电脑或手机远程管理机器？"
@@ -81,12 +81,14 @@ cli:
   cmdLabel: "SHELL // 安装 ATOLOA-CLI"
   copy: "复制命令"
   copied: "已复制 ✓"
-  copyText: "OS=$(uname -s | tr '[:upper:]' '[:lower:]'); ARCH=$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/;s/armv7l/armv7/;s/armhf/armv7/'); curl -fsSL -o /tmp/atoloa-cli \"https://dl.atoloa.com/latest/atoloa-cli-${OS}-${ARCH}\" && chmod +x /tmp/atoloa-cli && sudo mv /tmp/atoloa-cli /usr/local/bin/atoloa-cli"
+  copyText: "( set -e; OS=$(uname -s | tr '[:upper:]' '[:lower:]'); ARCH=$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/;s/armv7l/armv7/;s/armhf/armv7/'); BIN=\"atoloa-cli-${OS}-${ARCH}\"; tmp=\"$(mktemp)\"; trap 'rm -f \"$tmp\"' EXIT; curl -fsSL -o \"$tmp\" \"https://dl.atoloa.com/latest/atoloa-cli-${OS}-${ARCH}\"; expected=\"$(curl -fsSL https://dl.atoloa.com/latest/checksums.txt | awk -v f=\"$BIN\" '{sub(/^\\*/,\"\",$2); if($2==f){print $1; exit}}')\"; [ -n \"$expected\" ]; actual=\"$( (sha256sum \"$tmp\" 2>/dev/null || shasum -a 256 \"$tmp\") | awk '{print $1}' )\"; [ \"$actual\" = \"$expected\" ]; sudo install -m 0755 \"$tmp\" /usr/local/bin/atoloa-cli )"
   cmdHtml: |
-    <span class="p">$</span> curl -fsSL -o /tmp/atoloa-cli \
-      https://dl.atoloa.com/latest/atoloa-cli-darwin-arm64 \
-      &amp;&amp; chmod +x /tmp/atoloa-cli \
-      &amp;&amp; sudo mv /tmp/atoloa-cli /usr/local/bin/atoloa-cli
+    <span class="p">$</span> tmp="$(mktemp)" &amp;&amp; trap 'rm -f "$tmp"' EXIT
+    <span class="p">$</span> curl -fsSL -o "$tmp" https://dl.atoloa.com/latest/atoloa-cli-darwin-arm64
+    <span class="p">$</span> curl -fsSL https://dl.atoloa.com/latest/checksums.txt \
+      | awk -v f="$tmp" '$2=="atoloa-cli-darwin-arm64"{print $1 "  " f}' \
+      | shasum -a 256 -c -
+    <span class="p">$</span> sudo install -m 0755 "$tmp" /usr/local/bin/atoloa-cli
   sshLabel: "登录与 SSH // 浏览器 OAUTH · 不向公网开放 22 端口"
   sshCopyText: "atoloa-cli login --server https://api.atoloa.com\nssh -o ProxyCommand='atoloa-cli ssh %h' user@<device-name>\n# 或经自动预置的 Default Mesh 转发任意 TCP 端口 / SOCKS5：\natoloa-cli network list\natoloa-cli network peers <network-id>\natoloa-cli network connect <network-id> --forward 127.0.0.1:8080=<mesh-ip>:8080"
   sshHtml: |

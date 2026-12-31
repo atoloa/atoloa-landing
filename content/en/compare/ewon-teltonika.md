@@ -63,7 +63,7 @@ compare:
     - label: "Direct peer-to-peer WireGuard mesh"
       cells: ["Yes (P2P direct traffic 100% free; TCP 443 DERP ciphertext fallback)", "No (OpenVPN via Talk2M servers)", "OpenVPN / WireGuard via RMS VPN Hub (data-metered)"]
     - label: "Browser terminal with RBAC & session recording"
-      cells: ["Yes (`xterm.js` + `asciicast v2` replay, zero SSH setup)", "No (desktop eCatcher / M2Web)", "Web CLI for Teltonika devices; SSH via metered RMS Connect"]
+      cells: ["Yes (browser terminal + `asciicast v2` replay, zero SSH setup)", "No (desktop eCatcher / M2Web)", "Web CLI for Teltonika devices; SSH via metered RMS Connect"]
     - label: "HTTPS access to local web HMIs"
       cells: ["Proxy-Edge HTTPS URLs (workspace SSO or email allowlist): temp ≤24h (2 ports) Free, permanent Starter+, custom ACME/BYO domains (2 Pro / 10 Business / 100 Enterprise)", "M2Web portal (5 concurrent sessions on Free+/Light; unlimited on Pro)", "RMS Connect HTTP(S)/SSH/RDP/VNC (metered by GB: 1 credit ≈ 2 GB or separate data packs)"]
     - label: "Container deployments & host security policies (/dev, host net)"

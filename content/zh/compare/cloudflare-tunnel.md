@@ -69,7 +69,7 @@ compare:
     - label: "链接身份门控与企业 SSO"
       cells: ["支持（Proxy-Edge 支持公开、工作区 SSO 或邮箱白名单；免费版临时 ≤24h / 2 端口，Starter+ 永久；Business+ 含 OIDC/SAML 2.0 SSO）", "支持（通过 Cloudflare Access 对接 Okta、Entra ID、SAML、OIDC）"]
     - label: "浏览器终端与 SSH 会话审计"
-      cells: ["支持（出站 mTLS `xterm.js` + `asciicast v2` 回放，免配置 `sshd`）", "Access 浏览器渲染 SSH + Cloudflare Access SSH 命令日志（HPKE 加密日志；需配置 `sshd` 与 Access 证书）"]
+      cells: ["支持（出站 mTLS 浏览器终端 + `asciicast v2` 回放，免配置 `sshd`）", "Access 浏览器渲染 SSH + Cloudflare Access SSH 命令日志（HPKE 加密日志；需配置 `sshd` 与 Access 证书）"]
     - label: "容器部署与宿主安全策略"
       cells: ["支持（Linux 按标签部署、先拉后停、双层 `/dev`/挂载/host 网络白名单；升级过程配备 180s 抗变砖回滚看门狗）", "no"]
     - label: "设备遥测、实时日志、32 MiB 离线缓冲与告警"

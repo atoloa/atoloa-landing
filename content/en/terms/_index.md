@@ -31,7 +31,7 @@ The Service is delivered as a managed cloud platform at `atoloa.com` and `consol
 - You must provide truthful, accurate, and complete registration information and keep it current.
 - You must be at least 16 years old (and have the legal capacity to enter a binding contract in your jurisdiction to purchase paid plans).
 - Self-serve registration is available via supported OAuth providers (Google or GitHub). Email/password sign-in is available for invited members or accounts with a password configured, and Business/Enterprise workspaces also support Enterprise OIDC/SAML 2.0 SSO JIT provisioning.
-- Each individual may hold one personal user account. A personal user account may own up to **2 self-serve organizations (workspaces)** by default and join additional organizations by invitation. Creating multiple accounts or workspaces to circumvent Free-tier quotas, rate limits, or enforcement actions is prohibited.
+- Each individual may hold one personal user account. Self-serve organization creation is subject to fair-use limits, and you may join additional organizations by invitation. Creating multiple accounts or workspaces to circumvent Free-tier quotas, rate limits, or enforcement actions is prohibited.
 
 ### 2.2 Organization Authority & Account Security
 - Authorized Tenant Admins control organization settings, member roles, billing, and data deletion for their workspace.
@@ -74,7 +74,7 @@ Current prices, annual billing savings, add-on rates, and complete per-plan limi
 When an organization reaches a monthly quota, the Platform enforces published boundaries deterministically rather than charging surprise overages:
 - **Telemetry**: Core health metrics automatically degrade to a 5-minute reporting cadence once monthly telemetry points reach 100% of plan quota.
 - **Logs**: When the monthly log volume cap is reached, new log ingestion continues without blocking; query visibility is enforced to your plan's retention window and expired partitions roll off automatically on the log store's retention schedule.
-- **Relay & Proxy Egress**: Public `*.atoloa.dev` and custom Proxy-Edge reverse-proxy traffic hard-blocks at 100% of monthly egress; DERP relay traffic soft-throttles (to 128 kbps) between 100% and 105% and hard-blocks at 105%.
+- **Relay & Proxy Egress**: Public `*.atoloa.dev` and custom Proxy-Edge reverse-proxy traffic hard-blocks at 100% of monthly egress; DERP relay traffic is throttled upon exceeding monthly quota and blocked on sustained overage.
 - **Bandwidth & Concurrency**: Concurrent terminal sessions, API request rates, and relay/proxy peak bandwidth are bounded by the published ceilings for your plan.
 
 ## 5. Billing, Subscriptions, Taxes & Refunds

@@ -84,7 +84,7 @@ faq:
   - q: "How should I access Home Assistant vs Ollama?"
     a: "For either, publish an SSO-gated Proxy-Edge HTTPS link or forward the port to your macOS, Linux, or Windows laptop with `atoloa-cli`. Ollama (`:11434`) has no built-in login, so always keep Proxy-Edge access restricted to workspace members or your email allowlist rather than public."
   - q: "Does Atoloa work on Raspberry Pi, Proxmox, and Windows?"
-    a: "Yes. Static Go binaries ship for Linux `amd64`, `arm64`, `armv7`, and MIPS, plus macOS (`launchd`) and Windows (`amd64`/`arm64` native Windows Service `AtoloaAgent` via `install.ps1`). Container deployment ships on Linux (and macOS with `DOCKER_HOST`); Windows Docker named-pipe and ConPTY resize are on the roadmap."
+    a: "Yes. Single static binaries ship for Linux `amd64`, `arm64`, `armv7`, and MIPS, plus macOS (`launchd`) and Windows (`amd64`/`arm64` native Windows Service `AtoloaAgent` via `install.ps1`). Container deployment ships on Linux (and macOS with `DOCKER_HOST`); Windows Docker named-pipe and ConPTY resize are on the roadmap."
   - q: "Can I deploy apps such as Node-RED or Home Assistant from the console?"
     a: "Yes. Standard containers run with named volumes by default. For apps that need host networking, bind-mount host folders, or `/dev` hardware paths (such as Home Assistant device discovery or USB Zigbee dongles), tenant admins can explicitly allowlist those exact paths via dual-enforced tenant & app Host Security Policies — or run the container directly with Docker on the host and manage it over the same private network."
 ---

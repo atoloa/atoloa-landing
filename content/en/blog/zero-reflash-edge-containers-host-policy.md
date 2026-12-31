@@ -6,7 +6,7 @@ lastmod: 2026-12-30
 author: "Atoloa Engineering"
 tags: ["containers", "edge-fleet", "security", "linux", "watchdog"]
 description: "How Atoloa enforces dual-layer container host policies for /dev hardware without reflashing Linux, plus a 180-second anti-brick agent rollback watchdog."
-image: "/images/blog/zero-reflash-edge-containers-host-policy.svg"
+image: "/images/blog/zero-reflash-edge-containers-host-policy.svg" # staged in draft-assets/blog/; move to static/images/blog/ only when publishing
 ---
 
 Teams shipping Docker workloads to NVIDIA Jetsons, Raspberry Pis, industrial IPCs, and customer-owned Ubuntu or Debian servers usually get pushed into a bad binary choice:
@@ -18,7 +18,7 @@ Atoloa rejects both compromises. You keep your existing Linux distribution (`amd
 
 1. A **dual-enforced Container Host Security Policy** that denies `privileged`, arbitrary mounts, and unsafe `/dev` nodes by default while safely allowlisting real edge hardware.
 2. A **pull-before-stop container swap with automatic previous-container recovery** on the host.
-3. An independent **180-second / 3-boot-attempt SHA-256 anti-brick watchdog** that restores verified known-good agent binaries and state snapshots automatically if an upgrade fails to reconnect.
+3. An independent **180-second SHA-256 anti-brick watchdog** with crash-loop detection that restores verified known-good agent binaries and state snapshots automatically if an upgrade fails to reconnect.
 
 ## Why `privileged: true` Is an Unnecessary Edge Antipattern
 
@@ -28,22 +28,22 @@ In Atoloa, container admission is strictly fail-closed by default: privileged mo
 
 ### 1. Permanent Forbidden Host Zones & Runtime Sockets
 
-These host paths and sensitive nodes are permanently banned from bind mounts:
+Sensitive host areas and escape-prone resources are permanently banned from bind mounts and device passthrough:
 
-- System & runtime roots: `/etc`, `/root`, `/proc`, `/sys`, `/boot`, `/var/run`, `/run`, `/usr`, `/bin`, `/sbin`, `/lib*`
-- Container & agent state directories (including the running agent's own data directory)
-- Container runtime control sockets anywhere in a path: `docker.sock`, `podman.sock`, `containerd.sock`, `crio.sock`
-- High-risk `/dev` nodes: `/dev` itself, `/dev/mem`, `/dev/kmem`, `/dev/port`, raw block storage (`/dev/sd*`, `/dev/nvme*`, `/dev/mmcblk*`, `/dev/loop*`, `/dev/disk/*`, `/dev/mapper/*`, `/dev/dm-*`), `/dev/kvm`, `/dev/fuse`, `/dev/console`, `/dev/ptmx`, `/dev/pts/*`, `/dev/shm/*`, `/dev/vhost-*`
+- Operating-system configuration, kernel virtual filesystems, boot partitions, and system binary directories
+- Container runtime and agent state directories (including the running agent's own data directory)
+- Container engine control sockets regardless of path
+- High-risk host device classes including raw kernel memory, raw block storage, virtualization/FUSE/console/pseudo-terminal nodes, and the root `/dev` directory itself
 
 ### 2. Controlled Safe Hardware Allowlist (Never Broad `/dev/*`)
 
 To support real robotics, AI boxes, and industrial gateways without opening the door to container escape, Atoloa maintains an explicit allowlist of safe edge hardware families:
 
-- **Serial / UART**: `/dev/ttyUSB*`, `/dev/ttyACM*`, `/dev/ttyS*`, `/dev/ttyAMA*`, `/dev/ttyTHS*`, `/dev/serial/by-id/*`
-- **GPU / NPU / Video**: `/dev/dri*`, `/dev/nvidia*`, `/dev/video*`, `/dev/apex_*` (Coral), `/dev/hailo*`, `/dev/rknpu*`
-- **Industrial Buses & USB**: `/dev/i2c-*`, `/dev/spidev*`, `/dev/gpiochip*`, `/dev/can*`, `/dev/bus/usb/*`
+- **Serial / UART peripherals** (for example USB-serial adapters and PLC links such as `/dev/ttyUSB0`)
+- **GPU / NPU / Video accelerators** (for example graphics, camera, and edge AI inference devices such as `/dev/nvidia0` or `/dev/video0`)
+- **Industrial buses & USB peripherals** (such as I2C, SPI, GPIO, CAN bus, and controlled USB device nodes)
 
-Broad globs like `/dev/*` are explicitly rejected, and device cgroup permissions default to `rw` without ever permitting `mknod` (`m`).
+Broad globs like `/dev/*` are explicitly rejected, and device cgroup permissions are bounded without ever permitting device-node creation (`mknod`).
 
 ## Dual Enforcement: Cloud Policy Intersection + Edge Host Re-Verification
 
@@ -77,17 +77,17 @@ Managed containers follow an explicit four-step swap:
 
 Equally important, Atoloa only manages containers it owns and never stomps on pre-existing containers installed manually outside the control plane.
 
-## The 180-Second / 3-Boot-Attempt Anti-Brick Watchdog
+## The 180-Second Anti-Brick Watchdog
 
 Container swaps protect your workloads, while an independent host-level watchdog protects **`atoloa-agent` itself** when you upgrade the agent binary or apply a breaking local config change on a remote box:
 
 - **Health deadline**: **180 seconds**
-- **Crash-loop threshold**: **3 consecutive boot attempts**
+- **Crash-loop protection**: Detects repeated failed startups and triggers automatic recovery before the unit is stranded
 
 Here is how the recovery lifecycle operates:
 
 1. **Snapshot & Arm**: Before an upgrade restarts the agent — and automatically on boot if the running binary digest changes — the watchdog ensures SHA-256 verified snapshots exist for the known-good binary, configuration, and local shadow state, and arms a 180-second countdown.
-2. **Crash-Loop & Deadline Guard**: Every boot increments the attempt counter atomically. If the new version crash-loops past **3 boots** or fails to reach healthy state before **180 seconds** expire, automatic rollback fires immediately.
+2. **Crash-Loop & Deadline Guard**: Every boot updates recovery state atomically. If the new version enters a crash loop or fails to reach healthy state before **180 seconds** expire, automatic rollback fires immediately.
 3. **Deliberate "Healthy" Boundary**: The watchdog disarms and promotes the new binary only after the agent authenticates over mTLS and completes its **first full shadow sync round trip**. Crucially, *an individual application container failing to start is reported to the console and does NOT trigger an agent rollback* — because you want a reachable agent to diagnose and fix a broken app rather than trapping the agent in a rollback loop.
 4. **SHA-256 Verified Atomic Restore**: Before restoring, the watchdog re-verifies the backup binary's SHA-256 digest, restores configuration and state atomically alongside the binary, records the rollback reason (inspectable via `atoloa-agent watchdog-status`), and restarts cleanly.
 
@@ -99,7 +99,7 @@ Suppose an OEM deploys two containers onto a fleet of Jetson Orin boxes running 
 
 1. **Tenant policy ceiling** authorizes `/srv/models` and `/dev/nvidia*`, `/dev/ttyUSB*`, keeping host networking disabled.
 2. **Per-application subsets** grant `vision-worker` only `/srv/models` + `/dev/nvidia*`, and grant `modbus-bridge` only `/dev/ttyUSB*`.
-3. If a misconfigured `modbus-bridge` release tries to mount `/dev/nvidia0`, `/etc/shadow`, or `/var/run/docker.sock`, cloud admission rejects it immediately — and the edge agent independently rejects it locally before Docker ever sees the spec.
+3. If a misconfigured `modbus-bridge` release tries to mount `/dev/nvidia0`, a forbidden host system path, or a container runtime socket, cloud admission rejects it immediately — and the edge agent independently rejects it locally before Docker ever sees the spec.
 
 ## Zero-Reflash Linux vs. Custom OS Platforms
 

@@ -20,7 +20,7 @@ glance:
   rows:
     - { label: "固定公网 IP / 商业专线", text: "完全不需要——普通宽带、星链与 4G/5G 即装即通" }
     - { label: "路由器端口映射", text: "零入站端口开放" }
-    - { label: "NAT 穿透机制", text: "STUN/DISCO WireGuard 打洞直连（P2P 免费）+ 全球 TCP-443 零解密 DERP 中继" }
+    - { label: "NAT 穿透机制", text: "自动 NAT 穿透与 WireGuard 打洞直连（P2P 免费）+ 全球 TCP-443 零解密 DERP 中继" }
     - { label: "支持平台", text: "Linux（x86_64/ARM/MIPS）、macOS（`launchd`）与 Windows（`install.ps1` 注册原生服务 `AtoloaAgent`）；另提供 OpenWrt `.ipk`。" }
     - { label: "Web 管理页访问", text: "签发受 SSO 或邮箱白名单保护的 Proxy-Edge HTTPS 链接（免费版临时 ≤24h，Starter 起永久，Pro 起支持单机自定义域名），或用 `atoloa-cli` 转发端口。" }
     - { label: "断网抗性", text: "32 MiB 本地磁盘离线缓冲同时暂存遥测与日志，链路恢复自动批量补传" }

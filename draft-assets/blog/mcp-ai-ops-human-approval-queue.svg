@@ -55,7 +55,7 @@
   <polygon points="522,289 528,298 517,298" fill="#f59e0b"/>
   <rect x="530" y="218" width="226" height="148" rx="4" fill="#0d1016" stroke="#f59e0b" stroke-width="1.4"/>
   <text x="546" y="242" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" fill="#f59e0b">HUMAN APPROVAL QUEUE</text>
-  <text x="546" y="264" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" fill="#f4f6f9">Free: all_writes locked</text>
+  <text x="546" y="264" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" fill="#f4f6f9">Free: all writes gated</text>
   <text x="546" y="282" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" fill="#9aa7ba">Starter+: policy &amp; allowlist</text>
   <text x="546" y="302" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" fill="#9aa7ba">RBAC check + atomic claim</text>
   <text x="546" y="320" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" fill="#9aa7ba">Requester ∩ Approver scope</text>
@@ -63,5 +63,5 @@
 
   <!-- Footer audit bar -->
   <rect x="44" y="388" width="712" height="34" rx="3" fill="#0d1016" stroke="#1f2735" stroke-width="1"/>
-  <text x="400" y="409" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" fill="#9aa7ba">IMMUTABLE APPEND-ONLY AUDIT · SANITIZED ARGUMENT PREVIEWS · 15 MIN DEFAULT APPROVAL TTL</text>
+  <text x="400" y="409" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" fill="#9aa7ba">IMMUTABLE APPEND-ONLY AUDIT · SANITIZED ARGUMENT PREVIEWS · BOUNDED APPROVAL EXPIRY</text>
 </svg>

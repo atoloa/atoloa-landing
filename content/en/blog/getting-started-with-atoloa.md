@@ -6,8 +6,6 @@ author: "Atoloa Engineering"
 tags: ["getting-started", "tutorial", "edge-fleet"]
 description: "Enroll Linux, macOS, or Windows devices with zero inbound ports, Default Mesh, 6 built-in plugins, and OAuth CLI login on Atoloa's 10-device free tier."
 image: "/images/blog/getting-started.svg"
-aliases:
-  - "/blog/getting-started-with-weave/"
 ---
 
 Atoloa is a zero-trust edge and Linux fleet control plane delivered as a managed cloud service. Every enrolled machine runs a single outbound binary (`atoloa-agent`) that dials out over mutual TLS — no VPN server to manage and zero inbound firewall ports to open. This guide walks through signing in, enrolling your first Linux, macOS, or Windows node, and reaching it from either the browser console or `atoloa-cli`.
@@ -20,7 +18,7 @@ Head to [console.atoloa.com](https://console.atoloa.com) and sign in with Google
 - **All 6 built-in plugins** enabled by default (`terminal`, `container`, `wireguard`, `telemetry`, `logs`, and `proxy`)
 - **All 38 MCP AI Ops tools** protected by a mandatory Human-in-the-Loop approval queue
 
-On first sign-in, Atoloa automatically provisions your strictly isolated multi-tenant workspace, binds a `Default` Fleet, seeds default alert rules and an owner email notification channel, and auto-provisions a `Default Mesh` WireGuard network (`100.64.0.0/16`) so you do not need to enable plugins or wire up a network manually before connecting.
+On first sign-in, Atoloa automatically provisions your strictly isolated multi-tenant workspace, binds a `Default` Fleet, seeds default alert rules and an owner email notification channel, and auto-provisions a `Default Mesh` WireGuard network so you do not need to enable plugins or wire up a network manually before connecting.
 
 ## 2. Enroll Your First Device
 
@@ -58,7 +56,7 @@ atoloa-cli login --server https://api.atoloa.com
 ssh -o ProxyCommand='atoloa-cli ssh %h' ops@<device-name>
 ```
 
-Because `Default Mesh` is already active, `atoloa-cli ssh` resolves the target device by name, ID, or overlay IP and opens an end-to-end encrypted userspace WireGuard stream (preferring free direct P2P via DISCO hole punching, with automatic TCP 443 DERP ciphertext fallback when UDP is blocked).
+Because `Default Mesh` is already active, `atoloa-cli ssh` resolves the target device by name, ID, or overlay IP and opens an end-to-end encrypted userspace WireGuard stream (preferring free direct P2P via automatic NAT traversal, with automatic TCP 443 DERP ciphertext fallback when UDP is blocked).
 
 ## 4. What to Explore Next
 

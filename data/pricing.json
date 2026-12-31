@@ -1,6 +1,6 @@
 {
   "snapshot": {
-    "source": "atoloa/atoloa migrations 000010-000016 (refresh with scripts/sync-pricing.sh from GET /api/v1/pricing)",
+    "source": "Atoloa public commercial catalog (refresh with scripts/sync-pricing.sh from GET /api/v1/pricing)",
     "taken": "2026-12-30"
   },
   "plans": [

@@ -6,7 +6,7 @@ lastmod: 2026-12-30
 author: "Atoloa Engineering"
 tags: ["b2b2x", "sso", "siem", "security", "edge-fleet"]
 description: "How Atoloa isolates OEM customer portals with fail-closed fleet boundaries, capped custom RBAC roles, custom Proxy-Edge domains, OIDC/SAML SSO, and SIEM."
-image: "/images/blog/b2b2x-customer-portals-fleet-isolation.svg"
+image: "/images/blog/b2b2x-customer-portals-fleet-isolation.svg" # staged in draft-assets/blog/; move to static/images/blog/ only when publishing
 ---
 
 Every robotics vendor, industrial gateway OEM, and edge-AI appliance company hits the same wall around enterprise customer number five. Early deployments run fine when your own engineers manage everything inside one admin dashboard. Then a hospital chain, factory group, or retail franchise signs a contract with four non-negotiable requirements:

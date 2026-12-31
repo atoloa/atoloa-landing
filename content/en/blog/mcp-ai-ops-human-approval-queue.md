@@ -6,7 +6,7 @@ lastmod: 2026-12-30
 author: "Atoloa Engineering"
 tags: ["mcp", "ai-ops", "security", "oauth", "edge-fleet"]
 description: "How Atoloa ships 38 real MCP fleet ops tools with OAuth 2.1 PKCE, a human approval queue, PromQL AST isolation, and immutable audit logs."
-image: "/images/blog/mcp-ai-ops-human-approval-queue.svg"
+image: "/images/blog/mcp-ai-ops-human-approval-queue.svg" # staged in draft-assets/blog/; move to static/images/blog/ only when publishing
 ---
 
 At 2:14 AM, an on-call engineer opens Claude Code to investigate why three edge gateways in Frankfurt stopped forwarding Modbus frames. Within thirty seconds, the model correlates container restarts, memory pressure, and a stuck rollout. Then comes the moment every operations team dreads: **how do you let an AI assistant diagnose a live Linux fleet without handing it raw SSH keys to reboot production?**
@@ -45,7 +45,7 @@ Atoloa implements the full MCP OAuth 2.1 stack directly inside the control plane
 1. **Protected Resource Discovery (RFC 9728)**: An unauthenticated `POST /api/v1/mcp` returns `401 Unauthorized` with standard `WWW-Authenticate` resource metadata discovery pointing to `/.well-known/oauth-protected-resource`.
 2. **Authorization Server Metadata (RFC 8414) & Dynamic Client Registration (RFC 7591)**: Modern MCP clients (Claude Code, Cursor, VS Code, Windsurf, Zed) register dynamically with strict redirect URI validation covering RFC 8252 loopback HTTP, HTTPS, and approved native IDE deep-link schemes.
 3. **Mandatory PKCE `S256`**: Plaintext PKCE methods are rejected unconditionally at both protocol and storage validation layers.
-4. **Short-Lived Opaque Tokens with Live RBAC**: Access tokens expire after 1 hour with rotating refresh tokens. Every incoming request evaluates the user's **live** organization membership, RBAC permissions, and B2B2X fleet scope — if an admin revokes a user or narrows their fleet scope, active MCP sessions reflect it immediately.
+4. **Short-Lived Opaque Tokens with Live RBAC**: Short-lived access tokens are paired with bounded rotating refresh tokens. Every incoming request evaluates the user's **live** organization membership, RBAC permissions, and B2B2X fleet scope — if an admin revokes a user or narrows their fleet scope, active MCP sessions reflect it immediately.
 5. **Strict API-Only Transport**: Browser CORS preflights are rejected and request bodies are strictly bounded.
 
 Static organization API keys remain supported for headless CI pipelines and automation, but — as we will see next — they do not provide a backdoor around approval governance.
@@ -70,7 +70,7 @@ AI Client ──POST /api/v1/mcp──► Auth + Live RBAC + Fleet Scope
                                                Queue pending approval
                                                Return pending + review_url
                                                              │
-                                               Human reviews in Console (/ai-ops)
+                                               Human reviews in Console
                                                              │
                                                Pre-check RBAC + Scope Intersection
                                                Atomic single-winner execute
@@ -84,9 +84,9 @@ Four design invariants separate a real safety boundary from UI theater:
 
 All 38 MCP tools ship on the permanent **Free tier** (10 active devices, $0/month), with all 15 mutating tools hard-locked behind the console human approval queue — **including static API-key calls** so automation cannot silently bypass review. Upgrading to **Starter ($29/mo)** or higher unlocks configurable autonomy:
 
-- **Global mode**: `all_writes` (default), `destructive` (auto-run non-destructive writes like `rollouts.pause`, gate destructive tools like `devices.delete`, `rollouts.execute`, `rollouts.cancel`, `commands.send`), or `none`
+- **Global mode**: **All writes** (default), **Destructive writes only** (auto-run non-destructive writes like `rollouts.pause`, gate destructive tools like `devices.delete`, `rollouts.execute`, `rollouts.cancel`, `commands.send`), or **Auto-approve**
 - **Per-tool overrides**: Explicit auto-approve and always-require-approval lists (with require-approval winning on conflict)
-- **Expiry & alerts**: Configurable approval TTL (default 15 minutes) and instant email notifications for on-call reviewers
+- **Expiry & alerts**: Configurable bounded approval expiration and instant email notifications for on-call reviewers
 
 If a paid workspace later downgrades to Free, runtime enforcement cleanly returns to requiring approval on all writes without erasing saved policy preferences.
 

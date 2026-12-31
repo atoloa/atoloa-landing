@@ -20,7 +20,7 @@ glance:
   rows:
     - { label: "Static IP / Business plan", text: "Not needed — works on standard Starlink & 4G/5G CGNAT" }
     - { label: "Router port forwarding", text: "Zero inbound ports opened" }
-    - { label: "NAT traversal", text: "STUN/DISCO WireGuard hole punching (free P2P) + encrypted TCP-443 DERP relays" }
+    - { label: "NAT traversal", text: "Automatic NAT traversal & WireGuard hole punching (free P2P) + encrypted TCP-443 DERP relays" }
     - { label: "Supported hosts", text: "Linux (x86_64/ARM/MIPS), macOS (`launchd`), and Windows (`AtoloaAgent` service via `install.ps1`). OpenWrt `.ipk` also available." }
     - { label: "Web UI access", text: "Publish SSO- or email-allowlist-gated Proxy-Edge HTTPS links (temp ≤24h on Free, permanent from Starter; custom device domains from Pro+), or forward ports with `atoloa-cli`." }
     - { label: "Outage resilience", text: "32 MiB on-disk offline spool buffers both telemetry and logs through drops; flushes on reconnect" }

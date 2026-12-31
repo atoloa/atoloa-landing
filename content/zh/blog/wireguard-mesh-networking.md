@@ -12,10 +12,10 @@ image: "/images/blog/wireguard-mesh.svg"
 
 ## 纯用户态架构：无需内核模块与宿主 TUN 网卡
 
-新创建的 Atoloa 工作区会自动预置绑定 `Default` 集群的 `Default Mesh`（`100.64.0.0/16`）。在 Agent 与 CLI 内部，MeshCore 内嵌纯用户态 WireGuard 引擎与进程内 TCP/IP 协议栈，仅绑定临时 UDP 端口即可运行：
+新创建的 Atoloa 工作区会自动预置绑定 `Default` 集群的 `Default Mesh`。在 Agent 与 CLI 内部，MeshCore 内嵌纯用户态 WireGuard 引擎与进程内 TCP/IP 协议栈，仅绑定临时 UDP 端口即可运行：
 
 1. **端侧本地生钥**：每台节点在本地生成独立 WireGuard 密钥对，私钥永远不离开设备。
-2. **自动分配 IP 与同步节点**：控制平面按集群子网分配无冲突覆盖网 IP，并自动同步对端公钥、AllowedIPs、DISCO 密钥与候选端点。
+2. **自动分配 IP 与同步节点**：控制平面按集群子网分配无冲突覆盖网 IP，并自动同步对端公钥、AllowedIPs 与候选端点。
 3. **跨平台零内核依赖**：加解密与 TCP/IP 协议栈全在用户态闭环，无需加载内核模块或创建 OS TUN 网卡，即可在 Ubuntu、Debian、Jetson、树莓派、OpenWrt MIPS 路由器、macOS 与 Windows 上一致运行。
 
 这一设计也直接解释了一个重要的边界因果：**设备 A 上的普通本地程序不能直接向设备 B 的覆盖网 IP 发起 socket 拨号**，原因正是纯用户态运行不会创建宿主 TUN 网卡，也不会篡改宿主机系统路由表。实际访问通过 `atoloa-cli ssh`、`atoloa-cli network connect`（本地端口转发或 SOCKS5）、Proxy-Edge HTTPS 链接或浏览器终端完成；同时 Linux 网关支持通过零 root 用户态 SNAT 转发整段现场局域网子网。
@@ -26,11 +26,11 @@ Atoloa 在身份、控制面与数据面三个层面默认启用后量子密码�
 
 - **设备身份与认证**：设备端本地生成 **NIST FIPS 204 `ML-DSA-65`** 密钥，配合 90 天短期 mTLS 证书。
 - **控制面与 DERP 传输**：TLS 1.3 默认优先协商 **NIST FIPS 203 混合 `X25519MLKEM768`** 密钥交换。
-- **WireGuard Mesh 数据面**：对等节点默认采用混合后量子握手 **`Noise_IKhfs+psk2_25519+MLKEM768`**（可选叠加预共享对称密钥），抵御面向长生命周期硬件设备的“先截获、后解密”威胁。
+- **WireGuard Mesh 数据面**：对等节点默认采用混合后量子 **`X25519 + ML-KEM-768`** WireGuard 握手（可选叠加预共享对称密钥），抵御面向长生命周期硬件设备的“先截获、后解密”威胁。
 
 ## 100% 免费 P2P 直连 + 加密 TCP 443 DERP 中继
 
-绝大多数边缘设备身处多层 NAT 或运营商 CGNAT 之后。MeshCore 通过 STUN、DISCO 加密路径探测以及 UPnP / NAT-PMP / PCP 端口映射自动尝试 UDP 打洞。**凡是建立成功的 P2P 直连流量不经过 Atoloa 服务器，100% 免费且不计入中继流量配额。**
+绝大多数边缘设备身处多层 NAT 或运营商 CGNAT 之后。MeshCore 通过 STUN、加密路径探测以及 UPnP / NAT-PMP / PCP 端口映射自动尝试 NAT 穿透与 UDP 打洞。**凡是建立成功的 P2P 直连流量不经过 Atoloa 服务器，100% 免费且不计入中继流量配额。**
 
 当对称 NAT 或严格企业防火墙完全封堵 UDP（或运维显式开启 `ATOLOA_WG_MESHCORE_ONLY443=1`）时，MeshCore 会自动无缝回退到 Atoloa 运营的 **TCP 443 TLS DERP 中继**。中继仅放行已登记节点的公钥，只转发端到端 WireGuard 密文，绝不持有节点私钥，无法窥探或篡改任何业务载荷。
 

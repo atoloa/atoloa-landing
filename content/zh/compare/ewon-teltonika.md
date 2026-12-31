@@ -63,7 +63,7 @@ compare:
     - label: "点对点 WireGuard 组网"
       cells: ["支持（P2P 直连流量 100% 免费；TCP 443 DERP 密文回退）", "不支持（经 Talk2M 服务器 OpenVPN 转发）", "经 RMS VPN Hub 的 OpenVPN / WireGuard（按流量包消耗）"]
     - label: "带 RBAC 与会话录屏的浏览器终端"
-      cells: ["支持（`xterm.js` + `asciicast v2` 回放，免配置 SSH）", "不支持（桌面 eCatcher / M2Web）", "Teltonika 设备 Web CLI；穿透 SSH 需走按量计费的 RMS Connect"]
+      cells: ["支持（浏览器终端 + `asciicast v2` 回放，免配置 SSH）", "不支持（桌面 eCatcher / M2Web）", "Teltonika 设备 Web CLI；穿透 SSH 需走按量计费的 RMS Connect"]
     - label: "本地 Web HMI 的 HTTPS 访问"
       cells: ["Proxy-Edge HTTPS 链接（工作区 SSO 或邮箱白名单）：免费版临时 ≤24h（2 端口），Starter+ 永久，自定义 ACME/自有证书域名（Pro 2 / Business 10 / Enterprise 100）", "M2Web 门户（Free+/Light 限 5 并发，Pro 不限）", "RMS Connect HTTP(S)/SSH/RDP/VNC（按 GB 消耗：1 积分约 2 GB 或单购流量包）"]
     - label: "容器部署与宿主安全策略（/dev、host 网络）"

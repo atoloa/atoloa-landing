@@ -6,13 +6,14 @@ defaultContentLanguage = 'en'
 defaultContentLanguageInSubdir = false
 enableRobotsTXT = true
 enableGitInfo = false
+disableHugoGeneratorInject = true
 
 # No tag/category listing pages: the blog is small and those pages would be
 # thin duplicates competing with the posts themselves.
 disableKinds = ['taxonomy', 'term']
 
 [markup.goldmark.renderer]
-  unsafe = true
+  unsafe = false
 
 # llms.txt / llms-full.txt: plain-text descriptions of the product for answer
 # engines (https://llmstxt.org/). Generated from the same content as the HTML

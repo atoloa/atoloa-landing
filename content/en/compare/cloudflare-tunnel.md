@@ -69,7 +69,7 @@ compare:
     - label: "Per-link identity gate & Enterprise SSO"
       cells: ["Yes (Proxy-Edge public, workspace SSO, or email allowlist; temp ≤24h / 2 ports Free, permanent Starter+; OIDC/SAML 2.0 SSO Business+)", "Yes (via Cloudflare Access with Okta, Entra ID, SAML, OIDC)"]
     - label: "Browser terminal & SSH session logging"
-      cells: ["Yes (outbound mTLS `xterm.js` + `asciicast v2` replay, zero `sshd` setup)", "Browser-rendered SSH + Cloudflare Access SSH Command Logging (HPKE-encrypted logs; requires `sshd` + Access CA/key setup)"]
+      cells: ["Yes (outbound mTLS browser terminal + `asciicast v2` replay, zero `sshd` setup)", "Browser-rendered SSH + Cloudflare Access SSH Command Logging (HPKE-encrypted logs; requires `sshd` + Access CA/key setup)"]
     - label: "Container deployments & host security policies"
       cells: ["Yes (Linux deploy by tag, pre-pull restart protection, dual-enforced tenant+app `/dev`, bind-mount & host-network allowlists; 180s anti-brick upgrade rollback watchdog)", "no"]
     - label: "Device telemetry, logs, 32 MiB offline spool & alerts"

@@ -28,7 +28,7 @@ layout: "single"
 
 ### 1.4 自动收集的网络与技术信息
 - **连接与请求日志**：IP 地址、浏览器类型、操作系统、API 请求元数据、错误诊断信息及限流/防滥用事件。
-- **语言与时区初始化**：注册时我们会读取浏览器语言/时区设置，并在本平台自有服务端查询 **离线 GeoIP 数据库（DB-IP City Lite）** 以依据 IP 估算国家/地区与时区默认值（绝不会向第三方 GeoIP 接口发送您的 IP）。
+- **语言与时区初始化**：注册时我们会读取浏览器语言/时区设置，并查询**本平台自有服务器托管的离线地理定位库**以依据 IP 估算国家/地区与时区默认值（绝不会向第三方 GeoIP 接口发送您的 IP）。
 
 ### 1.5 IoT 设备与集群运行数据
 - **设备元数据**：设备名称、操作系统/架构、Agent 版本、网络/WireGuard 端点地址、设备本机 ML-DSA-65 公钥证书指纹及在线状态。
@@ -72,7 +72,7 @@ layout: "single"
 - **控制平面（mTLS 1.3 + ML-DSA-65 + X25519MLKEM768）**：设备连接采用双向 TLS 1.3 认证，优先协商后量子 `X25519MLKEM768` 密钥交换，使用设备本机生成的 ML-DSA-65 私钥与 90 天 CRL 核验证书。
 - **WireGuard Mesh 与 DERP 中继（零解密）**：端到端隧道默认协商 `X25519 + ML-KEM-768` 混合密钥，仅在您的设备上生成与持有；即使在严格 NAT 环境下经由 DERP 中继转发，中继节点也无法解密您的业务载荷。
 - **可选开启的 Proxy-Edge（`*.atoloa.dev` 与自定义域名）**：当您主动为某台设备的本地 HTTP 服务（`device_port`）创建公网 HTTPS 代理链接或绑定经 CNAME 验证的自定义域名时，公网 HTTPS TLS（ACME 自动签发或经 AEAD 加密存储的 BYO 证书）会在 Atoloa 代理边缘节点瞬时终结，以便将 HTTP 请求转发进该设备的认证隧道。请求与响应正文仅在内存中瞬时流式转发，不会被记录或落盘存储；系统仅记录代理授权元数据与出站字节计数。
-- **用户与访问安全**：短期 JWT 访问令牌（15 分钟）配合 HttpOnly/SameSite 会话 Cookie 与 CSRF 防护；密码登录及企业 SSO 登录的租户管理员强制 TOTP MFA（仅非 Enterprise 套餐下无密码 Google/GitHub 消费级 OAuth 管理员豁免；Enterprise 全员强制）；最小权限 RBAC；敏感凭据与 BYO TLS 私钥落盘采用 AEAD 加密；控制平面关键操作写入只可追加审计日志。
+- **用户与访问安全**：短生命周期访问令牌与有限期的轮换刷新会话，配合 HttpOnly/SameSite 会话 Cookie 与 CSRF 防护；密码登录及企业 SSO 登录的租户管理员强制 TOTP MFA（仅非 Enterprise 套餐下无密码 Google/GitHub 消费级 OAuth 管理员豁免；Enterprise 全员强制）；最小权限 RBAC；敏感凭据与 BYO TLS 私钥落盘采用 AEAD 加密；控制平面关键操作写入只可追加审计日志。
 
 完整安全与密码学架构请参阅[安全架构页面](/security/)。
 
@@ -85,11 +85,11 @@ layout: "single"
 
 | 子处理商 | 处理位置 | 服务职责 |
 | :--- | :--- | :--- |
-| **IONOS** | 美国 | 主控制平面托管、关系型数据库、遥测、日志与审计存储 |
-| **Google Cloud Platform (GCP)** | 美国、欧盟（法兰克福）、日本（东京） | 多区域边缘接入节点（Connector）、零解密 DERP 中继与 Proxy-Edge 代理边缘节点 |
-| **Cloudflare** | 全球边缘网络 | DNS 解析、WAF/DDoS 防护、客户端二进制分发（`dl.atoloa.com`）与静态文档托管（`docs.atoloa.com`） |
+| **IONOS** | 美国 | 核心平台服务与托管数据存储的云基础设施托管 |
+| **Google Cloud Platform (GCP)** | 美国、欧盟、日本 | 多区域云基础设施与区域边缘网络托管 |
+| **Cloudflare** | 全球边缘网络 | DNS 解析、WAF/DDoS 防护、客户端软件分发（`dl.atoloa.com`）与静态文档托管（`docs.atoloa.com`） |
 | **Stripe** | 美国 / 全球 | 订阅计费、银行卡支付处理、发票、Stripe Checkout 与 Billing Portal |
-| **Resend** | 美国（`us-east-1`） | 事务性邮件发送（`noreply@atoloa.com`），涵盖成员邀请、密码重置、邮箱验证、配额预警与监控告警通知 |
+| **Resend** | 美国 | 事务性邮件发送（`noreply@atoloa.com`），涵盖成员邀请、密码重置、邮箱验证、配额预警与监控告警通知 |
 | **Google 与 GitHub** *（可选）* | 美国 / 全球 | 在您选择通过 Google 或 GitHub OAuth 登录时提供认证 |
 | **pvuv.ai 与 Google Analytics / Tag Manager（`GTM-KK7WVSX6`）** | 全球 | 聚合级第一方站点与产品使用统计（见第 9 条；响应 GPC；Enterprise 私有化部署默认不加载） |
 
@@ -109,7 +109,7 @@ layout: "single"
 ## 6. 数据保留与删除时限
 
 - **账户与组织数据**：在您的账户或组织保持有效期间留存。
-- **认证会话**：访问令牌有效期为 15 分钟；刷新会话有效期为 7 天（退出登录或主动吊销时提前失效）。
+- **认证会话**：短生命周期访问令牌与有限期的轮换刷新会话会自动过期（退出登录或主动吊销时提前失效）。
 - **设备遥测与日志**：按所订阅套餐的保留策略执行查询窗口与留存（**7 天至 365 天**）。达到月度日志容量配额后，新日志写入不会中断，过期日志分区由日志存储按既定留存周期自动滚动清理。
 - **审计日志与终端会话录制**：审计日志及 gzip 压缩的 `asciicast v2` 终端会话录制均按所订阅套餐的审计保留期保存（**7 天至 1,095 天 / 3 年**），到期由系统自动清理。
 - **账户/组织删除时限**：在您自助删除或提交经核验的删除申请后，生产数据库中的活跃个人数据与运行数据将在 **30 天内** 清除或不可逆匿名化；加密容灾备份将在既有滚动周期内自动过期（额外不超过 30 天）。
@@ -142,7 +142,7 @@ layout: "single"
 
 - **控制台必需 Cookie（`console.atoloa.com`）**：维持登录会话的 HttpOnly Cookie、CSRF 防护令牌及记住界面偏好（语言、时区、主题）的本地存储。
 - **Stripe 结账与账单门户 Cookie**：当您跳转至 Stripe Checkout 或 Stripe Billing Portal 办理订阅或管理支付方式时，**Stripe** 会设置维持交易安全与反欺诈所必需的 Cookie，受 Stripe 隐私政策约束。
-- **站点与产品统计（`atoloa.com`、`docs.atoloa.com`、`console.atoloa.com`）**：我们使用 **pvuv.ai**（`analytics.auto7lab.com/f.js` 上报至 `in-analytics.auto7lab.com`，已关闭移动端传感器与广告脚本）以及 **Google Analytics 4**（通过 Google Tag `GTM-KK7WVSX6` 加载），借助第一方统计 Cookie（如 `_pv_*` 与 `_ga`）衡量整体流量、上手漏斗与功能使用情况。在 `console.atoloa.com` 上，携带令牌的认证路由（OAuth 回调、企业 SSO `/auth/sso/*` 回调、`/oauth/mcp/*` 授权路由、重置密码、邀请、邮箱验证）与个人身份信息均不进入统计上报，且 Enterprise 私有化部署默认不加载任何云端统计脚本。`pvuv.ai` 与 Google Tag Manager 均尊重浏览器的 **Global Privacy Control（GPC）** 信号（开启 GPC 时自动禁用）；我们不使用广告 Cookie 或跨站广告重定向，您也可随时通过浏览器设置或内容拦截工具禁用统计 Cookie。
+- **站点与产品统计（`atoloa.com`、`docs.atoloa.com`、`console.atoloa.com`）**：我们使用 **pvuv.ai**（`analytics.auto7lab.com/f.js` 上报至 `in-analytics.auto7lab.com`，已关闭移动端传感器与广告脚本）以及 **Google Analytics 4**（通过 Google Tag `GTM-KK7WVSX6` 加载），借助第一方统计 Cookie（如 `_pv_*` 与 `_ga`）衡量整体流量、上手漏斗与功能使用情况。在 `console.atoloa.com` 上，携带令牌的认证路由（OAuth 与企业 SSO 回调、MCP 授权流程、重置密码、邀请及邮箱验证）与个人身份信息均不进入统计上报，且 Enterprise 私有化部署默认不加载任何云端统计脚本。`pvuv.ai` 与 Google Tag Manager 均尊重浏览器的 **Global Privacy Control（GPC）** 信号（开启 GPC 时自动禁用）；我们不使用广告 Cookie 或跨站广告重定向，您也可随时通过浏览器设置或内容拦截工具禁用统计 Cookie。
 
 ## 10. 未成年人保护
 
