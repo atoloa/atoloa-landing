@@ -79,7 +79,7 @@ how:
       text: "为每位企业买家建立独立集群（如 `acme-eu-west`），在产线或现场通过可复用的集群注册令牌一行接入 Agent——不改客户路由器、不开任何入站端口。"
       codeTitle: "出货边缘盒 · root"
       code:
-        - '<span class="p">$</span> curl -fsSL https://api.atoloa.com/api/v1/agent/install.sh | <span class="nowrap">ENROLL_TOKEN=<span class="s">&lt;fleet-token&gt;</span> sh</span>'
+        - '<span class="p">$</span> curl -fsSL https://api.atoloa.com/api/v1/agent/install.sh | <span class="nowrap">CLAIM_TOKEN=<span class="s">&lt;fleet-token&gt;</span> sh</span>'
     - title: "配置自定义 RBAC 角色与集群隔离门户"
       text: "在 Pro（最多 3 个自定义角色）或 Business+（最多 25 个）中创建最小权限角色（如只读监控 + 浏览器终端 + 重启容器），并将客户账号绑定到 `acme-eu-west`。PostgreSQL 16 RLS 会在 `console.atoloa.com` 将其锁死在专属设备范围内。"
     - title: "为重点设备 Web 面板挂上自定义域名"

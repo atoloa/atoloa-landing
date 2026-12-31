@@ -75,7 +75,7 @@ compare:
     - label: "MCP AI Ops integration"
       cells: ["Yes (38 host-level device ops tools via OAuth 2.1 on Free with console human approval queue; autonomous policies Starter+)", "Official NetBird MCP server for network, peer, group & policy management (no host container/telemetry ops queue)", "no", "Network/control-plane MCP (Aperture/community); no 38 host ops tools or approval queue"]
     - label: "Post-quantum cryptography"
-      cells: ["Full-stack: on-device `ML-DSA-65` identity + control-plane TLS 1.3 `X25519MLKEM768` + data-plane hybrid `X25519 + ML-KEM-768`", "Rosenpass PSK option", "Follows Tailscale client capabilities", "Data-plane `ML-KEM-768` hybrid WireGuard key exchange (Tailscale v1.106+)"]
+      cells: ["Default-on full-stack: on-device `ML-DSA-65` identity + control-plane TLS 1.3 `X25519MLKEM768` + data-plane hybrid `X25519 + ML-KEM-768` + 90-day CRL", "Opt-in `X25519 + ML-KEM-1024` (v0.85+ `--enable-pq-mlkem`), hybrid control-plane TLS & Rosenpass PSK", "Follows Tailscale client capabilities", "Data-plane `ML-KEM-768` hybrid WireGuard key exchange (Tailscale v1.106+)"]
     - label: "Pricing model"
       cells: ["Per active device: Free 10 active nodes (archived & P2P free); Starter {price:starter:month}/mo (30); Pro {price:scale:month}/mo (100, 3 roles, 2 domains); Business {price:business:month}/mo (300, 25 roles, 10 domains, SSO, 3 SIEM, 99.9% SLA); Enterprise {price:enterprise:year}/yr (1,000)", "Cloud Free (5 users, 100 machines); Team €6/user/mo; Business €12/user/mo; Community self-hosted free", "Free & open source (BSD-3-Clause); you pay for server & upkeep", "Personal Free (up to 6 users, 100 devices); Standard $8/user/mo; Premium $18/user/mo"]
   link:
@@ -85,6 +85,7 @@ compare:
 sources:
   - { title: "NetBird pricing", url: "https://netbird.io/pricing" }
   - { title: "NetBird documentation (self-hosting, MCP, Browser Client, Reverse Proxy & SIEM)", url: "https://docs.netbird.io/" }
+  - { title: "NetBird releases (v0.85+ opt-in --enable-pq-mlkem & hybrid control-plane TLS)", url: "https://github.com/netbirdio/netbird/releases" }
   - { title: "NetBird repository LICENSE (AGPLv3 / BSD-3-Clause)", url: "https://github.com/netbirdio/netbird/blob/main/LICENSE" }
   - { title: "Headscale GitHub repository & scope", url: "https://github.com/juanfont/headscale" }
   - { title: "Headscale official documentation", url: "https://headscale.net/stable/" }
@@ -132,6 +133,6 @@ People searching **NetBird vs Tailscale** or **Headscale vs Tailscale** usually 
 
 - **Headscale** reuses Tailscale's polished client apps (BSD-3-Clause), but is strictly single-tailnet, ships without an official web UI, lacks Funnel, and puts coordination uptime and DERP relays on your own VPS.
 - **NetBird** offers an impressive open-source zero-trust VPN: private DNS, IdP SSO, WASM browser SSH/RDP, reverse proxy with custom domains, Datadog/S3/HTTP SIEM streaming, and an official network/policy MCP server — with server components under AGPLv3 and no built-in container rollout, host hardware policy, or 32 MiB offline host telemetry spool.
-- **Atoloa** pairs a userspace WireGuard mesh with full-stack post-quantum security (on-device `ML-DSA-65` + control-plane TLS 1.3 `X25519MLKEM768` + data-plane hybrid `X25519 + ML-KEM-768`, compared with Tailscale v1.106+ data-plane `ML-KEM-768`) and a complete machine operations plane: recorded `asciicast v2` terminals, container deployments with dual-enforced host security policies, a 180-second anti-brick automatic rollback watchdog protecting agent upgrades, 32 MiB offline telemetry/log spool, 38 host-level MCP tools with a human approval queue from Free, and PostgreSQL 16 RLS B2B2X customer portals from Pro ({price:scale:month}/mo: 3 custom roles, 2 custom domains) through Business ({price:business:month}/mo: 25 roles, 10 domains, OIDC/SAML SSO, 3 SIEM sinks, dedicated relay, 99.9% SLA).
+- **Atoloa** pairs a userspace WireGuard mesh with **default-on** three-layer post-quantum security (on-device `ML-DSA-65` + control-plane TLS 1.3 `X25519MLKEM768` + data-plane hybrid `X25519 + ML-KEM-768` + 90-day CRL-checked certs, compared with NetBird's v0.85+ opt-in `--enable-pq-mlkem` and Tailscale's v1.106+ data-plane `ML-KEM-768`) and a complete machine operations plane: recorded `asciicast v2` terminals, container deployments with dual-enforced host security policies, a 180-second anti-brick automatic rollback watchdog protecting agent upgrades, 32 MiB offline telemetry/log spool, 38 host-level MCP tools with a human approval queue from Free, and PostgreSQL 16 RLS B2B2X customer portals from Pro ({price:scale:month}/mo: 3 custom roles, 2 custom domains) through Business ({price:business:month}/mo: 25 roles, 10 domains, OIDC/SAML SSO, 3 SIEM sinks, dedicated relay, 99.9% SLA).
 
 See also: [Atoloa vs Tailscale](/compare/tailscale/), [Atoloa vs ZeroTier](/compare/zerotier/), and [Atoloa vs ngrok & frp](/compare/frp-ngrok/).

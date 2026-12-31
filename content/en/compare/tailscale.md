@@ -210,3 +210,16 @@ starting at Pro ({price:scale:month}/mo) and scaling to Business
 Because the two overlap only on the network, many teams keep Tailscale for
 employees' laptops and phones while running Atoloa on the Linux servers,
 gateways, robots, and AI hosts they operate and deliver to customers.
+
+## Cleaning up leftover Tailscale routes after migration
+
+- **Bring the node down cleanly first.** Run `sudo tailscale down` before
+  uninstalling the package so `tailscaled` withdraws its policy routing rules
+  and DNS hooks cleanly.
+- **Clear stale routing or firewall state if routes linger.** If a node was
+  uninstalled abruptly, run `sudo tailscaled --cleanup` (while the binary is
+  present) or check `ip rule show` (table `52`), `iptables-save | grep ts-`,
+  and `/etc/resolv.conf` for leftover overrides.
+- **Zero conflict during cutover.** Atoloa MeshCore runs purely in userspace
+  without creating a host TUN device or modifying `iptables`, so you can verify
+  full connectivity and ops on Atoloa before touching Tailscale.

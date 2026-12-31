@@ -149,3 +149,10 @@ Atoloa 从不把你锁进专用系统：一条命令直接装进设备现有的 
 - **录制终端与双层强制宿主安全策略。** 相比 balena 无内置录制回放的浏览器 SSH 终端，Atoloa 自动录制每段 `asciicast v2` 会话；host 网络、绑定挂载和 `/dev` 路径默认禁止，由租户策略与应用白名单双重核验放行。
 - **P2P 免费的私有 WireGuard 组网。** 通过纯用户态 WireGuard 把设备和成员直接连通（支持 TCP 443 DERP 密文回退与现场局域网子网路由）；balena 的 Cloudlink 禁止设备之间互通。
 - **B2B2X 客户门户、SSO Proxy-Edge 与 38 个 MCP 工具。** Pro（{price:scale:month}/月）即开放入门 B2B2X（3 自定义角色、PG 16 RLS 集群门户与 2 个自定义域名）；Business（{price:business:month}/月）升级至 25 角色、10 域名、OIDC/SAML 2.0 SSO、3 个 SIEM 目标、专属中继与 99.9% SLA；同时配备 32 MiB 断网缓冲、升级过程 180 秒抗变砖自动回滚看门狗与免费版全部 38 个受控 MCP 工具。
+
+## 树莓派安全发布：容器先拉后停与 180 秒 Agent 看门狗
+
+现场边缘集群最怕两件事：推错容器把业务搞挂，或者升级把连接进程搞崩导致树莓派永久失联。Atoloa 把业务容器发布与控制面连通性拆成两层独立保护：
+
+1. **容器先拉后停与 MCP 灰度控制（应用层）。** 在租户与应用双层宿主安全策略中仅放行必要的 `/dev` 设备路径或目录挂载；发布新镜像标签时，`atoloa-agent` 会先拉完新镜像再停旧容器，若新容器启动失败则自动重启旧容器。通过 OAuth 2.1 MCP 接入 Claude Code 或 Cursor 时，可用 `deployments.create` 提交发布（免费版默认进入控制台人工审批队列），用只读的 `rollouts.failures` 和 `containers.inspect` 排查异常，并随时通过 `rollouts.pause` 或 `rollouts.cancel` 止损。
+2. **180 秒抗变砖回滚看门狗（Agent 连通层）。** 因为 `atoloa-agent` 独立运行在宿主机上，业务容器崩溃不会切断出站 mTLS 通道和录制浏览器终端；当 `atoloa-agent` 自身升级时，独立的 180 秒看门狗（可通过 `atoloa-agent watchdog-status` 查看状态）会在新版 180 秒内未能完成健康同步或连续 3 次启动失败时，自动恢复经 SHA-256 校验的上一个已知可用二进制与配置，防止远程板卡失联变砖。

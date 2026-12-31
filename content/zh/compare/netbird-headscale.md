@@ -75,7 +75,7 @@ compare:
     - label: "MCP AI 运维集成"
       cells: ["支持（免费版经 OAuth 2.1 开放 38 个宿主机运维工具 + 控制台人工审批队列；Starter+ 支持自动策略）", "官方 NetBird MCP 服务器（面向网络、节点、分组与策略管理，无宿主机容器/遥测运维审批队列）", "no", "网络/控制面 MCP（如 Aperture/社区），无边缘宿主机 38 运维工具与人工审批队列"]
     - label: "后量子加密"
-      cells: ["全栈后量子：设备端 `ML-DSA-65` + 控制面 TLS 1.3 `X25519MLKEM768` + 数据面混合 `X25519 + ML-KEM-768`", "支持 Rosenpass PSK 选项", "随 Tailscale 客户端能力而定", "数据面 `ML-KEM-768` 混合 WireGuard 密钥交换（Tailscale v1.106+）"]
+      cells: ["默认开启全栈后量子：设备端 `ML-DSA-65` + 控制面 TLS 1.3 `X25519MLKEM768` + 数据面混合 `X25519 + ML-KEM-768` + 90 天 CRL", "可选启用 `X25519 + ML-KEM-1024`（v0.85+ `--enable-pq-mlkem`）、控制面混合 TLS 与 Rosenpass PSK", "随 Tailscale 客户端能力而定", "数据面 `ML-KEM-768` 混合 WireGuard 密钥交换（Tailscale v1.106+）"]
     - label: "计费模型"
       cells: ["按活跃设备：免费版 10 台（归档与 P2P 免费）；Starter {price:starter:month}/月（30）；Pro {price:scale:month}/月（100、3 角色、2 域名）；Business {price:business:month}/月（300、25 角色、10 域名、SSO、3 SIEM、99.9% SLA）；Enterprise {price:enterprise:year}/年（1,000）", "云免费版（5 用户、100 台）；Team €6/用户/月；Business €12/用户/月；社区自建免费", "开源免费（BSD-3-Clause），服务器与运维成本自理", "Personal 免费版（最多 6 用户、100 设备）；Standard $8/用户/月；Premium $18/用户/月"]
   link:
@@ -85,6 +85,7 @@ compare:
 sources:
   - { title: "NetBird 价格页", url: "https://netbird.io/pricing" }
   - { title: "NetBird 官方文档（自建、MCP、浏览器客户端、反向代理与 SIEM）", url: "https://docs.netbird.io/" }
+  - { title: "NetBird 发布说明（v0.85+ 可选 --enable-pq-mlkem 与控制面混合 TLS）", url: "https://github.com/netbirdio/netbird/releases" }
   - { title: "NetBird 仓库 LICENSE（AGPLv3 / BSD-3-Clause）", url: "https://github.com/netbirdio/netbird/blob/main/LICENSE" }
   - { title: "Headscale GitHub 仓库与范围说明", url: "https://github.com/juanfont/headscale" }
   - { title: "Headscale 官方文档", url: "https://headscale.net/stable/" }
@@ -132,6 +133,6 @@ faq:
 
 - **Headscale**（BSD-3-Clause）复用了 Tailscale 成熟的客户端，但仅支持单 tailnet、官方无 Web 界面、不支持 Funnel，且协调服务器的高可用与 DERP 中继都要自己维护。
 - **NetBird** 是一套功能非常全面的开源零信任 VPN：提供私有 DNS、IdP SSO、WASM 浏览器 SSH/RDP、自定义域名反向代理、Datadog/S3/HTTP SIEM 事件流与官方网络/策略 MCP 服务器——但服务端采用 AGPLv3，且不包含容器发布、宿主硬件安全策略或 32 MiB 主机断网遥测缓冲。
-- **Atoloa** 将纯用户态 WireGuard 私网与全栈后量子保护（设备端 `ML-DSA-65` + 控制面 TLS 1.3 `X25519MLKEM768` + 数据面混合 `X25519 + ML-KEM-768`，对比 Tailscale v1.106+ 数据面 `ML-KEM-768`）及完整的机器运维平面合一：录制浏览器终端、双层强制容器宿主安全策略、升级过程 180 秒抗变砖自动回滚看门狗、32 MiB 断网缓冲、免费版 38 个受人工审批保护的宿主机 MCP 工具，以及 Pro（{price:scale:month}/月，3 角色、2 自定义域名）起步、Business（{price:business:month}/月，25 角色、10 域名、OIDC/SAML SSO、3 SIEM、专属中继、99.9% SLA）满配的 PostgreSQL 16 RLS B2B2X 客户门户。
+- **Atoloa** 将纯用户态 WireGuard 私网与**默认开启**的三层全栈后量子保护（设备端 `ML-DSA-65` + 控制面 TLS 1.3 `X25519MLKEM768` + 数据面混合 `X25519 + ML-KEM-768` + 90 天 CRL 校验，对比 NetBird v0.85+ 可选 `--enable-pq-mlkem` 与 Tailscale v1.106+ 数据面 `ML-KEM-768`）及完整的机器运维平面合一：录制浏览器终端、双层强制容器宿主安全策略、升级过程 180 秒抗变砖自动回滚看门狗、32 MiB 断网缓冲、免费版 38 个受人工审批保护的宿主机 MCP 工具，以及 Pro（{price:scale:month}/月，3 角色、2 自定义域名）起步、Business（{price:business:month}/月，25 角色、10 域名、OIDC/SAML SSO、3 SIEM、专属中继、99.9% SLA）满配的 PostgreSQL 16 RLS B2B2X 客户门户。
 
 延伸对比：[Atoloa 对比 Tailscale](/compare/tailscale/)、[Atoloa 对比 ZeroTier](/compare/zerotier/)、[Atoloa 对比 ngrok / frp](/compare/frp-ngrok/)。

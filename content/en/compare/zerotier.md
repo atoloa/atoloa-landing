@@ -87,6 +87,7 @@ sources:
   - { title: "ZeroTier: platform compatibility", url: "https://docs.zerotier.com/compatibility/" }
   - { title: "ZeroTier: flow rules", url: "https://docs.zerotier.com/rules/" }
   - { title: "ZeroTier: metrics and monitoring", url: "https://docs.zerotier.com/metrics-monitoring/" }
+  - { title: "ZeroTier Status: December 2026 Security Incident (PEAUZTB)", url: "https://status.zerotier.com/posts/details/PEAUZTB" }
 
 how:
   id: "evaluate"
@@ -94,11 +95,11 @@ how:
   title: "Test Atoloa beside ZeroTier on one Linux host"
   lead: "Atoloa MeshCore runs purely in userspace without touching ZeroTier's virtual Ethernet interfaces or routes, so you can test full fleet ops safely in parallel."
   steps:
-    - title: "Enroll one Linux machine (commercial OK on Free)"
-      text: "Sign in via Google or GitHub OAuth (10 active devices free forever, commercial use allowed, no credit card) and install the single static binary with a claim token."
+    - title: "Enroll one host or batch-migrate a fleet (commercial OK on Free)"
+      text: "Sign in via Google or GitHub OAuth (10 active devices free forever, commercial use allowed, no credit card) and enroll with a single-use claim token or reusable Fleet Enrollment Token (`CLAIM_TOKEN`). Prefer not to pipe `curl | sh`? See the manual SHA-256 verification commands below."
       codeTitle: "device · root"
       code:
-        - '<span class="p">$</span> curl -fsSL https://api.atoloa.com/api/v1/agent/install.sh | <span class="nowrap">CLAIM_TOKEN=<span class="s">&lt;token&gt;</span> sh</span>'
+        - '<span class="p">$</span> curl -fsSL https://api.atoloa.com/api/v1/agent/install.sh | <span class="nowrap">CLAIM_TOKEN=<span class="s">&lt;fleet-token&gt;</span> sh</span>'
     - title: "Try ops ZeroTier does not include"
       text: "Open an `asciicast v2` recorded browser terminal, deploy a container with `/dev` host security allowlists, inspect PromQL telemetry with 32 MiB offline spool, and connect 38 MCP tools."
     - title: "Publish SSO Proxy-Edge or B2B2X portals"
@@ -177,3 +178,41 @@ default binaries no longer bundle it, and commercial self-hosted or air-gapped
 deployments require an Enterprise license. The endpoint agent remains open
 source under MPL-2.0. Check ZeroTier's terms carefully before self-hosting a
 controller for business use.
+
+## Batch migration & manual SHA-256 install (no curl | sh)
+
+Migrating a fleet does not require generating one token per box or piping a
+remote script into root. Create a reusable Fleet Enrollment Token in the
+console (passed via `CLAIM_TOKEN=<fleet-token>` in automated provisioning), or
+download the static binary and verify its SHA-256 checksum manually before
+bootstrapping:
+
+```sh
+curl -fsSLO https://dl.atoloa.com/latest/atoloa-agent-linux-amd64
+curl -fsSLO https://dl.atoloa.com/latest/checksums.txt
+grep "atoloa-agent-linux-amd64" checksums.txt | sha256sum -c -
+sudo install -m 0755 atoloa-agent-linux-amd64 /usr/local/bin/atoloa-agent
+sudo atoloa-agent bootstrap --server-url https://api.atoloa.com --claim-token <fleet-token>
+```
+
+Official releases also publish keyless Cosign OIDC signatures and
+CycloneDX/SPDX SBOMs alongside the checksum manifest so security teams can
+verify artifacts independently.
+
+## Evaluating hosted control-plane risk after ZeroTier's December 2026 incident
+
+In December 2026, ZeroTier disclosed an unauthorized-access incident
+([PEAUZTB](https://status.zerotier.com/posts/details/PEAUZTB), December 18–22,
+2026) involving Legacy Central. ZeroTier confirmed that self-hosted
+controllers, Root Servers, client binaries, and end-to-end encrypted traffic
+were not affected, but noted it could not rule out access to hosted controller
+keys and advised hosted users to recreate networks, migrate devices, and reset
+MFA.
+
+That incident highlights a structural reality shared by every managed mesh VPN:
+whoever operates the coordination plane is a critical trust anchor. Atoloa
+addresses control-plane blast radius with defense in depth — on-device
+`ML-DSA-65` identity keys, short-lived 90-day CRL-checked mTLS certificates,
+device-side `ATOLOA_WG_MESHCORE_EXPORTS` port restrictions, append-only audit
+logs with real-time SIEM streaming (Business+), and optional self-hosted
+on-premises deployment on Enterprise annual contracts.

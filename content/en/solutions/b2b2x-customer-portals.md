@@ -79,7 +79,7 @@ how:
       text: "Create a Fleet per customer (e.g., `acme-eu-west`) and enroll field gateways, robots, or AI boxes with a reusable Fleet Enrollment Token — zero inbound ports or router changes."
       codeTitle: "customer edge box · root"
       code:
-        - '<span class="p">$</span> curl -fsSL https://api.atoloa.com/api/v1/agent/install.sh | <span class="nowrap">ENROLL_TOKEN=<span class="s">&lt;fleet-token&gt;</span> sh</span>'
+        - '<span class="p">$</span> curl -fsSL https://api.atoloa.com/api/v1/agent/install.sh | <span class="nowrap">CLAIM_TOKEN=<span class="s">&lt;fleet-token&gt;</span> sh</span>'
     - title: "Create a custom RBAC role & scope the buyer's portal"
       text: "On Pro (up to 3 custom roles) or Business+ (up to 25), create a least-privilege role (for example, viewer + terminal + container restart) and bind customer users to `acme-eu-west`. PostgreSQL 16 RLS locks them to those exact nodes on `console.atoloa.com`."
     - title: "Attach custom Proxy-Edge domains to device UIs"

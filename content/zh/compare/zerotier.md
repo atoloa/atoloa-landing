@@ -87,6 +87,7 @@ sources:
   - { title: "ZeroTier：平台兼容性", url: "https://docs.zerotier.com/compatibility/" }
   - { title: "ZeroTier：flow rules", url: "https://docs.zerotier.com/rules/" }
   - { title: "ZeroTier：指标与监控", url: "https://docs.zerotier.com/metrics-monitoring/" }
+  - { title: "ZeroTier 官方状态公告：2026 年 12 月安全事件（PEAUZTB）", url: "https://status.zerotier.com/posts/details/PEAUZTB" }
 
 how:
   id: "evaluate"
@@ -94,11 +95,11 @@ how:
   title: "在一台 Linux 主机上与 ZeroTier 并行实测 Atoloa"
   lead: "Atoloa MeshCore 完全运行在用户态，不触碰 ZeroTier 虚拟以太网卡和路由，可零冲突并行验证运维能力。"
   steps:
-    - title: "接入一台 Linux 设备（免费版可商用）"
-      text: "使用 Google 或 GitHub OAuth 注册免费工作区（10 台活跃永久免费且可商用、免绑卡），运行单行认领命令安装静态二进制。"
+    - title: "单机接入或批量迁移集群（免费版可商用）"
+      text: "使用 Google 或 GitHub OAuth 注册免费工作区（10 台活跃永久免费且可商用、免绑卡），支持一次性认领令牌或可复用集群注册令牌（`CLAIM_TOKEN`）。如果团队规范禁止 `curl | sh`，可直接使用下文手动 SHA-256 校验步骤。"
       codeTitle: "设备 · root"
       code:
-        - '<span class="p">$</span> curl -fsSL https://api.atoloa.com/api/v1/agent/install.sh | <span class="nowrap">CLAIM_TOKEN=<span class="s">&lt;token&gt;</span> sh</span>'
+        - '<span class="p">$</span> curl -fsSL https://api.atoloa.com/api/v1/agent/install.sh | <span class="nowrap">CLAIM_TOKEN=<span class="s">&lt;fleet-token&gt;</span> sh</span>'
     - title: "体验 ZeroTier 不具备的运维能力"
       text: "打开 `asciicast v2` 录制浏览器终端、按 `/dev` 宿主安全白名单发布容器、查看带 32 MiB 断网缓冲的 PromQL 遥测并接入 38 个 MCP 工具。"
     - title: "发布 SSO Proxy-Edge 或 B2B2X 门户"
@@ -143,3 +144,23 @@ Atoloa 是为你要运维的机器而做的纯用户态 WireGuard 控制平面�
 ## 关于 ZeroTier 1.16.0 控制器许可证
 
 2025 年 8 月发布的 ZeroTier One 1.16.0 将网络控制器调整为商业源码可见许可证，仅允许非商业用途免费使用，默认发布的二进制不再内置控制器，商业自建与离线部署需采购 Enterprise 授权。运行在每台设备上的终端 Agent 仍以 MPL-2.0 开源。如果你打算为企业自建控制器，请先核实 ZeroTier 授权条款。
+
+## 批量迁移与手动 SHA-256 校验安装（免 curl | sh）
+
+批量迁移现有集群无需逐台生成令牌，也不强制通过管道直接执行远程脚本。你可以在控制台创建可复用的集群注册令牌（自动化装机时传入 `CLAIM_TOKEN=<fleet-token>`），或先手动下载静态二进制并完成 SHA-256 校验后再执行注册：
+
+```sh
+curl -fsSLO https://dl.atoloa.com/latest/atoloa-agent-linux-amd64
+curl -fsSLO https://dl.atoloa.com/latest/checksums.txt
+grep "atoloa-agent-linux-amd64" checksums.txt | sha256sum -c -
+sudo install -m 0755 atoloa-agent-linux-amd64 /usr/local/bin/atoloa-agent
+sudo atoloa-agent bootstrap --server-url https://api.atoloa.com --claim-token <fleet-token>
+```
+
+官方 Release 同步发布无密钥 Cosign OIDC 签名与 CycloneDX/SPDX SBOM，方便安全团队独立核验构建产物来源。
+
+## 从 ZeroTier 2026 年 12 月安全事件看托管控制面边界
+
+2026 年 12 月，ZeroTier 披露了一起涉及 Legacy Central 的未授权访问事件（[PEAUZTB](https://status.zerotier.com/posts/details/PEAUZTB)，窗口期 2026 年 12 月 18–22 日）。ZeroTier 确认自建控制器、Root Servers、客户端二进制与端到端加密流量未受影响，但无法排除托管控制器密钥被访问的可能，建议托管用户重建网络、迁移设备并重置 MFA。
+
+这起事件再次提醒所有托管式组网用户：任何协调控制面都是高价值信任锚点。Atoloa 采用纵深防御收敛控制面爆炸半径——设备端独立生成 `ML-DSA-65` 身份密钥、90 天短期且经 CRL 实时校验的 mTLS 证书、设备本地 `ATOLOA_WG_MESHCORE_EXPORTS` 端口限制、只可追加审计日志与实时 SIEM 流（Business+），并在 Enterprise 年度合同中提供私有化部署商业授权。

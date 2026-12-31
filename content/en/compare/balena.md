@@ -176,3 +176,26 @@ portals starting on Pro ({price:scale:month}/mo) and scaling on Business
   domains, OIDC/SAML 2.0 SSO, 3 SIEM sinks, dedicated relay, 99.9% SLA), backed
   by a 32 MiB offline spool, a 180-second anti-brick upgrade rollback watchdog,
   and all 38 guardrailed MCP tools from Free.
+
+## Safe Raspberry Pi rollouts: container swap recovery + 180s agent watchdog
+
+A common edge-fleet fear is pushing an update that kills the application or
+strands a remote Raspberry Pi behind NAT. Atoloa separates workload updates
+from control-plane connectivity into two independent safeguards:
+
+1. **Container swap protection + MCP rollout control (application layer).**
+   Configure a dual-enforced Host Security Policy allowlisting only the exact
+   `/dev` hardware paths or bind mounts your container needs. During rollout,
+   `atoloa-agent` pre-pulls the new image before stopping the running container
+   and automatically restarts the previous container if startup fails. Teams
+   using Claude Code or Cursor over OAuth 2.1 MCP can queue `deployments.create`
+   (held in the console human approval queue on Free), inspect errors with
+   read-only `rollouts.failures` and `containers.inspect`, and halt a bad wave
+   with `rollouts.pause` or `rollouts.cancel`.
+2. **180-second anti-brick rollback watchdog (agent layer).** Because
+   `atoloa-agent` runs outside application containers on the host OS, a broken
+   workload never cuts off your outbound mTLS control channel or recorded
+   browser terminal. When `atoloa-agent` itself upgrades, its independent
+   180-second watchdog (checkable via `atoloa-agent watchdog-status`) restores
+   the SHA-256 verified known-good binary and config automatically if the new
+   version fails to complete a healthy sync within 180 seconds or fails 3 boots.

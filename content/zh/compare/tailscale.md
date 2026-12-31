@@ -167,3 +167,9 @@ Atoloa 专为端到端运维 Linux 机器而设计：提供全栈后量子加密
 ## 两者一起用
 
 两者只在组网上重合，所以很多团队继续用 Tailscale 给成员的笔记本和手机组网，同时用 Atoloa 统一运维并向客户交付 Linux 服务器、网关、机器人与 AI 主机。
+
+## 卸载 Tailscale 后的残留路由与 iptables 排坑
+
+- **先正常下线再卸载。** 删除软件包前先执行 `sudo tailscale down`，让 `tailscaled` 主动回收策略路由与 DNS 配置。
+- **排查残留表项与防火墙规则。** 如果此前直接强制卸载导致路由劫持或断网，可在二进制仍在时执行 `sudo tailscaled --cleanup`，或通过 `ip rule show`（留意 `table 52`）、`iptables-save | grep ts-` 与 `/etc/resolv.conf` 清理残留规则。
+- **迁移期零路由冲突。** Atoloa MeshCore 在 Linux 上纯用户态运行，不创建宿主机 TUN 网卡也不写 `iptables`，可以先并行验收 Atoloa 再平滑下线 Tailscale。
