@@ -1,27 +1,87 @@
 {{- $docs := partial "func/docs-url.html" (dict) -}}
 {{- $isZh := eq .Language.Lang "zh" -}}
+{{- $homeURL := site.Home.Permalink -}}
 # Atoloa
 
-> {{ site.Language.Params.description }}
+> {{ site.Language.Params.description | plainify | htmlUnescape }}
 
 {{ T "org_description" }}
 {{ with .Params.llmsFacts }}
 {{ if $isZh }}## 关键事实{{ else }}## Key facts{{ end }}
 {{ range . }}
-- {{ partial "func/fill.html" . }}
+- {{ partial "func/fill.html" . | plainify | htmlUnescape }}
 {{- end }}
 {{ end }}
-{{ if $isZh }}## 价格（{{ site.Params.currency }}，{{ site.BaseURL }}）{{ else }}## Pricing ({{ site.Params.currency }}, {{ site.BaseURL }}){{ end }}
-{{ range hugo.Data.pricing.plans }}
+{{ if $isZh }}## 高频只读 MCP 排障工具与后量子加密栈
+
+- **MCP 架构（共 38 个工具：23 只读 / 15 写操作）**：通过 OAuth 2.1（RFC 9728）接入，零入站端口、无需暴露本机 `~/.ssh/config`；免费版所有 15 个写操作（含 API Key）均进入控制台人工审批队列，全量受 RBAC 与严格的多租户及集群边界隔离约束。
+- `telemetry.query_promql`：按租户与集群隔离查询设备 CPU、内存、磁盘与网络 PromQL 指标。
+- `logs.search`：检索设备实时或 32 MiB 离线缓冲的 journald 与文件日志。
+- `containers.inspect`：查看 Linux 节点上容器运行状态、镜像标签与配置详情。
+- `mesh.status`：检查用户态 WireGuard 节点连通性与 P2P 直连或 TCP 443 DERP 中继路径。
+- `rollouts.failures`：诊断灰度发布失败批次与单机报错事件。
+- `shadow.diff`：比对设备期望影子状态与实际回报状态差异。
+- `audit_logs.list`：审阅只可追加的工作区、录制终端与 MCP 审计记录。
+- `devices.get` / `alerts.list`：查看单机健康元数据与当前活跃告警。
+- **默认全栈后量子与信任链**：设备端 `ML-DSA-65`（NIST FIPS 204）身份签名、控制面 TLS 1.3 `X25519MLKEM768`、用户态 WireGuard 数据面混合 `X25519+ML-KEM-768`、90 天短期 CRL 校验 mTLS 证书、180 秒 Agent 抗变砖回滚看门狗、32 MiB 断网缓冲，以及 `SHA-256` 与无密钥 Cosign OIDC/SBOM 产物校验。{{ else }}## High-Frequency Read-Only MCP Tools & PQC Stack
+
+- **MCP architecture (38 tools: 23 read-only / 15 mutating)**: Authenticated over OAuth 2.1 (RFC 9728) with zero inbound ports and no local `~/.ssh/config` exposure; all 15 mutating tools are locked behind a console human approval queue on Free (including API keys) and enforced by RBAC and strict multi-tenant & fleet isolation.
+- `telemetry.query_promql`: Query tenant- and fleet-scoped PromQL metrics (CPU, memory, disk, network).
+- `logs.search`: Search live or 32 MiB offline-buffered journald and file logs on any device.
+- `containers.inspect`: Inspect Linux container state, image tags, and runtime specs.
+- `mesh.status`: Check userspace WireGuard reachability and P2P vs. TCP 443 DERP relay paths.
+- `rollouts.failures`: Diagnose failed staged rollout batches and per-device error events.
+- `shadow.diff`: Diff desired vs. reported device shadow state.
+- `audit_logs.list`: Review append-only workspace, recorded terminal, and MCP audit logs.
+- `devices.get` / `alerts.list`: Inspect device health metadata and active alerts.
+- **Default-on PQC & trust stack**: On-device `ML-DSA-65` (NIST FIPS 204) identity, control-plane TLS 1.3 `X25519MLKEM768`, userspace WireGuard hybrid `X25519+ML-KEM-768`, 90-day CRL-checked mTLS certificates, 180-second anti-brick agent upgrade rollback watchdog, 32 MiB offline spool, and `SHA-256` + keyless Cosign OIDC/SBOM verification.{{ end }}
+
+{{ if $isZh }}## 价格（{{ site.Params.currency }}，{{ $homeURL }}）{{ else }}## Pricing ({{ site.Params.currency }}, {{ $homeURL }}){{ end }}
+{{ range where hugo.Data.pricing.plans "slug" "ne" "plus" }}
   {{- $m := partial "func/plan-price.html" (dict "plan" . "period" "month") -}}
-  {{- $y := partial "func/plan-price.html" (dict "plan" . "period" "year") }}
-- {{ .display_name }}: {{ with $m }}{{ partial "func/money.html" (dict "minor" .amount_minor) }}{{ if $isZh }}/月{{ else }}/month{{ end }}{{ end }}{{ with $y }}{{ if $m }}, {{ end }}{{ partial "func/money.html" (dict "minor" .amount_minor) }}{{ if $isZh }}/年{{ else }}/year{{ end }}{{ end }} — {{ if $isZh }}{{ .max_devices }} 台设备，{{ .max_members }} 个席位，{{ .max_client_peers }} 台个人机器，遥测与日志保留 {{ .telemetry_retention_days }} 天，审计保留 {{ .audit_retention_days }} 天，每月中继流量 {{ partial "func/bytes.html" .max_relay_egress_bytes_month }}。{{ else }}{{ .max_devices }} devices, {{ .max_members }} seats, {{ .max_client_peers }} personal machines, {{ .telemetry_retention_days }}-day telemetry and log retention, {{ .audit_retention_days }}-day audit retention, {{ partial "func/bytes.html" .max_relay_egress_bytes_month }} relay egress per month.{{ end }}
+  {{- $y := partial "func/plan-price.html" (dict "plan" . "period" "year") -}}
+  {{- $roles := .soft_limits.max_custom_roles | default 0 -}}
+  {{- $domains := .soft_limits.max_custom_proxy_domains | default 0 -}}
+  {{- $siem := .soft_limits.max_siem_sinks | default 0 }}
+- {{ .display_name }}: {{ with $m }}{{ partial "func/money.html" (dict "minor" .amount_minor) }}{{ if $isZh }}/月{{ else }}/month{{ end }}{{ end }}{{ with $y }}{{ if $m }}, {{ end }}{{ partial "func/money.html" (dict "minor" .amount_minor) }}{{ if $isZh }}/年{{ else }}/year{{ end }}{{ end }} — {{ if $isZh }}{{ int .max_devices }} 台活跃设备（归档免费），{{ int .max_members }} 个席位，{{ int .max_client_peers }} 台个人机器，遥测与日志保留 {{ int .telemetry_retention_days }} 天，审计保留 {{ int .audit_retention_days }} 天，每月中继与代理流量 {{ partial "func/bytes.html" .max_relay_egress_bytes_month }}（P2P 直连免费）{{ if gt $roles 0 }}，{{ int $roles }} 个自定义 RBAC 角色与 B2B2X 门户{{ end }}{{ if gt $domains 0 }}，{{ int $domains }} 个自定义域名{{ end }}{{ if .features.oidc_sso }}，OIDC/SAML SSO{{ end }}{{ if gt $siem 0 }}，{{ int $siem }} 个 SIEM 目标{{ end }}。{{ else }}{{ int .max_devices }} active devices (archived free), {{ int .max_members }} seats, {{ int .max_client_peers }} personal machines, {{ int .telemetry_retention_days }}-day telemetry & log retention, {{ int .audit_retention_days }}-day audit retention, {{ partial "func/bytes.html" .max_relay_egress_bytes_month }} relay & proxy egress/month (P2P free){{ if gt $roles 0 }}, {{ int $roles }} custom RBAC roles & B2B2X portals{{ end }}{{ if gt $domains 0 }}, {{ int $domains }} custom Proxy-Edge domains{{ end }}{{ if .features.oidc_sso }}, OIDC/SAML SSO{{ end }}{{ if gt $siem 0 }}, {{ int $siem }} SIEM sinks{{ end }}.{{ end }}
 {{- end }}
 
-{{ if $isZh }}## 页面{{ else }}## Pages{{ end }}
-{{ range where site.Pages "Kind" "in" (slice "section" "page") }}
-  {{- if not .Params.noindex }}
-- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ partial "func/fill.html" . }}{{ end }}
+{{ if $isZh }}## 核心页面{{ else }}## Core{{ end }}
+{{- range slice "/pricing" "/security" "/download" "/contact" }}
+  {{- with site.GetPage . }}
+    {{- if not .Params.noindex }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ partial "func/fill.html" . | plainify | htmlUnescape }}{{ end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+
+{{ if $isZh }}## 解决方案{{ else }}## Solutions{{ end }}
+{{- with site.GetPage "/solutions" }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ partial "func/fill.html" . | plainify | htmlUnescape }}{{ end }}
+  {{- range .RegularPages.ByWeight }}
+    {{- if not .Params.noindex }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ partial "func/fill.html" . | plainify | htmlUnescape }}{{ end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+
+{{ if $isZh }}## 产品对比{{ else }}## Comparisons{{ end }}
+{{- with site.GetPage "/compare" }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ partial "func/fill.html" . | plainify | htmlUnescape }}{{ end }}
+  {{- range .RegularPages.ByWeight }}
+    {{- if not .Params.noindex }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ partial "func/fill.html" . | plainify | htmlUnescape }}{{ end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+
+{{ if $isZh }}## 技术博客{{ else }}## Engineering Blog{{ end }}
+{{- with site.GetPage "/blog" }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ partial "func/fill.html" . | plainify | htmlUnescape }}{{ end }}
+  {{- range .RegularPages.ByDate.Reverse }}
+    {{- if not .Params.noindex }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ partial "func/fill.html" . | plainify | htmlUnescape }}{{ end }}
+    {{- end }}
   {{- end }}
 {{- end }}
 
@@ -35,6 +95,11 @@
 ## Optional
 
 - [{{ if $isZh }}本站全文{{ else }}Full text of this site{{ end }}]({{ "llms-full.txt" | absLangURL }})
+{{- range slice "/privacy" "/terms" }}
+  {{- with site.GetPage . }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ partial "func/fill.html" . | plainify | htmlUnescape }}{{ end }}
+  {{- end }}
+{{- end }}
 {{- range .Translations }}
 - [{{ .Language.Label }}]({{ .Permalink }}llms.txt)
 {{- end }}

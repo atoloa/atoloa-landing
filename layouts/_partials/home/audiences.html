@@ -1,0 +1,86 @@
+{{- /* 01 // Dual-Audience Switcher: Engine 1 (PLG / AI Ops) vs Engine 2 (B2B2X Hardware Delivery) */ -}}
+{{- with .Params.audiences }}
+<section class="section section-alt" id="audiences">
+  <div class="container">
+    <div class="section-head-split">
+      <div>
+        <span class="eyebrow"><span class="idx">01 //</span> {{ .eyebrow }}</span>
+        <h2 class="h-section">{{ .title | safeHTML }}</h2>
+      </div>
+      <p class="lead">{{ .lead }}</p>
+    </div>
+
+    <div data-tabs data-audience-tabs>
+      <div class="audience-tabs" role="tablist" aria-label="{{ .ariaLabel }}">
+        {{- range $i, $t := .tracks }}
+        <button type="button" role="tab" id="aud-tab-{{ $i }}" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}"{{ if ne $i 0 }} tabindex="-1"{{ end }}>
+          <span class="t-num">{{ $t.code }}</span>
+          <span class="t-title">{{ $t.tab }}</span>
+          <span class="t-sub">{{ $t.tabSub }}</span>
+        </button>
+        {{- end }}
+      </div>
+
+      <div class="audience-panels">
+        {{- range $i, $t := .tracks }}
+        <div role="tabpanel" aria-labelledby="aud-tab-{{ $i }}"{{ if eq $i 0 }} tabindex="0"{{ else }} hidden="until-found"{{ end }}>
+          <div class="audience-panel-inner">
+            <div class="audience-copy">
+              <div class="tag-coord">{{ $t.kicker }}</div>
+              <h3>{{ $t.title }}</h3>
+              <p>{{ $t.text | safeHTML }}</p>
+              <div class="audience-points">
+                {{- range $t.points }}
+                <div class="aud-pt">
+                  <strong>{{ .title }}</strong>
+                  <span>{{ .text }}</span>
+                </div>
+                {{- end }}
+              </div>
+              <div class="audience-actions">
+                {{- $ctaHref := site.Params.loginURL -}}
+                {{- if eq $t.ctaType "contact" -}}
+                  {{- with site.GetPage "/contact" -}}
+                    {{- $ctaHref = printf "%s%s" .RelPermalink ($t.ctaHash | default "") -}}
+                  {{- end -}}
+                {{- end -}}
+                <a class="btn {{ if eq $t.ctaTone "wire" }}btn-wire{{ else }}btn-bone{{ end }}" href="{{ $ctaHref }}">{{ $t.cta }}{{ partial "components/icon.html" "arrow" }}</a>
+                {{- with $t.secondary }}
+                  {{- $secHref := .url -}}
+                  {{- if and (hasPrefix .url "/") (not (hasPrefix .url "//")) -}}
+                    {{- $secHref = strings.TrimPrefix "/" .url | relLangURL -}}
+                  {{- end -}}
+                <a class="link-arrow" href="{{ $secHref }}">{{ .text }}{{ partial "components/icon.html" "arrow" }}</a>
+                {{- end }}
+              </div>
+            </div>
+
+            <div class="sim-box">
+              <div class="sim-head">
+                <span>{{ $t.simHead }}</span>
+                <span class="{{ $t.simBadgeClass | default "tag-ok" }}">{{ $t.simBadge }}</span>
+              </div>
+              <div class="sim-body">
+                {{- range $t.rows }}
+                <div class="sim-row">
+                  <strong>{{ .key }}</strong>
+                  {{- if .badge }}
+                  <span class="{{ .badgeClass | default "tag-ok" }}">{{ .badge }}</span>
+                  {{- else }}
+                  <span{{ with .color }} style="color:{{ . }}"{{ end }}>{{ .val }}</span>
+                  {{- end }}
+                </div>
+                {{- end }}
+                {{- with $t.codeBlock }}
+                <div class="sim-code">{{ range $j, $line := . }}{{ if $j }}<br>{{ end }}{{ $line | safeHTML }}{{ end }}</div>
+                {{- end }}
+              </div>
+            </div>
+          </div>
+        </div>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</section>
+{{- end }}

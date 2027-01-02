@@ -6,17 +6,14 @@ defaultContentLanguage = 'en'
 defaultContentLanguageInSubdir = false
 enableRobotsTXT = true
 enableGitInfo = false
+disableHugoGeneratorInject = true
 
 # No tag/category listing pages: the blog is small and those pages would be
 # thin duplicates competing with the posts themselves.
 disableKinds = ['taxonomy', 'term']
 
 [markup.goldmark.renderer]
-  unsafe = true
-
-[sitemap]
-  changeFreq = 'weekly'
-  priority = 0.5
+  unsafe = false
 
 # llms.txt / llms-full.txt: plain-text descriptions of the product for answer
 # engines (https://llmstxt.org/). Generated from the same content as the HTML
@@ -37,7 +34,7 @@ disableKinds = ['taxonomy', 'term']
   notAlternative = true
 
 [outputs]
-  home = ['html', 'rss', 'llms', 'llmsfull']
+  home = ['html', 'llms', 'llmsfull']
   section = ['html']
   page = ['html']
 
@@ -48,7 +45,7 @@ disableKinds = ['taxonomy', 'term']
     label = 'English'
     weight = 1
     [languages.en.params]
-      description = 'Atoloa is one secure private network for your devices, servers and self-hosted AI agents: reach them behind NAT without a public IP or port forwarding, open a recorded terminal from the browser, deploy containers, and monitor everything from one console.'
+      description = 'Atoloa is an edge and Linux fleet control plane with zero inbound ports: one outbound agent delivers free P2P WireGuard mesh, recorded browser terminals, SSO-gated Proxy-Edge with custom domains, container rollouts with host security policies, 38 approval-gated MCP AI Ops tools, and strictly isolated B2B2X customer portals with OIDC/SAML SSO and SIEM streaming.'
       ogLocale = 'en_US'
 
   [languages.zh]
@@ -57,5 +54,5 @@ disableKinds = ['taxonomy', 'term']
     label = '中文'
     weight = 2
     [languages.zh.params]
-      description = 'Atoloa 是面向设备、服务器和自建 AI Agent 的安全私有网络：无需公网 IP、无需端口映射，即可异地组网、远程终端运维、部署容器，并在一个控制台中完成监控告警。'
+      description = 'Atoloa 是零入站端口的边缘与 Linux 设备集群控制平面：一个出站 Agent 即可集成 P2P 免费 WireGuard 组网、录制浏览器终端、带自定义域名的 SSO Proxy-Edge、宿主安全策略容器发布、38 个受人工审批约束的 MCP AI 运维工具，以及具备严格租户与集群隔离、OIDC/SAML SSO 与实时 SIEM 审计流的 B2B2X 客户门户。'
       ogLocale = 'zh_CN'

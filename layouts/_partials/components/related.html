@@ -1,0 +1,66 @@
+{{- /* Deterministic internal-linking block for compare, solutions, and blog detail pages.
+       Uses a ring-neighbor selection over sibling pages so every page receives balanced
+       inbound links (zero weak-link orphans). */ -}}
+{{- if and .IsPage .Parent -}}
+  {{- $sec := .Section -}}
+  {{- $all := slice -}}
+  {{- $heading := T "related" -}}
+  {{- $allLabel := "" -}}
+  {{- if eq $sec "compare" -}}
+    {{- $all = .Parent.RegularPages.ByWeight -}}
+    {{- $heading = T "related_compare" -}}
+    {{- $allLabel = T "all_compare" -}}
+  {{- else if eq $sec "solutions" -}}
+    {{- $all = .Parent.RegularPages.ByWeight -}}
+    {{- $heading = T "related_solutions" -}}
+    {{- $allLabel = T "all_solutions" -}}
+  {{- else if eq $sec "blog" -}}
+    {{- $all = .Parent.RegularPages.ByDate.Reverse -}}
+    {{- $heading = T "related" -}}
+    {{- $allLabel = T "back_to_blog" -}}
+  {{- end -}}
+
+  {{- $n := len $all -}}
+  {{- $idx := -1 -}}
+  {{- range $i, $p := $all -}}
+    {{- if eq $p.RelPermalink $.RelPermalink }}{{ $idx = $i }}{{ end -}}
+  {{- end -}}
+  {{- $picks := slice -}}
+  {{- if and (ge $idx 0) (gt $n 1) -}}
+    {{- $count := cond (gt (sub $n 1) 3) 3 (sub $n 1) -}}
+    {{- range seq 1 $count -}}
+      {{- $targetIdx := mod (add $idx .) $n -}}
+      {{- $picks = $picks | append (index $all $targetIdx) -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if gt (len $picks) 0 }}
+<section class="section section-alt" id="related">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{{ $heading }}</span>
+      <h2 class="h-section">{{ $heading }}</h2>
+    </div>
+    <div class="{{ if eq (len $picks) 3 }}grid-3{{ else }}grid-2{{ end }}">
+      {{- range $picks }}
+      <a class="card" href="{{ .RelPermalink }}">
+        {{- with .Params.icon }}<span class="icon-box">{{ partial "components/icon.html" . }}</span>{{ end }}
+        {{- if and (eq $sec "blog") (not .Date.IsZero) }}
+        <div class="post-card-meta">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format ":date_long" .Date }}</time>
+          {{- if gt .ReadingTime 0 }}<span>{{ T "read_time" (dict "n" .ReadingTime) }}</span>{{ end }}
+        </div>
+        {{- end }}
+        <h3 class="h-card">{{ .LinkTitle }}</h3>
+        <p>{{ partial "func/fill.html" (.Description | default .Summary | plainify | htmlUnescape) }}</p>
+        <span class="link-arrow">{{ T "learn_more" }}{{ partial "components/icon.html" "arrow" }}</span>
+      </a>
+      {{- end }}
+    </div>
+    {{- if $allLabel }}
+    <p class="addon-note"><a class="link-arrow" href="{{ .Parent.RelPermalink }}">{{ $allLabel }}{{ partial "components/icon.html" "arrow" }}</a></p>
+    {{- end }}
+  </div>
+</section>
+  {{- end -}}
+{{- end -}}

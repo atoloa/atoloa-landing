@@ -1,10 +1,11 @@
 ---
 title: "Solutions"
-seoTitle: "Solutions — Remote Access, Mesh Networking and AI Agents | Atoloa"
-description: "Secure remote access to AI agents, to machines behind CGNAT and to whole sites — on one encrypted WireGuard network with operations built in."
-eyebrow: "Solutions"
-heading: "What people connect with Atoloa"
-lead: "Start with the machine you can't reach today. The same network and console carry you from a home lab to a fleet."
+seoTitle: "Solutions — Edge Fleet Management, AI Ops & B2B2X | Atoloa"
+description: "Edge fleet management and IoT device management solutions: B2B2X customer portals, MCP AI ops, zero-port remote access, CGNAT/Starlink, mesh, and homelab."
+lastmod: 2026-12-30
+eyebrow: "Solutions · Edge & IoT Fleet Management"
+heading: 'Edge fleet management built for <span class="gradient-text">operators and OEM delivery.</span>'
+lead: "One outbound-only agent covers the full journey — from zero-port IoT device management, CGNAT/Starlink access, MeshCore networking, and guardrailed MCP AI ops to strictly isolated multi-customer B2B2X portals with SSO and SIEM."
 aliases:
   - "/solutions/edge-computing/"
   - "/solutions/iot-management/"

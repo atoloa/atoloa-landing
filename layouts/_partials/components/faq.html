@@ -3,7 +3,7 @@
        <details name="faq"> stays searchable and feeds FAQPage JSON-LD. */ -}}
 {{- with .page.Params.faq }}
 {{- $mid := div (add (len .) 1) 2 }}
-<section class="section section-raise" id="faq">
+<section class="{{ $.cls | default "section section-raise" }}" id="faq">
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">{{ with $.idx }}<span class="idx">{{ . }}</span>{{ end }}{{ T "faq_eyebrow" }}</span>

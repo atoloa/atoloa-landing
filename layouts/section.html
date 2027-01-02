@@ -1,20 +1,48 @@
 {{ define "main" }}
   {{ partial "components/page-hero.html" . }}
-  <section class="section" style="padding-top:4rem">
+  <section class="section" style="padding-top:3.5rem">
     <div class="container">
       {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
-      {{- with .Pages }}
-      {{- /* Three to a row when the cards fill whole rows of three, else two. */}}
-      <div class="{{ if eq (mod (len .) 3) 0 }}grid-3{{ else }}grid-2{{ end }}" style="margin-top:2rem">
-        {{- range . }}
-        <a class="card" href="{{ .RelPermalink }}">
-          {{- with .Params.icon }}<span class="icon-box">{{ partial "components/icon.html" . }}</span>{{ end }}
-          <h2 class="h-card">{{ .LinkTitle }}</h2>
-          <p>{{ .Description }}</p>
-          <span class="link-arrow">{{ T "learn_more" }}{{ partial "components/icon.html" "arrow" }}</span>
-        </a>
+      {{- if eq .Section "blog" }}
+        {{- with .RegularPages.ByDate.Reverse }}
+        <div class="post-list" style="margin-top:2rem">
+          {{- range . }}
+          <a class="card post-card" href="{{ .RelPermalink }}">
+            {{- with .Params.image }}
+            <div class="post-card-media">
+              <img src="{{ . | relURL }}" alt="" loading="lazy" decoding="async">
+            </div>
+            {{- end }}
+            <div class="post-card-meta">
+              {{- if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format ":date_long" .Date }}</time>{{ end }}
+              {{- if gt .ReadingTime 0 }}<span>{{ T "read_time" (dict "n" .ReadingTime) }}</span>{{ end }}
+            </div>
+            <h2 class="h-card">{{ .LinkTitle }}</h2>
+            <p>{{ partial "func/fill.html" (.Description | default .Summary | plainify | htmlUnescape) }}</p>
+            {{- with .Params.tags }}
+            <div class="post-tags">
+              {{- range first 3 . }}<span class="post-tag">{{ . }}</span>{{ end }}
+            </div>
+            {{- end }}
+            <span class="link-arrow">{{ T "learn_more" }}{{ partial "components/icon.html" "arrow" }}</span>
+          </a>
+          {{- end }}
+        </div>
         {{- end }}
-      </div>
+      {{- else }}
+        {{- with .Pages.ByWeight }}
+        {{- /* Three to a row when the cards fill whole rows of three, else two. */}}
+        <div class="{{ if eq (mod (len .) 3) 0 }}grid-3{{ else }}grid-2{{ end }}" style="margin-top:2rem">
+          {{- range . }}
+          <a class="card" href="{{ .RelPermalink }}">
+            {{- with .Params.icon }}<span class="icon-box">{{ partial "components/icon.html" . }}</span>{{ end }}
+            <h2 class="h-card">{{ .LinkTitle }}</h2>
+            <p>{{ partial "func/fill.html" .Description }}</p>
+            <span class="link-arrow">{{ T "learn_more" }}{{ partial "components/icon.html" "arrow" }}</span>
+          </a>
+          {{- end }}
+        </div>
+        {{- end }}
       {{- end }}
     </div>
   </section>

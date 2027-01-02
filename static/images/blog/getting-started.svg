@@ -1,69 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
-  <defs>
-    <linearGradient id="bgGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#1e293b"/>
-    </linearGradient>
-    <linearGradient id="brandGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#2DD4BF"/>
-      <stop offset="50%" stop-color="#3B82F6"/>
-      <stop offset="100%" stop-color="#6366F1"/>
-    </linearGradient>
-  </defs>
-  <!-- Background -->
-  <rect width="800" height="450" fill="url(#bgGrad1)"/>
-  <!-- Grid pattern -->
-  <g opacity="0.04" stroke="#94a3b8" stroke-width="1">
-    <line x1="0" y1="50" x2="800" y2="50"/><line x1="0" y1="100" x2="800" y2="100"/>
-    <line x1="0" y1="150" x2="800" y2="150"/><line x1="0" y1="200" x2="800" y2="200"/>
-    <line x1="0" y1="250" x2="800" y2="250"/><line x1="0" y1="300" x2="800" y2="300"/>
-    <line x1="0" y1="350" x2="800" y2="350"/><line x1="0" y1="400" x2="800" y2="400"/>
-    <line x1="100" y1="0" x2="100" y2="450"/><line x1="200" y1="0" x2="200" y2="450"/>
-    <line x1="300" y1="0" x2="300" y2="450"/><line x1="400" y1="0" x2="400" y2="450"/>
-    <line x1="500" y1="0" x2="500" y2="450"/><line x1="600" y1="0" x2="600" y2="450"/>
-    <line x1="700" y1="0" x2="700" y2="450"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Atoloa outbound agent enrollment and Default Mesh bootstrap flow">
+  <rect width="800" height="450" fill="#07090d"/>
+  <g stroke="#1f2735" stroke-width="1" opacity="0.55">
+    <line x1="0" y1="75" x2="800" y2="75"/><line x1="0" y1="150" x2="800" y2="150"/>
+    <line x1="0" y1="225" x2="800" y2="225"/><line x1="0" y1="300" x2="800" y2="300"/>
+    <line x1="0" y1="375" x2="800" y2="375"/>
+    <line x1="160" y1="0" x2="160" y2="450"/><line x1="320" y1="0" x2="320" y2="450"/>
+    <line x1="480" y1="0" x2="480" y2="450"/><line x1="640" y1="0" x2="640" y2="450"/>
   </g>
-  <!-- Glow -->
-  <circle cx="400" cy="180" r="160" fill="#3B82F6" opacity="0.06"/>
-  <!-- Terminal window mockup -->
-  <rect x="200" y="80" width="400" height="240" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1"/>
-  <rect x="200" y="80" width="400" height="32" rx="12" fill="#253449"/>
-  <rect x="200" y="100" width="400" height="12" fill="#253449"/>
-  <circle cx="220" cy="96" r="5" fill="#ef4444" opacity="0.6"/>
-  <circle cx="236" cy="96" r="5" fill="#eab308" opacity="0.6"/>
-  <circle cx="252" cy="96" r="5" fill="#22c55e" opacity="0.6"/>
-  <!-- Terminal content: docker compose -->
-  <text x="220" y="140" font-family="monospace" font-size="13" fill="#64748b">$</text>
-  <text x="235" y="140" font-family="monospace" font-size="13" fill="#2DD4BF">docker compose up -d</text>
-  <text x="220" y="162" font-family="monospace" font-size="12" fill="#64748b">Creating weave-postgres ... done</text>
-  <text x="220" y="180" font-family="monospace" font-size="12" fill="#64748b">Creating weave-redis   ... done</text>
-  <text x="220" y="198" font-family="monospace" font-size="12" fill="#64748b">Creating weave-nats    ... done</text>
-  <text x="220" y="216" font-family="monospace" font-size="12" fill="#22c55e">Creating weave-server  ... done</text>
-  <text x="220" y="244" font-family="monospace" font-size="13" fill="#64748b">$</text>
-  <text x="235" y="244" font-family="monospace" font-size="13" fill="#3B82F6">weave-cli device add</text>
-  <text x="220" y="266" font-family="monospace" font-size="12" fill="#f1f5f9">Device registered: rpi-001</text>
-  <text x="220" y="284" font-family="monospace" font-size="12" fill="#2DD4BF">Claim token: umt_a8f3...</text>
-  <!-- Blinking cursor -->
-  <rect x="220" y="296" width="8" height="14" fill="#3B82F6" opacity="0.8">
-    <animate attributeName="opacity" values="0.8;0;0.8" dur="1.2s" repeatCount="indefinite"/>
-  </rect>
-  <!-- 4 step indicators at bottom -->
-  <g transform="translate(200, 370)">
-    <circle cx="0" cy="0" r="16" fill="none" stroke="url(#brandGrad1)" stroke-width="2"/>
-    <text x="0" y="5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#3B82F6">1</text>
-    <line x1="16" y1="0" x2="117" y2="0" stroke="#334155" stroke-width="2"/>
-    <circle cx="133" cy="0" r="16" fill="none" stroke="#334155" stroke-width="2"/>
-    <text x="133" y="5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#64748b">2</text>
-    <line x1="149" y1="0" x2="250" y2="0" stroke="#334155" stroke-width="2"/>
-    <circle cx="266" cy="0" r="16" fill="none" stroke="#334155" stroke-width="2"/>
-    <text x="266" y="5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#64748b">3</text>
-    <line x1="282" y1="0" x2="383" y2="0" stroke="#334155" stroke-width="2"/>
-    <circle cx="399" cy="0" r="16" fill="none" stroke="#334155" stroke-width="2"/>
-    <text x="399" y="5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#64748b">4</text>
+  <!-- Top telemetry header -->
+  <rect x="40" y="28" width="720" height="32" rx="3" fill="#0d1016" stroke="#2e3a4e" stroke-width="1"/>
+  <circle cx="58" cy="44" r="4" fill="#34d399"/>
+  <text x="72" y="48" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#22d3ee">[ QUICKSTART // ZERO INBOUND PORTS · 6 PLUGINS · DEFAULT MESH ]</text>
+  <text x="744" y="48" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#8292aa">FREE: 10 NODES</text>
+
+  <!-- Terminal panel -->
+  <rect x="76" y="88" width="648" height="232" rx="4" fill="#0d1016" stroke="#2e3a4e" stroke-width="1.2"/>
+  <rect x="76" y="88" width="648" height="30" rx="4" fill="#121720"/>
+  <line x1="76" y1="118" x2="724" y2="118" stroke="#1f2735" stroke-width="1"/>
+  <circle cx="96" cy="103" r="4" fill="#f43f5e" opacity="0.7"/>
+  <circle cx="110" cy="103" r="4" fill="#f59e0b" opacity="0.7"/>
+  <circle cx="124" cy="103" r="4" fill="#34d399" opacity="0.7"/>
+  <text x="142" y="107" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#9aa7ba">edge-node-01 — outbound bootstrap</text>
+
+  <text x="98" y="148" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#8292aa">$</text>
+  <text x="112" y="148" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#22d3ee">curl -fsSL https://api.atoloa.com/api/v1/agent/install.sh | CLAIM_TOKEN=&lt;token&gt; sh</text>
+  <text x="98" y="172" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" fill="#9aa7ba">[ok] sha256 verified · systemd service installed (atoloa-agent)</text>
+  <text x="98" y="192" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" fill="#9aa7ba">[ok] local ML-DSA-65 key generated · 90-day mTLS cert issued (X25519MLKEM768)</text>
+  <text x="98" y="212" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" fill="#34d399">[ok] enrolled in Default Fleet · joined Default Mesh · 6/6 plugins active</text>
+
+  <line x1="98" y1="232" x2="702" y2="232" stroke="#1f2735" stroke-width="1"/>
+  <text x="98" y="258" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#8292aa">$</text>
+  <text x="112" y="258" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#f4f6f9">atoloa-cli login --server https://api.atoloa.com</text>
+  <text x="98" y="280" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#8292aa">$</text>
+  <text x="112" y="280" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" fill="#34d399">ssh -o ProxyCommand='atoloa-cli ssh %h' ops@edge-node-01</text>
+  <text x="98" y="302" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#f59e0b">meshcore: direct P2P via NAT traversal (ML-KEM-768) · 0 inbound ports exposed</text>
+
+  <!-- Bottom 4 stage pills -->
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">
+    <rect x="76" y="346" width="144" height="58" rx="3" fill="#0d1016" stroke="#22d3ee" stroke-width="1.2"/>
+    <text x="92" y="368" fill="#22d3ee">01 // SIGN IN</text>
+    <text x="92" y="388" fill="#9aa7ba">Google / GitHub</text>
+
+    <line x1="220" y1="375" x2="244" y2="375" stroke="#2e3a4e" stroke-width="1.5"/>
+    <rect x="244" y="346" width="144" height="58" rx="3" fill="#0d1016" stroke="#2e3a4e" stroke-width="1.2"/>
+    <text x="260" y="368" fill="#34d399">02 // ENROLL</text>
+    <text x="260" y="388" fill="#9aa7ba">Linux / macOS / Win</text>
+
+    <line x1="388" y1="375" x2="412" y2="375" stroke="#2e3a4e" stroke-width="1.5"/>
+    <rect x="412" y="346" width="144" height="58" rx="3" fill="#0d1016" stroke="#2e3a4e" stroke-width="1.2"/>
+    <text x="428" y="368" fill="#22d3ee">03 // REACH</text>
+    <text x="428" y="388" fill="#9aa7ba">Terminal / CLI / Proxy</text>
+
+    <line x1="556" y1="375" x2="580" y2="375" stroke="#2e3a4e" stroke-width="1.5"/>
+    <rect x="580" y="346" width="144" height="58" rx="3" fill="#0d1016" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="596" y="368" fill="#f59e0b">04 // OPERATE</text>
+    <text x="596" y="388" fill="#9aa7ba">Apps · Alerts · MCP</text>
   </g>
-  <!-- Step labels -->
-  <text x="200" y="410" font-family="system-ui,sans-serif" font-size="10" fill="#64748b">Deploy</text>
-  <text x="333" y="410" font-family="system-ui,sans-serif" font-size="10" fill="#64748b">Enroll</text>
-  <text x="456" y="410" font-family="system-ui,sans-serif" font-size="10" fill="#64748b">Configure</text>
-  <text x="589" y="410" font-family="system-ui,sans-serif" font-size="10" fill="#64748b">Monitor</text>
 </svg>

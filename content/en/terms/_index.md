@@ -1,10 +1,12 @@
 ---
 title: "Terms of Service"
-description: "Atoloa Terms of Service — acceptable use, subscription billing, refunds, quotas, intellectual property, and liability."
+seoTitle: "Terms of Service — Plans, Quotas & Acceptable Use | Atoloa"
+description: "Atoloa Terms of Service covering published USD plans, predictable quotas, Stripe billing, refunds, acceptable use, client software licenses, and liability."
+lastmod: 2026-12-30
 layout: "single"
 ---
 
-**Last Updated: December 17, 2026**
+**Last Updated: December 30, 2026**
 
 Welcome to Atoloa ("Atoloa", "the Platform", or "the Service"). Please read these Terms of Service ("Terms") carefully before accessing or using `atoloa.com`, `console.atoloa.com`, `docs.atoloa.com`, `dl.atoloa.com`, `*.atoloa.dev`, or any Atoloa client software (`atoloa-agent`, `atoloa-cli`). By creating an account, deploying an agent, or using the Service, you agree to be bound by these Terms. If you accept these Terms on behalf of a company or other legal entity, you represent that you have authority to bind that entity.
 
@@ -12,14 +14,14 @@ Welcome to Atoloa ("Atoloa", "the Platform", or "the Service"). Please read thes
 
 Atoloa is a proprietary zero-trust device network and fleet operations platform providing:
 
-- Device enrollment, identity lifecycle (on-device ML-DSA-65 keys and 90-day mutual TLS certificates), shadow state, and fleet grouping
+- Device enrollment, identity lifecycle (on-device ML-DSA-65 keys and 90-day mutual TLS 1.3 certificates), shadow state, and fleet grouping
 - Encrypted WireGuard mesh networking backed by global edge connectors and zero-decrypt DERP relays (United States, European Union, and Japan)
-- Opt-in `*.atoloa.dev` public HTTPS reverse-proxy links for authorized device web and HTTP services
-- Browser and CLI remote terminal access
-- Application and container rollouts (including canary deployment strategies)
+- Opt-in `*.atoloa.dev` public HTTPS reverse-proxy links (and CNAME-verified custom Proxy-Edge domains on Pro, Business, and Enterprise) for authorized device web and HTTP services
+- Recorded browser terminal (`asciicast v2`) and CLI remote terminal access
+- Application and container rollouts by fleet or device tag (with dual-enforced tenant and application Host Security Policies)
 - Real-time telemetry, device logs, alerting, and append-only audit logs
-- Model Context Protocol (MCP) AI Ops integration (20 read-only tools on Free; full 33 read and write tools on Plus and above)
-- Multi-tenant organization management, RBAC, and downloadable client binaries (`atoloa-agent`, `atoloa-cli`)
+- Model Context Protocol (MCP) AI Ops integration (all 38 built-in tools on every plan including Free with human-approved writes; configurable autonomous write policies from Starter up)
+- Multi-tenant organization management, RBAC (custom RBAC roles & B2B2X Fleet-Scoped portals from Pro up; Enterprise OIDC/SAML 2.0 SSO and real-time SIEM audit streaming on Business/Enterprise), and downloadable client binaries (`atoloa-agent`, `atoloa-cli`)
 
 The Service is delivered as a managed cloud platform at `atoloa.com` and `console.atoloa.com`. Optional on-premises deployment is available for Enterprise customers under a separate written agreement.
 
@@ -28,13 +30,13 @@ The Service is delivered as a managed cloud platform at `atoloa.com` and `consol
 ### 2.1 Eligibility & Registration
 - You must provide truthful, accurate, and complete registration information and keep it current.
 - You must be at least 16 years old (and have the legal capacity to enter a binding contract in your jurisdiction to purchase paid plans).
-- You may register using email/password or via supported OAuth providers (Google or GitHub).
-- Each individual may hold one personal user account. A personal user account may own up to **2 self-serve organizations (workspaces)** by default and join additional organizations by invitation. Creating multiple accounts or workspaces to circumvent Free-tier quotas, rate limits, or enforcement actions is prohibited.
+- Self-serve registration is available via supported OAuth providers (Google or GitHub). Email/password sign-in is available for invited members or accounts with a password configured, and Business/Enterprise workspaces also support Enterprise OIDC/SAML 2.0 SSO JIT provisioning.
+- Each individual may hold one personal user account. Self-serve organization creation is subject to fair-use limits, and you may join additional organizations by invitation. Creating multiple accounts or workspaces to circumvent Free-tier quotas, rate limits, or enforcement actions is prohibited.
 
 ### 2.2 Organization Authority & Account Security
-- The Organization Owner controls organization settings, member roles, billing, and data deletion for that workspace.
+- Authorized Tenant Admins control organization settings, member roles, billing, and data deletion for their workspace.
 - You are responsible for safeguarding passwords, OAuth credentials, API/CLI tokens, device enrollment tokens, and device private keys, as well as all activity occurring under your account or organization.
-- Administrators must enable TOTP multi-factor authentication (MFA) as required by platform security policy; Enterprise workspaces require TOTP MFA for all members.
+- Tenant Admins signing in with a password or Enterprise SSO must enable TOTP multi-factor authentication (MFA) as required by platform security policy (only passwordless consumer Google/GitHub OAuth admins below Enterprise are exempted); Enterprise workspaces require TOTP MFA for all members.
 - You must notify us immediately at [contact@atoloa.com](mailto:contact@atoloa.com) upon discovering unauthorized access or credential compromise. We are not liable for losses caused by compromise of credentials or device keys under your control.
 
 ## 3. Acceptable Use Policy
@@ -46,40 +48,39 @@ You may use the Service solely for lawful device management, mesh networking, ob
 You may not, and may not permit any end user, device, or automated agent to:
 - Use the Service for any unlawful purpose or in violation of applicable laws, regulations, or third-party rights
 - Access, probe, or control any device, network, or tenant without explicit authorization from its owner
-- Abuse `*.atoloa.dev` public reverse-proxy links or DERP relays to host or distribute phishing pages, malware, spam, illegal content, infringing media, cryptocurrency mining, open or commercial proxy/VPN resale, denial-of-service traffic, or unauthorized network scanning
+- Abuse `*.atoloa.dev` public reverse-proxy links, custom Proxy-Edge domains, or DERP relays to host or distribute phishing pages, malware, spam, illegal content, infringing media, cryptocurrency mining, open or commercial proxy/VPN resale, denial-of-service traffic, or unauthorized network scanning
 - Circumvent or evade plan quotas, bandwidth limits, API rate limits, or tenant isolation controls, including by creating multiple Free accounts or organizations
 - Run automated scripts or AI/MCP workflows in a manner that intentionally degrades shared infrastructure or executes unauthorized mutations against third-party systems
 - Reverse-engineer, decompile, disassemble, or attempt to derive source code from the Platform or its proprietary binaries, except to the extent expressly permitted by mandatory applicable law
 - Copy, resell, sublicense, or redistribute Platform code or binaries except as explicitly permitted in Section 6
 
 ### 3.3 Abuse Enforcement
-To protect platform stability and third parties, we may immediately revoke public `*.atoloa.dev` reverse-proxy links, throttle or block abusive relay/proxy traffic, or suspend accounts involved in acute security, abuse, or legal violations.
+To protect platform stability and third parties, we may immediately revoke public `*.atoloa.dev` or custom Proxy-Edge reverse-proxy links, throttle or block abusive relay/proxy traffic, or suspend accounts involved in acute security, abuse, or legal violations.
 
 ## 4. Service Tiers & Quota Enforcement
 
 Every plan on `atoloa.com` carries finite, published quotas for devices, team seats, personal machines, data retention, and monthly data-plane egress. There are no hidden "unlimited" quotas and no automatic surprise overage charges; extra device capacity on supported team plans is purchased explicitly as an add-on.
 
 ### 4.1 Published Plans
-- **Free ($0)**: up to 5 devices, 2 seats, 5 personal machines; 7-day telemetry, log, alert, and audit retention; 5M monthly telemetry points, 100 MB monthly logs, 2 GB monthly relay & proxy egress; core mesh networking, browser terminal, rollouts, `*.atoloa.dev` proxy links, 20 read-only MCP tools; community support.
-- **Plus ($9/mo or $90/yr)**: up to 15 devices, 2 seats, 15 personal machines; 14-day retention; 25M telemetry points, 1 GB logs, 15 GB monthly egress; full 33-tool MCP read & write access; email support.
-- **Starter ($39/mo or $390/yr)**: up to 25 devices (+$1.90/mo per extra device), 5 seats, 25 personal machines; 30-day retention; 45M telemetry points, 2 GB logs, 40 GB monthly egress; email support.
-- **Pro ($129/mo or $1,290/yr)**: up to 90 devices (+$1.50/mo per extra device), 15 seats, 60 personal machines; 30-day telemetry/log retention and 90-day audit retention; 200M telemetry points, 20 GB logs, 250 GB monthly egress; log & audit export; priority support.
-- **Business ($349/mo or $3,490/yr)**: up to 300 devices (+$1.20/mo per extra device), 40 seats, 150 personal machines; 90-day telemetry/log retention and 365-day audit retention; 1B telemetry points, 100 GB logs, 1 TB monthly egress; dedicated relay routing; **99.9% uptime SLA**.
-- **Enterprise ($11,988/yr baseline, annual contract)**: 1,000 devices, 100 seats, 500 personal machines; 365-day telemetry/log retention and 1,095-day audit retention; 5B telemetry points, 500 GB logs, 5 TB monthly egress with uncapped bandwidth; mandatory TOTP MFA for all members; dedicated relay capacity; custom SLA up to **99.95%**; optional on-premises deployment under a separate written agreement.
+- **Free ($0)**: up to 10 active devices (archived devices free), 2 seats, 6 personal machines; 7-day telemetry, log, alert, and audit retention; 10M monthly telemetry points, 256 MB monthly logs, 5 GB monthly relay & proxy egress (P2P direct traffic free); all 6 built-in plugins, recorded browser terminal, rollouts, temporary Proxy-Edge links (≤24h · 2 active binds) with SSO gate, all 38 MCP tools (human-approved writes); community support.
+- **Starter ($29/mo or $290/yr)**: up to 30 active devices (+$1.50/mo per extra device), 5 seats, 25 personal machines; 30-day retention; 50M telemetry points, 2 GB logs, 50 GB monthly egress; permanent Proxy-Edge links (unlimited binds); autonomous MCP write policies; email support.
+- **Pro ($119/mo or $1,190/yr)**: up to 100 active devices (+$1.20/mo per extra device), 15 seats, 60 personal machines; 30-day telemetry/log retention and 90-day audit retention; 250M telemetry points, 20 GB logs, 250 GB monthly egress; starter B2B2X (up to 3 custom RBAC roles & Fleet-Scoped customer portals, up to 2 custom Proxy-Edge domains); log & audit export; priority support.
+- **Business ($349/mo or $3,490/yr)**: up to 300 active devices (+$1.00/mo per extra device), 40 seats, 150 personal machines; 90-day telemetry/log retention and 365-day audit retention; 1B telemetry points, 100 GB logs, 1 TB monthly egress; Enterprise OIDC & SAML 2.0 SSO, up to 25 custom RBAC roles & B2B2X Fleet-Scoped customer portals, up to 10 custom Proxy-Edge domains, up to 3 real-time SIEM sinks, dedicated relay routing; **99.9% uptime SLA**.
+- **Enterprise ($11,988/yr baseline, annual contract)**: 1,000 active devices, 100 seats, 500 personal machines; 365-day telemetry/log retention and 1,095-day audit retention; 5B telemetry points, 500 GB logs, 5 TB monthly egress with uncapped bandwidth; mandatory TOTP MFA for all members; OIDC & SAML 2.0 SSO, up to 25 custom RBAC roles & B2B2X Fleet-Scoped customer portals, up to 100 custom Proxy-Edge domains, up to 20 SIEM sinks; dedicated relay capacity; custom SLA up to **99.95%**; optional self-hosted on-premises commercial licensing under a separate written agreement.
 
 Current prices, annual billing savings, add-on rates, and complete per-plan limits are published on the [Pricing](/pricing/) page.
 
 ### 4.2 Predictable Quota Enforcement
 When an organization reaches a monthly quota, the Platform enforces published boundaries deterministically rather than charging surprise overages:
 - **Telemetry**: Core health metrics automatically degrade to a 5-minute reporting cadence once monthly telemetry points reach 100% of plan quota.
-- **Logs**: Persisted on a ring buffer — newest logs continue to be stored while oldest entries roll off automatically when the monthly log cap is reached.
-- **Relay & Proxy Egress**: Public `*.atoloa.dev` reverse-proxy traffic hard-blocks at 100% of monthly egress; DERP relay traffic soft-throttles (to 128 kbps) between 100% and 105% and hard-blocks at 105%.
+- **Logs**: When the monthly log volume cap is reached, new log ingestion continues without blocking; query visibility is enforced to your plan's retention window and expired partitions roll off automatically on the log store's retention schedule.
+- **Relay & Proxy Egress**: Public `*.atoloa.dev` and custom Proxy-Edge reverse-proxy traffic hard-blocks at 100% of monthly egress; DERP relay traffic is throttled upon exceeding monthly quota and blocked on sustained overage.
 - **Bandwidth & Concurrency**: Concurrent terminal sessions, API request rates, and relay/proxy peak bandwidth are bounded by the published ceilings for your plan.
 
 ## 5. Billing, Subscriptions, Taxes & Refunds
 
 ### 5.1 Payment Processing & Currency
-Self-serve paid plans (Plus, Starter, Pro, Business) are billed in **US Dollars (USD)** and processed through **Stripe** (via Stripe Checkout and Stripe Billing Portal). Enterprise contracts are billed annually under an invoice or written order form. By providing a payment method, you authorize Stripe and Atoloa to charge applicable subscription fees and explicit add-ons.
+Self-serve paid plans (Starter, Pro, Business) are billed in **US Dollars (USD)** and processed through **Stripe** (via Stripe Checkout and Stripe Billing Portal). Enterprise contracts are billed annually under an invoice or written order form. By providing a payment method, you authorize Stripe and Atoloa to charge applicable subscription fees and explicit add-ons.
 
 ### 5.2 Taxes
 All published prices exclude sales tax, value-added tax (VAT), goods and services tax (GST), withholding taxes, or similar governmental levies. You are responsible for paying all applicable taxes associated with your purchases (other than taxes based on Atoloa's net income).
@@ -124,7 +125,7 @@ If you voluntarily provide suggestions, feature requests, or other feedback abou
 
 - Our collection and handling of personal information are governed by our [Privacy Policy](/privacy/).
 - For Customer Content managed within your organization workspace, you act as the Data Controller and Atoloa acts as the Data Processor operating on your documented instructions. Enterprise customers requiring a signed Data Processing Addendum (DPA) may request one via [contact@atoloa.com](mailto:contact@atoloa.com).
-- **Opt-in `*.atoloa.dev` Public Links**: When you intentionally publish an internal device HTTP service to a public `*.atoloa.dev` URL, you are solely responsible for authentication, access control, content legality, and compliance of that exposed service.
+- **Opt-in Proxy-Edge Public Links**: When you intentionally publish an internal device HTTP service to a public `*.atoloa.dev` URL or custom Proxy-Edge domain, you are solely responsible for authentication, access control, content legality, and compliance of that exposed service.
 - Enterprise on-premises deployments store operational data exclusively on customer-controlled infrastructure.
 
 ## 8. Disclaimers, Service Levels & Operational Risk
@@ -133,10 +134,10 @@ If you voluntarily provide suggestions, feature requests, or other feedback abou
 Except for the uptime commitments expressly provided for **Business** (99.9% uptime SLA) and **Enterprise** (custom SLA up to 99.95% under a signed agreement), the Service is provided **"as is"** and **"as available"**. To the maximum extent permitted by law, Atoloa disclaims all implied warranties, including merchantability, fitness for a particular purpose, title, non-infringement, and uninterrupted or error-free operation.
 
 ### 8.2 Device Management & Rollout Risk
-Operations executed on edge or IoT devices through the Platform — including container deployments, software rollouts, shadow/configuration changes, and remote terminal commands — are performed solely at your direction and risk. You are responsible for testing changes (such as using canary rollouts) and maintaining independent backups and recovery plans for critical hardware.
+Operations executed on edge or IoT devices through the Platform — including container deployments, software rollouts, shadow/configuration changes, and remote terminal commands — are performed solely at your direction and risk. You are responsible for testing changes on staging or tagged pilot devices first and maintaining independent backups and recovery plans for critical hardware.
 
 ### 8.3 AI & MCP Automation Risk
-If you connect AI assistants or automated clients to Atoloa's MCP server, you remain solely responsible for configuring permissions, reviewing tool executions (including write operations on Plus and above), and verifying any resulting changes across your fleet.
+If you connect AI assistants or automated clients to Atoloa's MCP server, you remain solely responsible for configuring permissions, reviewing and approving tool executions (including human-approved write operations on Free and configurable autonomous write policies on Starter and above), and verifying any resulting changes across your fleet.
 
 ### 8.4 High-Risk & Life-Safety Exclusion
 The Service is **not** designed, certified, or intended for use in hazardous or fail-safe environments where failure or interruption could lead directly to death, personal injury, or severe physical or environmental damage — including nuclear facilities, aircraft navigation or air traffic control, direct life-support or medical devices, autonomous vehicle safety controls, or weapons systems. You agree not to deploy Atoloa in such high-risk environments.
@@ -150,7 +151,7 @@ To the maximum extent permitted by applicable law:
 - Nothing in these Terms limits or excludes liability for fraud, willful misconduct, or any liability that cannot legally be excluded or limited under applicable law.
 
 ### 9.2 Indemnification
-You agree to defend, indemnify, and hold harmless Atoloa from and against third-party claims, damages, liabilities, and reasonable legal expenses arising out of: (a) your breach of these Terms or the Acceptable Use Policy; (b) Customer Content or any service you publish via `*.atoloa.dev`; or (c) unauthorized access to or operation of third-party devices or networks.
+You agree to defend, indemnify, and hold harmless Atoloa from and against third-party claims, damages, liabilities, and reasonable legal expenses arising out of: (a) your breach of these Terms or the Acceptable Use Policy; (b) Customer Content or any service you publish via `*.atoloa.dev` or a custom Proxy-Edge domain; or (c) unauthorized access to or operation of third-party devices or networks.
 
 ## 10. Changes, Suspension & Termination
 

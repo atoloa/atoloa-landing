@@ -1,34 +1,57 @@
 ---
-title: "Building Secure IoT Networks with WireGuard Mesh"
+title: "Userspace WireGuard Mesh for NAT-Restricted Edge Fleets"
 date: 2026-03-25
-tags: ["networking", "wireguard", "security"]
-description: "How Atoloa uses WireGuard to connect your laptop to IoT devices behind NAT."
+lastmod: 2026-12-30
+author: "Atoloa Engineering"
+tags: ["networking", "wireguard", "security", "post-quantum"]
+description: "How Atoloa MeshCore runs pure userspace WireGuard with free P2P, TCP 443 DERP fallback, Default Mesh, and ML-KEM-768 post-quantum encryption."
 image: "/images/blog/wireguard-mesh.svg"
 ---
 
-Connecting IoT devices across multiple sites, cloud regions, and network boundaries is one of the hardest problems in fleet management. Traditional VPN solutions require manual key distribution, static configurations, and dedicated relay infrastructure. Atoloa takes a different approach by automating WireGuard mesh networking directly into the device management platform.
+Connecting edge devices spread across cellular modems, customer LANs, and locked-down factory networks is one of the hardest recurring problems in fleet operations. Traditional hub-and-spoke VPNs funnel all traffic through a single bottleneck, require manual key rotation, and break whenever a stripped-down Linux kernel lacks the WireGuard module or TUN permissions. Atoloa solves this by embedding **MeshCore** — a pure userspace WireGuard mesh engine — directly into `atoloa-agent` and `atoloa-cli`.
 
-## Why Mesh Networking
+## Pure Userspace by Design (Zero Kernel Module or Host TUN)
 
-In a hub-and-spoke VPN topology, all traffic flows through a central server. This creates a single point of failure, adds latency, and limits bandwidth. A mesh topology lets your laptop talk to a device directly whenever the network allows, reducing latency and avoiding the central bottleneck. WireGuard is ideal for this because of its minimal overhead, strong cryptography, and simple configuration model.
+Every new Atoloa workspace auto-provisions a `Default Mesh` bound to the `Default` Fleet. Inside both `atoloa-agent` and `atoloa-cli`, MeshCore embeds the WireGuard protocol and an in-process userspace TCP/IP stack listening on an ephemeral UDP port:
 
-## How It Works in Atoloa
+1. **On-Device Key Generation** — Each node generates its WireGuard keys locally; private keys never leave the device.
+2. **Automatic IP & Peer Sync** — The control plane assigns non-overlapping overlay IPs from the fleet network CIDR and distributes peer public keys, allowed IPs, and candidate endpoints automatically.
+3. **Zero Kernel Dependency** — Because packet encapsulation and TCP/IP termination happen entirely in userspace, MeshCore runs identically on Ubuntu, Debian, Jetson, Raspberry Pi, OpenWrt MIPS routers, macOS, and Windows without kernel modules or OS TUN interfaces.
 
-A new organization has no mesh network, so create one for a fleet first. From then on, Atoloa manages the full lifecycle automatically using MeshCore (userspace `wireguard-go` plus a userspace network stack — no kernel WireGuard module or TUN device required):
+This userspace boundary also explains an important architectural fact: **ordinary processes running on Device A cannot open a socket directly to Device B's overlay IP**, because MeshCore intentionally does not create a host TUN network interface or mutate the host OS routing table. Instead, operators reach devices through `atoloa-cli ssh`, `atoloa-cli network connect` (local port forwarding or SOCKS5 proxy), Proxy-Edge HTTPS links, or the browser terminal — and Linux gateways can expose whole site LAN subnets via zero-root userspace SNAT.
 
-1. **Key Generation** -- Each device generates its own WireGuard key pair locally on the device. Private keys never leave the device.
-2. **IP Assignment** -- Atoloa assigns each device an IP address from the fleet's WireGuard network subnet, preventing address conflicts across networks.
-3. **Peer Distribution** -- The control plane distributes peer configurations (public keys, allowed IPs, and endpoints) to every enrolled member of the fleet network.
-4. **Userspace Tunneling** -- The agent runs MeshCore in userspace, applies peer updates automatically, and maintains the encrypted tunnel.
+## Full-Stack Post-Quantum Cryptography
 
-## NAT Traversal & Encrypted DERP Relays
+WireGuard mesh sessions in Atoloa are protected across all three planes by default:
 
-Most edge and IoT devices sit behind NAT or carrier-grade NAT (CGNAT). Atoloa discovers external endpoints via STUN, UPnP, NAT-PMP, and PCP to establish direct peer-to-peer WireGuard connections wherever the network allows. When symmetric NAT or strict firewalls block direct UDP hole punching, MeshCore automatically falls back to Atoloa-operated DERP relays over TLS (TCP 443). Relays admit only enrolled peer keys and forward WireGuard ciphertext exclusively — they never hold peer private keys and cannot inspect your traffic.
+- **Device & Control-Plane Identity**: On-device **NIST FIPS 204 `ML-DSA-65`** keys paired with 90-day short-lived mTLS certificates.
+- **Control Plane & DERP TLS**: TLS 1.3 preferring **NIST FIPS 203 hybrid `X25519MLKEM768`** key exchange.
+- **WireGuard Data Plane**: Hybrid **`X25519 + ML-KEM-768`** WireGuard handshakes enabled by default on MeshCore peers (with optional extra symmetric pre-shared key layering), guarding long-lived edge deployments against harvest-now, decrypt-later threats.
 
-## Use Cases
+## 100% Free Direct P2P + Encrypted TCP 443 DERP Relays
 
-WireGuard mesh networking unlocks scenarios that are difficult with traditional VPNs: remote access from your laptop to devices without exposing ports to the internet, and reaching a whole site LAN through one Linux gateway without relay infrastructure of your own. Programs on one device can't call another device over this network.
+Most edge machines sit behind NAT or carrier-grade NAT (CGNAT). MeshCore discovers candidate paths via STUN, encrypted NAT traversal probes, and UPnP / NAT-PMP / PCP port mapping to punch direct peer-to-peer UDP tunnels whenever the network permits. **Direct P2P traffic never touches Atoloa servers and is 100% free with zero metering.**
 
-If your account has a password, atoloa-cli can forward a local port from your laptop to the device over the private network, for your own SSH client. Accounts created by signing up with Google or GitHub can't use atoloa-cli yet; use the browser terminal. The agent only dials out; you open no inbound port for it. On the private network, any member of your organization can reach the device's ports, including services bound to 127.0.0.1, unless you limit them with the agent setting ATOLOA_WG_MESHCORE_EXPORTS. There are no per-person or per-port rules yet.
+When symmetric NAT or strict corporate firewalls block UDP altogether (or when an operator forces `ATOLOA_WG_MESHCORE_ONLY443=1`), MeshCore seamlessly falls back to Atoloa-operated **DERP relays over TLS on TCP 443**. Relays admit only enrolled peer public keys and forward WireGuard ciphertext exclusively — they never hold peer private keys and cannot inspect or modify traffic.
 
-Visit the [Mesh Networking solution page](/solutions/mesh-networking/) to learn more, or read the [documentation](https://docs.atoloa.com/guide/network) for a step-by-step setup guide.
+## Connecting with `atoloa-cli` and Scoped Port Exports
+
+Signing in to `atoloa-cli` works seamlessly for Google, GitHub, and password accounts via browser OAuth 2.1 (RFC 8252 loopback + PKCE `S256`):
+
+```bash
+# Authenticate via Google/GitHub in your browser (add --no-browser on headless hosts)
+atoloa-cli login --server https://api.atoloa.com
+
+# Direct zero-root SSH over MeshCore (no port forwarding boilerplate required)
+ssh -o ProxyCommand='atoloa-cli ssh %h' ops@<device-name>
+
+# Or forward specific remote ports / start a local SOCKS5 proxy (default 127.0.0.1:1080)
+atoloa-cli network connect <network-id> --forward 127.0.0.1:8080=<mesh-ip>:8080
+```
+
+Two transparent security notes to keep in mind when rolling out MeshCore:
+
+- **Local port exposure (`ATOLOA_WG_MESHCORE_EXPORTS`)**: By default (`all`), incoming overlay connections to a device's MeshCore IP forward to host loopback (`127.0.0.1:<port>`) so SSH and local admin UIs work immediately. On hardened nodes, set `ATOLOA_WG_MESHCORE_EXPORTS=none` or an explicit allowlist such as `22=127.0.0.1:22,8080=127.0.0.1:8080`.
+- **Current scope boundaries**: MeshCore does not yet ship per-user/per-port mesh ACLs or MagicDNS; organization members with mesh access share network-level reachability within their authorized scope (and B2B2X fleet-scoped portals restrict which fleets a customer member can see).
+
+Ready to go deeper on hostile cellular networks and outage buffering? Explore [Mesh Networking](/solutions/mesh-networking/) and [CGNAT & Starlink](/solutions/cgnat-starlink/), compare [Atoloa vs Tailscale](/compare/tailscale/), or check [Pricing](/pricing/) and the [network documentation](https://docs.atoloa.com/guide/network).

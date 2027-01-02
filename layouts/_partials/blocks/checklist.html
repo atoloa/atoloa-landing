@@ -7,7 +7,7 @@
     <div class="section-head">
       <span class="eyebrow">{{ .eyebrow }}</span>
       <h2 class="h-section">{{ .title }}</h2>
-      {{- with .lead }}<p class="lead">{{ . }}</p>{{ end }}
+      {{- with .lead }}<p class="lead">{{ partial "func/fill.html" . }}</p>{{ end }}
     </div>
     <div class="checklist">
       {{- range .items }}
@@ -15,7 +15,7 @@
         <span class="icon-box">{{ partial "components/icon.html" (.icon | default "check") }}</span>
         <div>
           <h3>{{ .title }}</h3>
-          <p>{{ $.RenderString .text }}</p>
+          <p>{{ partial "func/fill.html" .text | $.RenderString }}</p>
         </div>
       </div>
       {{- end }}

@@ -1,4 +1,12 @@
 {{- $docs := partial "func/docs-url.html" (dict) -}}
+{{- $resourceLinks := slice
+  (dict "url" $docs "key" "nav_docs")
+  (dict "path" "/blog" "key" "nav_blog")
+  (dict "path" "/contact" "key" "footer_contact")
+-}}
+{{- with site.Params.statusURL -}}
+  {{- $resourceLinks = $resourceLinks | append (dict "url" . "key" "footer_status") -}}
+{{- end -}}
 {{- $cols := slice
   (dict "title" "footer_product" "links" (slice
     (dict "path" "/pricing" "key" "nav_pricing")
@@ -6,22 +14,24 @@
     (dict "path" "/security" "key" "footer_security")
   ))
   (dict "title" "footer_solutions" "links" (slice
+    (dict "path" "/solutions/b2b2x-customer-portals")
     (dict "path" "/solutions/ai-agents")
     (dict "path" "/solutions/remote-access")
     (dict "path" "/solutions/mesh-networking")
+    (dict "path" "/solutions/cgnat-starlink")
+    (dict "path" "/solutions/homelab-remote-access")
   ))
   (dict "title" "footer_compare" "links" (slice
     (dict "path" "/compare/tailscale")
+    (dict "path" "/compare/teleport")
+    (dict "path" "/compare/balena")
+    (dict "path" "/compare/cloudflare-tunnel")
+    (dict "path" "/compare/frp-ngrok")
     (dict "path" "/compare/netbird-headscale")
     (dict "path" "/compare/zerotier")
-    (dict "path" "/compare/frp-ngrok")
-    (dict "path" "/compare/balena")
+    (dict "path" "/compare/ewon-teltonika")
   ))
-  (dict "title" "footer_resources" "links" (slice
-    (dict "url" $docs "key" "nav_docs")
-    (dict "path" "/blog" "key" "nav_blog")
-    (dict "path" "/contact" "key" "footer_contact")
-  ))
+  (dict "title" "footer_resources" "links" $resourceLinks)
 -}}
 <footer class="site-footer">
   <div class="footer-shell">
@@ -50,7 +60,7 @@
       {{- end }}
       {{- if $items }}
       <div class="footer-col">
-        <h4>{{ T .title }}</h4>
+        <p class="footer-col-title">{{ T .title }}</p>
         <ul>
           {{- range $items }}
           <li><a href="{{ .href }}">{{ .text }}</a></li>

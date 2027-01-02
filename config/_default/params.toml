@@ -18,6 +18,9 @@ currency = 'USD'
 paymentProviders = ['stripe']
 
 contactEmail = 'contact@atoloa.com'
+# Optional public calendar booking and status page URLs (leave empty to omit links).
+bookingURL = ''
+statusURL = ''
 
 # Analytics (empty values render nothing).
 gtmID = 'GTM-KK7WVSX6'

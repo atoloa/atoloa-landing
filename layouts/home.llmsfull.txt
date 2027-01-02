@@ -1,150 +1,232 @@
 {{- $isZh := eq .Language.Lang "zh" -}}
+{{- $homeURL := site.Home.Permalink -}}
+{{- $plans := where hugo.Data.pricing.plans "slug" "ne" "plus" -}}
 # Atoloa — {{ if $isZh }}站点全文{{ else }}full site text{{ end }}
 
 {{ if $isZh }}本文件在构建时由网站内容自动生成，与页面保持一致。{{ else }}Generated at build time from the same content as the pages, so it cannot drift from them.{{ end }}
-Source: {{ site.BaseURL }}
+Source: {{ $homeURL }}
 
 ---
 
-# {{ .Params.seoTitle | default .Title }}
+# {{ partial "func/fill.html" (.Params.seoTitle | default .Title) | plainify | htmlUnescape }}
 URL: {{ .Permalink }}
 
-{{ site.Language.Params.description }}
+{{ site.Language.Params.description | plainify | htmlUnescape }}
 {{ with .Params.hero }}
-{{ .title | plainify }}
-{{ .lead | plainify }}
+{{ .title | plainify | htmlUnescape }}
+{{ .lead | plainify | htmlUnescape }}
 {{ end }}
 {{- template "blocktext" . }}
+{{- template "pricingtable" (dict "plans" $plans "isZh" $isZh) }}
 {{- template "faqtext" . }}
 {{ range where site.Pages "Kind" "in" (slice "section" "page") }}
 {{- if not .Params.noindex }}
 ---
 
-# {{ partial "func/fill.html" (.Params.seoTitle | default .Title) }}
+# {{ partial "func/fill.html" (.Params.seoTitle | default .Title) | plainify | htmlUnescape }}
 URL: {{ .Permalink }}
 {{ with .Description }}
-{{ partial "func/fill.html" . }}
+{{ partial "func/fill.html" . | plainify | htmlUnescape }}
 {{ end }}
-{{ with .Params.lead }}{{ . }}
+{{- if or (eq .Section "privacy") (eq .Section "terms") }}
+{{ if $isZh }}完整法律文本请访问上述 URL 查阅。{{ else }}See the canonical URL above for the full legal text.{{ end }}
+{{- else }}
+{{ with .Params.lead }}{{ partial "func/fill.html" . | plainify | htmlUnescape }}
 {{ end }}
 {{- template "blocktext" . }}
-{{ .Plain }}
+{{- with .RawContent }}
+{{ partial "func/fill.html" . }}
+{{- end }}
 {{- $page := . }}
 {{- with .Params.sources }}
-{{ T "compare_sources" }} ({{ time.Format ":date_long" $page.Params.checked }}):
+{{ T "compare_sources" }}{{ with $page.Params.checked }} ({{ time.Format ":date_long" . }}){{ end }}:
 {{ range . }}- {{ .title }}: {{ .url }}
 {{ end }}
 {{- end }}
 {{ template "faqtext" . }}
 {{- end }}
 {{- end }}
+{{- end }}
+
+{{- define "pricingtable" }}
+{{- $plans := .plans }}
+{{- $isZh := .isZh }}
+
+## {{ if $isZh }}完整套餐配额与能力对比（USD）{{ else }}Full Plan Quotas & Capabilities (USD){{ end }}
+
+| {{ if $isZh }}项目{{ else }}Limit / Capability{{ end }} |{{ range $plans }} {{ .display_name }} |{{ end }}
+|---|{{ range $plans }}---|{{ end }}
+| {{ T "row_price_month" }} |{{ range $plans }}{{ $m := partial "func/plan-price.html" (dict "plan" . "period" "month") }} {{ with $m }}{{ partial "func/money.html" (dict "minor" .amount_minor) }}{{ else }}—{{ end }} |{{ end }}
+| {{ T "row_price_year" }} |{{ range $plans }}{{ $y := partial "func/plan-price.html" (dict "plan" . "period" "year") }} {{ with $y }}{{ partial "func/money.html" (dict "minor" .amount_minor) }}{{ else }}—{{ end }} |{{ end }}
+| {{ T "row_devices" }} |{{ range $plans }} {{ int .max_devices }} |{{ end }}
+| {{ T "row_members" }} |{{ range $plans }} {{ int .max_members }} |{{ end }}
+| {{ T "row_client_peers" }} |{{ range $plans }} {{ int .max_client_peers }} |{{ end }}
+| {{ T "row_terminals" }} |{{ range $plans }} {{ int .max_terminal_sessions }} |{{ end }}
+| {{ T "row_api" }} |{{ range $plans }} {{ int .max_api_requests_minute }} |{{ end }}
+| {{ T "row_archived_free" }} |{{ range $plans }} {{ T "mark_yes" }} |{{ end }}
+| {{ T "row_p2p_free" }} |{{ range $plans }} {{ T "val_unlimited_free" }} |{{ end }}
+| {{ T "row_extra_device" }} |{{ range $plans }}{{ $o := .overage_device_price_minor }} {{ if gt $o 0 }}{{ partial "func/money.html" (dict "minor" $o) }}{{ T "per_device_month" }}{{ else }}—{{ end }} |{{ end }}
+| {{ T "row_telemetry_days" }} |{{ range $plans }} {{ T "days_n" (dict "n" (int .telemetry_retention_days)) }} |{{ end }}
+| {{ T "row_log_days" }} |{{ range $plans }} {{ T "days_n" (dict "n" (int .log_retention_days)) }} |{{ end }}
+| {{ T "row_audit_days" }} |{{ range $plans }} {{ T "days_n" (dict "n" (int .audit_retention_days)) }} |{{ end }}
+| {{ T "row_relay" }} |{{ range $plans }} {{ partial "func/bytes.html" .max_relay_egress_bytes_month }} |{{ end }}
+| {{ T "row_telemetry_points" }} |{{ range $plans }} {{ partial "func/compact.html" .max_telemetry_points_month }} |{{ end }}
+| {{ T "row_log_bytes" }} |{{ range $plans }} {{ partial "func/bytes.html" .max_log_bytes_month }} |{{ end }}
+| {{ T "row_proxy_edge" }} |{{ range $plans }}{{ $ttl := .soft_limits.max_proxy_grant_ttl_seconds | default 0 }}{{ $binds := .soft_limits.max_proxy_active_binds | default 0 }} {{ if gt $ttl 0 }}{{ T "val_proxy_temp" (dict "hours" (div (int $ttl) 3600) "ports" (int $binds)) }}{{ else }}{{ T "val_proxy_perm" }}{{ end }} |{{ end }}
+| {{ T "row_mcp_tools" }} |{{ range $plans }} {{ if .features.mcp_autonomous_write }}{{ T "val_mcp_auto" }}{{ else }}{{ T "val_mcp_hitl" }}{{ end }} |{{ end }}
+| {{ T "row_custom_roles" }} |{{ range $plans }}{{ $r := .soft_limits.max_custom_roles | default 0 }} {{ if gt $r 0 }}{{ T "val_custom_roles" (dict "n" (int $r)) }}{{ else }}—{{ end }} |{{ end }}
+| {{ T "row_custom_domains" }} |{{ range $plans }}{{ $d := .soft_limits.max_custom_proxy_domains | default 0 }} {{ if gt $d 0 }}{{ T "val_custom_domains" (dict "n" (int $d)) }}{{ else }}—{{ end }} |{{ end }}
+| {{ T "row_oidc_sso" }} |{{ range $plans }} {{ if .features.oidc_sso }}{{ T "mark_yes" }}{{ else }}{{ T "mark_no" }}{{ end }} |{{ end }}
+| {{ T "row_siem_export" }} |{{ range $plans }}{{ $s := .soft_limits.max_siem_sinks | default 0 }} {{ if gt $s 0 }}{{ T "val_siem_sinks" (dict "n" (int $s)) }}{{ else }}—{{ end }} |{{ end }}
+| {{ T "row_log_export" }} |{{ range $plans }} {{ if .features.log_export }}{{ T "mark_yes" }}{{ else }}{{ T "mark_no" }}{{ end }} |{{ end }}
+| {{ T "row_audit_export" }} |{{ range $plans }} {{ if .features.audit_export }}{{ T "mark_yes" }}{{ else }}{{ T "mark_no" }}{{ end }} |{{ end }}
+| {{ T "row_dedicated_relay" }} |{{ range $plans }} {{ if .features.dedicated_relay }}{{ T "mark_yes" }}{{ else }}{{ T "mark_no" }}{{ end }} |{{ end }}
+| {{ T "row_mfa" }} |{{ range $plans }} {{ if .mfa_required }}{{ T "mfa_all" }}{{ else }}{{ T "mfa_admins" }}{{ end }} |{{ end }}
+| {{ T "row_support" }} |{{ range $plans }} {{ T (printf "sla_%s" .features.sla_tier) }} |{{ end }}
+{{ end }}
 
 {{- define "faqtext" }}
 {{- with .Params.faq }}
 ## FAQ
 {{ range . }}
-Q: {{ partial "func/fill.html" .q }}
+Q: {{ partial "func/fill.html" .q | plainify | htmlUnescape }}
 A: {{ partial "func/fill.html" .a | markdownify | plainify | htmlUnescape }}
 {{ end }}
 {{- end }}
 {{- end }}
 
 {{- define "blocktext" }}
+{{- with .Params.audiences }}
+## {{ .title | plainify | htmlUnescape }}
+{{ with .lead }}{{ . | plainify | htmlUnescape }}{{ end }}
+{{ range .tracks }}
+### {{ .tab | plainify | htmlUnescape }} — {{ .title | plainify | htmlUnescape }}
+{{ .text | plainify | htmlUnescape }}
+{{- range .points }}
+- {{ .title | plainify | htmlUnescape }}: {{ .text | plainify | htmlUnescape }}
+{{- end }}
+{{ end }}
+{{- end }}
 {{- with .Params.specs }}
 ## {{ .ariaLabel | default "Specifications" }}
 {{ range .items }}
-- {{ .value }} {{ .unit }} — {{ .label }}: {{ .desc }}
+- {{ .value }} {{ .unit }} — {{ .label }}: {{ .desc | plainify | htmlUnescape }}
 {{- end }}
 {{ end }}
 {{- with .Params.collapse }}
-## {{ .title | plainify }}
-{{ .lead | plainify }}
+## {{ with .title }}{{ . | plainify | htmlUnescape }}{{ end }}
+{{ with .lead }}{{ . | plainify | htmlUnescape }}{{ end }}
 {{ range .replaces }}
-- {{ .name }} ({{ .flaw }}): {{ .text }}
+- {{ .name }} ({{ .flaw }}): {{ with .text }}{{ . | plainify | htmlUnescape }}{{ end }}
 {{- end }}
-### {{ .atoloaTitle }}
+### {{ with .atoloaTitle }}{{ . | plainify | htmlUnescape }}{{ end }}
 {{ range .wins }}
-- {{ .title }} {{ .text }}
+- {{ .title }} {{ with .text }}{{ . | plainify | htmlUnescape }}{{ end }}
 {{- end }}
 {{ end }}
 {{- with .Params.incidents }}
-## {{ .title | plainify }}
-{{ with .lead }}{{ . }}{{ end }}
+## {{ .title | plainify | htmlUnescape }}
+{{ with .lead }}{{ . | plainify | htmlUnescape }}{{ end }}
 {{ range .items }}
-### {{ .title }}
-- {{ .failLabel }}: {{ .failText }}
-- {{ .winLabel }}: {{ .winText }}
+### {{ .title | plainify | htmlUnescape }}
+- {{ .failLabel }}: {{ .failText | plainify | htmlUnescape }}
+- {{ .winLabel }}: {{ .winText | plainify | htmlUnescape }}
+{{- end }}
+{{ end }}
+{{- with .Params.agent }}
+## {{ .title | plainify | htmlUnescape }}
+{{ with .lead }}{{ . | plainify | htmlUnescape }}{{ end }}
+{{ range .plugins }}
+- {{ .code }} ({{ .stat }}) — {{ .title }}: {{ .text | plainify | htmlUnescape }}
+{{- end }}
+{{ range .replaces }}
+- {{ .name }} ({{ .tag }}): {{ .text | plainify | htmlUnescape }}
 {{- end }}
 {{ end }}
 {{- with .Params.workbench }}
-## {{ .title | plainify }}
-{{ with .lead }}{{ . }}{{ end }}
+## {{ .title | plainify | htmlUnescape }}
+{{ with .lead }}{{ . | plainify | htmlUnescape }}{{ end }}
 {{ range .tabs }}
-### {{ .title }}
-{{ .text | plainify }}
+### {{ .title | plainify | htmlUnescape }}
+{{ .text | plainify | htmlUnescape }}
 {{- range .facts }}
-- {{ . | plainify }}
+- {{ . | plainify | htmlUnescape }}
 {{- end }}
 {{ end }}
 {{ end }}
-{{- with .Params.architecture }}
-## {{ .title | plainify }}
-{{ with .lead }}{{ . }}{{ end }}
-{{ range .columns }}
-### {{ .title }}
+{{- with .Params.compareMatrix }}
+{{- $cols := .columns }}
+## {{ .title | plainify | htmlUnescape }}
+{{ with .lead }}{{ . | plainify | htmlUnescape }}{{ end }}
+{{ range .rows }}
+- {{ .label }}: {{ range $i, $v := .cells }}{{ if $i }}; {{ end }}{{ index $cols (add $i 1) }}: {{ if eq $v "yes" }}{{ T "mark_yes" }}{{ else if eq $v "no" }}{{ T "mark_no" }}{{ else if eq $v "part" }}{{ T "mark_part" }}{{ else }}{{ partial "func/fill.html" $v | markdownify | plainify | htmlUnescape }}{{ end }}{{ end }}
+{{ end }}
+{{ end }}
+{{- with .Params.security }}
+## {{ .title | plainify | htmlUnescape }}
+{{ with .lead }}{{ . | plainify | htmlUnescape }}{{ end }}
 {{ range .items }}
-- {{ .code }} — {{ .title }} {{ .text }}
+- {{ .code }} — {{ .title }}: {{ .text | plainify | htmlUnescape }}
+{{- end }}
+{{ end }}
+{{- with .Params.architecture }}
+## {{ .title | plainify | htmlUnescape }}
+{{ with .lead }}{{ . | plainify | htmlUnescape }}{{ end }}
+{{ range .columns }}
+### {{ .title | plainify | htmlUnescape }}
+{{ range .items }}
+- {{ .code }} — {{ .title }} {{ .text | plainify | htmlUnescape }}
 {{- end }}
 {{ end }}
 {{ end }}
 {{- with .Params.glance }}
-## {{ .title }}
+## {{ .title | plainify | htmlUnescape }}
 {{ range .rows }}
 - {{ .label }}: {{ with .verdict }}{{ . }} — {{ end }}{{ partial "func/fill.html" .text | markdownify | plainify | htmlUnescape }}
 {{ end }}
 {{ end }}
 {{- with .Params.problem }}
-## {{ .title }}
-{{ with .lead }}{{ . }}{{ end }}
+## {{ with .title }}{{ . | plainify | htmlUnescape }}{{ end }}
+{{ with .lead }}{{ . | plainify | htmlUnescape }}{{ end }}
 {{ range .items }}
-- {{ .title }}: {{ .text }}
+- {{ .title }}: {{ with .text }}{{ . | plainify | htmlUnescape }}{{ end }}
 {{ end }}
-{{ .answer }}
+{{ with .answer }}{{ . | plainify | htmlUnescape }}{{ end }}
 {{ end }}
 {{- with .Params.pillars }}
-## {{ .title }}
-{{ with .lead }}{{ . }}{{ end }}
+## {{ .title | plainify | htmlUnescape }}
+{{ with .lead }}{{ partial "func/fill.html" . | plainify | htmlUnescape }}{{ end }}
 {{ range .items }}
-### {{ .title }}
-{{ .text }}
+### {{ .title | plainify | htmlUnescape }}
+{{ partial "func/fill.html" .text | plainify | htmlUnescape }}
 {{- range .points }}
-- {{ . | markdownify | plainify | htmlUnescape }}
+- {{ partial "func/fill.html" . | markdownify | plainify | htmlUnescape }}
 {{- end }}
 {{ end }}
 {{ end }}
 {{- with .Params.usecases }}
-## {{ .title }}
+## {{ .title | plainify | htmlUnescape }}
 {{ range .items }}
-- {{ .title }}: {{ .text }}
-{{ end }}
+- {{ .title }}: {{ .text | plainify | htmlUnescape }}
+{{- end }}
 {{ end }}
 {{- with .Params.how }}
-## {{ .title }}
+## {{ .title | plainify | htmlUnescape }}
 {{ range $i, $s := .steps }}
-{{ add $i 1 }}. {{ $s.title }} — {{ $s.text | markdownify | plainify | htmlUnescape }}
+{{ add $i 1 }}. {{ $s.title }} — {{ partial "func/fill.html" $s.text | markdownify | plainify | htmlUnescape }}
 {{ end }}
 {{ end }}
 {{- with .Params.checklist }}
-## {{ .title }}
-{{ with .lead }}{{ . }}{{ end }}
+## {{ .title | plainify | htmlUnescape }}
+{{ with .lead }}{{ partial "func/fill.html" . | plainify | htmlUnescape }}{{ end }}
 {{ range .items }}
-- {{ .title }}: {{ .text | markdownify | plainify | htmlUnescape }}
-{{ end }}
+- {{ .title }}: {{ partial "func/fill.html" .text | markdownify | plainify | htmlUnescape }}
+{{- end }}
 {{ end }}
 {{- with .Params.compare }}
 {{- $cols := .columns }}
-## {{ .title }}
-{{ with .lead }}{{ . }}{{ end }}
+## {{ .title | plainify | htmlUnescape }}
+{{ with .lead }}{{ . | plainify | htmlUnescape }}{{ end }}
 {{ range .rows }}
 - {{ .label }}: {{ range $i, $v := .cells }}{{ if $i }}; {{ end }}{{ index $cols (add $i 1) }}: {{ if eq $v "yes" }}{{ T "mark_yes" }}{{ else if eq $v "no" }}{{ T "mark_no" }}{{ else if eq $v "part" }}{{ T "mark_part" }}{{ else }}{{ partial "func/fill.html" $v | markdownify | plainify | htmlUnescape }}{{ end }}{{ end }}
 {{ end }}

@@ -1,13 +1,15 @@
 ---
 title: "Homelab remote access without port forwarding"
 linkTitle: "Homelab remote access"
-seoTitle: "Homelab Remote Access Without Port Forwarding: Home Assistant, Jellyfin & Ollama | Atoloa"
-description: "Reach your homelab — Home Assistant, Jellyfin, Ollama, Proxmox, NAS, and OpenClaw — from anywhere without opening router ports. Includes a WireGuard P2P mesh, container deployment, a browser terminal, and port forwarding from your laptop. Free for 5 devices."
+seoTitle: "Homelab Remote Access Without Port Forwarding | Atoloa"
+description: "Reach Home Assistant, Jellyfin, Ollama, Proxmox, and NAS with zero open ports. Free P2P WireGuard mesh, container deployment, Proxy-Edge, and 38 MCP tools."
 icon: "server"
-weight: 5
+weight: 6
+date: 2026-09-15
+lastmod: 2026-12-30
 eyebrow: "Homelab & Self-Hosting"
 heading: 'Reach your homelab anywhere. <span class="gradient-text">Zero open ports, one console.</span>'
-lead: "Keep Home Assistant, Jellyfin, Ollama, OpenClaw, and your NAS off the public internet. Atoloa gives your homelab a direct WireGuard mesh, container deployment, browser terminal access, and port forwarding from your laptop."
+lead: "Keep Home Assistant, Jellyfin, Ollama, OpenClaw, and your NAS off the public internet. Atoloa gives your homelab a free P2P WireGuard mesh, container deployment, recorded browser terminals, SSO Proxy-Edge, and 38 MCP tools."
 heroCTA:
   secondary:
     text: "How it works"
@@ -16,11 +18,11 @@ heroCTA:
 glance:
   title: "At a glance"
   rows:
-    - { label: "Free tier", text: "5 devices + 5 personal machines, no credit card" }
-    - { label: "Containers", text: "Deploy your own containers by device tag, with ports, environment variables and named volumes (the device needs Docker)" }
-    - { label: "Web UIs from your laptop", text: "Forward the port with `atoloa-cli`. Public HTTPS links are not ready for use yet." }
-    - { label: "Platforms", text: "Linux (including Raspberry Pi and Proxmox LXC/VM) and macOS. An OpenWrt .ipk package is available; it has had less testing, and on OpenWrt the port list can't be set yet." }
-    - { label: "Direct media & LLM speed", text: "When NAT allows, a direct WireGuard path avoids proxy bottlenecks for Jellyfin & Ollama" }
+    - { label: "Free tier", text: "10 active devices (archived free, P2P direct free) + 6 personal machines, no credit card" }
+    - { label: "Containers", text: "Deploy directly to your `Default` fleet or by device tag (Docker required on Linux, or macOS with `DOCKER_HOST`)" }
+    - { label: "Web UIs", text: "Publish SSO- or email-allowlist-gated Proxy-Edge HTTPS links (temp ≤24h on Free, permanent from Starter; custom device domains from Pro+), or forward ports with `atoloa-cli`." }
+    - { label: "Platforms", text: "Linux (Raspberry Pi, Proxmox LXC/VM), macOS (`launchd`), Windows (`install.ps1` native service `AtoloaAgent`), and OpenWrt `.ipk`." }
+    - { label: "Direct media & LLM speed", text: "When NAT allows, a free direct P2P WireGuard path avoids proxy bottlenecks for Jellyfin & Ollama" }
 
 problem:
   eyebrow: "The homelab dilemma"
@@ -33,9 +35,9 @@ problem:
       title: "VPN + reverse proxy + monitoring + SSH"
       text: "Running WireGuard, Caddy/Nginx, dynamic DNS, Uptime Kuma, and a bastion host separately means five things to keep updated."
     - kicker: "Sharing with family"
-      title: "Sharing with family is a different job"
-      text: "They want to open Home Assistant or a dashboard from their own phones, without your tools. Atoloa doesn't solve this yet: there is no Atoloa app for their phones. For anything the public must reach, keep the tunnel you already have (frp, ngrok, Cloudflare Tunnel)."
-  answer: "One Atoloa agent gives you private WireGuard networking, container deployment, and live health telemetry."
+      title: "Sharing dashboards without VPN client sprawl"
+      text: "Family members want to open Home Assistant or a status panel from their phone browser without installing VPN clients or managing ACLs. Plain mesh VPNs force everyone to install an app, while unauthenticated tunnels expose panels to scanners."
+  answer: "One Atoloa agent gives you private WireGuard networking (P2P direct free), SSO- or email-gated Proxy-Edge HTTPS links, container deployment, recorded browser terminals, and built-in alerts."
 
 pillars:
   eyebrow: "What you get for your homelab"
@@ -43,53 +45,54 @@ pillars:
   items:
     - icon: "box"
       size: "wide"
-      title: "Your containers, deployed by tag"
-      text: "Give the image, its ports, environment variables and a named volume for its data, then deploy it from the console instead of copying docker commands between machines. The device needs Docker. Host folders and host networking aren't available to deployed containers yet, and you reach an app's ports through a port forward, not directly from other machines on your LAN."
+      title: "Your containers, deployed to fleets or tags"
+      text: "Define the image, ports, environment variables, and named volumes, then deploy directly to your static `Default` fleet or a tag-based dynamic group from the console. The target Linux host needs Docker (or macOS with `DOCKER_HOST`). Host networking, bind-mount paths, and `/dev` hardware paths are denied by default and can be allowlisted via dual-enforced tenant & app Host Security Policies."
       points:
-        - "Deploy a container to every device with a given tag. A device pulls the new image before it stops the old container, and starts the old one again if the new one fails to start. Rollouts don't wait between batches, check app health or roll back the group, so check the result on the device."
+        - "Each device pulls the new image before stopping the old container and restarts the old one if startup fails; batch dwell and fleet auto-rollback toggles are not yet exposed in the UI, so verify the result on the device."
         - "Works for one home server or several remote family or off-site nodes"
     - icon: "link"
       size: "wide"
-      title: "Web UIs on your laptop, not on the internet"
-      text: "Instead of publishing a web UI, forward its port to your laptop with `atoloa-cli` (it needs an account with a password; accounts created with Google or GitHub can't use it yet)."
+      title: "SSO-gated Proxy-Edge links & port forwarding"
+      text: "Publish a revocable HTTPS URL via Proxy-Edge gated by workspace SSO or an email allowlist (temp ≤24h / 2 ports on Free; permanent unlimited ports from Starter; custom device domains from Pro+), or forward the port privately on macOS, Linux, or Windows with `atoloa-cli` via browser OAuth (Google/GitHub)."
       points:
-        - "The agent only dials out; you open no inbound port for it. On the private network, any member of your organization can reach the device's ports, including services bound to 127.0.0.1, unless you limit them with the agent setting ATOLOA_WG_MESHCORE_EXPORTS. There are no per-person or per-port rules yet."
-        - "Create a mesh network first: a new organization has none."
+        - "The agent only dials out; you open no inbound port for it. On the private network, any member of your organization can reach the device's ports (including `127.0.0.1` services) unless limited via `ATOLOA_WG_MESHCORE_EXPORTS`."
+        - "New workspaces auto-provision a `Default Mesh` bound to your `Default` fleet, and direct P2P traffic is 100% free."
     - icon: "terminal"
-      title: "A terminal in any browser"
-      text: "Look into a misbehaving app from your phone or work laptop without installing an SSH client, and restart its container from the console. If your account has a password, atoloa-cli can forward a local port from your laptop to the device over the private network, for your own SSH client. Accounts created by signing up with Google or GitHub can't use atoloa-cli yet; use the browser terminal."
+      title: "A recorded terminal in any browser"
+      text: "Look into a misbehaving app from your phone or work laptop without installing an SSH client — every session is recorded as compressed `asciicast v2`, and containers can be restarted right from the console. Prefer local OpenSSH? Run `atoloa-cli login --server https://api.atoloa.com` and connect via `atoloa-cli ssh`."
     - icon: "chart"
-      title: "Disk, CPU, and offline alerts included"
-      text: "Get notified via email, Slack, or webhook when a boot drive is filling up or your homelab goes offline."
+      title: "32 MiB spool + built-in disk, CPU & offline alerts"
+      text: "New workspaces come with built-in default alert rules (offline, CPU, memory, disk) and email notifications ready out of the box (plus Slack and webhooks), backed by a 32 MiB on-disk offline spool for telemetry and logs."
 
 how:
   eyebrow: "How it works"
-  title: "Deploy an app and reach it from your laptop"
+  title: "Deploy an app and reach it from anywhere"
   steps:
     - title: "Enroll your homelab host"
-      text: "Run the one-line installer as root on your Ubuntu server, Raspberry Pi, or Proxmox VM. If the device page has no Terminal button, open Plugins and turn on Terminal, Containers, WireGuard, Telemetry and Logs."
+      text: "Run the one-line installer as root on your Ubuntu server, Raspberry Pi, Proxmox VM, or Mac (Windows uses `install.ps1`). New workspaces automatically enable all 6 built-in plugins and provision a `Default Mesh`."
       codeTitle: "homelab server · root"
       code:
         - '<span class="p">$</span> curl -fsSL https://api.atoloa.com/api/v1/agent/install.sh | <span class="nowrap">CLAIM_TOKEN=<span class="s">&lt;token&gt;</span> sh</span>'
     - title: "Create an app and deploy it"
-      text: "In the console, create an application, then create a version with its image, its ports and a named volume for its data. Tag the device, create a dynamic group that matches the tag, and deploy the version to that group. The device needs Docker."
-    - title: "Reach it from your laptop"
-      text: "Create a mesh network (a new organization has none), then forward the app's port with `atoloa-cli` (it needs an account with a password; accounts created with Google or GitHub can't use it yet)."
+      text: "In the console, create an application and version with its image, ports, and a named volume. Deploy directly to your static `Default` fleet — or tag devices and target a dynamic group if you want selective rollouts. Linux hosts require Docker."
+    - title: "Open over Proxy-Edge or your laptop"
+      text: "Open the app from any phone or browser over an SSO- or email-allowlist-gated Proxy-Edge HTTPS link, or sign in with `atoloa-cli login --server https://api.atoloa.com` (Google/GitHub browser OAuth on macOS, Linux, or Windows) to forward the port over your `Default Mesh`."
 
 faq:
   - q: "Is Atoloa Free really enough for a homelab?"
-    a: "Yes. The Free plan includes 5 devices, 5 personal machines, browser terminal, container deployment, telemetry, and alerts — no credit card required. If your lab grows, Plus covers 15 devices for {price:plus:month}/month."
+    a: "Yes. The Free plan includes 10 active devices (archived free, P2P direct free), 6 personal machines, all 6 plugins, recorded browser terminal, container deployment, telemetry, built-in alerts, temporary SSO Proxy-Edge links, and all 38 MCP tools — no credit card required. If your lab grows past 10 active devices, Starter covers 30 devices for {price:starter:month}/month."
   - q: "How should I access Home Assistant vs Ollama?"
-    a: "For either, create a mesh network and forward the port to your laptop with `atoloa-cli` (it needs an account with a password; accounts created with Google or GitHub can't use it yet). Ollama (`:11434`) has no built-in login, and on the private network every member of your organization can reach it unless you set the device's port list. Public HTTPS links are not ready for use yet."
-  - q: "Does Atoloa work on Raspberry Pi and Proxmox?"
-    a: "Yes. Static Go binaries ship for Linux `amd64`, `arm64`, and `armv7` (plus MIPS and macOS), with zero runtime dependencies. A Windows build is available; it has had less testing than the Linux builds."
+    a: "For either, publish an SSO-gated Proxy-Edge HTTPS link or forward the port to your macOS, Linux, or Windows laptop with `atoloa-cli`. Ollama (`:11434`) has no built-in login, so always keep Proxy-Edge access restricted to workspace members or your email allowlist rather than public."
+  - q: "Does Atoloa work on Raspberry Pi, Proxmox, and Windows?"
+    a: "Yes. Single static binaries ship for Linux `amd64`, `arm64`, `armv7`, and MIPS, plus macOS (`launchd`) and Windows (`amd64`/`arm64` native Windows Service `AtoloaAgent` via `install.ps1`). Container deployment ships on Linux (and macOS with `DOCKER_HOST`); Windows Docker named-pipe and ConPTY resize are on the roadmap."
   - q: "Can I deploy apps such as Node-RED or Home Assistant from the console?"
-    a: "You can deploy containers that keep their data in named volumes and don't need host networking, extra privileges or the device's hardware. Apps that need any of those, such as Home Assistant with device discovery, are better started with Docker on the machine itself. Either way you reach them over the private network."
+    a: "Yes. Standard containers run with named volumes by default. For apps that need host networking, bind-mount host folders, or `/dev` hardware paths (such as Home Assistant device discovery or USB Zigbee dongles), tenant admins can explicitly allowlist those exact paths via dual-enforced tenant & app Host Security Policies — or run the container directly with Docker on the host and manage it over the same private network."
 ---
 
 ## One agent for access and operations
 
 Most homelabs start with one Raspberry Pi and quickly accumulate a VPN daemon,
-an SSH jump box, and a monitoring container. Atoloa folds private WireGuard
-networking, browser terminal access, telemetry, and container deployment into
-a single outbound-only binary.
+an SSH jump box, a reverse proxy, and a monitoring container. Atoloa folds
+private WireGuard networking, SSO Proxy-Edge links, recorded browser terminals,
+32 MiB offline-spooled telemetry, and container deployment into a single
+outbound-only binary.

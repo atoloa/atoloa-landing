@@ -1,17 +1,52 @@
 {{- /* Subpage header: breadcrumbs, eyebrow, H1 (front matter `heading`, else
-       the title), lead (front matter `lead`, else the description).
-       Front matter `glance: {title, rows: [{label, text, verdict?, side?}]}`
-       adds an "at a glance" panel in a right-hand column. */ -}}
+       the title), lead (front matter `lead`, else the description), visible
+       freshness / blog metadata, and optional right-hand "at a glance" panel. */ -}}
 {{- $g := .Params.glance -}}
+{{- $isBlogPost := and .IsPage (eq .Section "blog") -}}
+{{- $isArticle := and .IsPage (or (eq .Section "compare") (eq .Section "solutions")) -}}
 <section class="page-hero">
-  <div class="bg-grid"></div>
-  <div class="bg-glow"></div>
-  <div class="container{{ with $g }} page-hero-split{{ end }}" style="position:relative">
+  <div class="container{{ with $g }} page-hero-split{{ end }}">
     <div>
       {{ partial "components/breadcrumbs.html" . }}
       {{- with .Params.eyebrow }}<span class="eyebrow">{{ . }}</span>{{ end }}
       <h1 class="h-display">{{ .Params.heading | default .Title | safeHTML }}</h1>
-      {{- with .Params.lead | default .Description }}<p class="lead">{{ . }}</p>{{ end }}
+      {{- with .Params.lead | default .Description }}<p class="lead">{{ partial "func/fill.html" . }}</p>{{ end }}
+      {{- if $isBlogPost }}
+      <div class="post-meta">
+        {{- if not .Date.IsZero }}
+        <span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ T "published_on" (dict "date" (time.Format ":date_long" .Date)) }}</time></span>
+        {{- end }}
+        {{- if and (not .Lastmod.IsZero) (ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02")) }}
+        <span><time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ T "updated_on" (dict "date" (time.Format ":date_long" .Lastmod)) }}</time></span>
+        {{- end }}
+        {{- with .Params.author }}
+        <span>{{ T "by_author" (dict "author" .) }}</span>
+        {{- end }}
+        {{- if gt .ReadingTime 0 }}
+        <span>{{ T "read_time" (dict "n" .ReadingTime) }}</span>
+        {{- end }}
+      </div>
+      {{- with .Params.tags }}
+      <div class="post-tags">
+        {{- range . }}<span class="post-tag">{{ . }}</span>{{ end }}
+      </div>
+      {{- end }}
+      {{- else if $isArticle }}
+        {{- $modDate := "" -}}
+        {{- $modISO := "" -}}
+        {{- if not .Lastmod.IsZero -}}
+          {{- $modDate = time.Format ":date_long" .Lastmod -}}
+          {{- $modISO = .Lastmod.Format "2006-01-02" -}}
+        {{- else if .Params.checked -}}
+          {{- $modDate = time.Format ":date_long" .Params.checked -}}
+          {{- $modISO = time.Format "2006-01-02" .Params.checked -}}
+        {{- end -}}
+        {{- if $modDate }}
+      <div class="post-meta">
+        <span><time datetime="{{ $modISO }}">{{ T "updated_on" (dict "date" $modDate) }}</time></span>
+      </div>
+        {{- end }}
+      {{- end }}
       {{- if .Params.heroCTA }}
       <div class="hero-actions">
         <a class="btn btn-primary btn-lg" href="{{ site.Params.loginURL }}">{{ T "nav_start_free" }}{{ partial "components/icon.html" "arrow" }}</a>
